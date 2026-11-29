@@ -10,8 +10,9 @@ import { AdminAdminsView } from './AdminAdminsView';
 import { AdminRegistrationView } from './AdminRegistrationView';
 import { AdminSelfView } from './AdminSelfView';
 import { AdminUsersView } from './AdminUsersView';
+import { AdminUserTablesView } from './AdminUserTablesView';
 
-const TABS = ['users', 'self', 'registration'] as const;
+const TABS = ['users', 'self', 'registration', 'tables'] as const;
 const ADMINS_TAB = 'admins';
 
 /** `/admin` (user management): segmented tabs "Users | My roles" above one panel. Pages: `AdminPagesArea`. */
@@ -55,6 +56,11 @@ export const AdminArea: React.FC = () => {
         <TabsContent value="registration" className="mt-0">
           <AdminPanel flush={true}>
             <AdminRegistrationView />
+          </AdminPanel>
+        </TabsContent>
+        <TabsContent value="tables" className="mt-0">
+          <AdminPanel flush={true}>
+            <AdminUserTablesView />
           </AdminPanel>
         </TabsContent>
         {showAdmins && (

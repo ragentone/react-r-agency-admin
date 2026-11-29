@@ -20,7 +20,8 @@
     "users": "Users",
     "self": "My roles",
     "admins": "Admins",
-    "registration": "Registration"
+    "registration": "Registration",
+    "tables": "Tables"
   },
   "noAccess": {
     "title": "No access",
@@ -1542,5 +1543,13 @@
     "signIn": "Sign-in",
     "allowRegister": "Allow sign-up",
     "allowGoogle": "Allow new accounts via Google"
+  },
+  "userTables": {
+    "enabled": "Allow users to create tables",
+    "maxPerUser": "Maximum number per user",
+    "save": "Save",
+    "hint": "Between 1 and {{max}}.",
+    "error": "The settings could not be loaded.",
+    "saveError": "Saving did not work."
   }
 }
