@@ -1109,6 +1109,146 @@ export interface IMutationUserRelationUnblockArgs {
   targetId: ScalarID;
 }
 
+/** Arguments of `Mutation.userTablesAnalysis` */
+export interface IMutationUserTablesAnalysisArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesCellStyle` */
+export interface IMutationUserTablesCellStyleArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesColumnAdd` */
+export interface IMutationUserTablesColumnAddArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesColumnRemove` */
+export interface IMutationUserTablesColumnRemoveArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesColumnUpdate` */
+export interface IMutationUserTablesColumnUpdateArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesCreate` */
+export interface IMutationUserTablesCreateArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesDelete` */
+export interface IMutationUserTablesDeleteArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesDuplicate` */
+export interface IMutationUserTablesDuplicateArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesImageUpload` */
+export interface IMutationUserTablesImageUploadArgs {
+  file: Array<InputMaybe<ScalarUpload>>;
+}
+
+/** Arguments of `Mutation.userTablesMemberRemove` */
+export interface IMutationUserTablesMemberRemoveArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesMemberSet` */
+export interface IMutationUserTablesMemberSetArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesNotifySet` */
+export interface IMutationUserTablesNotifySetArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesPresence` */
+export interface IMutationUserTablesPresenceArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesRowCreate` */
+export interface IMutationUserTablesRowCreateArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesRowDelete` */
+export interface IMutationUserTablesRowDeleteArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesRowDeleteMany` */
+export interface IMutationUserTablesRowDeleteManyArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesRowEnabled` */
+export interface IMutationUserTablesRowEnabledArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesRowUpdate` */
+export interface IMutationUserTablesRowUpdateArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesSettingsSet` */
+export interface IMutationUserTablesSettingsSetArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesShareCreate` */
+export interface IMutationUserTablesShareCreateArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesSharePublicCreate` */
+export interface IMutationUserTablesSharePublicCreateArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesSharePublicDelete` */
+export interface IMutationUserTablesSharePublicDeleteArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesSharePublicUpdate` */
+export interface IMutationUserTablesSharePublicUpdateArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesShareRevoke` */
+export interface IMutationUserTablesShareRevokeArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesTrashDiscard` */
+export interface IMutationUserTablesTrashDiscardArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesTrashEmpty` */
+export interface IMutationUserTablesTrashEmptyArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesTrashRestore` */
+export interface IMutationUserTablesTrashRestoreArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesUpdate` */
+export interface IMutationUserTablesUpdateArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
 /** Arguments of `Mutation.userUpdateSettings` */
 export interface IMutationUserUpdateSettingsArgs {
   settings: ScalarJSON;
@@ -1648,4 +1788,59 @@ export interface IQueryUserRelationStateArgs {
 /** Arguments of `Query.userRelationSuggestions` */
 export interface IQueryUserRelationSuggestionsArgs {
   limit?: InputMaybe<number>;
+}
+
+/** Arguments of `Query.userTablesGet` */
+export interface IQueryUserTablesGetArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Query.userTablesList` */
+export interface IQueryUserTablesListArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Query.userTablesMemberList` */
+export interface IQueryUserTablesMemberListArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Query.userTablesNotifyGet` */
+export interface IQueryUserTablesNotifyGetArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Query.userTablesRowList` */
+export interface IQueryUserTablesRowListArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Query.userTablesSettingsGet` */
+export interface IQueryUserTablesSettingsGetArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Query.userTablesShareList` */
+export interface IQueryUserTablesShareListArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Query.userTablesSharePublicGet` */
+export interface IQueryUserTablesSharePublicGetArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Query.userTablesSharePublicRows` */
+export interface IQueryUserTablesSharePublicRowsArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Query.userTablesStats` */
+export interface IQueryUserTablesStatsArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Query.userTablesTrashList` */
+export interface IQueryUserTablesTrashListArgs {
+  input?: InputMaybe<ScalarJSON>;
 }

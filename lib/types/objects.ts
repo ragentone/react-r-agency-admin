@@ -1933,6 +1933,34 @@ export interface IMutation {
   userRelationRequest: Maybe<IUserRelationRequestReturn>;
   userRelationUnblock: Maybe<IUserRelationUnblockReturn>;
   userResetTeaser: Maybe<IUserResetTeaserReturn>;
+  userTablesAnalysis: Maybe<IUserTablesAnalysisReturn>;
+  userTablesCellStyle: Maybe<IUserTablesCellStyleReturn>;
+  userTablesColumnAdd: Maybe<IUserTablesColumnAddReturn>;
+  userTablesColumnRemove: Maybe<IUserTablesColumnRemoveReturn>;
+  userTablesColumnUpdate: Maybe<IUserTablesColumnUpdateReturn>;
+  userTablesCreate: Maybe<IUserTablesCreateReturn>;
+  userTablesDelete: Maybe<IUserTablesDeleteReturn>;
+  userTablesDuplicate: Maybe<IUserTablesDuplicateReturn>;
+  userTablesImageUpload: Maybe<IUserTablesImageUploadReturn>;
+  userTablesMemberRemove: Maybe<IUserTablesMemberRemoveReturn>;
+  userTablesMemberSet: Maybe<IUserTablesMemberSetReturn>;
+  userTablesNotifySet: Maybe<IUserTablesNotifySetReturn>;
+  userTablesPresence: Maybe<IUserTablesPresenceReturn>;
+  userTablesRowCreate: Maybe<IUserTablesRowCreateReturn>;
+  userTablesRowDelete: Maybe<IUserTablesRowDeleteReturn>;
+  userTablesRowDeleteMany: Maybe<IUserTablesRowDeleteManyReturn>;
+  userTablesRowEnabled: Maybe<IUserTablesRowEnabledReturn>;
+  userTablesRowUpdate: Maybe<IUserTablesRowUpdateReturn>;
+  userTablesSettingsSet: Maybe<IUserTablesSettingsSetReturn>;
+  userTablesShareCreate: Maybe<IUserTablesShareCreateReturn>;
+  userTablesSharePublicCreate: Maybe<IUserTablesSharePublicCreateReturn>;
+  userTablesSharePublicDelete: Maybe<IUserTablesSharePublicDeleteReturn>;
+  userTablesSharePublicUpdate: Maybe<IUserTablesSharePublicUpdateReturn>;
+  userTablesShareRevoke: Maybe<IUserTablesShareRevokeReturn>;
+  userTablesTrashDiscard: Maybe<IUserTablesTrashDiscardReturn>;
+  userTablesTrashEmpty: Maybe<IUserTablesTrashEmptyReturn>;
+  userTablesTrashRestore: Maybe<IUserTablesTrashRestoreReturn>;
+  userTablesUpdate: Maybe<IUserTablesUpdateReturn>;
   userUpdateSettings: Maybe<IUserUpdateSettingsReturn>;
   userUploadAvatar: Maybe<IUserUploadAvatarReturn>;
   userUploadTeaser: Maybe<IUserUploadTeaserReturn>;
@@ -2236,6 +2264,17 @@ export interface IQuery {
   userRelationList: Maybe<IUserRelationListReturn>;
   userRelationState: Maybe<IUserRelationStateReturn>;
   userRelationSuggestions: Maybe<IUserRelationSuggestionsReturn>;
+  userTablesGet: Maybe<IUserTablesGetReturn>;
+  userTablesList: Maybe<IUserTablesListReturn>;
+  userTablesMemberList: Maybe<IUserTablesMemberListReturn>;
+  userTablesNotifyGet: Maybe<IUserTablesNotifyGetReturn>;
+  userTablesRowList: Maybe<IUserTablesRowListReturn>;
+  userTablesSettingsGet: Maybe<IUserTablesSettingsGetReturn>;
+  userTablesShareList: Maybe<IUserTablesShareListReturn>;
+  userTablesSharePublicGet: Maybe<IUserTablesSharePublicGetReturn>;
+  userTablesSharePublicRows: Maybe<IUserTablesSharePublicRowsReturn>;
+  userTablesStats: Maybe<IUserTablesStatsReturn>;
+  userTablesTrashList: Maybe<IUserTablesTrashListReturn>;
 }
 
 /** GraphQL: `resumeCreateReturn` */
@@ -3320,6 +3359,279 @@ export interface IUserSettings {
   showFullName: Maybe<boolean>;
   showLastSeen: Maybe<boolean>;
   showReadReceipts: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesAnalysisReturn` */
+export interface IUserTablesAnalysisReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesCellStyleReturn` */
+export interface IUserTablesCellStyleReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesColumnAddReturn` */
+export interface IUserTablesColumnAddReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesColumnRemoveReturn` */
+export interface IUserTablesColumnRemoveReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesColumnUpdateReturn` */
+export interface IUserTablesColumnUpdateReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesCreateReturn` */
+export interface IUserTablesCreateReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesDeleteReturn` */
+export interface IUserTablesDeleteReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesDuplicateReturn` */
+export interface IUserTablesDuplicateReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesGetReturn` */
+export interface IUserTablesGetReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesImageUploadReturn` */
+export interface IUserTablesImageUploadReturn {
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+  url: Maybe<string>;
+}
+
+/** GraphQL: `userTablesListReturn` */
+export interface IUserTablesListReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesMemberListReturn` */
+export interface IUserTablesMemberListReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesMemberRemoveReturn` */
+export interface IUserTablesMemberRemoveReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesMemberSetReturn` */
+export interface IUserTablesMemberSetReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesNotifyGetReturn` */
+export interface IUserTablesNotifyGetReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesNotifySetReturn` */
+export interface IUserTablesNotifySetReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesPresenceReturn` */
+export interface IUserTablesPresenceReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesRowCreateReturn` */
+export interface IUserTablesRowCreateReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesRowDeleteManyReturn` */
+export interface IUserTablesRowDeleteManyReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesRowDeleteReturn` */
+export interface IUserTablesRowDeleteReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesRowEnabledReturn` */
+export interface IUserTablesRowEnabledReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesRowListReturn` */
+export interface IUserTablesRowListReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesRowUpdateReturn` */
+export interface IUserTablesRowUpdateReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesSettingsGetReturn` */
+export interface IUserTablesSettingsGetReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesSettingsSetReturn` */
+export interface IUserTablesSettingsSetReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesShareCreateReturn` */
+export interface IUserTablesShareCreateReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesShareListReturn` */
+export interface IUserTablesShareListReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesSharePublicCreateReturn` */
+export interface IUserTablesSharePublicCreateReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesSharePublicDeleteReturn` */
+export interface IUserTablesSharePublicDeleteReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesSharePublicGetReturn` */
+export interface IUserTablesSharePublicGetReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesSharePublicRowsReturn` */
+export interface IUserTablesSharePublicRowsReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesSharePublicUpdateReturn` */
+export interface IUserTablesSharePublicUpdateReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesShareRevokeReturn` */
+export interface IUserTablesShareRevokeReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesStatsReturn` */
+export interface IUserTablesStatsReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesTrashDiscardReturn` */
+export interface IUserTablesTrashDiscardReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesTrashEmptyReturn` */
+export interface IUserTablesTrashEmptyReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesTrashListReturn` */
+export interface IUserTablesTrashListReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesTrashRestoreReturn` */
+export interface IUserTablesTrashRestoreReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesUpdateReturn` */
+export interface IUserTablesUpdateReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
 }
 
 /** GraphQL: `userUpdateSettingsReturn` */

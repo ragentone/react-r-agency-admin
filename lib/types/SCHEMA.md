@@ -7,9 +7,9 @@
 
 | Bereich               | Anzahl |
 | --------------------- | -----: |
-| [Query](#query)       |    134 |
-| [Mutation](#mutation) |    198 |
-| Object-Types          |    387 |
+| [Query](#query)       |    145 |
+| [Mutation](#mutation) |    226 |
+| Object-Types          |    426 |
 | Interfaces            |      0 |
 | Unions                |      0 |
 | [Inputs](#inputs)     |     21 |
@@ -1081,9 +1081,64 @@ Query  ‹IQuery›
 │   │   ├── status: String
 │   │   └── targetId: String
 │   └── success: Boolean
-└── userRelationSuggestions: userRelationSuggestionsReturn  ‹IUserRelationSuggestionsReturn›
-    ├── $limit: Int
-    ├── list: JSON
+├── userRelationSuggestions: userRelationSuggestionsReturn  ‹IUserRelationSuggestionsReturn›
+│   ├── $limit: Int
+│   ├── list: JSON
+│   └── success: Boolean
+├── userTablesGet: userTablesGetReturn  ‹IUserTablesGetReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesList: userTablesListReturn  ‹IUserTablesListReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesMemberList: userTablesMemberListReturn  ‹IUserTablesMemberListReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesNotifyGet: userTablesNotifyGetReturn  ‹IUserTablesNotifyGetReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesRowList: userTablesRowListReturn  ‹IUserTablesRowListReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesSettingsGet: userTablesSettingsGetReturn  ‹IUserTablesSettingsGetReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesShareList: userTablesShareListReturn  ‹IUserTablesShareListReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesSharePublicGet: userTablesSharePublicGetReturn  ‹IUserTablesSharePublicGetReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesSharePublicRows: userTablesSharePublicRowsReturn  ‹IUserTablesSharePublicRowsReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesStats: userTablesStatsReturn  ‹IUserTablesStatsReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+└── userTablesTrashList: userTablesTrashListReturn  ‹IUserTablesTrashListReturn›
+    ├── $input: JSON
+    ├── data: JSON
+    ├── error: String
     └── success: Boolean
 ```
 
@@ -2416,6 +2471,146 @@ Mutation  ‹IMutation›
 │   └── success: Boolean
 ├── userResetTeaser: userResetTeaserReturn  ‹IUserResetTeaserReturn›
 │   └── success: Boolean
+├── userTablesAnalysis: userTablesAnalysisReturn  ‹IUserTablesAnalysisReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesCellStyle: userTablesCellStyleReturn  ‹IUserTablesCellStyleReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesColumnAdd: userTablesColumnAddReturn  ‹IUserTablesColumnAddReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesColumnRemove: userTablesColumnRemoveReturn  ‹IUserTablesColumnRemoveReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesColumnUpdate: userTablesColumnUpdateReturn  ‹IUserTablesColumnUpdateReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesCreate: userTablesCreateReturn  ‹IUserTablesCreateReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesDelete: userTablesDeleteReturn  ‹IUserTablesDeleteReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesDuplicate: userTablesDuplicateReturn  ‹IUserTablesDuplicateReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesImageUpload: userTablesImageUploadReturn  ‹IUserTablesImageUploadReturn›
+│   ├── $file: [Upload]!
+│   ├── error: String
+│   ├── success: Boolean
+│   └── url: String
+├── userTablesMemberRemove: userTablesMemberRemoveReturn  ‹IUserTablesMemberRemoveReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesMemberSet: userTablesMemberSetReturn  ‹IUserTablesMemberSetReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesNotifySet: userTablesNotifySetReturn  ‹IUserTablesNotifySetReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesPresence: userTablesPresenceReturn  ‹IUserTablesPresenceReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesRowCreate: userTablesRowCreateReturn  ‹IUserTablesRowCreateReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesRowDelete: userTablesRowDeleteReturn  ‹IUserTablesRowDeleteReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesRowDeleteMany: userTablesRowDeleteManyReturn  ‹IUserTablesRowDeleteManyReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesRowEnabled: userTablesRowEnabledReturn  ‹IUserTablesRowEnabledReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesRowUpdate: userTablesRowUpdateReturn  ‹IUserTablesRowUpdateReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesSettingsSet: userTablesSettingsSetReturn  ‹IUserTablesSettingsSetReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesShareCreate: userTablesShareCreateReturn  ‹IUserTablesShareCreateReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesSharePublicCreate: userTablesSharePublicCreateReturn  ‹IUserTablesSharePublicCreateReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesSharePublicDelete: userTablesSharePublicDeleteReturn  ‹IUserTablesSharePublicDeleteReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesSharePublicUpdate: userTablesSharePublicUpdateReturn  ‹IUserTablesSharePublicUpdateReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesShareRevoke: userTablesShareRevokeReturn  ‹IUserTablesShareRevokeReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesTrashDiscard: userTablesTrashDiscardReturn  ‹IUserTablesTrashDiscardReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesTrashEmpty: userTablesTrashEmptyReturn  ‹IUserTablesTrashEmptyReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesTrashRestore: userTablesTrashRestoreReturn  ‹IUserTablesTrashRestoreReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesUpdate: userTablesUpdateReturn  ‹IUserTablesUpdateReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
 ├── userUpdateSettings: userUpdateSettingsReturn  ‹IUserUpdateSettingsReturn›
 │   ├── $settings: JSON!
 │   └── success: Boolean
@@ -2970,6 +3165,45 @@ Inputs
 | `userResetTeaserReturn`                  | Object | `IUserResetTeaserReturn`                  | `objects.ts` |                                                                                  |
 | `userSettings`                           | Object | `IUserSettings`                           | `objects.ts` |                                                                                  |
 | `userSettingsInput`                      | Input  | `IUserSettingsInput`                      | `inputs.ts`  |                                                                                  |
+| `userTablesAnalysisReturn`               | Object | `IUserTablesAnalysisReturn`               | `objects.ts` |                                                                                  |
+| `userTablesCellStyleReturn`              | Object | `IUserTablesCellStyleReturn`              | `objects.ts` |                                                                                  |
+| `userTablesColumnAddReturn`              | Object | `IUserTablesColumnAddReturn`              | `objects.ts` |                                                                                  |
+| `userTablesColumnRemoveReturn`           | Object | `IUserTablesColumnRemoveReturn`           | `objects.ts` |                                                                                  |
+| `userTablesColumnUpdateReturn`           | Object | `IUserTablesColumnUpdateReturn`           | `objects.ts` |                                                                                  |
+| `userTablesCreateReturn`                 | Object | `IUserTablesCreateReturn`                 | `objects.ts` |                                                                                  |
+| `userTablesDeleteReturn`                 | Object | `IUserTablesDeleteReturn`                 | `objects.ts` |                                                                                  |
+| `userTablesDuplicateReturn`              | Object | `IUserTablesDuplicateReturn`              | `objects.ts` |                                                                                  |
+| `userTablesGetReturn`                    | Object | `IUserTablesGetReturn`                    | `objects.ts` |                                                                                  |
+| `userTablesImageUploadReturn`            | Object | `IUserTablesImageUploadReturn`            | `objects.ts` |                                                                                  |
+| `userTablesListReturn`                   | Object | `IUserTablesListReturn`                   | `objects.ts` |                                                                                  |
+| `userTablesMemberListReturn`             | Object | `IUserTablesMemberListReturn`             | `objects.ts` |                                                                                  |
+| `userTablesMemberRemoveReturn`           | Object | `IUserTablesMemberRemoveReturn`           | `objects.ts` |                                                                                  |
+| `userTablesMemberSetReturn`              | Object | `IUserTablesMemberSetReturn`              | `objects.ts` |                                                                                  |
+| `userTablesNotifyGetReturn`              | Object | `IUserTablesNotifyGetReturn`              | `objects.ts` |                                                                                  |
+| `userTablesNotifySetReturn`              | Object | `IUserTablesNotifySetReturn`              | `objects.ts` |                                                                                  |
+| `userTablesPresenceReturn`               | Object | `IUserTablesPresenceReturn`               | `objects.ts` |                                                                                  |
+| `userTablesRowCreateReturn`              | Object | `IUserTablesRowCreateReturn`              | `objects.ts` |                                                                                  |
+| `userTablesRowDeleteManyReturn`          | Object | `IUserTablesRowDeleteManyReturn`          | `objects.ts` |                                                                                  |
+| `userTablesRowDeleteReturn`              | Object | `IUserTablesRowDeleteReturn`              | `objects.ts` |                                                                                  |
+| `userTablesRowEnabledReturn`             | Object | `IUserTablesRowEnabledReturn`             | `objects.ts` |                                                                                  |
+| `userTablesRowListReturn`                | Object | `IUserTablesRowListReturn`                | `objects.ts` |                                                                                  |
+| `userTablesRowUpdateReturn`              | Object | `IUserTablesRowUpdateReturn`              | `objects.ts` |                                                                                  |
+| `userTablesSettingsGetReturn`            | Object | `IUserTablesSettingsGetReturn`            | `objects.ts` |                                                                                  |
+| `userTablesSettingsSetReturn`            | Object | `IUserTablesSettingsSetReturn`            | `objects.ts` |                                                                                  |
+| `userTablesShareCreateReturn`            | Object | `IUserTablesShareCreateReturn`            | `objects.ts` |                                                                                  |
+| `userTablesShareListReturn`              | Object | `IUserTablesShareListReturn`              | `objects.ts` |                                                                                  |
+| `userTablesSharePublicCreateReturn`      | Object | `IUserTablesSharePublicCreateReturn`      | `objects.ts` |                                                                                  |
+| `userTablesSharePublicDeleteReturn`      | Object | `IUserTablesSharePublicDeleteReturn`      | `objects.ts` |                                                                                  |
+| `userTablesSharePublicGetReturn`         | Object | `IUserTablesSharePublicGetReturn`         | `objects.ts` |                                                                                  |
+| `userTablesSharePublicRowsReturn`        | Object | `IUserTablesSharePublicRowsReturn`        | `objects.ts` |                                                                                  |
+| `userTablesSharePublicUpdateReturn`      | Object | `IUserTablesSharePublicUpdateReturn`      | `objects.ts` |                                                                                  |
+| `userTablesShareRevokeReturn`            | Object | `IUserTablesShareRevokeReturn`            | `objects.ts` |                                                                                  |
+| `userTablesStatsReturn`                  | Object | `IUserTablesStatsReturn`                  | `objects.ts` |                                                                                  |
+| `userTablesTrashDiscardReturn`           | Object | `IUserTablesTrashDiscardReturn`           | `objects.ts` |                                                                                  |
+| `userTablesTrashEmptyReturn`             | Object | `IUserTablesTrashEmptyReturn`             | `objects.ts` |                                                                                  |
+| `userTablesTrashListReturn`              | Object | `IUserTablesTrashListReturn`              | `objects.ts` |                                                                                  |
+| `userTablesTrashRestoreReturn`           | Object | `IUserTablesTrashRestoreReturn`           | `objects.ts` |                                                                                  |
+| `userTablesUpdateReturn`                 | Object | `IUserTablesUpdateReturn`                 | `objects.ts` |                                                                                  |
 | `userUpdateSettingsReturn`               | Object | `IUserUpdateSettingsReturn`               | `objects.ts` |                                                                                  |
 | `userUploadAvatarReturn`                 | Object | `IUserUploadAvatarReturn`                 | `objects.ts` |                                                                                  |
 | `userUploadTeaserReturn`                 | Object | `IUserUploadTeaserReturn`                 | `objects.ts` |                                                                                  |
