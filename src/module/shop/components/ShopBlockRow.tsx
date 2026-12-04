@@ -1,0 +1,87 @@
+import { Button } from '@ui/shad-cn/components/button.tsx';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@ui/shad-cn/components/dropdown-menu.tsx';
+import { ArrowDown, ArrowUp, Copy, Ellipsis, Eye, EyeOff } from 'lucide-react';
+import React from 'react';
+import { useTranslation } from 'react-i18next';
+
+import { SHOP_BLOCK_ICONS } from '../block.icons';
+import type { IShopBlock } from '../block.types';
+
+export type ShopBlockAction = 'up' | 'down' | 'copy' | 'toggle';
+
+/** Tap to edit (and delete there); order and visibility in the "…" menu. */
+export const ShopBlockRow: React.FC<{
+  block: IShopBlock;
+  first: boolean;
+  last: boolean;
+  full: boolean;
+  disabled: boolean;
+  onEdit: () => void;
+  onAction: (action: ShopBlockAction) => void;
+}> = ({ block, first, last, full, disabled, onEdit, onAction }) => {
+  const { t } = useTranslation('shop');
+  const Icon = SHOP_BLOCK_ICONS[block.type];
+  const name = block.title || t(`home.types.${block.type}`);
+  const actions = [
+    { key: 'up', icon: ArrowUp, label: 'home.up', off: first },
+    { key: 'down', icon: ArrowDown, label: 'home.down', off: last },
+    { key: 'copy', icon: Copy, label: 'home.copy', off: full },
+    {
+      key: 'toggle',
+      icon: block.active ? EyeOff : Eye,
+      label: block.active ? 'home.hide' : 'home.show',
+      off: false,
+    },
+  ] as const;
+
+  return (
+    <div className="flex items-center border-b border-border/50 pr-2">
+      <button
+        type="button"
+        onClick={onEdit}
+        className="flex min-h-18 min-w-0 flex-1 items-center gap-3 px-4 py-2 text-left transition-colors hover:bg-accent/50 focus-visible:bg-accent focus-visible:outline-none"
+      >
+        <Icon className="size-5 shrink-0 text-muted-foreground" aria-hidden />
+        <span className="min-w-0">
+          <span className="block truncate text-body font-bold">{name}</span>
+          <span className="block truncate text-caption text-muted-foreground">
+            {t(`home.types.${block.type}`)}
+            {!block.active && ` · ${t('home.hidden')}`}
+          </span>
+        </span>
+      </button>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-xl"
+            className="shrink-0 rounded-full"
+            disabled={disabled}
+            aria-label={t('home.actions', { name })}
+          >
+            <Ellipsis className="size-5" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="min-w-56 border-border/50">
+          {actions.map(({ key, icon: ActionIcon, label, off }) => (
+            <DropdownMenuItem
+              key={key}
+              className="min-h-11"
+              disabled={off}
+              onSelect={() => onAction(key)}
+            >
+              <ActionIcon />
+              {t(label)}
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+};

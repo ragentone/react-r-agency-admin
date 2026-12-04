@@ -1,11 +1,21 @@
 import { Core } from '@core/core.api.ts';
 import { lazyPage } from '@core/page/lazy.page.ts';
-import { FolderTree, Images, ListChecks, Package, RadioTower, Settings, Store } from 'lucide-react';
+import {
+  FolderTree,
+  Images,
+  LayoutTemplate,
+  ListChecks,
+  Package,
+  RadioTower,
+  Settings,
+  Store,
+} from 'lucide-react';
 
 import {
   ADMIN_SHOP_CATEGORIES_ROUTE,
   ADMIN_SHOP_CHANNELS_ROUTE,
   ADMIN_SHOP_FIELDS_ROUTE,
+  ADMIN_SHOP_HOME_ROUTE,
   ADMIN_SHOP_ITEMS_ROUTE,
   ADMIN_SHOP_REFERENCES_ROUTE,
   ADMIN_SHOP_ROUTE,
@@ -37,6 +47,11 @@ const PageAdminShopFields = lazyPage(
 const PageAdminShopReferences = lazyPage(
   () => import('./pages/PageAdminShopReferences.tsx').then(m => m.PageAdminShopReferences),
   'PageAdminShopReferences'
+);
+
+const PageAdminShopHome = lazyPage(
+  () => import('./pages/PageAdminShopHome.tsx').then(m => m.PageAdminShopHome),
+  'PageAdminShopHome'
 );
 
 const PageAdminShopItems = lazyPage(
@@ -83,6 +98,13 @@ Core.router.register({
   path: ADMIN_SHOP_REFERENCES_ROUTE,
   target: 'admin',
   page: PageAdminShopReferences,
+  meta: { title: 'Shop' },
+});
+
+Core.router.register({
+  path: ADMIN_SHOP_HOME_ROUTE,
+  target: 'admin',
+  page: PageAdminShopHome,
   meta: { title: 'Shop' },
 });
 
@@ -142,6 +164,15 @@ Core.menu.register({
       sortOrder: 4,
     },
     {
+      id: 'admin-shop-home',
+      label: 'shop:menu.home.label',
+      description: 'shop:menu.home.description',
+      icon: LayoutTemplate,
+      to: ADMIN_SHOP_HOME_ROUTE,
+      roles: SHOP_ADMIN_ROLES,
+      sortOrder: 5,
+    },
+    {
       id: 'admin-shop-settings',
       label: 'shop:menu.settings.label',
       description: 'shop:menu.settings.description',
@@ -150,7 +181,7 @@ Core.menu.register({
       // Would otherwise be active on every sub page.
       exact: true,
       roles: SHOP_ADMIN_ROLES,
-      sortOrder: 5,
+      sortOrder: 6,
     },
   ],
 });

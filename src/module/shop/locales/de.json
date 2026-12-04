@@ -31,6 +31,10 @@
     "references": {
       "label": "Referenzen",
       "description": "Fertige Projekte zeigen"
+    },
+    "home": {
+      "label": "Startseite",
+      "description": "Aus Blöcken bauen"
     }
   },
   "tabs": {
@@ -156,7 +160,10 @@
     "field_value": "Ein Feldwert ist ungültig.",
     "fields_invalid": "Bitte Aufpreise und Grenzen prüfen.",
     "consent_required": "Erst die Erlaubnis des Kunden bestätigen.",
-    "item_limit": "Zu viele Einträge."
+    "item_limit": "Zu viele Einträge.",
+    "link_invalid": "Nur Adressen mit / oder https://.",
+    "phone_invalid": "Keine gültige Telefonnummer.",
+    "block_invalid": "Dieser Block ist ungültig."
   },
   "categories": {
     "title": "Kategorien",
@@ -422,5 +429,98 @@
     "deleteTitle": "Diese Referenz löschen?",
     "count_one": "{{count}} Referenz",
     "count_other": "{{count}} Referenzen"
+  },
+  "home": {
+    "title": "Startseite",
+    "subtitle": "Änderungen sind erst nach dem Veröffentlichen sichtbar",
+    "add": "Block hinzufügen",
+    "emptyTitle": "Noch keine Blöcke",
+    "emptyText": "Der Shop zeigt solange die Standard-Startseite.",
+    "useTemplate": "Vorlage verwenden",
+    "dirty": "Es gibt unveröffentlichte Änderungen.",
+    "live": "Der Shop zeigt diesen Stand.",
+    "standard": "Der Shop zeigt die Standard-Startseite.",
+    "publish": "Veröffentlichen",
+    "publishedToast": "Veröffentlicht",
+    "discard": "Änderungen verwerfen",
+    "discardTitle": "Zurück zum veröffentlichten Stand?",
+    "deleteTitle": "Diesen Block löschen?",
+    "apply": "Übernehmen",
+    "actions": "Aktionen für {{name}}",
+    "up": "Nach oben",
+    "down": "Nach unten",
+    "copy": "Duplizieren",
+    "hide": "Ausblenden",
+    "show": "Einblenden",
+    "hidden": "Ausgeblendet",
+    "heading": "Überschrift",
+    "text": "Text",
+    "buttonLabel": "Button-Text",
+    "buttonLink": "Button-Ziel",
+    "linkHint": "Zum Beispiel /shop/references oder https://…",
+    "email": "E-Mail",
+    "phone": "Telefon",
+    "source": "Quelle",
+    "sources": {
+      "selected": "Ausgewählt",
+      "new": "Neu",
+      "category": "Kategorie",
+      "used": "Gebraucht"
+    },
+    "count": "Anzahl",
+    "columns": "Spalten am Handy",
+    "showPrice": "Preise anzeigen",
+    "auto": {
+      "categories": "Zeigt automatisch die obersten Kategorien.",
+      "references": "Zeigt hervorgehobene Referenzen, sonst die ersten."
+    },
+    "steps": {
+      "title": "Schritt {{number}}",
+      "text": "Beschreibung",
+      "add": "Schritt hinzufügen"
+    },
+    "faq": {
+      "title": "Frage {{number}}",
+      "text": "Antwort",
+      "add": "Frage hinzufügen"
+    },
+    "types": {
+      "banner": "Banner",
+      "text": "Text",
+      "image": "Bild",
+      "items": "Artikel-Raster",
+      "categories": "Kategorien",
+      "references": "Referenzen",
+      "steps": "So läuft es",
+      "faq": "FAQ",
+      "contact": "Kontakt"
+    },
+    "template": {
+      "banner": "Willkommen",
+      "text": "Text",
+      "image": "Bild",
+      "items": "Neu im Shop",
+      "categories": "Kategorien",
+      "references": "Referenzen",
+      "steps": "So läuft es",
+      "faq": "Häufige Fragen",
+      "contact": "Kontakt",
+      "step": {
+        "one": {
+          "title": "Anfrage",
+          "text": "Du beschreibst, was du brauchst."
+        },
+        "two": {
+          "title": "Angebot",
+          "text": "Du bekommst ein Angebot."
+        },
+        "three": {
+          "title": "Auftrag",
+          "text": "Nach deiner Zusage geht es los."
+        }
+      }
+    },
+    "count_blocks_one": "{{count}} Block",
+    "count_blocks_other": "{{count}} Blöcke"
   }
 }

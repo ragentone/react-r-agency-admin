@@ -31,6 +31,10 @@
     "references": {
       "label": "References",
       "description": "Show finished projects"
+    },
+    "home": {
+      "label": "Start page",
+      "description": "Build it from blocks"
     }
   },
   "tabs": {
@@ -156,7 +160,10 @@
     "field_value": "A field value is invalid.",
     "fields_invalid": "Please check surcharges and limits.",
     "consent_required": "Confirm the customer’s permission first.",
-    "item_limit": "Too many entries."
+    "item_limit": "Too many entries.",
+    "link_invalid": "Only addresses with / or https://.",
+    "phone_invalid": "Not a valid phone number.",
+    "block_invalid": "This block is invalid."
   },
   "categories": {
     "title": "Categories",
@@ -422,5 +429,98 @@
     "deleteTitle": "Delete this reference?",
     "count_one": "{{count}} reference",
     "count_other": "{{count}} references"
+  },
+  "home": {
+    "title": "Start page",
+    "subtitle": "Changes are visible after publishing",
+    "add": "Add block",
+    "emptyTitle": "No blocks yet",
+    "emptyText": "The shop shows the standard start page meanwhile.",
+    "useTemplate": "Use template",
+    "dirty": "There are unpublished changes.",
+    "live": "The shop shows this version.",
+    "standard": "The shop shows the standard start page.",
+    "publish": "Publish",
+    "publishedToast": "Published",
+    "discard": "Discard changes",
+    "discardTitle": "Back to the published version?",
+    "deleteTitle": "Delete this block?",
+    "apply": "Apply",
+    "actions": "Actions for {{name}}",
+    "up": "Move up",
+    "down": "Move down",
+    "copy": "Duplicate",
+    "hide": "Hide",
+    "show": "Show",
+    "hidden": "Hidden",
+    "heading": "Heading",
+    "text": "Text",
+    "buttonLabel": "Button text",
+    "buttonLink": "Button target",
+    "linkHint": "For example /shop/references or https://…",
+    "email": "Email",
+    "phone": "Phone",
+    "source": "Source",
+    "sources": {
+      "selected": "Selected",
+      "new": "New",
+      "category": "Category",
+      "used": "Used"
+    },
+    "count": "Number",
+    "columns": "Columns on phones",
+    "showPrice": "Show prices",
+    "auto": {
+      "categories": "Shows the top categories automatically.",
+      "references": "Shows featured references, otherwise the first ones."
+    },
+    "steps": {
+      "title": "Step {{number}}",
+      "text": "Description",
+      "add": "Add step"
+    },
+    "faq": {
+      "title": "Question {{number}}",
+      "text": "Answer",
+      "add": "Add question"
+    },
+    "types": {
+      "banner": "Banner",
+      "text": "Text",
+      "image": "Image",
+      "items": "Item grid",
+      "categories": "Categories",
+      "references": "References",
+      "steps": "How it works",
+      "faq": "FAQ",
+      "contact": "Contact"
+    },
+    "template": {
+      "banner": "Welcome",
+      "text": "Text",
+      "image": "Image",
+      "items": "New in the shop",
+      "categories": "Categories",
+      "references": "References",
+      "steps": "How it works",
+      "faq": "Questions",
+      "contact": "Contact",
+      "step": {
+        "one": {
+          "title": "Request",
+          "text": "You describe what you need."
+        },
+        "two": {
+          "title": "Offer",
+          "text": "You receive an offer."
+        },
+        "three": {
+          "title": "Order",
+          "text": "Once you accept, we start."
+        }
+      }
+    },
+    "count_blocks_one": "{{count}} block",
+    "count_blocks_other": "{{count}} blocks"
   }
 }

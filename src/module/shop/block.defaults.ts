@@ -1,4 +1,4 @@
-import type { IShopBlock, ShopBlockType } from './block.types';
+import type { IShopBlock, IShopBlockEntry, ShopBlockType } from './block.types';
 
 export const newBlock = (type: ShopBlockType, title = ''): IShopBlock => ({
   id: crypto.randomUUID(),
@@ -23,13 +23,22 @@ export const newBlock = (type: ShopBlockType, title = ''): IShopBlock => ({
 });
 
 /** Ready-made start page; empty blocks stay invisible in the shop. */
-export const templateBlocks = (title: (type: ShopBlockType) => string): IShopBlock[] =>
-  (['banner', 'categories', 'items', 'steps', 'references', 'contact'] as const).map(type =>
-    newBlock(type, title(type))
-  );
+export const templateBlocks = (
+  title: (type: ShopBlockType) => string,
+  steps: IShopBlockEntry[]
+): IShopBlock[] =>
+  (['banner', 'categories', 'items', 'steps', 'references', 'contact'] as const).map(type => ({
+    ...newBlock(type, title(type)),
+    entries: type === 'steps' ? steps : [],
+  }));
 
 /** What the server stores: no preview address, no titles of the articles. */
-export const toServerBlock = ({ items: _items, image, ...block }: IShopBlock) => ({
-  ...block,
-  image: image && { id: image.id, alt: image.alt },
-});
+export const toServerBlock = (block: IShopBlock) => {
+  const { image, ...rest } = block;
+  const values: Record<string, unknown> = {
+    ...rest,
+    image: image && { id: image.id, alt: image.alt },
+  };
+  delete values.items;
+  return values;
+};
