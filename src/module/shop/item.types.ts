@@ -1,4 +1,5 @@
 import type { IShopImage } from './image.types';
+import type { IShopPackages, IShopPackagesForm } from './package.types';
 
 export const SHOP_ITEM_TYPES = ['service', 'product', 'custom'] as const;
 export type ShopItemType = (typeof SHOP_ITEM_TYPES)[number];
@@ -36,11 +37,21 @@ export interface IShopItem extends IShopItemSummary {
   images: IShopImage[];
   seoTitle: string;
   seoDescription: string;
+  /** Services only. */
+  packages?: IShopPackages;
+  fieldSetIds?: string[];
+  fieldValues?: Record<string, string>;
 }
 
 export type IShopItemValues = Omit<IShopItem, 'id' | 'number'>;
 /** Form state: numbers stay text while typing. */
-export type IShopItemForm = Omit<IShopItemValues, 'price' | 'stock' | 'weight'> & {
+export type IShopItemForm = Omit<
+  IShopItemValues,
+  'price' | 'stock' | 'weight' | 'packages' | 'fieldSetIds' | 'fieldValues'
+> & {
+  packages: IShopPackagesForm;
+  fieldSetIds: string[];
+  fieldValues: Record<string, string>;
   price: string;
   stock: string;
   weight: string;

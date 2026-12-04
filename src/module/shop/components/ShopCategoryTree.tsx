@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import { buildTree, filterTree } from '../category.tree';
 import type { IShopCategory, IShopCategoryActions } from '../category.types';
+import { useCategoryDrag } from '../hooks/use.category.drag';
 import { ShopCategoryBranch } from './ShopCategoryBranch';
 
 /** Shopware-like category tree: search, open and close, "…" menu per category. */
@@ -30,6 +31,11 @@ export const ShopCategoryTree: React.FC<{
   const allOpen = closed.size === 0;
   const toggleAll = () => setClosed(new Set(allOpen ? categories.map(item => item.id) : []));
   const Toggle = allOpen ? ChevronsDownUp : ChevronsUpDown;
+  const drag = useCategoryDrag(categories, (id, drop) => {
+    // Open the new parent, so the moved category stays visible.
+    if (drop.parentId) setOpen(drop.parentId, true);
+    actions.onPlace(id, drop);
+  });
 
   return (
     <>
@@ -62,7 +68,12 @@ export const ShopCategoryTree: React.FC<{
             <ShopCategoryBranch
               key={branch.category.id}
               branch={branch}
-              tree={{ isOpen: id => searching || !closed.has(id), setOpen }}
+              tree={{
+                isOpen: id => searching || !closed.has(id),
+                setOpen,
+                drag,
+                locked: searching || actions.disabled,
+              }}
               actions={{
                 ...actions,
                 onAddChild: parent => {

@@ -9,11 +9,17 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { IShopCategoryActions, IShopCategoryBranch } from '../category.types';
+import type { CategoryDrag } from '../hooks/use.category.drag';
+import { ShopCategoryGrip } from './ShopCategoryGrip';
 import { ShopCategoryMenu } from './ShopCategoryMenu';
+import { ShopDropLine } from './ShopDropLine';
 
 export interface IShopTreeState {
   isOpen: (id: string) => boolean;
   setOpen: (id: string, open: boolean) => void;
+  drag: CategoryDrag;
+  /** No dragging while searching or saving. */
+  locked: boolean;
 }
 
 /** One category with its subcategories. */
@@ -26,11 +32,23 @@ export const ShopCategoryBranch: React.FC<{
   const { category, children } = branch;
   const open = children.length > 0 && tree.isOpen(category.id);
   const Icon = open ? FolderOpen : Folder;
+  const zone = tree.drag.zoneOf(category.id);
 
   return (
     <li>
       <Collapsible open={open} onOpenChange={next => tree.setOpen(category.id, next)}>
-        <div className="flex items-center rounded-lg transition-colors hover:bg-accent/50">
+        <div
+          data-category-row={category.id}
+          data-open={open}
+          className={`relative flex items-center rounded-lg transition-colors hover:bg-accent/50 ${zone === 'inside' ? 'bg-accent ring-2 ring-foreground ring-inset' : ''} ${tree.drag.dragId === category.id ? 'opacity-50' : ''}`}
+        >
+          <ShopDropLine zone={zone} />
+          <ShopCategoryGrip
+            id={category.id}
+            name={category.name}
+            disabled={tree.locked}
+            drag={tree.drag}
+          />
           {children.length > 0 ? (
             <CollapsibleTrigger
               render={<Button type="button" variant="ghost" size="icon-xl" />}

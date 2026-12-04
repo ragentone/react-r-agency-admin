@@ -44,6 +44,8 @@ export const useShopCategories = () => {
     save: (id: string | null, values: IShopCategoryValues) =>
       apply(ShopCategoryApi.save(id, values)),
     move: (id: string, direction: ShopMoveDirection) => apply(ShopCategoryApi.move(id, direction)),
+    place: (id: string, drop: { parentId: string | null; index: number }) =>
+      apply(ShopCategoryApi.place(id, drop.parentId, drop.index)),
     remove: (id: string) => apply(ShopCategoryApi.remove(id)),
   };
 };

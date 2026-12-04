@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
 import { AdminPanel } from '../../admin/ui/AdminPanel';
-import type { IShopCategory, ShopMoveDirection } from '../category.types';
+import type { IShopCategory } from '../category.types';
 import type { ShopCategories } from '../hooks/use.shop.categories';
 import { ShopCategoryDrawer } from './ShopCategoryDrawer';
 import { ShopCategoryTree } from './ShopCategoryTree';
@@ -23,8 +23,8 @@ export const ShopCategoryList: React.FC<{
   }>({ category: null, parentId: null, open: false, key: 0 });
   const open = (category: IShopCategory | null, parentId: string | null = null) =>
     setEdit(previous => ({ category, parentId, open: true, key: previous.key + 1 }));
-  const move = async (id: string, direction: ShopMoveDirection) => {
-    const result = await admin.move(id, direction);
+  const report = async (request: Promise<{ ok: boolean; error?: string | null }>) => {
+    const result = await request;
     if (!result.ok) toast.error(t(result.error ?? 'error.unknown'));
   };
 
@@ -50,7 +50,8 @@ export const ShopCategoryList: React.FC<{
               disabled: admin.saving,
               onEdit: category => open(category),
               onAddChild: parent => open(null, parent.id),
-              onMove: (id, direction) => void move(id, direction),
+              onMove: (id, direction) => void report(admin.move(id, direction)),
+              onPlace: (id, drop) => void report(admin.place(id, drop)),
             }}
           />
         )}

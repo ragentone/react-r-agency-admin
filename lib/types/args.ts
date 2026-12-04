@@ -414,6 +414,13 @@ export interface IMutationAdminShopCategoryMoveArgs {
   id: ScalarID;
 }
 
+/** Arguments of `Mutation.adminShopCategoryPlace` */
+export interface IMutationAdminShopCategoryPlaceArgs {
+  id: ScalarID;
+  index: number;
+  parentId?: InputMaybe<ScalarID>;
+}
+
 /** Arguments of `Mutation.adminShopCategorySave` */
 export interface IMutationAdminShopCategorySaveArgs {
   id?: InputMaybe<ScalarID>;
@@ -429,6 +436,11 @@ export interface IMutationAdminShopChannelDeleteArgs {
 export interface IMutationAdminShopChannelSaveArgs {
   id?: InputMaybe<ScalarID>;
   values: ScalarJSON;
+}
+
+/** Arguments of `Mutation.adminShopImageDiscard` */
+export interface IMutationAdminShopImageDiscardArgs {
+  ids: ScalarJSON;
 }
 
 /** Arguments of `Mutation.adminShopImageUpload` */
@@ -1801,6 +1813,8 @@ export interface IQueryShopItemArgs {
 export interface IQueryShopItemsArgs {
   category?: InputMaybe<string>;
   offset?: InputMaybe<number>;
+  search?: InputMaybe<string>;
+  sort?: InputMaybe<string>;
 }
 
 /** Arguments of `Query.singleSearch` */

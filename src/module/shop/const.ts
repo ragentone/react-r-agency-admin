@@ -36,6 +36,10 @@ export const SHOP_CATEGORY_LIMITS = {
 export const ADMIN_SHOP_CHANNELS_ROUTE = `${ADMIN_SHOP_ROUTE}/channels`;
 export const SHOP_CHANNEL_LIMITS = { name: 60, slug: 60 } as const;
 
+export const ADMIN_SHOP_FIELDS_ROUTE = `${ADMIN_SHOP_ROUTE}/fields`;
+
+export const ADMIN_SHOP_REFERENCES_ROUTE = `${ADMIN_SHOP_ROUTE}/references`;
+
 export const ADMIN_SHOP_ITEMS_ROUTE = `${ADMIN_SHOP_ROUTE}/items`;
 export const SHOP_ITEM_LIMITS = {
   title: 120,

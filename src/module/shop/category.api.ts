@@ -20,6 +20,11 @@ const MoveMutation = parse(`
     adminShopCategoryMove(id: $id, direction: $direction) { ${RESULT} }
   }
 `);
+const PlaceMutation = parse(`
+  mutation AdminShopCategoryPlace($id: ID!, $parentId: ID, $index: Int!) {
+    adminShopCategoryPlace(id: $id, parentId: $parentId, index: $index) { ${RESULT} }
+  }
+`);
 const DeleteMutation = parse(`
   mutation AdminShopCategoryDelete($id: ID!) {
     adminShopCategoryDelete(id: $id) { ${RESULT} }
@@ -34,5 +39,7 @@ export const ShopCategoryApi = {
     run(SaveMutation, 'adminShopCategorySave', categories, { id, values }),
   move: (id: string, direction: ShopMoveDirection) =>
     run(MoveMutation, 'adminShopCategoryMove', categories, { id, direction }),
+  place: (id: string, parentId: string | null, index: number) =>
+    run(PlaceMutation, 'adminShopCategoryPlace', categories, { id, parentId, index }),
   remove: (id: string) => run(DeleteMutation, 'adminShopCategoryDelete', categories, { id }),
 };

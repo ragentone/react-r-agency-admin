@@ -34,4 +34,5 @@ export interface IShopCategoryActions {
   onEdit: (category: IShopCategory) => void;
   onAddChild: (parent: IShopCategory) => void;
   onMove: (id: string, direction: ShopMoveDirection) => void;
+  onPlace: (id: string, drop: { parentId: string | null; index: number }) => void;
 }

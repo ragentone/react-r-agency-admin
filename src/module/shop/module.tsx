@@ -1,11 +1,13 @@
 import { Core } from '@core/core.api.ts';
 import { lazyPage } from '@core/page/lazy.page.ts';
-import { FolderTree, Package, RadioTower, Settings, Store } from 'lucide-react';
+import { FolderTree, Images, ListChecks, Package, RadioTower, Settings, Store } from 'lucide-react';
 
 import {
   ADMIN_SHOP_CATEGORIES_ROUTE,
   ADMIN_SHOP_CHANNELS_ROUTE,
+  ADMIN_SHOP_FIELDS_ROUTE,
   ADMIN_SHOP_ITEMS_ROUTE,
+  ADMIN_SHOP_REFERENCES_ROUTE,
   ADMIN_SHOP_ROUTE,
   SHOP_ADMIN_ROLE,
   SHOP_ADMIN_ROLES,
@@ -25,6 +27,16 @@ const PageAdminShopCategories = lazyPage(
 const PageAdminShopChannels = lazyPage(
   () => import('./pages/PageAdminShopChannels.tsx').then(m => m.PageAdminShopChannels),
   'PageAdminShopChannels'
+);
+
+const PageAdminShopFields = lazyPage(
+  () => import('./pages/PageAdminShopFields.tsx').then(m => m.PageAdminShopFields),
+  'PageAdminShopFields'
+);
+
+const PageAdminShopReferences = lazyPage(
+  () => import('./pages/PageAdminShopReferences.tsx').then(m => m.PageAdminShopReferences),
+  'PageAdminShopReferences'
 );
 
 const PageAdminShopItems = lazyPage(
@@ -57,6 +69,20 @@ Core.router.register({
   path: ADMIN_SHOP_ITEMS_ROUTE,
   target: 'admin',
   page: PageAdminShopItems,
+  meta: { title: 'Shop' },
+});
+
+Core.router.register({
+  path: ADMIN_SHOP_FIELDS_ROUTE,
+  target: 'admin',
+  page: PageAdminShopFields,
+  meta: { title: 'Shop' },
+});
+
+Core.router.register({
+  path: ADMIN_SHOP_REFERENCES_ROUTE,
+  target: 'admin',
+  page: PageAdminShopReferences,
   meta: { title: 'Shop' },
 });
 
@@ -98,6 +124,24 @@ Core.menu.register({
       sortOrder: 2,
     },
     {
+      id: 'admin-shop-fields',
+      label: 'shop:menu.fields.label',
+      description: 'shop:menu.fields.description',
+      icon: ListChecks,
+      to: ADMIN_SHOP_FIELDS_ROUTE,
+      roles: SHOP_ADMIN_ROLES,
+      sortOrder: 3,
+    },
+    {
+      id: 'admin-shop-references',
+      label: 'shop:menu.references.label',
+      description: 'shop:menu.references.description',
+      icon: Images,
+      to: ADMIN_SHOP_REFERENCES_ROUTE,
+      roles: SHOP_ADMIN_ROLES,
+      sortOrder: 4,
+    },
+    {
       id: 'admin-shop-settings',
       label: 'shop:menu.settings.label',
       description: 'shop:menu.settings.description',
@@ -106,7 +150,7 @@ Core.menu.register({
       // Would otherwise be active on every sub page.
       exact: true,
       roles: SHOP_ADMIN_ROLES,
-      sortOrder: 3,
+      sortOrder: 5,
     },
   ],
 });

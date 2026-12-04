@@ -707,6 +707,14 @@ export interface IAdminShopCategoryMoveReturn {
   success: Maybe<boolean>;
 }
 
+/** GraphQL: `adminShopCategoryPlaceReturn` */
+export interface IAdminShopCategoryPlaceReturn {
+  categories: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
 /** GraphQL: `adminShopCategorySaveReturn` */
 export interface IAdminShopCategorySaveReturn {
   categories: Maybe<ScalarJSON>;
@@ -734,6 +742,13 @@ export interface IAdminShopChannelListReturn {
 /** GraphQL: `adminShopChannelSaveReturn` */
 export interface IAdminShopChannelSaveReturn {
   channels: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminShopImageDiscardReturn` */
+export interface IAdminShopImageDiscardReturn {
   error: Maybe<string>;
   field: Maybe<string>;
   success: Maybe<boolean>;
@@ -1945,9 +1960,11 @@ export interface IMutation {
   adminSeoSitemap: Maybe<IAdminSeoSitemapReturn>;
   adminShopCategoryDelete: Maybe<IAdminShopCategoryDeleteReturn>;
   adminShopCategoryMove: Maybe<IAdminShopCategoryMoveReturn>;
+  adminShopCategoryPlace: Maybe<IAdminShopCategoryPlaceReturn>;
   adminShopCategorySave: Maybe<IAdminShopCategorySaveReturn>;
   adminShopChannelDelete: Maybe<IAdminShopChannelDeleteReturn>;
   adminShopChannelSave: Maybe<IAdminShopChannelSaveReturn>;
+  adminShopImageDiscard: Maybe<IAdminShopImageDiscardReturn>;
   adminShopImageUpload: Maybe<IAdminShopImageUploadReturn>;
   adminShopItemDelete: Maybe<IAdminShopItemDeleteReturn>;
   adminShopItemSave: Maybe<IAdminShopItemSaveReturn>;

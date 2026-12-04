@@ -1,4 +1,5 @@
 import type { IShopItem, IShopItemForm, IShopItemValues, ShopItemType } from './item.types';
+import { toPackages, toPackagesForm } from './package.form';
 
 /** "1.234,50" or "1234.5" → cents; null = empty, undefined = not a number. */
 export const parseMoney = (text: string): number | null | undefined => {
@@ -38,6 +39,9 @@ export const newItemForm = (type: ShopItemType, channelIds: string[]): IShopItem
   active: false,
   seoTitle: '',
   seoDescription: '',
+  packages: toPackagesForm(),
+  fieldSetIds: [],
+  fieldValues: {},
 });
 
 export const toItemForm = (item: IShopItem): IShopItemForm => {
@@ -46,6 +50,9 @@ export const toItemForm = (item: IShopItem): IShopItemForm => {
   void number; // shown in the title, never sent back
   return {
     ...rest,
+    packages: toPackagesForm(item.packages),
+    fieldSetIds: item.fieldSetIds ?? [],
+    fieldValues: item.fieldValues ?? {},
     price: item.price === null ? '' : (item.price / 100).toFixed(2).replace('.', ','),
     stock: asText(item.stock),
     weight: asText(item.weight),
@@ -55,12 +62,16 @@ export const toItemForm = (item: IShopItem): IShopItemForm => {
 /** Returns the field that is not a number, or the values to send. */
 export const toItemValues = (
   form: IShopItemForm
-): { field: 'price' | 'stock' | 'weight' } | { values: IShopItemValues } => {
-  const price = parseMoney(form.price);
+): { field: 'price' | 'stock' | 'weight' | 'packages' } | { values: IShopItemValues } => {
+  const isService = form.type === 'service';
+  const packages = isService ? toPackages(form.packages, parseMoney) : undefined;
+  if (packages === null) return { field: 'packages' };
+  // With packages the server takes the price from them.
+  const price = packages?.list.length ? null : parseMoney(form.price);
   const stock = parseCount(form.stock);
   const weight = parseCount(form.weight);
   if (price === undefined) return { field: 'price' };
   if (stock === undefined) return { field: 'stock' };
   if (weight === undefined) return { field: 'weight' };
-  return { values: { ...form, price, stock, weight } };
+  return { values: { ...form, price, stock, weight, packages } };
 };

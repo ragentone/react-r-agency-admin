@@ -23,6 +23,14 @@
     "items": {
       "label": "Artikel",
       "description": "Leistungen und Produkte"
+    },
+    "fields": {
+      "label": "Zusatzfelder",
+      "description": "Eigene Felder und Kundenfragen"
+    },
+    "references": {
+      "label": "Referenzen",
+      "description": "Fertige Projekte zeigen"
     }
   },
   "tabs": {
@@ -135,7 +143,20 @@
     "image_invalid": "Nur JPG, PNG oder WebP.",
     "image_too_large": "Das Bild ist größer als 8 MB.",
     "image_missing": "Ein Bild ist nicht mehr vorhanden. Bitte neu hochladen.",
-    "image_limit": "Zu viele Bilder."
+    "image_limit": "Zu viele Bilder.",
+    "package_name": "Jedes Paket braucht einen Namen.",
+    "package_price": "Jedes Paket braucht einen Preis oder „auf Anfrage“.",
+    "package_limit": "Zu viele Pakete oder Leistungen.",
+    "package_feature": "Bitte jede Leistung benennen oder entfernen.",
+    "packages_invalid": "Bitte die Preise der Pakete prüfen.",
+    "field_label": "Jedes Feld braucht eine Bezeichnung.",
+    "field_option": "Auswahlfelder brauchen benannte Optionen.",
+    "field_limits": "Bitte die Grenzen prüfen.",
+    "field_count": "Zu viele Sätze, Felder oder Optionen.",
+    "field_value": "Ein Feldwert ist ungültig.",
+    "fields_invalid": "Bitte Aufpreise und Grenzen prüfen.",
+    "consent_required": "Erst die Erlaubnis des Kunden bestätigen.",
+    "item_limit": "Zu viele Einträge."
   },
   "categories": {
     "title": "Kategorien",
@@ -169,7 +190,8 @@
     "actions": "Aktionen für {{name}}",
     "addChild": "Unterkategorie anlegen",
     "moveUp": "Nach oben",
-    "moveDown": "Nach unten"
+    "moveDown": "Nach unten",
+    "drag": "{{name}} ziehen, um zu verschieben"
   },
   "channels": {
     "title": "Verkaufskanäle",
@@ -270,7 +292,9 @@
       "media": "Medien",
       "assign": "Sichtbarkeit & Struktur",
       "specs": "Spezifikationen",
-      "seo": "Adresse und Suchmaschinen"
+      "seo": "Adresse und Suchmaschinen",
+      "packages": "Pakete",
+      "fields": "Zusatzfelder"
     },
     "columns": {
       "name": "Name",
@@ -298,5 +322,105 @@
     "hint": "Bis zu {{max}} Bilder, das erste ist das Titelbild. Änderungen gelten erst nach dem Speichern.",
     "hintOne": "Änderungen gelten erst nach dem Speichern.",
     "category": "Kategoriebild"
+  },
+  "packages": {
+    "hint": "Optional: bis zu drei Pakete zum Vergleichen.",
+    "add": "Paket hinzufügen",
+    "name": "Paketname",
+    "remove": "Paket {{name}} entfernen",
+    "recommended": "Empfohlen",
+    "features": "Leistungen im Vergleich",
+    "addFeature": "Leistung hinzufügen",
+    "feature": "Leistung {{number}}",
+    "featurePlaceholder": "z. B. Korrekturschleifen",
+    "removeFeature": "Leistung {{number}} entfernen",
+    "valuePlaceholder": "Text statt Haken (optional)",
+    "value": "{{feature}} im Paket {{name}}",
+    "priceHint": "Der Preis ergibt sich aus den Paketen.",
+    "names": {
+      "basic": "Basis",
+      "standard": "Standard",
+      "premium": "Premium"
+    }
+  },
+  "fields": {
+    "title": "Zusatzfelder",
+    "subtitle": "Sätze von Feldern für deine Artikel",
+    "add": "Feldsatz anlegen",
+    "edit": "Feldsatz bearbeiten",
+    "setName": "Name des Satzes",
+    "emptyTitle": "Noch keine Zusatzfelder",
+    "emptyText": "Lege deinen ersten Satz an.",
+    "noFields": "Ohne Felder",
+    "deleteTitle": "Diesen Satz löschen? Artikel verlieren ihn.",
+    "addField": "Feld hinzufügen",
+    "removeField": "{{name}} entfernen",
+    "untitled": "Neues Feld",
+    "up": "{{name}} nach oben",
+    "down": "{{name}} nach unten",
+    "label": "Bezeichnung",
+    "type": "Feldart",
+    "usage": "Nutzung",
+    "required": "Pflichtfeld",
+    "help": "Hilfetext (optional)",
+    "min": "Kleinster Wert",
+    "max": "Größter Wert",
+    "maxLength": "Höchstens Zeichen",
+    "option": "Option {{number}}",
+    "removeOption": "Option {{number}} entfernen",
+    "addOption": "Option hinzufügen",
+    "surcharge": "Aufpreis €",
+    "surchargeMode": "Berechnung",
+    "yes": "Ja",
+    "no": "Nein",
+    "unset": "Keine Angabe",
+    "noSets": "Noch keine Feldsätze. Lege sie unter „Zusatzfelder“ an.",
+    "asked": "Der Kunde füllt aus: {{names}}",
+    "types": {
+      "text": "Text",
+      "textarea": "Langer Text",
+      "number": "Zahl",
+      "select": "Auswahl",
+      "multiselect": "Mehrfachauswahl",
+      "boolean": "Ja/Nein",
+      "date": "Datum",
+      "file": "Datei"
+    },
+    "usages": {
+      "internal": "Nur intern",
+      "display": "Im Shop anzeigen",
+      "customer": "Kunde füllt aus"
+    },
+    "modes": {
+      "once": "Einmalig",
+      "per_unit": "Je Stück"
+    },
+    "count_one": "{{count}} Satz",
+    "count_other": "{{count}} Sätze"
+  },
+  "references": {
+    "title": "Referenzen",
+    "subtitle": "Fertige Projekte mit Bildern",
+    "add": "Referenz anlegen",
+    "edit": "Referenz bearbeiten",
+    "name": "Titel",
+    "category": "Kategorie",
+    "noCategory": "Keine",
+    "emptyTitle": "Noch keine Referenzen",
+    "emptyText": "Zeige dein erstes Projekt.",
+    "compare": "Vorher / Nachher",
+    "compareHint": "Optional. Der Vergleich erscheint, wenn beide Bilder da sind.",
+    "before": "Vorher",
+    "after": "Nachher",
+    "items": "Passende Artikel",
+    "publish": "Veröffentlichen",
+    "consent": "Erlaubnis des Kunden liegt vor",
+    "consentHint": "Ohne Erlaubnis nicht sichtbar.",
+    "featured": "Auf der Startseite zeigen",
+    "up": "{{name}} nach oben",
+    "down": "{{name}} nach unten",
+    "deleteTitle": "Diese Referenz löschen?",
+    "count_one": "{{count}} Referenz",
+    "count_other": "{{count}} Referenzen"
   }
 }

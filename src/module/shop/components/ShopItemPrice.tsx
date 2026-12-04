@@ -14,11 +14,13 @@ export const ShopItemPrice: React.FC<{ editor: ItemForm; meta: IShopItemMeta }> 
   const { t } = useTranslation('shop');
   const { form, set, errorOf } = editor;
   const isProduct = form.type === 'product';
+  const fromPackages = form.type === 'service' && form.packages.list.length > 0;
   const fallback = meta.taxRates.find(rate => rate.isDefault)?.name;
 
   return (
     <>
-      {!isProduct && (
+      {fromPackages && <p className="text-body text-muted-foreground">{t('packages.priceHint')}</p>}
+      {!isProduct && !fromPackages && (
         <ShopSelect
           id="shop-item-price-mode"
           label={t('items.priceMode')}
@@ -27,7 +29,7 @@ export const ShopItemPrice: React.FC<{ editor: ItemForm; meta: IShopItemMeta }> 
           onChange={value => set('priceMode', value as ShopPriceMode)}
         />
       )}
-      {(isProduct || form.priceMode !== 'on_request') && (
+      {!fromPackages && (isProduct || form.priceMode !== 'on_request') && (
         <ShopField
           id="shop-item-price"
           label={t('items.price')}

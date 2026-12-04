@@ -8,8 +8,10 @@ import { SHOP_ITEM_IMAGE_MAX } from '../image.types';
 import { ShopImageField } from './ShopImageField';
 import { ShopItemAssign } from './ShopItemAssign';
 import { ShopItemDelivery } from './ShopItemDelivery';
+import { ShopItemFields } from './ShopItemFields';
 import { ShopItemGeneral } from './ShopItemGeneral';
 import { ShopItemPrice } from './ShopItemPrice';
+import { ShopPackagesField } from './ShopPackagesField';
 
 /** Cards of the "general" tab, in Shopware's order. */
 export const ShopItemCards: React.FC<{ editor: ItemForm; meta: IShopItemMeta }> = ({
@@ -20,6 +22,10 @@ export const ShopItemCards: React.FC<{ editor: ItemForm; meta: IShopItemMeta }> 
   const cards = [
     { id: 'basic', body: <ShopItemGeneral editor={editor} /> },
     { id: 'price', body: <ShopItemPrice editor={editor} meta={meta} /> },
+    ...(editor.form.type === 'service'
+      ? [{ id: 'packages', body: <ShopPackagesField editor={editor} /> }]
+      : []),
+    { id: 'fields', body: <ShopItemFields editor={editor} meta={meta} /> },
     { id: 'delivery', body: <ShopItemDelivery editor={editor} /> },
     {
       id: 'media',

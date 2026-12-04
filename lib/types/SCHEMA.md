@@ -8,8 +8,8 @@
 | Bereich               | Anzahl |
 | --------------------- | -----: |
 | [Query](#query)       |    162 |
-| [Mutation](#mutation) |    255 |
-| Object-Types          |    472 |
+| [Mutation](#mutation) |    257 |
+| Object-Types          |    474 |
 | Interfaces            |      0 |
 | Unions                |      0 |
 | [Inputs](#inputs)     |     21 |
@@ -702,6 +702,8 @@ Query  ‹IQuery›
 ├── shopItems: shopItemsReturn  ‹IShopItemsReturn›
 │   ├── $category: String
 │   ├── $offset: Int
+│   ├── $search: String
+│   ├── $sort: String
 │   ├── category: String
 │   ├── error: String
 │   ├── items: JSON
@@ -1628,6 +1630,14 @@ Mutation  ‹IMutation›
 │   ├── error: String
 │   ├── field: String
 │   └── success: Boolean
+├── adminShopCategoryPlace: adminShopCategoryPlaceReturn  ‹IAdminShopCategoryPlaceReturn›
+│   ├── $id: ID!
+│   ├── $index: Int!
+│   ├── $parentId: ID
+│   ├── categories: JSON
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
 ├── adminShopCategorySave: adminShopCategorySaveReturn  ‹IAdminShopCategorySaveReturn›
 │   ├── $id: ID
 │   ├── $values: JSON!
@@ -1645,6 +1655,11 @@ Mutation  ‹IMutation›
 │   ├── $id: ID
 │   ├── $values: JSON!
 │   ├── channels: JSON
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── adminShopImageDiscard: adminShopImageDiscardReturn  ‹IAdminShopImageDiscardReturn›
+│   ├── $ids: JSON!
 │   ├── error: String
 │   ├── field: String
 │   └── success: Boolean
@@ -3129,10 +3144,12 @@ Inputs
 | `adminShopCategoryDeleteReturn`          | Object | `IAdminShopCategoryDeleteReturn`          | `objects.ts` |                                                                                  |
 | `adminShopCategoryListReturn`            | Object | `IAdminShopCategoryListReturn`            | `objects.ts` |                                                                                  |
 | `adminShopCategoryMoveReturn`            | Object | `IAdminShopCategoryMoveReturn`            | `objects.ts` |                                                                                  |
+| `adminShopCategoryPlaceReturn`           | Object | `IAdminShopCategoryPlaceReturn`           | `objects.ts` |                                                                                  |
 | `adminShopCategorySaveReturn`            | Object | `IAdminShopCategorySaveReturn`            | `objects.ts` |                                                                                  |
 | `adminShopChannelDeleteReturn`           | Object | `IAdminShopChannelDeleteReturn`           | `objects.ts` |                                                                                  |
 | `adminShopChannelListReturn`             | Object | `IAdminShopChannelListReturn`             | `objects.ts` |                                                                                  |
 | `adminShopChannelSaveReturn`             | Object | `IAdminShopChannelSaveReturn`             | `objects.ts` |                                                                                  |
+| `adminShopImageDiscardReturn`            | Object | `IAdminShopImageDiscardReturn`            | `objects.ts` |                                                                                  |
 | `adminShopImageUploadReturn`             | Object | `IAdminShopImageUploadReturn`             | `objects.ts` |                                                                                  |
 | `adminShopItemDeleteReturn`              | Object | `IAdminShopItemDeleteReturn`              | `objects.ts` |                                                                                  |
 | `adminShopItemGetReturn`                 | Object | `IAdminShopItemGetReturn`                 | `objects.ts` |                                                                                  |

@@ -23,6 +23,14 @@
     "items": {
       "label": "Items",
       "description": "Services and products"
+    },
+    "fields": {
+      "label": "Custom fields",
+      "description": "Own fields and customer questions"
+    },
+    "references": {
+      "label": "References",
+      "description": "Show finished projects"
     }
   },
   "tabs": {
@@ -135,7 +143,20 @@
     "image_invalid": "JPG, PNG or WebP only.",
     "image_too_large": "The image is larger than 8 MB.",
     "image_missing": "An image no longer exists. Please upload it again.",
-    "image_limit": "Too many images."
+    "image_limit": "Too many images.",
+    "package_name": "Every package needs a name.",
+    "package_price": "Every package needs a price or “on request”.",
+    "package_limit": "Too many packages or features.",
+    "package_feature": "Please name every feature or remove it.",
+    "packages_invalid": "Please check the package prices.",
+    "field_label": "Every field needs a label.",
+    "field_option": "Select fields need named options.",
+    "field_limits": "Please check the limits.",
+    "field_count": "Too many sets, fields or options.",
+    "field_value": "A field value is invalid.",
+    "fields_invalid": "Please check surcharges and limits.",
+    "consent_required": "Confirm the customer’s permission first.",
+    "item_limit": "Too many entries."
   },
   "categories": {
     "title": "Categories",
@@ -169,7 +190,8 @@
     "actions": "Actions for {{name}}",
     "addChild": "Add subcategory",
     "moveUp": "Move up",
-    "moveDown": "Move down"
+    "moveDown": "Move down",
+    "drag": "Drag {{name}} to move it"
   },
   "channels": {
     "title": "Sales channels",
@@ -270,7 +292,9 @@
       "media": "Media",
       "assign": "Visibility & structure",
       "specs": "Specifications",
-      "seo": "Address and search engines"
+      "seo": "Address and search engines",
+      "packages": "Packages",
+      "fields": "Custom fields"
     },
     "columns": {
       "name": "Name",
@@ -298,5 +322,105 @@
     "hint": "Up to {{max}} images, the first one is the cover. Changes apply after saving.",
     "hintOne": "Changes apply after saving.",
     "category": "Category image"
+  },
+  "packages": {
+    "hint": "Optional: up to three packages to compare.",
+    "add": "Add package",
+    "name": "Package name",
+    "remove": "Remove package {{name}}",
+    "recommended": "Recommended",
+    "features": "Features compared",
+    "addFeature": "Add feature",
+    "feature": "Feature {{number}}",
+    "featurePlaceholder": "e.g. revision rounds",
+    "removeFeature": "Remove feature {{number}}",
+    "valuePlaceholder": "Text instead of check mark (optional)",
+    "value": "{{feature}} in package {{name}}",
+    "priceHint": "The price comes from the packages.",
+    "names": {
+      "basic": "Basic",
+      "standard": "Standard",
+      "premium": "Premium"
+    }
+  },
+  "fields": {
+    "title": "Custom fields",
+    "subtitle": "Sets of fields for your items",
+    "add": "Add field set",
+    "edit": "Edit field set",
+    "setName": "Name of the set",
+    "emptyTitle": "No custom fields yet",
+    "emptyText": "Create your first set.",
+    "noFields": "No fields",
+    "deleteTitle": "Delete this set? Items lose it.",
+    "addField": "Add field",
+    "removeField": "Remove {{name}}",
+    "untitled": "New field",
+    "up": "Move {{name}} up",
+    "down": "Move {{name}} down",
+    "label": "Label",
+    "type": "Field type",
+    "usage": "Usage",
+    "required": "Required",
+    "help": "Help text (optional)",
+    "min": "Smallest value",
+    "max": "Largest value",
+    "maxLength": "Most characters",
+    "option": "Option {{number}}",
+    "removeOption": "Remove option {{number}}",
+    "addOption": "Add option",
+    "surcharge": "Surcharge €",
+    "surchargeMode": "Charged",
+    "yes": "Yes",
+    "no": "No",
+    "unset": "Not set",
+    "noSets": "No field sets yet. Create them under “Custom fields”.",
+    "asked": "The customer fills in: {{names}}",
+    "types": {
+      "text": "Text",
+      "textarea": "Long text",
+      "number": "Number",
+      "select": "Single choice",
+      "multiselect": "Multiple choice",
+      "boolean": "Yes/no",
+      "date": "Date",
+      "file": "File"
+    },
+    "usages": {
+      "internal": "Internal only",
+      "display": "Show in shop",
+      "customer": "Customer fills in"
+    },
+    "modes": {
+      "once": "Once",
+      "per_unit": "Per unit"
+    },
+    "count_one": "{{count}} set",
+    "count_other": "{{count}} sets"
+  },
+  "references": {
+    "title": "References",
+    "subtitle": "Finished projects with images",
+    "add": "Add reference",
+    "edit": "Edit reference",
+    "name": "Title",
+    "category": "Category",
+    "noCategory": "None",
+    "emptyTitle": "No references yet",
+    "emptyText": "Show your first project.",
+    "compare": "Before / after",
+    "compareHint": "Optional. The comparison appears once both images are there.",
+    "before": "Before",
+    "after": "After",
+    "items": "Matching items",
+    "publish": "Publishing",
+    "consent": "The customer gave permission",
+    "consentHint": "Not visible without permission.",
+    "featured": "Show on the start page",
+    "up": "Move {{name}} up",
+    "down": "Move {{name}} down",
+    "deleteTitle": "Delete this reference?",
+    "count_one": "{{count}} reference",
+    "count_other": "{{count}} references"
   }
 }
