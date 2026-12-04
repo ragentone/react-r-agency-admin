@@ -26,7 +26,7 @@ export const ShopItemAssign: React.FC<{ editor: ItemForm; meta: IShopItemMeta }>
   return (
     <>
       <section>
-        <h3 className="text-title font-extrabold">{t('items.channels')}</h3>
+        <h3 className="text-body font-bold">{t('items.channels')}</h3>
         {meta.channels.map(channel => (
           <ShopCheckRow
             key={channel.id}
@@ -45,7 +45,7 @@ export const ShopItemAssign: React.FC<{ editor: ItemForm; meta: IShopItemMeta }>
         )}
       </section>
       <section>
-        <h3 className="text-title font-extrabold">{t('items.categories')}</h3>
+        <h3 className="text-body font-bold">{t('items.categories')}</h3>
         {meta.categories.length === 0 && (
           <p className="pt-2 text-caption text-muted-foreground">{t('items.noCategories')}</p>
         )}

@@ -1,5 +1,3 @@
-import { Button } from '@ui/shad-cn/components/button.tsx';
-import { Plus } from 'lucide-react';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -12,6 +10,7 @@ import { ShopItemDrawer } from './ShopItemDrawer';
 import { ShopItemFilters } from './ShopItemFilters';
 import { ShopItemList } from './ShopItemList';
 import { ShopLoadState } from './ShopLoadState';
+import { ShopSmartBar } from './ShopSmartBar';
 
 export const ShopItemArea: React.FC = () => {
   const { t } = useTranslation('shop');
@@ -27,10 +26,12 @@ export const ShopItemArea: React.FC = () => {
 
   return (
     <AdminPage slot="admin-shop-items">
-      <Button size="xl" fullWidth disabled={!meta} onClick={() => open(null)}>
-        <Plus className="size-4" />
-        {t('items.add')}
-      </Button>
+      <ShopSmartBar
+        info={list.page ? t('items.count', { count: list.page.total }) : undefined}
+        action={t('items.add')}
+        disabled={!meta}
+        onAction={() => open(null)}
+      />
       <AdminPanel flush={true}>
         {meta ? (
           <>

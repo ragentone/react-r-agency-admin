@@ -1,14 +1,14 @@
 import { Badge } from '@ui/shad-cn/components/badge.tsx';
-import { Button } from '@ui/shad-cn/components/button.tsx';
-import { Plus } from 'lucide-react';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { AdminPanel } from '../../admin/ui/AdminPanel';
 import type { IShopCategory } from '../category.types';
 import type { IShopChannel } from '../channel.types';
 import type { ShopChannels } from '../hooks/use.shop.channels';
 import { ShopChannelDrawer } from './ShopChannelDrawer';
 import { ShopRow } from './ShopRow';
+import { ShopSmartBar } from './ShopSmartBar';
 
 export const ShopChannelList: React.FC<{
   admin: ShopChannels;
@@ -28,27 +28,28 @@ export const ShopChannelList: React.FC<{
 
   return (
     <>
-      {channels.map(channel => (
-        <ShopRow
-          key={channel.id}
-          title={channel.name}
-          value={`${channel.slug} · ${entry(channel.rootCategoryId)}`}
-          badge={
-            (channel.isDefault || !channel.active) && (
-              <Badge variant="secondary">
-                {t(channel.isDefault ? 'channels.default' : 'channels.inactive')}
-              </Badge>
-            )
-          }
-          onClick={() => open(channel)}
-        />
-      ))}
-      <div className="p-4">
-        <Button size="xl" fullWidth onClick={() => open(null)}>
-          <Plus className="size-4" />
-          {t('channels.add')}
-        </Button>
-      </div>
+      <ShopSmartBar
+        info={t('channels.count', { count: channels.length })}
+        action={t('channels.add')}
+        onAction={() => open(null)}
+      />
+      <AdminPanel flush={true}>
+        {channels.map(channel => (
+          <ShopRow
+            key={channel.id}
+            title={channel.name}
+            value={`${channel.slug} · ${entry(channel.rootCategoryId)}`}
+            badge={
+              (channel.isDefault || !channel.active) && (
+                <Badge variant="secondary">
+                  {t(channel.isDefault ? 'channels.default' : 'channels.inactive')}
+                </Badge>
+              )
+            }
+            onClick={() => open(channel)}
+          />
+        ))}
+      </AdminPanel>
       <ShopChannelDrawer
         key={edit.key}
         admin={admin}

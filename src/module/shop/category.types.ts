@@ -23,3 +23,15 @@ export interface IShopCategoryNode {
   first: boolean;
   last: boolean;
 }
+
+export interface IShopCategoryBranch extends IShopCategoryNode {
+  children: IShopCategoryBranch[];
+}
+
+/** What a branch of the tree can ask for. */
+export interface IShopCategoryActions {
+  disabled: boolean;
+  onEdit: (category: IShopCategory) => void;
+  onAddChild: (parent: IShopCategory) => void;
+  onMove: (id: string, direction: ShopMoveDirection) => void;
+}

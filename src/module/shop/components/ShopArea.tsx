@@ -32,12 +32,18 @@ export const ShopArea: React.FC = () => {
           <ShopTaxTab admin={admin} taxRates={data.taxRates} />
         </TabsContent>
         <TabsContent value="numbers" className="mt-0">
-          <ShopNumberTab admin={admin} ranges={data.numberRanges} />
+          <AdminPanel title={t('tabs.numbers')} flush={true}>
+            <ShopNumberTab admin={admin} ranges={data.numberRanges} />
+          </AdminPanel>
         </TabsContent>
       </>
     );
   } else {
-    content = <ShopLoadState error={admin.error} onRetry={admin.retry} />;
+    content = (
+      <AdminPanel flush={true}>
+        <ShopLoadState error={admin.error} onRetry={admin.retry} />
+      </AdminPanel>
+    );
   }
 
   return (
@@ -47,7 +53,7 @@ export const ShopArea: React.FC = () => {
           label={t('tabsLabel')}
           tabs={TABS.map(value => ({ value, label: t(`tabs.${value}`) }))}
         />
-        <AdminPanel flush={true}>{content}</AdminPanel>
+        {content}
       </Tabs>
     </AdminPage>
   );

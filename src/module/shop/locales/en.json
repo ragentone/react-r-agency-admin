@@ -157,9 +157,19 @@
     "seoTitle": "SEO title",
     "seoHint": "Leave empty to use the name.",
     "seoDescription": "SEO description",
-    "up": "Move {{name}} up",
-    "down": "Move {{name}} down",
-    "deleteTitle": "Delete this category?"
+    "deleteTitle": "Delete this category?",
+    "count_one": "{{count}} category",
+    "count_other": "{{count}} categories",
+    "search": "Search categories",
+    "noMatch": "No matching category",
+    "expand": "Expand {{name}}",
+    "collapse": "Collapse {{name}}",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
+    "actions": "Actions for {{name}}",
+    "addChild": "Add subcategory",
+    "moveUp": "Move up",
+    "moveDown": "Move down"
   },
   "channels": {
     "title": "Sales channels",
@@ -176,7 +186,9 @@
     "default": "Default",
     "inactive": "Inactive",
     "defaultHint": "This is /shop and stays active.",
-    "deleteTitle": "Delete this channel?"
+    "deleteTitle": "Delete this channel?",
+    "count_one": "{{count}} channel",
+    "count_other": "{{count}} channels"
   },
   "items": {
     "title": "Items",
@@ -235,10 +247,8 @@
     },
     "tabs": {
       "general": "General",
-      "price": "Price",
-      "assign": "Assignment",
-      "seo": "SEO",
-      "images": "Images"
+      "specs": "Specifications",
+      "seo": "SEO"
     },
     "modes": {
       "fixed": "Fixed price",
@@ -252,7 +262,26 @@
       "good": "Good",
       "used": "Used",
       "defective": "Defective"
-    }
+    },
+    "cards": {
+      "basic": "Basic information",
+      "price": "Prices",
+      "delivery": "Deliverability",
+      "media": "Media",
+      "assign": "Visibility & structure",
+      "specs": "Specifications",
+      "seo": "Address and search engines"
+    },
+    "columns": {
+      "name": "Name",
+      "number": "Item number",
+      "type": "Type",
+      "price": "Price",
+      "stock": "Stock",
+      "active": "Active"
+    },
+    "count_one": "{{count}} item",
+    "count_other": "{{count}} items"
   },
   "images": {
     "add": "Add image",

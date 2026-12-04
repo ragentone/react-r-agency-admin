@@ -16,6 +16,7 @@ export interface IShopItemSummary {
   price: number | null;
   priceMode: ShopPriceMode;
   active: boolean;
+  stock: number | null;
   /** Url of the first image (list only). */
   cover?: string | null;
 }
@@ -27,7 +28,6 @@ export interface IShopItem extends IShopItemSummary {
   taxRateId: string | null;
   condition: ShopCondition;
   conditionNote: string;
-  stock: number | null;
   deliveryTime: string;
   weight: number | null;
   mainCategoryId: string | null;
@@ -51,4 +51,4 @@ export interface IShopItemFilter {
   type: ShopItemType | null;
   active: boolean | null;
 }
-export type ShopItemTab = 'general' | 'images' | 'price' | 'assign' | 'seo';
+export type ShopItemTab = 'general' | 'specs' | 'seo';

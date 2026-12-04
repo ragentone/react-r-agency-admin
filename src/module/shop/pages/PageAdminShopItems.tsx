@@ -13,7 +13,7 @@ export const PageAdminShopItems: React.FC = () => {
   const { t } = useTranslation('shop');
   return (
     <RoutePage
-      width={ADMIN_WIDTH.narrow}
+      width={ADMIN_WIDTH.base}
       scrollable={true}
       classes={{ scroll: ADMIN_SCROLL }}
       header={{ title: t('items.title'), description: t('items.subtitle') }}

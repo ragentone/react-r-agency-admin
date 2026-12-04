@@ -10,13 +10,13 @@ export const ShopCategoryArea: React.FC = () => {
   const admin = useShopCategories();
   return (
     <AdminPage slot="admin-shop-categories">
-      <AdminPanel flush={true}>
-        {admin.categories ? (
-          <ShopCategoryList admin={admin} categories={admin.categories} />
-        ) : (
+      {admin.categories ? (
+        <ShopCategoryList admin={admin} categories={admin.categories} />
+      ) : (
+        <AdminPanel flush={true}>
           <ShopLoadState error={admin.error} onRetry={admin.retry} />
-        )}
-      </AdminPanel>
+        </AdminPanel>
+      )}
     </AdminPage>
   );
 };

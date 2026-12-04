@@ -12,8 +12,7 @@ export const ShopCategorySeoFields: React.FC<{ form: CategoryForm }> = ({ form }
   const { t } = useTranslation('shop');
   const { values, set } = form;
   return (
-    <section className="space-y-4 border-t border-border/50 pt-4">
-      <h3 className="text-title font-extrabold">{t('categories.seo')}</h3>
+    <div className="space-y-4">
       <ShopField
         id="shop-category-slug"
         label={t('categories.slug')}
@@ -46,6 +45,6 @@ export const ShopCategorySeoFields: React.FC<{ form: CategoryForm }> = ({ form }
           className="min-h-24 rounded-xl border-border/50 text-base"
         />
       </Field>
-    </section>
+    </div>
   );
 };

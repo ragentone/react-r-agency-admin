@@ -9,20 +9,21 @@ import type { IShopItemForm, ShopItemTab, ShopItemType } from '../item.types';
 import type { IShopResult } from '../types';
 import { useImageUpload } from './use.image.upload';
 
+/** Fields that are not on the "general" tab. */
 const TAB_OF: Record<string, ShopItemTab> = {
-  images: 'images',
-  price: 'price',
-  stock: 'price',
-  weight: 'price',
-  taxRateId: 'price',
-  deliveryTime: 'price',
-  conditionNote: 'price',
-  categoryIds: 'assign',
-  channelIds: 'assign',
+  weight: 'specs',
+  conditionNote: 'specs',
   slug: 'seo',
   seoTitle: 'seo',
   seoDescription: 'seo',
 };
+
+/** The editor is a long column of cards: bring the marked field into view. */
+const showInvalid = () =>
+  window.setTimeout(
+    () => document.querySelector('[data-invalid="true"]')?.scrollIntoView({ block: 'center' }),
+    100
+  );
 
 /** Form of the article drawer; `form` is null until loaded or a type is picked. */
 export const useItemForm = (id: string | null, done: () => void) => {
@@ -55,7 +56,10 @@ export const useItemForm = (id: string | null, done: () => void) => {
 
   const reject = (field: string | null | undefined, error: string) => {
     setInvalid(field ? { field, error } : null);
-    if (field) setTab(TAB_OF[field] ?? 'general');
+    if (field) {
+      setTab(TAB_OF[field] ?? 'general');
+      showInvalid();
+    }
     toast.error(t(error));
   };
 

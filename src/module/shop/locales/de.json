@@ -157,9 +157,19 @@
     "seoTitle": "SEO-Titel",
     "seoHint": "Leer lassen: der Name wird verwendet.",
     "seoDescription": "SEO-Beschreibung",
-    "up": "{{name}} nach oben",
-    "down": "{{name}} nach unten",
-    "deleteTitle": "Diese Kategorie löschen?"
+    "deleteTitle": "Diese Kategorie löschen?",
+    "count_one": "{{count}} Kategorie",
+    "count_other": "{{count}} Kategorien",
+    "search": "Kategorie suchen",
+    "noMatch": "Keine passende Kategorie",
+    "expand": "{{name}} aufklappen",
+    "collapse": "{{name}} zuklappen",
+    "expandAll": "Alle aufklappen",
+    "collapseAll": "Alle zuklappen",
+    "actions": "Aktionen für {{name}}",
+    "addChild": "Unterkategorie anlegen",
+    "moveUp": "Nach oben",
+    "moveDown": "Nach unten"
   },
   "channels": {
     "title": "Verkaufskanäle",
@@ -176,7 +186,9 @@
     "default": "Standard",
     "inactive": "Inaktiv",
     "defaultHint": "Das ist /shop und bleibt immer aktiv.",
-    "deleteTitle": "Diesen Kanal löschen?"
+    "deleteTitle": "Diesen Kanal löschen?",
+    "count_one": "{{count}} Kanal",
+    "count_other": "{{count}} Kanäle"
   },
   "items": {
     "title": "Artikel",
@@ -235,10 +247,8 @@
     },
     "tabs": {
       "general": "Allgemein",
-      "price": "Preis",
-      "assign": "Zuordnung",
-      "seo": "SEO",
-      "images": "Bilder"
+      "specs": "Spezifikationen",
+      "seo": "SEO"
     },
     "modes": {
       "fixed": "Festpreis",
@@ -252,7 +262,26 @@
       "good": "Gut",
       "used": "Gebraucht",
       "defective": "Defekt"
-    }
+    },
+    "cards": {
+      "basic": "Grunddaten",
+      "price": "Preise",
+      "delivery": "Lieferbarkeit",
+      "media": "Medien",
+      "assign": "Sichtbarkeit & Struktur",
+      "specs": "Spezifikationen",
+      "seo": "Adresse und Suchmaschinen"
+    },
+    "columns": {
+      "name": "Name",
+      "number": "Artikelnummer",
+      "type": "Typ",
+      "price": "Preis",
+      "stock": "Bestand",
+      "active": "Aktiv"
+    },
+    "count_one": "{{count}} Artikel",
+    "count_other": "{{count}} Artikel"
   },
   "images": {
     "add": "Bild hinzufügen",

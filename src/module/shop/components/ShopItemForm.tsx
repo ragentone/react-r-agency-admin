@@ -2,54 +2,52 @@ import { Tabs, TabsContent } from '@ui/shad-cn/components/tabs.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { AdminPanel } from '../../admin/ui/AdminPanel';
 import { AdminTabsBar } from '../../admin/ui/AdminTabsBar';
 import type { ItemForm } from '../hooks/use.item.form';
 import type { IShopItemMeta } from '../hooks/use.item.meta';
-import { SHOP_ITEM_IMAGE_MAX } from '../image.types';
 import type { ShopItemTab } from '../item.types';
-import { ShopImageField } from './ShopImageField';
-import { ShopItemAssign } from './ShopItemAssign';
-import { ShopItemGeneral } from './ShopItemGeneral';
-import { ShopItemPrice } from './ShopItemPrice';
+import { ShopItemCards } from './ShopItemCards';
 import { ShopItemSeo } from './ShopItemSeo';
+import { ShopItemSpecs } from './ShopItemSpecs';
 
-const TABS: ShopItemTab[] = ['general', 'images', 'price', 'assign', 'seo'];
-
+/** Article editor like Shopware: tabs "general", "specifications", "SEO" made of cards. */
 export const ShopItemForm: React.FC<{ editor: ItemForm; meta: IShopItemMeta }> = ({
   editor,
   meta,
 }) => {
   const { t } = useTranslation('shop');
+  // Condition and weight only exist for physical products.
+  const tabs: ShopItemTab[] =
+    editor.form.type === 'product' ? ['general', 'specs', 'seo'] : ['general', 'seo'];
+
   return (
     <Tabs
-      value={editor.tab}
+      value={tabs.includes(editor.tab) ? editor.tab : 'general'}
       onValueChange={value => editor.setTab(value as ShopItemTab)}
-      className="p-4"
+      className="p-3 sm:p-4"
     >
       <AdminTabsBar
         fill
         label={t('items.tabsLabel')}
-        tabs={TABS.map(value => ({ value, label: t(`items.tabs.${value}`) }))}
+        tabs={tabs.map(value => ({ value, label: t(`items.tabs.${value}`) }))}
       />
       <TabsContent value="general" className="space-y-4 pt-2">
-        <ShopItemGeneral editor={editor} />
+        <ShopItemCards editor={editor} meta={meta} />
       </TabsContent>
-      <TabsContent value="images" className="pt-2">
-        <ShopImageField
-          images={editor.form.images}
-          max={SHOP_ITEM_IMAGE_MAX}
-          upload={editor.upload}
-          onChange={images => editor.set('images', images)}
-        />
+      <TabsContent value="specs" className="pt-2">
+        <AdminPanel title={t('items.cards.specs')}>
+          <div className="space-y-4">
+            <ShopItemSpecs editor={editor} />
+          </div>
+        </AdminPanel>
       </TabsContent>
-      <TabsContent value="price" className="space-y-4 pt-2">
-        <ShopItemPrice editor={editor} meta={meta} />
-      </TabsContent>
-      <TabsContent value="assign" className="space-y-6 pt-2">
-        <ShopItemAssign editor={editor} meta={meta} />
-      </TabsContent>
-      <TabsContent value="seo" className="space-y-4 pt-2">
-        <ShopItemSeo editor={editor} />
+      <TabsContent value="seo" className="pt-2">
+        <AdminPanel title={t('items.cards.seo')}>
+          <div className="space-y-4">
+            <ShopItemSeo editor={editor} />
+          </div>
+        </AdminPanel>
       </TabsContent>
     </Tabs>
   );

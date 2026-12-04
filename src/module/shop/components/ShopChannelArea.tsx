@@ -10,17 +10,17 @@ export const ShopChannelArea: React.FC = () => {
   const admin = useShopChannels();
   return (
     <AdminPage slot="admin-shop-channels">
-      <AdminPanel flush={true}>
-        {admin.data ? (
-          <ShopChannelList
-            admin={admin}
-            channels={admin.data.channels}
-            categories={admin.data.categories}
-          />
-        ) : (
+      {admin.data ? (
+        <ShopChannelList
+          admin={admin}
+          channels={admin.data.channels}
+          categories={admin.data.categories}
+        />
+      ) : (
+        <AdminPanel flush={true}>
           <ShopLoadState error={admin.error} onRetry={admin.retry} />
-        )}
-      </AdminPanel>
+        </AdminPanel>
+      )}
     </AdminPage>
   );
 };

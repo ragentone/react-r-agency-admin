@@ -157,9 +157,21 @@
     "seoTitle": "SEO-заголовок",
     "seoHint": "Оставьте пустым — будет название.",
     "seoDescription": "SEO-описание",
-    "up": "Переместить {{name}} вверх",
-    "down": "Переместить {{name}} вниз",
-    "deleteTitle": "Удалить эту категорию?"
+    "deleteTitle": "Удалить эту категорию?",
+    "count_one": "{{count}} категория",
+    "count_few": "{{count}} категории",
+    "count_many": "{{count}} категорий",
+    "count_other": "{{count}} категорий",
+    "search": "Поиск категории",
+    "noMatch": "Подходящих категорий нет",
+    "expand": "Развернуть {{name}}",
+    "collapse": "Свернуть {{name}}",
+    "expandAll": "Развернуть все",
+    "collapseAll": "Свернуть все",
+    "actions": "Действия: {{name}}",
+    "addChild": "Добавить подкатегорию",
+    "moveUp": "Выше",
+    "moveDown": "Ниже"
   },
   "channels": {
     "title": "Каналы продаж",
@@ -176,7 +188,11 @@
     "default": "Стандартный",
     "inactive": "Неактивен",
     "defaultHint": "Это /shop, он всегда активен.",
-    "deleteTitle": "Удалить этот канал?"
+    "deleteTitle": "Удалить этот канал?",
+    "count_one": "{{count}} канал",
+    "count_few": "{{count}} канала",
+    "count_many": "{{count}} каналов",
+    "count_other": "{{count}} каналов"
   },
   "items": {
     "title": "Товары",
@@ -235,10 +251,8 @@
     },
     "tabs": {
       "general": "Общее",
-      "price": "Цена",
-      "assign": "Привязка",
-      "seo": "SEO",
-      "images": "Фото"
+      "specs": "Характеристики",
+      "seo": "SEO"
     },
     "modes": {
       "fixed": "Фиксированная",
@@ -252,7 +266,28 @@
       "good": "Хорошее",
       "used": "Б/у",
       "defective": "Неисправен"
-    }
+    },
+    "cards": {
+      "basic": "Основные данные",
+      "price": "Цены",
+      "delivery": "Наличие и доставка",
+      "media": "Медиа",
+      "assign": "Видимость и структура",
+      "specs": "Характеристики",
+      "seo": "Адрес и поисковики"
+    },
+    "columns": {
+      "name": "Название",
+      "number": "Артикул",
+      "type": "Тип",
+      "price": "Цена",
+      "stock": "Остаток",
+      "active": "Активен"
+    },
+    "count_one": "{{count}} товар",
+    "count_few": "{{count}} товара",
+    "count_many": "{{count}} товаров",
+    "count_other": "{{count}} товаров"
   },
   "images": {
     "add": "Добавить фото",

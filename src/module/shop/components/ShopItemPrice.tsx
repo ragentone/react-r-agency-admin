@@ -1,12 +1,10 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { SHOP_ITEM_LIMITS } from '../const';
 import type { ItemForm } from '../hooks/use.item.form';
 import type { IShopItemMeta } from '../hooks/use.item.meta';
 import { SHOP_PRICE_MODES, type ShopPriceMode } from '../item.types';
 import { ShopField } from './ShopField';
-import { ShopItemProductFields } from './ShopItemProductFields';
 import { ShopSelect } from './ShopSelect';
 
 export const ShopItemPrice: React.FC<{ editor: ItemForm; meta: IShopItemMeta }> = ({
@@ -58,16 +56,6 @@ export const ShopItemPrice: React.FC<{ editor: ItemForm; meta: IShopItemMeta }> 
           onChange={value => set('taxRateId', value === 'default' ? null : value)}
         />
       )}
-      <ShopField
-        id="shop-item-delivery"
-        label={t(isProduct ? 'items.deliveryTime' : 'items.duration')}
-        hint={t('items.deliveryHint')}
-        value={form.deliveryTime}
-        maxLength={SHOP_ITEM_LIMITS.deliveryTime}
-        error={errorOf('deliveryTime')}
-        onChange={value => set('deliveryTime', value)}
-      />
-      {isProduct && <ShopItemProductFields editor={editor} />}
     </>
   );
 };

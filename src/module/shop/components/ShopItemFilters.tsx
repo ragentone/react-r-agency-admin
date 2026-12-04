@@ -10,16 +10,16 @@ export const ShopItemFilters: React.FC<{ list: ShopItems }> = ({ list }) => {
   const { t } = useTranslation('shop');
   const { filter, change } = list;
   return (
-    <div className="space-y-2 border-b border-border/50 p-4">
+    <div className="space-y-2 border-b border-border/50 p-4 md:flex md:items-center md:gap-2 md:space-y-0">
       <Input
         type="search"
         value={filter.search}
         placeholder={t('items.search')}
         aria-label={t('items.search')}
         onChange={event => change({ search: event.target.value })}
-        className="h-12 rounded-full border-border/50 px-4 text-base"
+        className="h-12 rounded-full border-border/50 px-4 text-base md:flex-1"
       />
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-2 gap-2 md:w-96">
         <ShopSelect
           id="shop-items-type"
           aria-label={t('items.type')}

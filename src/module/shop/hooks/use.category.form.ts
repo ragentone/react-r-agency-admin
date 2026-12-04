@@ -12,11 +12,12 @@ import type { ShopCategories } from './use.shop.categories';
 export const useCategoryForm = (
   admin: ShopCategories,
   category: IShopCategory | null,
-  close: () => void
+  close: () => void,
+  parentId: string | null = null
 ) => {
   const { t } = useTranslation('shop');
   const [values, setValues] = useState<IShopCategoryValues>({
-    parentId: category?.parentId ?? null,
+    parentId: category ? category.parentId : parentId,
     name: category?.name ?? '',
     slug: category?.slug ?? '',
     description: category?.description ?? '',
