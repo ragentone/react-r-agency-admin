@@ -7,9 +7,9 @@
 
 | Bereich               | Anzahl |
 | --------------------- | -----: |
-| [Query](#query)       |    145 |
-| [Mutation](#mutation) |    226 |
-| Object-Types          |    426 |
+| [Query](#query)       |    155 |
+| [Mutation](#mutation) |    247 |
+| Object-Types          |    457 |
 | Interfaces            |      0 |
 | Unions                |      0 |
 | [Inputs](#inputs)     |     21 |
@@ -216,6 +216,13 @@ Query  ‹IQuery›
 │   ├── settings: JSON
 │   ├── sitemap: JSON
 │   └── success: Boolean
+├── adminShopOverview: adminShopOverviewReturn  ‹IAdminShopOverviewReturn›
+│   ├── error: String
+│   ├── field: String
+│   ├── numberRanges: JSON
+│   ├── settings: JSON
+│   ├── success: Boolean
+│   └── taxRates: JSON
 ├── adminStatsLive: adminStatsLiveReturn  ‹IAdminStatsLiveReturn›
 │   ├── error: String
 │   ├── field: String
@@ -565,6 +572,20 @@ Query  ‹IQuery›
 │   ├── field: String
 │   ├── members: JSON
 │   └── success: Boolean
+├── myEventsChecklistLoad: myEventsChecklistLoadReturn  ‹IMyEventsChecklistLoadReturn›
+│   ├── $eventId: ID!
+│   ├── $occurrenceStart: String
+│   ├── checklist: JSON
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── myEventsDutyLoad: myEventsDutyLoadReturn  ‹IMyEventsDutyLoadReturn›
+│   ├── $eventId: ID!
+│   ├── $occurrenceStart: String
+│   ├── duty: JSON
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
 ├── myEventsEventHistory: myEventsEventHistoryReturn  ‹IMyEventsEventHistoryReturn›
 │   ├── $id: ID!
 │   ├── entries: JSON
@@ -588,6 +609,18 @@ Query  ‹IQuery›
 ├── myEventsEventTrash: myEventsEventTrashReturn  ‹IMyEventsEventTrashReturn›
 │   ├── error: String
 │   ├── events: JSON
+│   ├── field: String
+│   └── success: Boolean
+├── myEventsShareList: myEventsShareListReturn  ‹IMyEventsShareListReturn›
+│   ├── $eventId: ID!
+│   ├── error: String
+│   ├── field: String
+│   ├── shares: JSON
+│   └── success: Boolean
+├── myEventsSharePublicGet: myEventsSharePublicGetReturn  ‹IMyEventsSharePublicGetReturn›
+│   ├── $token: String!
+│   ├── error: String
+│   ├── event: JSON
 │   ├── field: String
 │   └── success: Boolean
 ├── resumeList: resumeListReturn  ‹IResumeListReturn›
@@ -1085,6 +1118,16 @@ Query  ‹IQuery›
 │   ├── $limit: Int
 │   ├── list: JSON
 │   └── success: Boolean
+├── userTablesCommentCounts: userTablesCommentCountsReturn  ‹IUserTablesCommentCountsReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesCommentList: userTablesCommentListReturn  ‹IUserTablesCommentListReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
 ├── userTablesGet: userTablesGetReturn  ‹IUserTablesGetReturn›
 │   ├── $input: JSON
 │   ├── data: JSON
@@ -1105,7 +1148,22 @@ Query  ‹IQuery›
 │   ├── data: JSON
 │   ├── error: String
 │   └── success: Boolean
+├── userTablesRowGet: userTablesRowGetReturn  ‹IUserTablesRowGetReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesRowHistory: userTablesRowHistoryReturn  ‹IUserTablesRowHistoryReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
 ├── userTablesRowList: userTablesRowListReturn  ‹IUserTablesRowListReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesRuleList: userTablesRuleListReturn  ‹IUserTablesRuleListReturn›
 │   ├── $input: JSON
 │   ├── data: JSON
 │   ├── error: String
@@ -1517,6 +1575,32 @@ Mutation  ‹IMutation›
 │   ├── field: String
 │   ├── sitemap: JSON
 │   └── success: Boolean
+├── adminShopNumberSave: adminShopNumberSaveReturn  ‹IAdminShopNumberSaveReturn›
+│   ├── $key: String!
+│   ├── $values: JSON!
+│   ├── error: String
+│   ├── field: String
+│   ├── numberRange: JSON
+│   └── success: Boolean
+├── adminShopSettingsSave: adminShopSettingsSaveReturn  ‹IAdminShopSettingsSaveReturn›
+│   ├── $values: JSON!
+│   ├── error: String
+│   ├── field: String
+│   ├── settings: JSON
+│   └── success: Boolean
+├── adminShopTaxDelete: adminShopTaxDeleteReturn  ‹IAdminShopTaxDeleteReturn›
+│   ├── $id: ID!
+│   ├── error: String
+│   ├── field: String
+│   ├── success: Boolean
+│   └── taxRates: JSON
+├── adminShopTaxSave: adminShopTaxSaveReturn  ‹IAdminShopTaxSaveReturn›
+│   ├── $id: ID
+│   ├── $values: JSON!
+│   ├── error: String
+│   ├── field: String
+│   ├── success: Boolean
+│   └── taxRates: JSON
 ├── adminSystemBuildDeploy: adminSystemBuildDeployReturn  ‹IAdminSystemBuildDeployReturn›
 │   ├── $app: String
 │   ├── error: String
@@ -2057,6 +2141,70 @@ Mutation  ‹IMutation›
 │   ├── field: String
 │   ├── members: JSON
 │   └── success: Boolean
+├── myEventsCancelPauseAdd: myEventsCancelPauseAddReturn  ‹IMyEventsCancelPauseAddReturn›
+│   ├── $eventId: ID!
+│   ├── $from: String!
+│   ├── $to: String!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── myEventsCancelPauseRemove: myEventsCancelPauseRemoveReturn  ‹IMyEventsCancelPauseRemoveReturn›
+│   ├── $eventId: ID!
+│   ├── $pauseId: String!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── myEventsCancelSet: myEventsCancelSetReturn  ‹IMyEventsCancelSetReturn›
+│   ├── $cancelled: Boolean!
+│   ├── $eventId: ID!
+│   ├── $occurrenceStart: String
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── myEventsChecklistItemAdd: myEventsChecklistItemAddReturn  ‹IMyEventsChecklistItemAddReturn›
+│   ├── $eventId: ID!
+│   ├── $occurrenceStart: String
+│   ├── $text: String!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── myEventsChecklistItemRemove: myEventsChecklistItemRemoveReturn  ‹IMyEventsChecklistItemRemoveReturn›
+│   ├── $eventId: ID!
+│   ├── $itemId: String!
+│   ├── $occurrenceStart: String
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── myEventsChecklistToggle: myEventsChecklistToggleReturn  ‹IMyEventsChecklistToggleReturn›
+│   ├── $checked: Boolean!
+│   ├── $eventId: ID!
+│   ├── $itemId: String!
+│   ├── $occurrenceStart: String
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── myEventsDutySet: myEventsDutySetReturn  ‹IMyEventsDutySetReturn›
+│   ├── $eventId: ID!
+│   ├── $occurrenceStart: String
+│   ├── $taskId: String!
+│   ├── $userId: ID
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── myEventsDutyTaskRemove: myEventsDutyTaskRemoveReturn  ‹IMyEventsDutyTaskRemoveReturn›
+│   ├── $eventId: ID!
+│   ├── $occurrenceStart: String
+│   ├── $taskId: String!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── myEventsDutyTaskSave: myEventsDutyTaskSaveReturn  ‹IMyEventsDutyTaskSaveReturn›
+│   ├── $eventId: ID!
+│   ├── $occurrenceStart: String
+│   ├── $values: JSON!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
 ├── myEventsEventCreate: myEventsEventCreateReturn  ‹IMyEventsEventCreateReturn›
 │   ├── $values: JSON!
 │   ├── error: String
@@ -2132,6 +2280,29 @@ Mutation  ‹IMutation›
 │   ├── error: String
 │   ├── field: String
 │   ├── members: JSON
+│   └── success: Boolean
+├── myEventsShareCreate: myEventsShareCreateReturn  ‹IMyEventsShareCreateReturn›
+│   ├── $values: JSON!
+│   ├── error: String
+│   ├── field: String
+│   ├── share: JSON
+│   └── success: Boolean
+├── myEventsShareGuestRemove: myEventsShareGuestRemoveReturn  ‹IMyEventsShareGuestRemoveReturn›
+│   ├── $id: ID!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── myEventsSharePublicRsvp: myEventsSharePublicRsvpReturn  ‹IMyEventsSharePublicRsvpReturn›
+│   ├── $token: String!
+│   ├── $values: JSON!
+│   ├── error: String
+│   ├── field: String
+│   ├── key: String
+│   └── success: Boolean
+├── myEventsShareRevoke: myEventsShareRevokeReturn  ‹IMyEventsShareRevokeReturn›
+│   ├── $id: ID!
+│   ├── error: String
+│   ├── field: String
 │   └── success: Boolean
 ├── resumeCreate: resumeCreateReturn  ‹IResumeCreateReturn›
 │   ├── $values: JSON!
@@ -2496,6 +2667,16 @@ Mutation  ‹IMutation›
 │   ├── data: JSON
 │   ├── error: String
 │   └── success: Boolean
+├── userTablesCommentAdd: userTablesCommentAddReturn  ‹IUserTablesCommentAddReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesCommentRemove: userTablesCommentRemoveReturn  ‹IUserTablesCommentRemoveReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
 ├── userTablesCreate: userTablesCreateReturn  ‹IUserTablesCreateReturn›
 │   ├── $input: JSON
 │   ├── data: JSON
@@ -2557,6 +2738,16 @@ Mutation  ‹IMutation›
 │   ├── error: String
 │   └── success: Boolean
 ├── userTablesRowUpdate: userTablesRowUpdateReturn  ‹IUserTablesRowUpdateReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesRuleAdd: userTablesRuleAddReturn  ‹IUserTablesRuleAddReturn›
+│   ├── $input: JSON
+│   ├── data: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── userTablesRuleRemove: userTablesRuleRemoveReturn  ‹IUserTablesRuleRemoveReturn›
 │   ├── $input: JSON
 │   ├── data: JSON
 │   ├── error: String
@@ -2843,6 +3034,11 @@ Inputs
 | `adminSeoRouteSaveReturn`                | Object | `IAdminSeoRouteSaveReturn`                | `objects.ts` |                                                                                  |
 | `adminSeoSettingsSaveReturn`             | Object | `IAdminSeoSettingsSaveReturn`             | `objects.ts` |                                                                                  |
 | `adminSeoSitemapReturn`                  | Object | `IAdminSeoSitemapReturn`                  | `objects.ts` |                                                                                  |
+| `adminShopNumberSaveReturn`              | Object | `IAdminShopNumberSaveReturn`              | `objects.ts` |                                                                                  |
+| `adminShopOverviewReturn`                | Object | `IAdminShopOverviewReturn`                | `objects.ts` |                                                                                  |
+| `adminShopSettingsSaveReturn`            | Object | `IAdminShopSettingsSaveReturn`            | `objects.ts` |                                                                                  |
+| `adminShopTaxDeleteReturn`               | Object | `IAdminShopTaxDeleteReturn`               | `objects.ts` |                                                                                  |
+| `adminShopTaxSaveReturn`                 | Object | `IAdminShopTaxSaveReturn`                 | `objects.ts` |                                                                                  |
 | `adminStatsLiveReturn`                   | Object | `IAdminStatsLiveReturn`                   | `objects.ts` |                                                                                  |
 | `adminStatsNewUsersReturn`               | Object | `IAdminStatsNewUsersReturn`               | `objects.ts` |                                                                                  |
 | `adminStatsOverviewReturn`               | Object | `IAdminStatsOverviewReturn`               | `objects.ts` |                                                                                  |
@@ -2989,6 +3185,17 @@ Inputs
 | `myEventsCalendarListReturn`             | Object | `IMyEventsCalendarListReturn`             | `objects.ts` |                                                                                  |
 | `myEventsCalendarLoadReturn`             | Object | `IMyEventsCalendarLoadReturn`             | `objects.ts` |                                                                                  |
 | `myEventsCalendarUpdateReturn`           | Object | `IMyEventsCalendarUpdateReturn`           | `objects.ts` |                                                                                  |
+| `myEventsCancelPauseAddReturn`           | Object | `IMyEventsCancelPauseAddReturn`           | `objects.ts` |                                                                                  |
+| `myEventsCancelPauseRemoveReturn`        | Object | `IMyEventsCancelPauseRemoveReturn`        | `objects.ts` |                                                                                  |
+| `myEventsCancelSetReturn`                | Object | `IMyEventsCancelSetReturn`                | `objects.ts` |                                                                                  |
+| `myEventsChecklistItemAddReturn`         | Object | `IMyEventsChecklistItemAddReturn`         | `objects.ts` |                                                                                  |
+| `myEventsChecklistItemRemoveReturn`      | Object | `IMyEventsChecklistItemRemoveReturn`      | `objects.ts` |                                                                                  |
+| `myEventsChecklistLoadReturn`            | Object | `IMyEventsChecklistLoadReturn`            | `objects.ts` |                                                                                  |
+| `myEventsChecklistToggleReturn`          | Object | `IMyEventsChecklistToggleReturn`          | `objects.ts` |                                                                                  |
+| `myEventsDutyLoadReturn`                 | Object | `IMyEventsDutyLoadReturn`                 | `objects.ts` |                                                                                  |
+| `myEventsDutySetReturn`                  | Object | `IMyEventsDutySetReturn`                  | `objects.ts` |                                                                                  |
+| `myEventsDutyTaskRemoveReturn`           | Object | `IMyEventsDutyTaskRemoveReturn`           | `objects.ts` |                                                                                  |
+| `myEventsDutyTaskSaveReturn`             | Object | `IMyEventsDutyTaskSaveReturn`             | `objects.ts` |                                                                                  |
 | `myEventsEventCreateReturn`              | Object | `IMyEventsEventCreateReturn`              | `objects.ts` |                                                                                  |
 | `myEventsEventDeleteReturn`              | Object | `IMyEventsEventDeleteReturn`              | `objects.ts` |                                                                                  |
 | `myEventsEventHistoryReturn`             | Object | `IMyEventsEventHistoryReturn`             | `objects.ts` |                                                                                  |
@@ -3004,6 +3211,12 @@ Inputs
 | `myEventsMemberLeaveReturn`              | Object | `IMyEventsMemberLeaveReturn`              | `objects.ts` |                                                                                  |
 | `myEventsMemberRemoveReturn`             | Object | `IMyEventsMemberRemoveReturn`             | `objects.ts` |                                                                                  |
 | `myEventsMemberSetRoleReturn`            | Object | `IMyEventsMemberSetRoleReturn`            | `objects.ts` |                                                                                  |
+| `myEventsShareCreateReturn`              | Object | `IMyEventsShareCreateReturn`              | `objects.ts` |                                                                                  |
+| `myEventsShareGuestRemoveReturn`         | Object | `IMyEventsShareGuestRemoveReturn`         | `objects.ts` |                                                                                  |
+| `myEventsShareListReturn`                | Object | `IMyEventsShareListReturn`                | `objects.ts` |                                                                                  |
+| `myEventsSharePublicGetReturn`           | Object | `IMyEventsSharePublicGetReturn`           | `objects.ts` |                                                                                  |
+| `myEventsSharePublicRsvpReturn`          | Object | `IMyEventsSharePublicRsvpReturn`          | `objects.ts` |                                                                                  |
+| `myEventsShareRevokeReturn`              | Object | `IMyEventsShareRevokeReturn`              | `objects.ts` |                                                                                  |
 | `newsTypes_enum`                         | Enum   | `NewsTypesEnum`                           | `enums.ts`   |                                                                                  |
 | `pagination`                             | Input  | `IPagination`                             | `inputs.ts`  |                                                                                  |
 | `Password`                               | Scalar | `ScalarPassword`                          | `scalars.ts` |                                                                                  |
@@ -3170,6 +3383,10 @@ Inputs
 | `userTablesColumnAddReturn`              | Object | `IUserTablesColumnAddReturn`              | `objects.ts` |                                                                                  |
 | `userTablesColumnRemoveReturn`           | Object | `IUserTablesColumnRemoveReturn`           | `objects.ts` |                                                                                  |
 | `userTablesColumnUpdateReturn`           | Object | `IUserTablesColumnUpdateReturn`           | `objects.ts` |                                                                                  |
+| `userTablesCommentAddReturn`             | Object | `IUserTablesCommentAddReturn`             | `objects.ts` |                                                                                  |
+| `userTablesCommentCountsReturn`          | Object | `IUserTablesCommentCountsReturn`          | `objects.ts` |                                                                                  |
+| `userTablesCommentListReturn`            | Object | `IUserTablesCommentListReturn`            | `objects.ts` |                                                                                  |
+| `userTablesCommentRemoveReturn`          | Object | `IUserTablesCommentRemoveReturn`          | `objects.ts` |                                                                                  |
 | `userTablesCreateReturn`                 | Object | `IUserTablesCreateReturn`                 | `objects.ts` |                                                                                  |
 | `userTablesDeleteReturn`                 | Object | `IUserTablesDeleteReturn`                 | `objects.ts` |                                                                                  |
 | `userTablesDuplicateReturn`              | Object | `IUserTablesDuplicateReturn`              | `objects.ts` |                                                                                  |
@@ -3186,8 +3403,13 @@ Inputs
 | `userTablesRowDeleteManyReturn`          | Object | `IUserTablesRowDeleteManyReturn`          | `objects.ts` |                                                                                  |
 | `userTablesRowDeleteReturn`              | Object | `IUserTablesRowDeleteReturn`              | `objects.ts` |                                                                                  |
 | `userTablesRowEnabledReturn`             | Object | `IUserTablesRowEnabledReturn`             | `objects.ts` |                                                                                  |
+| `userTablesRowGetReturn`                 | Object | `IUserTablesRowGetReturn`                 | `objects.ts` |                                                                                  |
+| `userTablesRowHistoryReturn`             | Object | `IUserTablesRowHistoryReturn`             | `objects.ts` |                                                                                  |
 | `userTablesRowListReturn`                | Object | `IUserTablesRowListReturn`                | `objects.ts` |                                                                                  |
 | `userTablesRowUpdateReturn`              | Object | `IUserTablesRowUpdateReturn`              | `objects.ts` |                                                                                  |
+| `userTablesRuleAddReturn`                | Object | `IUserTablesRuleAddReturn`                | `objects.ts` |                                                                                  |
+| `userTablesRuleListReturn`               | Object | `IUserTablesRuleListReturn`               | `objects.ts` |                                                                                  |
+| `userTablesRuleRemoveReturn`             | Object | `IUserTablesRuleRemoveReturn`             | `objects.ts` |                                                                                  |
 | `userTablesSettingsGetReturn`            | Object | `IUserTablesSettingsGetReturn`            | `objects.ts` |                                                                                  |
 | `userTablesSettingsSetReturn`            | Object | `IUserTablesSettingsSetReturn`            | `objects.ts` |                                                                                  |
 | `userTablesShareCreateReturn`            | Object | `IUserTablesShareCreateReturn`            | `objects.ts` |                                                                                  |

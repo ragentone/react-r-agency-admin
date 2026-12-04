@@ -5,6 +5,7 @@ import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer';
 
 import { BackCloseRoot } from '@ui/lib/back-close.tsx';
 import { useBackCloseProps } from '@ui/lib/back-close.core.ts';
+import { useEnterOnMount } from '@ui/lib/use-enter-on-mount.ts';
 import { cn } from '@ui/lib/utils.ts';
 import { installViewportResizingFlag } from '@ui/lib/viewport-resizing.ts';
 
@@ -27,6 +28,11 @@ function useDrawer() {
   }
 
   return context;
+}
+
+/** Root inside `BackCloseRoot`: also animates in when it mounts already open. */
+function DrawerAnimatedRoot({ open = false, ...props }: DrawerPrimitive.Root.Props) {
+  return <DrawerPrimitive.Root open={useEnterOnMount(open)} {...props} />;
 }
 
 function Drawer({
@@ -58,7 +64,7 @@ function Drawer({
         onOpenChange={onOpenChange}
         backClose={backClose}
         render={(isOpen, setOpen) => (
-          <DrawerPrimitive.Root
+          <DrawerAnimatedRoot
             data-slot="drawer"
             modal={modal}
             snapPoints={snapPoints}

@@ -1,0 +1,34 @@
+/** Shop admin. Backend: runtime apps/shop (`adminShop*`). */
+export const ADMIN_SHOP_ROUTE = '/admin/shop';
+
+export const SHOP_ADMIN_ROLE = 'shop:admin:user';
+/** Same check as the runtime. */
+export const SHOP_ADMIN_ROLES = 'shop:admin:user || admin:user';
+
+/** Limits – same as the runtime (`apps/shop/types`). */
+export const SHOP_SETTING_LIMITS = {
+  shopName: 80,
+  companyName: 120,
+  ownerName: 120,
+  street: 120,
+  zip: 10,
+  city: 80,
+  email: 200,
+  phone: 40,
+  taxNumber: 30,
+  vatId: 20,
+  bankHolder: 120,
+  iban: 42,
+  bic: 11,
+} as const;
+export const SHOP_TAX_NAME_MAX = 40;
+export const SHOP_NUMBER_DIGITS = [3, 4, 5, 6, 7, 8] as const;
+
+export const ADMIN_SHOP_CATEGORIES_ROUTE = `${ADMIN_SHOP_ROUTE}/categories`;
+export const SHOP_CATEGORY_MAX_DEPTH = 3;
+export const SHOP_CATEGORY_LIMITS = {
+  name: 80,
+  slug: 100,
+  seoTitle: 120,
+  seoDescription: 320,
+} as const;

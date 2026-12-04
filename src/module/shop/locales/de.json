@@ -1,0 +1,138 @@
+{
+  "title": "Shop",
+  "subtitle": "Grundeinstellungen deines Shops",
+  "tabsLabel": "Shop-Bereiche",
+  "retry": "Erneut versuchen",
+  "save": "Speichern",
+  "delete": "Löschen",
+  "menu": {
+    "label": "Shop",
+    "description": "Kategorien, Einstellungen",
+    "categories": {
+      "label": "Kategorien",
+      "description": "Kategorien als Baum"
+    },
+    "settings": {
+      "label": "Einstellungen",
+      "description": "Anbieter, Steuern, Nummern"
+    }
+  },
+  "tabs": {
+    "general": "Allgemein",
+    "taxes": "Steuern",
+    "numbers": "Nummern"
+  },
+  "section": {
+    "shop": "Anbieter",
+    "contact": "Kontakt",
+    "tax": "Steuern",
+    "bank": "Bankverbindung"
+  },
+  "vatMode": {
+    "label": "Umsatzsteuer ausweisen",
+    "vat": "Preise enthalten Umsatzsteuer.",
+    "small_business": "Aus: Kleinunternehmer, ohne Umsatzsteuer."
+  },
+  "field": {
+    "shopName": "Shop-Name",
+    "companyName": "Firma",
+    "ownerName": "Inhaber",
+    "street": "Straße und Hausnummer",
+    "zip": "PLZ",
+    "city": "Ort",
+    "email": "E-Mail",
+    "phone": "Telefon",
+    "taxNumber": "Steuernummer",
+    "vatId": "USt-IdNr.",
+    "bankHolder": "Kontoinhaber",
+    "iban": "IBAN",
+    "bic": "BIC"
+  },
+  "taxes": {
+    "emptyTitle": "Noch keine Steuersätze",
+    "emptyText": "Lege zum Beispiel deinen Regelsatz an.",
+    "default": "Standard",
+    "add": "Steuersatz hinzufügen",
+    "edit": "Steuersatz bearbeiten",
+    "name": "Name",
+    "rate": "Satz in Prozent",
+    "makeDefault": "Als Standard verwenden",
+    "deleteTitle": "Diesen Steuersatz löschen?"
+  },
+  "numbers": {
+    "type": {
+      "item": "Artikel",
+      "request": "Anfragen",
+      "offer": "Angebote",
+      "order": "Aufträge",
+      "customer": "Kunden",
+      "invoice": "Rechnungen"
+    },
+    "nextValue": "Nächste: {{number}}",
+    "prefix": "Kürzel",
+    "next": "Nächste laufende Nummer",
+    "nextHint": "Schon vergeben: nur noch erhöhen.",
+    "digits": "Stellen",
+    "withYear": "Mit Jahr (beginnt jährlich neu)"
+  },
+  "roles": {
+    "group": "Shop",
+    "admin": {
+      "label": "Shop-Verwaltung",
+      "description": "Darf den Shop verwalten."
+    }
+  },
+  "toast": {
+    "saved": "Gespeichert",
+    "deleted": "Gelöscht"
+  },
+  "error": {
+    "unknown": "Das hat nicht geklappt.",
+    "network": "Keine Verbindung zum Server.",
+    "not_authorized": "Keine Berechtigung.",
+    "too_long": "Eingabe ist zu lang.",
+    "email_invalid": "E-Mail-Adresse ist ungültig.",
+    "iban_invalid": "IBAN ist ungültig.",
+    "bic_invalid": "BIC ist ungültig.",
+    "tax_mode_invalid": "Steuermodus ist ungültig.",
+    "name_invalid": "Bitte einen Namen eingeben.",
+    "rate_invalid": "Bitte 0 bis 100 eingeben.",
+    "not_found": "Eintrag nicht gefunden.",
+    "tax_limit": "Mehr Steuersätze sind nicht möglich.",
+    "tax_default_required": "Der Standard-Steuersatz kann nicht gelöscht werden.",
+    "prefix_invalid": "1 bis 6 Buchstaben (A–Z).",
+    "digits_invalid": "Stellenzahl ist ungültig.",
+    "next_invalid": "Bitte eine Zahl ab 1 eingeben.",
+    "next_too_low": "Die Nummer wäre doppelt – bitte höher wählen.",
+    "slug_invalid": "Nur Kleinbuchstaben, Zahlen und Bindestriche.",
+    "slug_taken": "Diese Adresse ist schon vergeben.",
+    "parent_invalid": "Diese übergeordnete Kategorie ist nicht möglich.",
+    "too_deep": "Höchstens drei Ebenen.",
+    "has_children": "Zuerst die Unterkategorien löschen oder verschieben.",
+    "category_limit": "Mehr Kategorien sind nicht möglich."
+  },
+  "categories": {
+    "title": "Kategorien",
+    "subtitle": "Themen deines Shops, bis zu drei Ebenen",
+    "emptyTitle": "Noch keine Kategorien",
+    "emptyText": "Lege dein erstes Thema an.",
+    "add": "Kategorie hinzufügen",
+    "edit": "Kategorie bearbeiten",
+    "name": "Name",
+    "parent": "Übergeordnete Kategorie",
+    "noParent": "Keine (oberste Ebene)",
+    "description": "Beschreibung",
+    "active": "Sichtbar",
+    "activeHint": "Im Shop anzeigen",
+    "hidden": "Ausgeblendet",
+    "seo": "Adresse und Suchmaschinen",
+    "slug": "Adresse (Slug)",
+    "slugHint": "Leer lassen: wird aus dem Namen erzeugt.",
+    "seoTitle": "SEO-Titel",
+    "seoHint": "Leer lassen: der Name wird verwendet.",
+    "seoDescription": "SEO-Beschreibung",
+    "up": "{{name}} nach oben",
+    "down": "{{name}} nach unten",
+    "deleteTitle": "Diese Kategorie löschen?"
+  }
+}

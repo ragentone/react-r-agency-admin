@@ -1,0 +1,54 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
+
+import type { IShopCategory, IShopCategoryValues } from '../category.types';
+import type { IShopResult } from '../types';
+import type { ShopCategories } from './use.shop.categories';
+
+/** Form of the category drawer; the drawer is remounted for every category. */
+export const useCategoryForm = (
+  admin: ShopCategories,
+  category: IShopCategory | null,
+  close: () => void
+) => {
+  const { t } = useTranslation('shop');
+  const [values, setValues] = useState<IShopCategoryValues>({
+    parentId: category?.parentId ?? null,
+    name: category?.name ?? '',
+    slug: category?.slug ?? '',
+    description: category?.description ?? '',
+    active: category?.active ?? true,
+    seoTitle: category?.seoTitle ?? '',
+    seoDescription: category?.seoDescription ?? '',
+  });
+  const [invalid, setInvalid] = useState<{ field: string; error: string } | null>(null);
+
+  const set = <K extends keyof IShopCategoryValues>(key: K, value: IShopCategoryValues[K]) => {
+    setValues(previous => ({ ...previous, [key]: value }));
+    setInvalid(previous => (previous?.field === key ? null : previous));
+  };
+
+  const finish = (result: IShopResult<unknown>, message: string) => {
+    if (!result.ok) {
+      const error = result.error ?? 'error.unknown';
+      setInvalid(result.field ? { field: result.field, error } : null);
+      toast.error(t(error));
+      return;
+    }
+    toast.success(t(message));
+    close();
+  };
+
+  return {
+    values,
+    set,
+    errorOf: (field: string) => (invalid?.field === field ? t(invalid.error) : null),
+    submit: async () => finish(await admin.save(category?.id ?? null, values), 'toast.saved'),
+    remove: async () => {
+      if (category) finish(await admin.remove(category.id), 'toast.deleted');
+    },
+  };
+};
+
+export type CategoryForm = ReturnType<typeof useCategoryForm>;

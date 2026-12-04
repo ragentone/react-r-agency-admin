@@ -1,0 +1,61 @@
+import { LazyHtmlEditor } from '@core/editor/html/lazy.html-editor.tsx';
+import { Field, FieldLabel } from '@ui/shad-cn/components/field.tsx';
+import { Switch } from '@ui/shad-cn/components/switch.tsx';
+import React from 'react';
+import { useTranslation } from 'react-i18next';
+
+import type { IShopCategory } from '../category.types';
+import { SHOP_CATEGORY_LIMITS } from '../const';
+import type { CategoryForm } from '../hooks/use.category.form';
+import { ShopCategoryParent } from './ShopCategoryParent';
+import { ShopField } from './ShopField';
+
+export const ShopCategoryFields: React.FC<{
+  form: CategoryForm;
+  categories: IShopCategory[];
+  id: string | null;
+}> = ({ form, categories, id }) => {
+  const { t } = useTranslation('shop');
+  const { values, set } = form;
+  return (
+    <>
+      <ShopField
+        id="shop-category-name"
+        label={t('categories.name')}
+        value={values.name}
+        maxLength={SHOP_CATEGORY_LIMITS.name}
+        error={form.errorOf('name')}
+        onChange={value => set('name', value)}
+      />
+      <ShopCategoryParent
+        categories={categories}
+        id={id}
+        value={values.parentId}
+        error={form.errorOf('parentId')}
+        onChange={value => set('parentId', value)}
+      />
+      <Field className="gap-1.5">
+        <FieldLabel htmlFor="shop-category-description">{t('categories.description')}</FieldLabel>
+        <LazyHtmlEditor
+          id="shop-category-description"
+          value={values.description}
+          onChange={html => set('description', html)}
+          headingLevels={[2, 3, 4]}
+          features={{ preset: 'basic', emoji: false }}
+          minHeight={180}
+          stickyToolbar
+          className="rounded-xl"
+        />
+      </Field>
+      <label className="flex min-h-14 cursor-pointer items-center justify-between gap-4">
+        <span>
+          <span className="block text-body font-bold">{t('categories.active')}</span>
+          <span className="block text-caption text-muted-foreground">
+            {t('categories.activeHint')}
+          </span>
+        </span>
+        <Switch checked={values.active} onCheckedChange={value => set('active', value)} />
+      </label>
+    </>
+  );
+};

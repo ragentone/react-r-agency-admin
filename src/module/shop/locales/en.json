@@ -1,0 +1,138 @@
+{
+  "title": "Shop",
+  "subtitle": "Basic settings of your shop",
+  "tabsLabel": "Shop sections",
+  "retry": "Try again",
+  "save": "Save",
+  "delete": "Delete",
+  "menu": {
+    "label": "Shop",
+    "description": "Categories, settings",
+    "categories": {
+      "label": "Categories",
+      "description": "Category tree"
+    },
+    "settings": {
+      "label": "Settings",
+      "description": "Provider, taxes, numbers"
+    }
+  },
+  "tabs": {
+    "general": "General",
+    "taxes": "Taxes",
+    "numbers": "Numbers"
+  },
+  "section": {
+    "shop": "Provider",
+    "contact": "Contact",
+    "tax": "Taxes",
+    "bank": "Bank account"
+  },
+  "vatMode": {
+    "label": "Charge VAT",
+    "vat": "Prices include VAT.",
+    "small_business": "Off: small business, no VAT."
+  },
+  "field": {
+    "shopName": "Shop name",
+    "companyName": "Company",
+    "ownerName": "Owner",
+    "street": "Street and number",
+    "zip": "Postcode",
+    "city": "City",
+    "email": "Email",
+    "phone": "Phone",
+    "taxNumber": "Tax number",
+    "vatId": "VAT ID",
+    "bankHolder": "Account holder",
+    "iban": "IBAN",
+    "bic": "BIC"
+  },
+  "taxes": {
+    "emptyTitle": "No tax rates yet",
+    "emptyText": "Add your standard rate, for example.",
+    "default": "Default",
+    "add": "Add tax rate",
+    "edit": "Edit tax rate",
+    "name": "Name",
+    "rate": "Rate in percent",
+    "makeDefault": "Use as default",
+    "deleteTitle": "Delete this tax rate?"
+  },
+  "numbers": {
+    "type": {
+      "item": "Items",
+      "request": "Requests",
+      "offer": "Offers",
+      "order": "Orders",
+      "customer": "Customers",
+      "invoice": "Invoices"
+    },
+    "nextValue": "Next: {{number}}",
+    "prefix": "Prefix",
+    "next": "Next counter value",
+    "nextHint": "Already in use: can only be raised.",
+    "digits": "Digits",
+    "withYear": "With year (restarts every year)"
+  },
+  "roles": {
+    "group": "Shop",
+    "admin": {
+      "label": "Shop management",
+      "description": "May manage the shop."
+    }
+  },
+  "toast": {
+    "saved": "Saved",
+    "deleted": "Deleted"
+  },
+  "error": {
+    "unknown": "That did not work.",
+    "network": "No connection to the server.",
+    "not_authorized": "Not allowed.",
+    "too_long": "Input is too long.",
+    "email_invalid": "Email address is invalid.",
+    "iban_invalid": "IBAN is invalid.",
+    "bic_invalid": "BIC is invalid.",
+    "tax_mode_invalid": "Tax mode is invalid.",
+    "name_invalid": "Please enter a name.",
+    "rate_invalid": "Please enter 0 to 100.",
+    "not_found": "Entry not found.",
+    "tax_limit": "No more tax rates possible.",
+    "tax_default_required": "The default tax rate cannot be deleted.",
+    "prefix_invalid": "1 to 6 letters (A–Z).",
+    "digits_invalid": "Number of digits is invalid.",
+    "next_invalid": "Please enter a number from 1.",
+    "next_too_low": "This would repeat a number – choose a higher one.",
+    "slug_invalid": "Only lowercase letters, numbers and hyphens.",
+    "slug_taken": "This address is already taken.",
+    "parent_invalid": "This parent category is not possible.",
+    "too_deep": "Three levels at most.",
+    "has_children": "Delete or move the subcategories first.",
+    "category_limit": "No more categories possible."
+  },
+  "categories": {
+    "title": "Categories",
+    "subtitle": "Topics of your shop, up to three levels",
+    "emptyTitle": "No categories yet",
+    "emptyText": "Create your first topic.",
+    "add": "Add category",
+    "edit": "Edit category",
+    "name": "Name",
+    "parent": "Parent category",
+    "noParent": "None (top level)",
+    "description": "Description",
+    "active": "Visible",
+    "activeHint": "Show in the shop",
+    "hidden": "Hidden",
+    "seo": "Address and search engines",
+    "slug": "Address (slug)",
+    "slugHint": "Leave empty to create it from the name.",
+    "seoTitle": "SEO title",
+    "seoHint": "Leave empty to use the name.",
+    "seoDescription": "SEO description",
+    "up": "Move {{name}} up",
+    "down": "Move {{name}} down",
+    "deleteTitle": "Delete this category?"
+  }
+}

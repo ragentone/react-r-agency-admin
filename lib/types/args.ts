@@ -403,6 +403,28 @@ export interface IMutationAdminSeoSettingsSaveArgs {
   values: ScalarJSON;
 }
 
+/** Arguments of `Mutation.adminShopNumberSave` */
+export interface IMutationAdminShopNumberSaveArgs {
+  key: string;
+  values: ScalarJSON;
+}
+
+/** Arguments of `Mutation.adminShopSettingsSave` */
+export interface IMutationAdminShopSettingsSaveArgs {
+  values: ScalarJSON;
+}
+
+/** Arguments of `Mutation.adminShopTaxDelete` */
+export interface IMutationAdminShopTaxDeleteArgs {
+  id: ScalarID;
+}
+
+/** Arguments of `Mutation.adminShopTaxSave` */
+export interface IMutationAdminShopTaxSaveArgs {
+  id?: InputMaybe<ScalarID>;
+  values: ScalarJSON;
+}
+
 /** Arguments of `Mutation.adminSystemBuildDeploy` */
 export interface IMutationAdminSystemBuildDeployArgs {
   app?: InputMaybe<string>;
@@ -753,6 +775,70 @@ export interface IMutationMyEventsCalendarUpdateArgs {
   values: ScalarJSON;
 }
 
+/** Arguments of `Mutation.myEventsCancelPauseAdd` */
+export interface IMutationMyEventsCancelPauseAddArgs {
+  eventId: ScalarID;
+  from: string;
+  to: string;
+}
+
+/** Arguments of `Mutation.myEventsCancelPauseRemove` */
+export interface IMutationMyEventsCancelPauseRemoveArgs {
+  eventId: ScalarID;
+  pauseId: string;
+}
+
+/** Arguments of `Mutation.myEventsCancelSet` */
+export interface IMutationMyEventsCancelSetArgs {
+  cancelled: boolean;
+  eventId: ScalarID;
+  occurrenceStart?: InputMaybe<string>;
+}
+
+/** Arguments of `Mutation.myEventsChecklistItemAdd` */
+export interface IMutationMyEventsChecklistItemAddArgs {
+  eventId: ScalarID;
+  occurrenceStart?: InputMaybe<string>;
+  text: string;
+}
+
+/** Arguments of `Mutation.myEventsChecklistItemRemove` */
+export interface IMutationMyEventsChecklistItemRemoveArgs {
+  eventId: ScalarID;
+  itemId: string;
+  occurrenceStart?: InputMaybe<string>;
+}
+
+/** Arguments of `Mutation.myEventsChecklistToggle` */
+export interface IMutationMyEventsChecklistToggleArgs {
+  checked: boolean;
+  eventId: ScalarID;
+  itemId: string;
+  occurrenceStart?: InputMaybe<string>;
+}
+
+/** Arguments of `Mutation.myEventsDutySet` */
+export interface IMutationMyEventsDutySetArgs {
+  eventId: ScalarID;
+  occurrenceStart?: InputMaybe<string>;
+  taskId: string;
+  userId?: InputMaybe<ScalarID>;
+}
+
+/** Arguments of `Mutation.myEventsDutyTaskRemove` */
+export interface IMutationMyEventsDutyTaskRemoveArgs {
+  eventId: ScalarID;
+  occurrenceStart?: InputMaybe<string>;
+  taskId: string;
+}
+
+/** Arguments of `Mutation.myEventsDutyTaskSave` */
+export interface IMutationMyEventsDutyTaskSaveArgs {
+  eventId: ScalarID;
+  occurrenceStart?: InputMaybe<string>;
+  values: ScalarJSON;
+}
+
 /** Arguments of `Mutation.myEventsEventCreate` */
 export interface IMutationMyEventsEventCreateArgs {
   values: ScalarJSON;
@@ -818,6 +904,27 @@ export interface IMutationMyEventsMemberSetRoleArgs {
   calendarId: ScalarID;
   role: string;
   userId: ScalarID;
+}
+
+/** Arguments of `Mutation.myEventsShareCreate` */
+export interface IMutationMyEventsShareCreateArgs {
+  values: ScalarJSON;
+}
+
+/** Arguments of `Mutation.myEventsShareGuestRemove` */
+export interface IMutationMyEventsShareGuestRemoveArgs {
+  id: ScalarID;
+}
+
+/** Arguments of `Mutation.myEventsSharePublicRsvp` */
+export interface IMutationMyEventsSharePublicRsvpArgs {
+  token: string;
+  values: ScalarJSON;
+}
+
+/** Arguments of `Mutation.myEventsShareRevoke` */
+export interface IMutationMyEventsShareRevokeArgs {
+  id: ScalarID;
 }
 
 /** Arguments of `Mutation.resumeCreate` */
@@ -1134,6 +1241,16 @@ export interface IMutationUserTablesColumnUpdateArgs {
   input?: InputMaybe<ScalarJSON>;
 }
 
+/** Arguments of `Mutation.userTablesCommentAdd` */
+export interface IMutationUserTablesCommentAddArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesCommentRemove` */
+export interface IMutationUserTablesCommentRemoveArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
 /** Arguments of `Mutation.userTablesCreate` */
 export interface IMutationUserTablesCreateArgs {
   input?: InputMaybe<ScalarJSON>;
@@ -1196,6 +1313,16 @@ export interface IMutationUserTablesRowEnabledArgs {
 
 /** Arguments of `Mutation.userTablesRowUpdate` */
 export interface IMutationUserTablesRowUpdateArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesRuleAdd` */
+export interface IMutationUserTablesRuleAddArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Mutation.userTablesRuleRemove` */
+export interface IMutationUserTablesRuleRemoveArgs {
   input?: InputMaybe<ScalarJSON>;
 }
 
@@ -1560,6 +1687,18 @@ export interface IQueryMyEventsCalendarLoadArgs {
   id: ScalarID;
 }
 
+/** Arguments of `Query.myEventsChecklistLoad` */
+export interface IQueryMyEventsChecklistLoadArgs {
+  eventId: ScalarID;
+  occurrenceStart?: InputMaybe<string>;
+}
+
+/** Arguments of `Query.myEventsDutyLoad` */
+export interface IQueryMyEventsDutyLoadArgs {
+  eventId: ScalarID;
+  occurrenceStart?: InputMaybe<string>;
+}
+
 /** Arguments of `Query.myEventsEventHistory` */
 export interface IQueryMyEventsEventHistoryArgs {
   id: ScalarID;
@@ -1574,6 +1713,16 @@ export interface IQueryMyEventsEventListArgs {
 export interface IQueryMyEventsEventLoadArgs {
   id: ScalarID;
   occurrenceStart?: InputMaybe<string>;
+}
+
+/** Arguments of `Query.myEventsShareList` */
+export interface IQueryMyEventsShareListArgs {
+  eventId: ScalarID;
+}
+
+/** Arguments of `Query.myEventsSharePublicGet` */
+export interface IQueryMyEventsSharePublicGetArgs {
+  token: string;
 }
 
 /** Arguments of `Query.resumeLoad` */
@@ -1790,6 +1939,16 @@ export interface IQueryUserRelationSuggestionsArgs {
   limit?: InputMaybe<number>;
 }
 
+/** Arguments of `Query.userTablesCommentCounts` */
+export interface IQueryUserTablesCommentCountsArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Query.userTablesCommentList` */
+export interface IQueryUserTablesCommentListArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
 /** Arguments of `Query.userTablesGet` */
 export interface IQueryUserTablesGetArgs {
   input?: InputMaybe<ScalarJSON>;
@@ -1810,8 +1969,23 @@ export interface IQueryUserTablesNotifyGetArgs {
   input?: InputMaybe<ScalarJSON>;
 }
 
+/** Arguments of `Query.userTablesRowGet` */
+export interface IQueryUserTablesRowGetArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Query.userTablesRowHistory` */
+export interface IQueryUserTablesRowHistoryArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
 /** Arguments of `Query.userTablesRowList` */
 export interface IQueryUserTablesRowListArgs {
+  input?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Query.userTablesRuleList` */
+export interface IQueryUserTablesRuleListArgs {
   input?: InputMaybe<ScalarJSON>;
 }
 

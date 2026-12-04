@@ -683,6 +683,48 @@ export interface IAdminSeoSitemapReturn {
   success: Maybe<boolean>;
 }
 
+/** GraphQL: `adminShopNumberSaveReturn` */
+export interface IAdminShopNumberSaveReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  numberRange: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminShopOverviewReturn` */
+export interface IAdminShopOverviewReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  numberRanges: Maybe<ScalarJSON>;
+  settings: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+  taxRates: Maybe<ScalarJSON>;
+}
+
+/** GraphQL: `adminShopSettingsSaveReturn` */
+export interface IAdminShopSettingsSaveReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  settings: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminShopTaxDeleteReturn` */
+export interface IAdminShopTaxDeleteReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+  taxRates: Maybe<ScalarJSON>;
+}
+
+/** GraphQL: `adminShopTaxSaveReturn` */
+export interface IAdminShopTaxSaveReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+  taxRates: Maybe<ScalarJSON>;
+}
+
 /** GraphQL: `adminStatsLiveReturn` */
 export interface IAdminStatsLiveReturn {
   error: Maybe<string>;
@@ -1805,6 +1847,10 @@ export interface IMutation {
   adminSeoRouteSave: Maybe<IAdminSeoRouteSaveReturn>;
   adminSeoSettingsSave: Maybe<IAdminSeoSettingsSaveReturn>;
   adminSeoSitemap: Maybe<IAdminSeoSitemapReturn>;
+  adminShopNumberSave: Maybe<IAdminShopNumberSaveReturn>;
+  adminShopSettingsSave: Maybe<IAdminShopSettingsSaveReturn>;
+  adminShopTaxDelete: Maybe<IAdminShopTaxDeleteReturn>;
+  adminShopTaxSave: Maybe<IAdminShopTaxSaveReturn>;
   adminSystemBuildDeploy: Maybe<IAdminSystemBuildDeployReturn>;
   adminSystemReleasePlan: Maybe<IAdminSystemReleasePlanReturn>;
   adminSystemRuntimeDeploy: Maybe<IAdminSystemRuntimeDeployReturn>;
@@ -1877,6 +1923,15 @@ export interface IMutation {
   myEventsCalendarCreate: Maybe<IMyEventsCalendarCreateReturn>;
   myEventsCalendarDelete: Maybe<IMyEventsCalendarDeleteReturn>;
   myEventsCalendarUpdate: Maybe<IMyEventsCalendarUpdateReturn>;
+  myEventsCancelPauseAdd: Maybe<IMyEventsCancelPauseAddReturn>;
+  myEventsCancelPauseRemove: Maybe<IMyEventsCancelPauseRemoveReturn>;
+  myEventsCancelSet: Maybe<IMyEventsCancelSetReturn>;
+  myEventsChecklistItemAdd: Maybe<IMyEventsChecklistItemAddReturn>;
+  myEventsChecklistItemRemove: Maybe<IMyEventsChecklistItemRemoveReturn>;
+  myEventsChecklistToggle: Maybe<IMyEventsChecklistToggleReturn>;
+  myEventsDutySet: Maybe<IMyEventsDutySetReturn>;
+  myEventsDutyTaskRemove: Maybe<IMyEventsDutyTaskRemoveReturn>;
+  myEventsDutyTaskSave: Maybe<IMyEventsDutyTaskSaveReturn>;
   myEventsEventCreate: Maybe<IMyEventsEventCreateReturn>;
   myEventsEventDelete: Maybe<IMyEventsEventDeleteReturn>;
   myEventsEventRestore: Maybe<IMyEventsEventRestoreReturn>;
@@ -1888,6 +1943,10 @@ export interface IMutation {
   myEventsMemberLeave: Maybe<IMyEventsMemberLeaveReturn>;
   myEventsMemberRemove: Maybe<IMyEventsMemberRemoveReturn>;
   myEventsMemberSetRole: Maybe<IMyEventsMemberSetRoleReturn>;
+  myEventsShareCreate: Maybe<IMyEventsShareCreateReturn>;
+  myEventsShareGuestRemove: Maybe<IMyEventsShareGuestRemoveReturn>;
+  myEventsSharePublicRsvp: Maybe<IMyEventsSharePublicRsvpReturn>;
+  myEventsShareRevoke: Maybe<IMyEventsShareRevokeReturn>;
   resumeCreate: Maybe<IResumeCreateReturn>;
   resumeDelete: Maybe<IResumeDeleteReturn>;
   resumeImportJson: Maybe<IResumeImportJsonReturn>;
@@ -1938,6 +1997,8 @@ export interface IMutation {
   userTablesColumnAdd: Maybe<IUserTablesColumnAddReturn>;
   userTablesColumnRemove: Maybe<IUserTablesColumnRemoveReturn>;
   userTablesColumnUpdate: Maybe<IUserTablesColumnUpdateReturn>;
+  userTablesCommentAdd: Maybe<IUserTablesCommentAddReturn>;
+  userTablesCommentRemove: Maybe<IUserTablesCommentRemoveReturn>;
   userTablesCreate: Maybe<IUserTablesCreateReturn>;
   userTablesDelete: Maybe<IUserTablesDeleteReturn>;
   userTablesDuplicate: Maybe<IUserTablesDuplicateReturn>;
@@ -1951,6 +2012,8 @@ export interface IMutation {
   userTablesRowDeleteMany: Maybe<IUserTablesRowDeleteManyReturn>;
   userTablesRowEnabled: Maybe<IUserTablesRowEnabledReturn>;
   userTablesRowUpdate: Maybe<IUserTablesRowUpdateReturn>;
+  userTablesRuleAdd: Maybe<IUserTablesRuleAddReturn>;
+  userTablesRuleRemove: Maybe<IUserTablesRuleRemoveReturn>;
   userTablesSettingsSet: Maybe<IUserTablesSettingsSetReturn>;
   userTablesShareCreate: Maybe<IUserTablesShareCreateReturn>;
   userTablesSharePublicCreate: Maybe<IUserTablesSharePublicCreateReturn>;
@@ -2006,6 +2069,85 @@ export interface IMyEventsCalendarUpdateReturn {
   error: Maybe<string>;
   field: Maybe<string>;
   members: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `myEventsCancelPauseAddReturn` */
+export interface IMyEventsCancelPauseAddReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `myEventsCancelPauseRemoveReturn` */
+export interface IMyEventsCancelPauseRemoveReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `myEventsCancelSetReturn` */
+export interface IMyEventsCancelSetReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `myEventsChecklistItemAddReturn` */
+export interface IMyEventsChecklistItemAddReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `myEventsChecklistItemRemoveReturn` */
+export interface IMyEventsChecklistItemRemoveReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `myEventsChecklistLoadReturn` */
+export interface IMyEventsChecklistLoadReturn {
+  checklist: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `myEventsChecklistToggleReturn` */
+export interface IMyEventsChecklistToggleReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `myEventsDutyLoadReturn` */
+export interface IMyEventsDutyLoadReturn {
+  duty: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `myEventsDutySetReturn` */
+export interface IMyEventsDutySetReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `myEventsDutyTaskRemoveReturn` */
+export interface IMyEventsDutyTaskRemoveReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `myEventsDutyTaskSaveReturn` */
+export interface IMyEventsDutyTaskSaveReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
   success: Maybe<boolean>;
 }
 
@@ -2128,6 +2270,52 @@ export interface IMyEventsMemberSetRoleReturn {
   success: Maybe<boolean>;
 }
 
+/** GraphQL: `myEventsShareCreateReturn` */
+export interface IMyEventsShareCreateReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  share: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `myEventsShareGuestRemoveReturn` */
+export interface IMyEventsShareGuestRemoveReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `myEventsShareListReturn` */
+export interface IMyEventsShareListReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  shares: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `myEventsSharePublicGetReturn` */
+export interface IMyEventsSharePublicGetReturn {
+  error: Maybe<string>;
+  event: Maybe<ScalarJSON>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `myEventsSharePublicRsvpReturn` */
+export interface IMyEventsSharePublicRsvpReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  key: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `myEventsShareRevokeReturn` */
+export interface IMyEventsShareRevokeReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
 /** GraphQL: `Query` */
 export interface IQuery {
   DbResourceRead: Maybe<IDbResourceReadResult>;
@@ -2165,6 +2353,7 @@ export interface IQuery {
   adminPluginUnknown: Maybe<IAdminPluginUnknownReturn>;
   adminRoleList: Maybe<IAdminRoleListReturn>;
   adminSeoOverview: Maybe<IAdminSeoOverviewReturn>;
+  adminShopOverview: Maybe<IAdminShopOverviewReturn>;
   adminStatsLive: Maybe<IAdminStatsLiveReturn>;
   adminStatsNewUsers: Maybe<IAdminStatsNewUsersReturn>;
   adminStatsOverview: Maybe<IAdminStatsOverviewReturn>;
@@ -2212,10 +2401,14 @@ export interface IQuery {
   musicTrackStats: Maybe<IMusicTrackStatsReturn>;
   myEventsCalendarList: Maybe<IMyEventsCalendarListReturn>;
   myEventsCalendarLoad: Maybe<IMyEventsCalendarLoadReturn>;
+  myEventsChecklistLoad: Maybe<IMyEventsChecklistLoadReturn>;
+  myEventsDutyLoad: Maybe<IMyEventsDutyLoadReturn>;
   myEventsEventHistory: Maybe<IMyEventsEventHistoryReturn>;
   myEventsEventList: Maybe<IMyEventsEventListReturn>;
   myEventsEventLoad: Maybe<IMyEventsEventLoadReturn>;
   myEventsEventTrash: Maybe<IMyEventsEventTrashReturn>;
+  myEventsShareList: Maybe<IMyEventsShareListReturn>;
+  myEventsSharePublicGet: Maybe<IMyEventsSharePublicGetReturn>;
   resumeList: Maybe<IResumeListReturn>;
   resumeLoad: Maybe<IResumeLoadReturn>;
   search: Maybe<ISearch>;
@@ -2264,11 +2457,16 @@ export interface IQuery {
   userRelationList: Maybe<IUserRelationListReturn>;
   userRelationState: Maybe<IUserRelationStateReturn>;
   userRelationSuggestions: Maybe<IUserRelationSuggestionsReturn>;
+  userTablesCommentCounts: Maybe<IUserTablesCommentCountsReturn>;
+  userTablesCommentList: Maybe<IUserTablesCommentListReturn>;
   userTablesGet: Maybe<IUserTablesGetReturn>;
   userTablesList: Maybe<IUserTablesListReturn>;
   userTablesMemberList: Maybe<IUserTablesMemberListReturn>;
   userTablesNotifyGet: Maybe<IUserTablesNotifyGetReturn>;
+  userTablesRowGet: Maybe<IUserTablesRowGetReturn>;
+  userTablesRowHistory: Maybe<IUserTablesRowHistoryReturn>;
   userTablesRowList: Maybe<IUserTablesRowListReturn>;
+  userTablesRuleList: Maybe<IUserTablesRuleListReturn>;
   userTablesSettingsGet: Maybe<IUserTablesSettingsGetReturn>;
   userTablesShareList: Maybe<IUserTablesShareListReturn>;
   userTablesSharePublicGet: Maybe<IUserTablesSharePublicGetReturn>;
@@ -3396,6 +3594,34 @@ export interface IUserTablesColumnUpdateReturn {
   success: Maybe<boolean>;
 }
 
+/** GraphQL: `userTablesCommentAddReturn` */
+export interface IUserTablesCommentAddReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesCommentCountsReturn` */
+export interface IUserTablesCommentCountsReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesCommentListReturn` */
+export interface IUserTablesCommentListReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesCommentRemoveReturn` */
+export interface IUserTablesCommentRemoveReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
 /** GraphQL: `userTablesCreateReturn` */
 export interface IUserTablesCreateReturn {
   data: Maybe<ScalarJSON>;
@@ -3508,6 +3734,20 @@ export interface IUserTablesRowEnabledReturn {
   success: Maybe<boolean>;
 }
 
+/** GraphQL: `userTablesRowGetReturn` */
+export interface IUserTablesRowGetReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesRowHistoryReturn` */
+export interface IUserTablesRowHistoryReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
 /** GraphQL: `userTablesRowListReturn` */
 export interface IUserTablesRowListReturn {
   data: Maybe<ScalarJSON>;
@@ -3517,6 +3757,27 @@ export interface IUserTablesRowListReturn {
 
 /** GraphQL: `userTablesRowUpdateReturn` */
 export interface IUserTablesRowUpdateReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesRuleAddReturn` */
+export interface IUserTablesRuleAddReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesRuleListReturn` */
+export interface IUserTablesRuleListReturn {
+  data: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userTablesRuleRemoveReturn` */
+export interface IUserTablesRuleRemoveReturn {
   data: Maybe<ScalarJSON>;
   error: Maybe<string>;
   success: Maybe<boolean>;
