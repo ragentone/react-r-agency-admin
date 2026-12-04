@@ -22,7 +22,7 @@ export const ShopDashboard: React.FC = () => {
 
   if (!data) {
     return (
-      <AdminPanel title={t('dashboard.title')}>
+      <AdminPanel title={t('dashboard.title')} flush={true}>
         <ShopLoadState error={error} onRetry={retry} />
       </AdminPanel>
     );
@@ -43,7 +43,6 @@ export const ShopDashboard: React.FC = () => {
       <AdminPanel
         title={t('dashboard.title')}
         description={t('dashboard.stats', { total: data.total, active: data.active })}
-        className="mb-4"
         flush={true}
       >
         {tasks.map(task => (
@@ -57,7 +56,7 @@ export const ShopDashboard: React.FC = () => {
           />
         ))}
       </AdminPanel>
-      <AdminPanel title={t('dashboard.schedule.title')} className="mb-4" flush={true}>
+      <AdminPanel title={t('dashboard.schedule.title')} flush={true}>
         {data.schedule.length === 0 && (
           <p className="p-4 text-caption text-muted-foreground">{t('dashboard.schedule.empty')}</p>
         )}

@@ -5,7 +5,7 @@ import type { IShopItemSummary } from './item.types';
 
 const DashboardQuery = parse(`
   query AdminShopDashboard {
-    adminShopDashboard { success error tasks schedule }
+    adminShopDashboardGet { success error tasks schedule }
   }
 `);
 
@@ -31,7 +31,7 @@ export interface IShopDashboard {
 
 export const ShopDashboardApi = {
   get: () =>
-    run(DashboardQuery, 'adminShopDashboard', raw => ({
+    run(DashboardQuery, 'adminShopDashboardGet', raw => ({
       ...(raw.tasks as Omit<IShopDashboard, 'schedule'>),
       schedule: raw.schedule as IShopScheduleEntry[],
     })),

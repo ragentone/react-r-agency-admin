@@ -4,7 +4,7 @@ import { RoutePage } from '@router/components';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ADMIN_SCROLL, ADMIN_WIDTH } from '../../admin/ui/AdminPage';
+import { ADMIN_SCROLL, ADMIN_WIDTH, AdminPage } from '../../admin/ui/AdminPage';
 import { ShopArea } from '../components/ShopArea';
 import { ShopDashboard } from '../components/ShopDashboard';
 import { SHOP_ADMIN_ROLES } from '../const';
@@ -20,7 +20,10 @@ export const PageAdminShop: React.FC = () => {
       header={{ title: t('title'), description: t('subtitle') }}
     >
       <RoleGate roles={SHOP_ADMIN_ROLES} fallback={<AdminNoAccess />}>
-        <ShopDashboard />
+        {/* Same canvas padding as below; the settings bring the gap between both. */}
+        <AdminPage className="min-h-0 pb-0 sm:pb-0 md:pb-0" slot="admin-shop-dashboard">
+          <ShopDashboard />
+        </AdminPage>
         <ShopArea />
       </RoleGate>
     </RoutePage>

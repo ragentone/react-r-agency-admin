@@ -5,7 +5,7 @@ import type { IShopItemSummary } from './item.types';
 
 const SearchQuery = parse(`
   query AdminShopSearch($values: JSON!) {
-    adminShopSearch(values: $values) { success error items categories }
+    adminShopSearchFind(values: $values) { success error items categories }
   }
 `);
 
@@ -24,7 +24,7 @@ export const ShopSearchApi = {
   search: (q: string) =>
     run(
       SearchQuery,
-      'adminShopSearch',
+      'adminShopSearchFind',
       raw => ({
         items: raw.items as IShopItemSummary[],
         categories: raw.categories as IShopSearchCategory[],
