@@ -1,9 +1,11 @@
 import { Core } from '@core/core.api.ts';
 import { lazyPage } from '@core/page/lazy.page.ts';
-import { FolderTree, Settings, Store } from 'lucide-react';
+import { FolderTree, Package, RadioTower, Settings, Store } from 'lucide-react';
 
 import {
   ADMIN_SHOP_CATEGORIES_ROUTE,
+  ADMIN_SHOP_CHANNELS_ROUTE,
+  ADMIN_SHOP_ITEMS_ROUTE,
   ADMIN_SHOP_ROUTE,
   SHOP_ADMIN_ROLE,
   SHOP_ADMIN_ROLES,
@@ -20,6 +22,16 @@ const PageAdminShopCategories = lazyPage(
   'PageAdminShopCategories'
 );
 
+const PageAdminShopChannels = lazyPage(
+  () => import('./pages/PageAdminShopChannels.tsx').then(m => m.PageAdminShopChannels),
+  'PageAdminShopChannels'
+);
+
+const PageAdminShopItems = lazyPage(
+  () => import('./pages/PageAdminShopItems.tsx').then(m => m.PageAdminShopItems),
+  'PageAdminShopItems'
+);
+
 Core.router.register({
   path: ADMIN_SHOP_ROUTE,
   target: 'admin',
@@ -34,6 +46,20 @@ Core.router.register({
   meta: { title: 'Shop' },
 });
 
+Core.router.register({
+  path: ADMIN_SHOP_CHANNELS_ROUTE,
+  target: 'admin',
+  page: PageAdminShopChannels,
+  meta: { title: 'Shop' },
+});
+
+Core.router.register({
+  path: ADMIN_SHOP_ITEMS_ROUTE,
+  target: 'admin',
+  page: PageAdminShopItems,
+  meta: { title: 'Shop' },
+});
+
 /* One menu entry; the pages are its sub entries. */
 Core.menu.register({
   id: 'admin-shop',
@@ -45,6 +71,15 @@ Core.menu.register({
   sortOrder: 24,
   children: [
     {
+      id: 'admin-shop-items',
+      label: 'shop:menu.items.label',
+      description: 'shop:menu.items.description',
+      icon: Package,
+      to: ADMIN_SHOP_ITEMS_ROUTE,
+      roles: SHOP_ADMIN_ROLES,
+      sortOrder: 0,
+    },
+    {
       id: 'admin-shop-categories',
       label: 'shop:menu.categories.label',
       description: 'shop:menu.categories.description',
@@ -52,6 +87,15 @@ Core.menu.register({
       to: ADMIN_SHOP_CATEGORIES_ROUTE,
       roles: SHOP_ADMIN_ROLES,
       sortOrder: 1,
+    },
+    {
+      id: 'admin-shop-channels',
+      label: 'shop:menu.channels.label',
+      description: 'shop:menu.channels.description',
+      icon: RadioTower,
+      to: ADMIN_SHOP_CHANNELS_ROUTE,
+      roles: SHOP_ADMIN_ROLES,
+      sortOrder: 2,
     },
     {
       id: 'admin-shop-settings',
@@ -62,7 +106,7 @@ Core.menu.register({
       // Would otherwise be active on every sub page.
       exact: true,
       roles: SHOP_ADMIN_ROLES,
-      sortOrder: 2,
+      sortOrder: 3,
     },
   ],
 });

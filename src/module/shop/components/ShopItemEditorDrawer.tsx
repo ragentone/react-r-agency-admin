@@ -1,0 +1,61 @@
+import { ConfirmPopoverButton } from '@ui/components/ConfirmPopoverButton.tsx';
+import { AppFormDrawer } from '@ui/patterns/drawer';
+import React from 'react';
+import { useTranslation } from 'react-i18next';
+
+import type { ItemForm, useItemForm } from '../hooks/use.item.form';
+import type { IShopItemMeta } from '../hooks/use.item.meta';
+import type { IShopItemSummary } from '../item.types';
+import { ShopItemForm } from './ShopItemForm';
+import { ShopLoadState } from './ShopLoadState';
+
+export const ShopItemEditorDrawer: React.FC<{
+  editor: ReturnType<typeof useItemForm>;
+  item: IShopItemSummary | null;
+  meta: IShopItemMeta;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  /** New articles: back to the type choice. */
+  onBack?: () => void;
+}> = ({ editor, item, meta, open, onOpenChange, onBack }) => {
+  const { t } = useTranslation('shop');
+  const { form } = editor;
+  const kind = form ? t(`items.types.${form.type}`) : '';
+
+  const remove = item && form && (
+    <ConfirmPopoverButton
+      type="button"
+      variant="outline"
+      size="xl"
+      side="top"
+      confirmVariant="destructive"
+      title={t('items.deleteTitle')}
+      confirmLabel={t('delete')}
+      onConfirm={editor.remove}
+    >
+      {t('delete')}
+    </ConfirmPopoverButton>
+  );
+
+  return (
+    <AppFormDrawer
+      open={open}
+      onOpenChange={onOpenChange}
+      onBack={onBack}
+      title={item ? [item.number, kind].filter(Boolean).join(' · ') : kind}
+      size="full"
+      bodyClassName="px-0 pt-0"
+      busy={editor.busy}
+      submitLabel={form ? t('save') : undefined}
+      submitDisabled={!form?.title.trim()}
+      secondaryAction={remove || undefined}
+      onSubmit={() => void editor.submit()}
+    >
+      {form ? (
+        <ShopItemForm editor={{ ...editor, form } as ItemForm} meta={meta} />
+      ) : (
+        <ShopLoadState error={editor.loadError} onRetry={editor.reload} />
+      )}
+    </AppFormDrawer>
+  );
+};

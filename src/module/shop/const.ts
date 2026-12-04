@@ -32,3 +32,17 @@ export const SHOP_CATEGORY_LIMITS = {
   seoTitle: 120,
   seoDescription: 320,
 } as const;
+
+export const ADMIN_SHOP_CHANNELS_ROUTE = `${ADMIN_SHOP_ROUTE}/channels`;
+export const SHOP_CHANNEL_LIMITS = { name: 60, slug: 60 } as const;
+
+export const ADMIN_SHOP_ITEMS_ROUTE = `${ADMIN_SHOP_ROUTE}/items`;
+export const SHOP_ITEM_LIMITS = {
+  title: 120,
+  slug: 140,
+  shortDescription: 300,
+  conditionNote: 500,
+  deliveryTime: 60,
+  seoTitle: 120,
+  seoDescription: 320,
+} as const;

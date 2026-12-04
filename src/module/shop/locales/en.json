@@ -15,6 +15,14 @@
     "settings": {
       "label": "Settings",
       "description": "Provider, taxes, numbers"
+    },
+    "channels": {
+      "label": "Sales channels",
+      "description": "Where items appear"
+    },
+    "items": {
+      "label": "Items",
+      "description": "Services and products"
     }
   },
   "tabs": {
@@ -109,7 +117,21 @@
     "parent_invalid": "This parent category is not possible.",
     "too_deep": "Three levels at most.",
     "has_children": "Delete or move the subcategories first.",
-    "category_limit": "No more categories possible."
+    "category_limit": "No more categories possible.",
+    "channel_limit": "No more channels possible.",
+    "channel_default": "The default channel cannot be deleted.",
+    "category_invalid": "This category does not exist.",
+    "category_in_channel": "A sales channel uses this category as its entry.",
+    "title_invalid": "Please enter a title.",
+    "price_invalid": "Invalid price, e.g. 49.90.",
+    "price_required": "Active items need a price.",
+    "stock_invalid": "Invalid stock.",
+    "weight_invalid": "Invalid weight.",
+    "type_invalid": "Invalid type.",
+    "channel_invalid": "This sales channel does not exist.",
+    "tax_invalid": "This tax rate does not exist.",
+    "tax_in_use": "Items use this tax rate.",
+    "category_has_items": "This category still contains items."
   },
   "categories": {
     "title": "Categories",
@@ -134,5 +156,97 @@
     "up": "Move {{name}} up",
     "down": "Move {{name}} down",
     "deleteTitle": "Delete this category?"
+  },
+  "channels": {
+    "title": "Sales channels",
+    "subtitle": "Where your items appear",
+    "add": "Add channel",
+    "edit": "Edit channel",
+    "name": "Name",
+    "slug": "Short name for the address",
+    "slugHint": "Leave empty to create it from the name.",
+    "rootCategory": "Entry category",
+    "rootCategoryHint": "The channel only shows this part of the tree.",
+    "allCategories": "All categories",
+    "active": "Active",
+    "default": "Default",
+    "inactive": "Inactive",
+    "defaultHint": "This is /shop and stays active.",
+    "deleteTitle": "Delete this channel?"
+  },
+  "items": {
+    "title": "Items",
+    "subtitle": "Services and products",
+    "add": "Add item",
+    "search": "Search title or number",
+    "type": "Type",
+    "status": "Status",
+    "allTypes": "All types",
+    "allStatus": "All",
+    "published": "Active",
+    "draft": "Draft",
+    "more": "Load more",
+    "emptyTitle": "No items yet",
+    "emptyText": "Create your first service or product.",
+    "noHitsTitle": "Nothing found",
+    "noHitsText": "Change the search or filters.",
+    "noPrice": "No price",
+    "pickType": "What do you want to create? The type cannot be changed later.",
+    "deleteTitle": "Delete this item?",
+    "tabsLabel": "Item sections",
+    "name": "Title",
+    "shortDescription": "Short description",
+    "shortHint": "Shown on cards and in lists.",
+    "description": "Description",
+    "active": "Active",
+    "activeHint": "Off: draft, not visible in the shop.",
+    "priceMode": "Price type",
+    "price": "Price in euros",
+    "tax": "Tax rate",
+    "taxDefault": "Default tax rate",
+    "taxDefaultName": "Default ({{name}})",
+    "deliveryTime": "Delivery time",
+    "duration": "Duration",
+    "deliveryHint": "Free text, e.g. “3–5 working days”.",
+    "stock": "Stock",
+    "weight": "Weight in grams",
+    "condition": "Condition",
+    "conditionNote": "Defects and notes",
+    "channels": "Sales channels",
+    "noChannel": "Without a channel the item appears nowhere.",
+    "categories": "Categories",
+    "noCategories": "No categories yet.",
+    "mainCategory": "Main category",
+    "slugHint": "Leave empty to create it from the title.",
+    "seoHint": "Leave empty to use the title.",
+    "types": {
+      "service": "Service",
+      "product": "Product",
+      "custom": "Custom product"
+    },
+    "typeHints": {
+      "service": "Request, then offer",
+      "product": "Direct purchase via cart",
+      "custom": "Made to order, request and offer"
+    },
+    "tabs": {
+      "general": "General",
+      "price": "Price",
+      "assign": "Assignment",
+      "seo": "SEO"
+    },
+    "modes": {
+      "fixed": "Fixed price",
+      "from": "from",
+      "hourly": "per hour",
+      "on_request": "on request"
+    },
+    "conditions": {
+      "new": "New",
+      "like_new": "Like new",
+      "good": "Good",
+      "used": "Used",
+      "defective": "Defective"
+    }
   }
 }

@@ -1,0 +1,49 @@
+export const SHOP_ITEM_TYPES = ['service', 'product', 'custom'] as const;
+export type ShopItemType = (typeof SHOP_ITEM_TYPES)[number];
+export const SHOP_PRICE_MODES = ['fixed', 'from', 'hourly', 'on_request'] as const;
+export type ShopPriceMode = (typeof SHOP_PRICE_MODES)[number];
+export const SHOP_CONDITIONS = ['new', 'like_new', 'good', 'used', 'defective'] as const;
+export type ShopCondition = (typeof SHOP_CONDITIONS)[number];
+
+export interface IShopItemSummary {
+  id: string;
+  number: string;
+  type: ShopItemType;
+  title: string;
+  /** Cents. */
+  price: number | null;
+  priceMode: ShopPriceMode;
+  active: boolean;
+}
+
+export interface IShopItem extends IShopItemSummary {
+  slug: string;
+  shortDescription: string;
+  description: string;
+  taxRateId: string | null;
+  condition: ShopCondition;
+  conditionNote: string;
+  stock: number | null;
+  deliveryTime: string;
+  weight: number | null;
+  mainCategoryId: string | null;
+  categoryIds: string[];
+  channelIds: string[];
+  seoTitle: string;
+  seoDescription: string;
+}
+
+export type IShopItemValues = Omit<IShopItem, 'id' | 'number'>;
+/** Form state: numbers stay text while typing. */
+export type IShopItemForm = Omit<IShopItemValues, 'price' | 'stock' | 'weight'> & {
+  price: string;
+  stock: string;
+  weight: string;
+};
+
+export interface IShopItemFilter {
+  search: string;
+  type: ShopItemType | null;
+  active: boolean | null;
+}
+export type ShopItemTab = 'general' | 'price' | 'assign' | 'seo';

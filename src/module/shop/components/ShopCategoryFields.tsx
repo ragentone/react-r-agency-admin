@@ -4,10 +4,11 @@ import { Switch } from '@ui/shad-cn/components/switch.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { parentOptions } from '../category.tree';
 import type { IShopCategory } from '../category.types';
 import { SHOP_CATEGORY_LIMITS } from '../const';
 import type { CategoryForm } from '../hooks/use.category.form';
-import { ShopCategoryParent } from './ShopCategoryParent';
+import { ShopCategorySelect } from './ShopCategorySelect';
 import { ShopField } from './ShopField';
 
 export const ShopCategoryFields: React.FC<{
@@ -27,9 +28,11 @@ export const ShopCategoryFields: React.FC<{
         error={form.errorOf('name')}
         onChange={value => set('name', value)}
       />
-      <ShopCategoryParent
-        categories={categories}
-        id={id}
+      <ShopCategorySelect
+        id="shop-category-parent"
+        label={t('categories.parent')}
+        noneLabel={t('categories.noParent')}
+        options={parentOptions(categories, id)}
         value={values.parentId}
         error={form.errorOf('parentId')}
         onChange={value => set('parentId', value)}

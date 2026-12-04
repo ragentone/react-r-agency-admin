@@ -15,6 +15,14 @@
     "settings": {
       "label": "Einstellungen",
       "description": "Anbieter, Steuern, Nummern"
+    },
+    "channels": {
+      "label": "Verkaufskanäle",
+      "description": "Wo Artikel erscheinen"
+    },
+    "items": {
+      "label": "Artikel",
+      "description": "Leistungen und Produkte"
     }
   },
   "tabs": {
@@ -109,7 +117,21 @@
     "parent_invalid": "Diese übergeordnete Kategorie ist nicht möglich.",
     "too_deep": "Höchstens drei Ebenen.",
     "has_children": "Zuerst die Unterkategorien löschen oder verschieben.",
-    "category_limit": "Mehr Kategorien sind nicht möglich."
+    "category_limit": "Mehr Kategorien sind nicht möglich.",
+    "channel_limit": "Mehr Kanäle sind nicht möglich.",
+    "channel_default": "Der Standardkanal kann nicht gelöscht werden.",
+    "category_invalid": "Diese Kategorie gibt es nicht.",
+    "category_in_channel": "Ein Verkaufskanal nutzt diese Kategorie als Einstieg.",
+    "title_invalid": "Bitte einen Titel eingeben.",
+    "price_invalid": "Preis ist ungültig, z. B. 49,90.",
+    "price_required": "Aktive Artikel brauchen einen Preis.",
+    "stock_invalid": "Bestand ist ungültig.",
+    "weight_invalid": "Gewicht ist ungültig.",
+    "type_invalid": "Typ ist ungültig.",
+    "channel_invalid": "Diesen Verkaufskanal gibt es nicht.",
+    "tax_invalid": "Diesen Steuersatz gibt es nicht.",
+    "tax_in_use": "Artikel nutzen diesen Steuersatz.",
+    "category_has_items": "In dieser Kategorie sind noch Artikel."
   },
   "categories": {
     "title": "Kategorien",
@@ -134,5 +156,97 @@
     "up": "{{name}} nach oben",
     "down": "{{name}} nach unten",
     "deleteTitle": "Diese Kategorie löschen?"
+  },
+  "channels": {
+    "title": "Verkaufskanäle",
+    "subtitle": "Wo deine Artikel erscheinen",
+    "add": "Kanal hinzufügen",
+    "edit": "Kanal bearbeiten",
+    "name": "Name",
+    "slug": "Kürzel für die Adresse",
+    "slugHint": "Leer lassen: wird aus dem Namen erzeugt.",
+    "rootCategory": "Einstiegs-Kategorie",
+    "rootCategoryHint": "Der Kanal zeigt nur diesen Teil des Baums.",
+    "allCategories": "Alle Kategorien",
+    "active": "Aktiv",
+    "default": "Standard",
+    "inactive": "Inaktiv",
+    "defaultHint": "Das ist /shop und bleibt immer aktiv.",
+    "deleteTitle": "Diesen Kanal löschen?"
+  },
+  "items": {
+    "title": "Artikel",
+    "subtitle": "Leistungen und Produkte",
+    "add": "Artikel anlegen",
+    "search": "Titel oder Nummer suchen",
+    "type": "Typ",
+    "status": "Status",
+    "allTypes": "Alle Typen",
+    "allStatus": "Alle",
+    "published": "Aktiv",
+    "draft": "Entwurf",
+    "more": "Mehr laden",
+    "emptyTitle": "Noch keine Artikel",
+    "emptyText": "Lege deine erste Leistung oder dein erstes Produkt an.",
+    "noHitsTitle": "Nichts gefunden",
+    "noHitsText": "Ändere Suche oder Filter.",
+    "noPrice": "Ohne Preis",
+    "pickType": "Was möchtest du anlegen? Der Typ lässt sich später nicht ändern.",
+    "deleteTitle": "Diesen Artikel löschen?",
+    "tabsLabel": "Bereiche des Artikels",
+    "name": "Titel",
+    "shortDescription": "Kurzbeschreibung",
+    "shortHint": "Erscheint auf Karten und in Listen.",
+    "description": "Beschreibung",
+    "active": "Aktiv",
+    "activeHint": "Aus: Entwurf, im Shop nicht sichtbar.",
+    "priceMode": "Preisart",
+    "price": "Preis in Euro",
+    "tax": "Steuersatz",
+    "taxDefault": "Standard-Steuersatz",
+    "taxDefaultName": "Standard ({{name}})",
+    "deliveryTime": "Lieferzeit",
+    "duration": "Dauer",
+    "deliveryHint": "Freitext, z. B. „3–5 Werktage“.",
+    "stock": "Bestand",
+    "weight": "Gewicht in Gramm",
+    "condition": "Zustand",
+    "conditionNote": "Mängel und Besonderheiten",
+    "channels": "Verkaufskanäle",
+    "noChannel": "Ohne Kanal erscheint der Artikel nirgends.",
+    "categories": "Kategorien",
+    "noCategories": "Noch keine Kategorien angelegt.",
+    "mainCategory": "Hauptkategorie",
+    "slugHint": "Leer lassen: wird aus dem Titel erzeugt.",
+    "seoHint": "Leer lassen: der Titel wird verwendet.",
+    "types": {
+      "service": "Leistung",
+      "product": "Produkt",
+      "custom": "Individuelles Produkt"
+    },
+    "typeHints": {
+      "service": "Anfrage, danach Angebot",
+      "product": "Direkter Kauf über den Warenkorb",
+      "custom": "Nach Wunsch gefertigt, Anfrage und Angebot"
+    },
+    "tabs": {
+      "general": "Allgemein",
+      "price": "Preis",
+      "assign": "Zuordnung",
+      "seo": "SEO"
+    },
+    "modes": {
+      "fixed": "Festpreis",
+      "from": "ab",
+      "hourly": "pro Stunde",
+      "on_request": "auf Anfrage"
+    },
+    "conditions": {
+      "new": "Neu",
+      "like_new": "Wie neu",
+      "good": "Gut",
+      "used": "Gebraucht",
+      "defective": "Defekt"
+    }
   }
 }
