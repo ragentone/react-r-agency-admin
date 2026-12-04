@@ -1,3 +1,5 @@
+import type { IShopImage } from './image.types';
+
 export const SHOP_ITEM_TYPES = ['service', 'product', 'custom'] as const;
 export type ShopItemType = (typeof SHOP_ITEM_TYPES)[number];
 export const SHOP_PRICE_MODES = ['fixed', 'from', 'hourly', 'on_request'] as const;
@@ -14,6 +16,8 @@ export interface IShopItemSummary {
   price: number | null;
   priceMode: ShopPriceMode;
   active: boolean;
+  /** Url of the first image (list only). */
+  cover?: string | null;
 }
 
 export interface IShopItem extends IShopItemSummary {
@@ -29,6 +33,7 @@ export interface IShopItem extends IShopItemSummary {
   mainCategoryId: string | null;
   categoryIds: string[];
   channelIds: string[];
+  images: IShopImage[];
   seoTitle: string;
   seoDescription: string;
 }
@@ -46,4 +51,4 @@ export interface IShopItemFilter {
   type: ShopItemType | null;
   active: boolean | null;
 }
-export type ShopItemTab = 'general' | 'price' | 'assign' | 'seo';
+export type ShopItemTab = 'general' | 'images' | 'price' | 'assign' | 'seo';

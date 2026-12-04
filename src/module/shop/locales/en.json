@@ -131,7 +131,11 @@
     "channel_invalid": "This sales channel does not exist.",
     "tax_invalid": "This tax rate does not exist.",
     "tax_in_use": "Items use this tax rate.",
-    "category_has_items": "This category still contains items."
+    "category_has_items": "This category still contains items.",
+    "image_invalid": "JPG, PNG or WebP only.",
+    "image_too_large": "The image is larger than 8 MB.",
+    "image_missing": "An image no longer exists. Please upload it again.",
+    "image_limit": "Too many images."
   },
   "categories": {
     "title": "Categories",
@@ -233,7 +237,8 @@
       "general": "General",
       "price": "Price",
       "assign": "Assignment",
-      "seo": "SEO"
+      "seo": "SEO",
+      "images": "Images"
     },
     "modes": {
       "fixed": "Fixed price",
@@ -248,5 +253,21 @@
       "used": "Used",
       "defective": "Defective"
     }
+  },
+  "images": {
+    "add": "Add image",
+    "uploading": "Preparing image …",
+    "crop": "Crop image",
+    "free": "Free",
+    "apply": "Apply",
+    "skip": "Skip",
+    "alt": "Image description (alt text)",
+    "cover": "Cover",
+    "up": "Move image {{number}} up",
+    "down": "Move image {{number}} down",
+    "remove": "Remove image {{number}}",
+    "hint": "Up to {{max}} images, the first one is the cover. Changes apply after saving.",
+    "hintOne": "Changes apply after saving.",
+    "category": "Category image"
   }
 }

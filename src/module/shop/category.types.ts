@@ -1,3 +1,5 @@
+import type { IShopImage } from './image.types';
+
 export interface IShopCategory {
   id: string;
   parentId: string | null;
@@ -7,6 +9,7 @@ export interface IShopCategory {
   description: string;
   active: boolean;
   position: number;
+  images: IShopImage[];
   seoTitle: string;
   seoDescription: string;
 }

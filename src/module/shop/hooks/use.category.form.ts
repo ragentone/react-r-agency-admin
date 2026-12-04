@@ -3,7 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
 import type { IShopCategory, IShopCategoryValues } from '../category.types';
+import { saveWithImages } from '../image.save';
 import type { IShopResult } from '../types';
+import { useImageUpload } from './use.image.upload';
 import type { ShopCategories } from './use.shop.categories';
 
 /** Form of the category drawer; the drawer is remounted for every category. */
@@ -19,10 +21,13 @@ export const useCategoryForm = (
     slug: category?.slug ?? '',
     description: category?.description ?? '',
     active: category?.active ?? true,
+    images: category?.images ?? [],
     seoTitle: category?.seoTitle ?? '',
     seoDescription: category?.seoDescription ?? '',
   });
   const [invalid, setInvalid] = useState<{ field: string; error: string } | null>(null);
+
+  const [busy, setBusy] = useState(false);
 
   const set = <K extends keyof IShopCategoryValues>(key: K, value: IShopCategoryValues[K]) => {
     setValues(previous => ({ ...previous, [key]: value }));
@@ -40,11 +45,22 @@ export const useCategoryForm = (
     close();
   };
 
+  const upload = useImageUpload(image => setValues(previous => ({ ...previous, images: [image] })));
+
   return {
+    upload,
+    busy,
     values,
     set,
     errorOf: (field: string) => (invalid?.field === field ? t(invalid.error) : null),
-    submit: async () => finish(await admin.save(category?.id ?? null, values), 'toast.saved'),
+    submit: async () => {
+      setBusy(true);
+      const result = await saveWithImages('category', values.images, images =>
+        admin.save(category?.id ?? null, { ...values, images })
+      );
+      setBusy(false);
+      finish(result, 'toast.saved');
+    },
     remove: async () => {
       if (category) finish(await admin.remove(category.id), 'toast.deleted');
     },

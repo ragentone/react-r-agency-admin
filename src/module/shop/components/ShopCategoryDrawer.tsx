@@ -40,9 +40,9 @@ export const ShopCategoryDrawer: React.FC<{
       onOpenChange={onOpenChange}
       title={t(category ? 'categories.edit' : 'categories.add')}
       size="full"
-      busy={admin.saving}
+      busy={admin.saving || form.busy}
       submitLabel={t('save')}
-      submitDisabled={!form.values.name.trim()}
+      submitDisabled={!form.values.name.trim() || form.upload.busy}
       secondaryAction={remove || undefined}
       onSubmit={() => void form.submit()}
     >

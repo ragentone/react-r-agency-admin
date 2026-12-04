@@ -1,6 +1,7 @@
 import { Badge } from '@ui/shad-cn/components/badge.tsx';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@ui/shad-cn/components/empty.tsx';
+import { Image as ImageIcon } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -44,6 +45,20 @@ export const ShopItemList: React.FC<{
           key={item.id}
           title={item.title}
           value={`${item.number} · ${t(`items.types.${item.type}`)} · ${price(item)}`}
+          media={
+            item.cover ? (
+              <img
+                src={item.cover}
+                alt=""
+                loading="lazy"
+                className="size-14 shrink-0 rounded-xl border border-border/50 object-cover"
+              />
+            ) : (
+              <span className="flex size-14 shrink-0 items-center justify-center rounded-xl border border-border/50 text-muted-foreground">
+                <ImageIcon className="size-5" aria-hidden="true" />
+              </span>
+            )
+          }
           badge={!item.active && <Badge variant="secondary">{t('items.draft')}</Badge>}
           onClick={() => onOpen(item)}
         />

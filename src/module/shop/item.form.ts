@@ -34,6 +34,7 @@ export const newItemForm = (type: ShopItemType, channelIds: string[]): IShopItem
   mainCategoryId: null,
   categoryIds: [],
   channelIds,
+  images: [],
   active: false,
   seoTitle: '',
   seoDescription: '',

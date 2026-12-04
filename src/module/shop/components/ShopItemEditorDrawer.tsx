@@ -47,7 +47,7 @@ export const ShopItemEditorDrawer: React.FC<{
       bodyClassName="px-0 pt-0"
       busy={editor.busy}
       submitLabel={form ? t('save') : undefined}
-      submitDisabled={!form?.title.trim()}
+      submitDisabled={!form?.title.trim() || editor.upload.busy}
       secondaryAction={remove || undefined}
       onSubmit={() => void editor.submit()}
     >

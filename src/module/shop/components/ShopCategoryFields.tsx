@@ -10,6 +10,7 @@ import { SHOP_CATEGORY_LIMITS } from '../const';
 import type { CategoryForm } from '../hooks/use.category.form';
 import { ShopCategorySelect } from './ShopCategorySelect';
 import { ShopField } from './ShopField';
+import { ShopImageField } from './ShopImageField';
 
 export const ShopCategoryFields: React.FC<{
   form: CategoryForm;
@@ -50,6 +51,15 @@ export const ShopCategoryFields: React.FC<{
           className="rounded-xl"
         />
       </Field>
+      <section className="space-y-2">
+        <h3 className="text-body font-bold">{t('images.category')}</h3>
+        <ShopImageField
+          images={values.images}
+          max={1}
+          upload={form.upload}
+          onChange={images => set('images', images)}
+        />
+      </section>
       <label className="flex min-h-14 cursor-pointer items-center justify-between gap-4">
         <span>
           <span className="block text-body font-bold">{t('categories.active')}</span>

@@ -403,6 +403,51 @@ export interface IMutationAdminSeoSettingsSaveArgs {
   values: ScalarJSON;
 }
 
+/** Arguments of `Mutation.adminShopCategoryDelete` */
+export interface IMutationAdminShopCategoryDeleteArgs {
+  id: ScalarID;
+}
+
+/** Arguments of `Mutation.adminShopCategoryMove` */
+export interface IMutationAdminShopCategoryMoveArgs {
+  direction: string;
+  id: ScalarID;
+}
+
+/** Arguments of `Mutation.adminShopCategorySave` */
+export interface IMutationAdminShopCategorySaveArgs {
+  id?: InputMaybe<ScalarID>;
+  values: ScalarJSON;
+}
+
+/** Arguments of `Mutation.adminShopChannelDelete` */
+export interface IMutationAdminShopChannelDeleteArgs {
+  id: ScalarID;
+}
+
+/** Arguments of `Mutation.adminShopChannelSave` */
+export interface IMutationAdminShopChannelSaveArgs {
+  id?: InputMaybe<ScalarID>;
+  values: ScalarJSON;
+}
+
+/** Arguments of `Mutation.adminShopImageUpload` */
+export interface IMutationAdminShopImageUploadArgs {
+  file: Array<InputMaybe<ScalarUpload>>;
+  refType: string;
+}
+
+/** Arguments of `Mutation.adminShopItemDelete` */
+export interface IMutationAdminShopItemDeleteArgs {
+  id: ScalarID;
+}
+
+/** Arguments of `Mutation.adminShopItemSave` */
+export interface IMutationAdminShopItemSaveArgs {
+  id?: InputMaybe<ScalarID>;
+  values: ScalarJSON;
+}
+
 /** Arguments of `Mutation.adminShopNumberSave` */
 export interface IMutationAdminShopNumberSaveArgs {
   key: string;
@@ -1498,6 +1543,16 @@ export interface IQueryAdminPluginTablesArgs {
   pluginId: string;
 }
 
+/** Arguments of `Query.adminShopItemGet` */
+export interface IQueryAdminShopItemGetArgs {
+  id: ScalarID;
+}
+
+/** Arguments of `Query.adminShopItemList` */
+export interface IQueryAdminShopItemListArgs {
+  values: ScalarJSON;
+}
+
 /** Arguments of `Query.adminStatsNewUsers` */
 export interface IQueryAdminStatsNewUsersArgs {
   range?: InputMaybe<number>;
@@ -1735,6 +1790,17 @@ export interface IQuerySearchArgs {
   active: ScalarJSON;
   options: ISearchOptions;
   searchTerm: string;
+}
+
+/** Arguments of `Query.shopItem` */
+export interface IQueryShopItemArgs {
+  slug: string;
+}
+
+/** Arguments of `Query.shopItems` */
+export interface IQueryShopItemsArgs {
+  category?: InputMaybe<string>;
+  offset?: InputMaybe<number>;
 }
 
 /** Arguments of `Query.singleSearch` */

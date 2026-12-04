@@ -2,12 +2,15 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
+import { saveWithImages } from '../image.save';
 import { ShopItemApi } from '../item.api';
 import { newItemForm, toItemForm, toItemValues } from '../item.form';
 import type { IShopItemForm, ShopItemTab, ShopItemType } from '../item.types';
 import type { IShopResult } from '../types';
+import { useImageUpload } from './use.image.upload';
 
 const TAB_OF: Record<string, ShopItemTab> = {
+  images: 'images',
   price: 'price',
   stock: 'price',
   weight: 'price',
@@ -44,6 +47,12 @@ export const useItemForm = (id: string | null, done: () => void) => {
     };
   }, [id, tick]);
 
+  const upload = useImageUpload(image =>
+    setForm(previous =>
+      previous ? { ...previous, images: [...previous.images, image] } : previous
+    )
+  );
+
   const reject = (field: string | null | undefined, error: string) => {
     setInvalid(field ? { field, error } : null);
     if (field) setTab(TAB_OF[field] ?? 'general');
@@ -60,6 +69,7 @@ export const useItemForm = (id: string | null, done: () => void) => {
   return {
     form,
     loadError,
+    upload,
     reload: () => {
       setLoadError(null);
       setTick(value => value + 1);
@@ -83,7 +93,11 @@ export const useItemForm = (id: string | null, done: () => void) => {
       const checked = toItemValues(form);
       if ('field' in checked) return reject(checked.field, `error.${checked.field}_invalid`);
       setBusy(true);
-      finish(await ShopItemApi.save(id, checked.values), 'toast.saved');
+      const { values } = checked;
+      const result = await saveWithImages('item', values.images, images =>
+        ShopItemApi.save(id, { ...values, images })
+      );
+      finish(result, 'toast.saved');
     },
     remove: async () => {
       if (!id) return;

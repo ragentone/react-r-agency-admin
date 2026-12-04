@@ -131,7 +131,11 @@
     "channel_invalid": "Diesen Verkaufskanal gibt es nicht.",
     "tax_invalid": "Diesen Steuersatz gibt es nicht.",
     "tax_in_use": "Artikel nutzen diesen Steuersatz.",
-    "category_has_items": "In dieser Kategorie sind noch Artikel."
+    "category_has_items": "In dieser Kategorie sind noch Artikel.",
+    "image_invalid": "Nur JPG, PNG oder WebP.",
+    "image_too_large": "Das Bild ist größer als 8 MB.",
+    "image_missing": "Ein Bild ist nicht mehr vorhanden. Bitte neu hochladen.",
+    "image_limit": "Zu viele Bilder."
   },
   "categories": {
     "title": "Kategorien",
@@ -233,7 +237,8 @@
       "general": "Allgemein",
       "price": "Preis",
       "assign": "Zuordnung",
-      "seo": "SEO"
+      "seo": "SEO",
+      "images": "Bilder"
     },
     "modes": {
       "fixed": "Festpreis",
@@ -248,5 +253,21 @@
       "used": "Gebraucht",
       "defective": "Defekt"
     }
+  },
+  "images": {
+    "add": "Bild hinzufügen",
+    "uploading": "Bild wird vorbereitet …",
+    "crop": "Bild zuschneiden",
+    "free": "Frei",
+    "apply": "Übernehmen",
+    "skip": "Überspringen",
+    "alt": "Bildbeschreibung (Alt-Text)",
+    "cover": "Titelbild",
+    "up": "Bild {{number}} nach oben",
+    "down": "Bild {{number}} nach unten",
+    "remove": "Bild {{number}} entfernen",
+    "hint": "Bis zu {{max}} Bilder, das erste ist das Titelbild. Änderungen gelten erst nach dem Speichern.",
+    "hintOne": "Änderungen gelten erst nach dem Speichern.",
+    "category": "Kategoriebild"
   }
 }

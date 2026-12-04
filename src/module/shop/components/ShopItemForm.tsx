@@ -5,13 +5,15 @@ import { useTranslation } from 'react-i18next';
 import { AdminTabsBar } from '../../admin/ui/AdminTabsBar';
 import type { ItemForm } from '../hooks/use.item.form';
 import type { IShopItemMeta } from '../hooks/use.item.meta';
+import { SHOP_ITEM_IMAGE_MAX } from '../image.types';
 import type { ShopItemTab } from '../item.types';
+import { ShopImageField } from './ShopImageField';
 import { ShopItemAssign } from './ShopItemAssign';
 import { ShopItemGeneral } from './ShopItemGeneral';
 import { ShopItemPrice } from './ShopItemPrice';
 import { ShopItemSeo } from './ShopItemSeo';
 
-const TABS: ShopItemTab[] = ['general', 'price', 'assign', 'seo'];
+const TABS: ShopItemTab[] = ['general', 'images', 'price', 'assign', 'seo'];
 
 export const ShopItemForm: React.FC<{ editor: ItemForm; meta: IShopItemMeta }> = ({
   editor,
@@ -31,6 +33,14 @@ export const ShopItemForm: React.FC<{ editor: ItemForm; meta: IShopItemMeta }> =
       />
       <TabsContent value="general" className="space-y-4 pt-2">
         <ShopItemGeneral editor={editor} />
+      </TabsContent>
+      <TabsContent value="images" className="pt-2">
+        <ShopImageField
+          images={editor.form.images}
+          max={SHOP_ITEM_IMAGE_MAX}
+          upload={editor.upload}
+          onChange={images => editor.set('images', images)}
+        />
       </TabsContent>
       <TabsContent value="price" className="space-y-4 pt-2">
         <ShopItemPrice editor={editor} meta={meta} />
