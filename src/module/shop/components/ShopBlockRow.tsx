@@ -27,9 +27,13 @@ export const ShopBlockRow: React.FC<{
   const { t } = useTranslation('shop');
   const Icon = SHOP_BLOCK_ICONS[block.type];
   const name = block.title || t(`home.types.${block.type}`);
-  const actions = [
+  // The article list can only be moved.
+  const fixed = block.type === 'listing';
+  const order = [
     { key: 'up', icon: ArrowUp, label: 'home.up', off: first },
     { key: 'down', icon: ArrowDown, label: 'home.down', off: last },
+  ] as const;
+  const others = [
     { key: 'copy', icon: Copy, label: 'home.copy', off: full },
     {
       key: 'toggle',
@@ -38,13 +42,15 @@ export const ShopBlockRow: React.FC<{
       off: false,
     },
   ] as const;
+  const actions = fixed ? order : [...order, ...others];
 
   return (
     <div className="flex items-center border-b border-border/50 pr-2">
       <button
         type="button"
         onClick={onEdit}
-        className="flex min-h-18 min-w-0 flex-1 items-center gap-3 px-4 py-2 text-left transition-colors hover:bg-accent/50 focus-visible:bg-accent focus-visible:outline-none"
+        disabled={fixed}
+        className="flex min-h-18 min-w-0 flex-1 items-center gap-3 px-4 py-2 text-left transition-colors focus-visible:bg-accent focus-visible:outline-none enabled:hover:bg-accent/50"
       >
         <Icon className="size-5 shrink-0 text-muted-foreground" aria-hidden />
         <span className="min-w-0">

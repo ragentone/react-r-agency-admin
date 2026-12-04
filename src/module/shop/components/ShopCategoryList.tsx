@@ -1,3 +1,4 @@
+import { useNavigate } from '@tanstack/react-router';
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@ui/shad-cn/components/empty.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -5,6 +6,7 @@ import { toast } from 'sonner';
 
 import { AdminPanel } from '../../admin/ui/AdminPanel';
 import type { IShopCategory } from '../category.types';
+import { adminShopCategoryPagePath } from '../const';
 import type { ShopCategories } from '../hooks/use.shop.categories';
 import { ShopCategoryDrawer } from './ShopCategoryDrawer';
 import { ShopCategoryTree } from './ShopCategoryTree';
@@ -15,6 +17,7 @@ export const ShopCategoryList: React.FC<{
   categories: IShopCategory[];
 }> = ({ admin, categories }) => {
   const { t } = useTranslation('shop');
+  const navigate = useNavigate();
   const [edit, setEdit] = useState<{
     category: IShopCategory | null;
     parentId: string | null;
@@ -31,6 +34,7 @@ export const ShopCategoryList: React.FC<{
   return (
     <>
       <ShopSmartBar
+        search={true}
         info={t('categories.count', { count: categories.length })}
         action={t('categories.add')}
         onAction={() => open(null)}
@@ -50,6 +54,7 @@ export const ShopCategoryList: React.FC<{
               disabled: admin.saving,
               onEdit: category => open(category),
               onAddChild: parent => open(null, parent.id),
+              onDesign: category => void navigate({ to: adminShopCategoryPagePath(category.id) }),
               onMove: (id, direction) => void report(admin.move(id, direction)),
               onPlace: (id, drop) => void report(admin.place(id, drop)),
             }}

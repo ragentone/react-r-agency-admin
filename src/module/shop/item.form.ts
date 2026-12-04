@@ -18,6 +18,22 @@ const parseCount = (text: string): number | null | undefined => {
 
 const asText = (value: number | null) => (value === null ? '' : String(value));
 
+const pad = (value: number) => String(value).padStart(2, '0');
+
+/** ISO time from the server → value of a local date-time input. */
+export const toLocalInput = (iso: string): string => {
+  const date = iso ? new Date(iso) : null;
+  if (!date || Number.isNaN(date.getTime())) return '';
+  const day = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  return `${day}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+};
+
+/** Value of a local date-time input → ISO time for the server; '' = no date. */
+export const fromLocalInput = (value: string): string => {
+  const date = value ? new Date(value) : null;
+  return date && !Number.isNaN(date.getTime()) ? date.toISOString() : '';
+};
+
 export const newItemForm = (type: ShopItemType, channelIds: string[]): IShopItemForm => ({
   type,
   title: '',
@@ -32,6 +48,8 @@ export const newItemForm = (type: ShopItemType, channelIds: string[]): IShopItem
   stock: '',
   deliveryTime: '',
   weight: '',
+  publishAt: '',
+  hideAt: '',
   mainCategoryId: null,
   categoryIds: [],
   channelIds,
@@ -56,6 +74,8 @@ export const toItemForm = (item: IShopItem): IShopItemForm => {
     price: item.price === null ? '' : (item.price / 100).toFixed(2).replace('.', ','),
     stock: asText(item.stock),
     weight: asText(item.weight),
+    publishAt: toLocalInput(item.publishAt),
+    hideAt: toLocalInput(item.hideAt),
   };
 };
 
@@ -73,5 +93,19 @@ export const toItemValues = (
   if (price === undefined) return { field: 'price' };
   if (stock === undefined) return { field: 'stock' };
   if (weight === undefined) return { field: 'weight' };
-  return { values: { ...form, price, stock, weight, packages } };
+  return {
+    values: {
+      ...form,
+      price,
+      stock,
+      weight,
+      packages,
+      publishAt: fromLocalInput(form.publishAt),
+      hideAt: fromLocalInput(form.hideAt),
+    },
+  };
 };
+
+/** Date and time of a scheduled article, for the list. */
+export const formatPublishAt = (iso: string, locale: string): string =>
+  new Intl.DateTimeFormat(locale, { dateStyle: 'short', timeStyle: 'short' }).format(new Date(iso));

@@ -33,6 +33,7 @@ export interface IShopCategoryActions {
   disabled: boolean;
   onEdit: (category: IShopCategory) => void;
   onAddChild: (parent: IShopCategory) => void;
+  onDesign: (category: IShopCategory) => void;
   onMove: (id: string, direction: ShopMoveDirection) => void;
   onPlace: (id: string, drop: { parentId: string | null; index: number }) => void;
 }

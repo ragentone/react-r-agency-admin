@@ -3,13 +3,14 @@ import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
 import { ShopLayoutApi } from '../block.api';
+import { withListing } from '../block.defaults';
 import type { IShopBlock, IShopLayout } from '../block.types';
 import { ShopCategoryApi } from '../category.api';
 import type { IShopCategory } from '../category.types';
 import type { IShopResult } from '../types';
 
-/** State of `/admin/shop/home`; every change is saved as draft right away. */
-export const useShopLayout = () => {
+/** Blocks of the start page or a category; every change is saved as draft right away. */
+export const useShopLayout = (categoryId: string | null) => {
   const { t } = useTranslation('shop');
   const [layout, setLayout] = useState<IShopLayout | null>(null);
   const [categories, setCategories] = useState<IShopCategory[]>([]);
@@ -19,16 +20,18 @@ export const useShopLayout = () => {
 
   useEffect(() => {
     let cancelled = false;
-    void Promise.all([ShopLayoutApi.get(), ShopCategoryApi.list()]).then(([page, tree]) => {
-      if (cancelled) return;
-      setError(page.ok && tree.ok ? null : (page.error ?? tree.error ?? 'error.unknown'));
-      if (page.data) setLayout(page.data);
-      if (tree.data) setCategories(tree.data);
-    });
+    void Promise.all([ShopLayoutApi.get(categoryId), ShopCategoryApi.list()]).then(
+      ([page, tree]) => {
+        if (cancelled) return;
+        setError(page.ok && tree.ok ? null : (page.error ?? tree.error ?? 'error.unknown'));
+        if (page.data) setLayout(page.data);
+        if (tree.data) setCategories(tree.data);
+      }
+    );
     return () => {
       cancelled = true;
     };
-  }, [tick]);
+  }, [categoryId, tick]);
 
   const apply = async (request: Promise<IShopResult<IShopLayout>>) => {
     setSaving(true);
@@ -45,10 +48,13 @@ export const useShopLayout = () => {
     else if (done) toast.success(t(done));
   };
 
-  const save = (blocks: IShopBlock[]) => apply(ShopLayoutApi.save(blocks));
+  const save = (blocks: IShopBlock[]) => apply(ShopLayoutApi.save(categoryId, blocks));
+
+  const shown = layout && categoryId ? { ...layout, blocks: withListing(layout.blocks) } : layout;
 
   return {
-    layout,
+    categoryId,
+    layout: shown,
     categories,
     error,
     saving,
@@ -57,9 +63,9 @@ export const useShopLayout = () => {
       setError(null);
       setTick(value => value + 1);
     }, []),
-    change: (blocks: IShopBlock[]) => act(ShopLayoutApi.save(blocks)),
-    publish: () => act(ShopLayoutApi.publish(), 'home.publishedToast'),
-    discard: () => act(ShopLayoutApi.discard(), 'toast.saved'),
+    change: (blocks: IShopBlock[]) => act(ShopLayoutApi.save(categoryId, blocks)),
+    publish: () => act(ShopLayoutApi.publish(categoryId), 'home.publishedToast'),
+    discard: () => act(ShopLayoutApi.discard(categoryId), 'toast.saved'),
   };
 };
 

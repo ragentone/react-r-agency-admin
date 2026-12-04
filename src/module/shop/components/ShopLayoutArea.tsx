@@ -16,18 +16,27 @@ import { ShopLayoutBar } from './ShopLayoutBar';
 import { ShopLoadState } from './ShopLoadState';
 import { ShopSmartBar } from './ShopSmartBar';
 
-export const ShopLayoutArea: React.FC = () => {
+/** `categoryId` null = start page. */
+export const ShopLayoutArea: React.FC<{ categoryId: string | null }> = ({ categoryId }) => {
   const { t } = useTranslation('shop');
-  const admin = useShopLayout();
+  const admin = useShopLayout(categoryId);
   const actions = useBlockActions(admin);
   const blocks = admin.layout?.blocks;
+  const category = admin.categories.find(item => item.id === categoryId);
   const full = (blocks?.length ?? 0) >= SHOP_BLOCK_LIMITS.blocks;
 
   return (
     <AdminPage slot="admin-shop-home">
       {blocks && (
         <ShopSmartBar
-          info={t('home.count_blocks', { count: blocks.length })}
+          info={[
+            category?.name,
+            t('home.count_blocks', {
+              count: blocks.filter(block => block.type !== 'listing').length,
+            }),
+          ]
+            .filter(Boolean)
+            .join(' · ')}
           action={t('home.add')}
           disabled={full || admin.saving}
           onAction={() => actions.setPicking(true)}

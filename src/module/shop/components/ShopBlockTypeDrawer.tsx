@@ -15,7 +15,7 @@ export const ShopBlockTypeDrawer: React.FC<{
   return (
     <AppDrawer open={open} onOpenChange={onOpenChange} title={t('home.add')} size="auto" hideFooter>
       <div className="grid grid-cols-2 gap-3 pb-4 sm:grid-cols-3">
-        {SHOP_BLOCK_TYPES.map(type => {
+        {SHOP_BLOCK_TYPES.filter(type => type !== 'listing').map(type => {
           const Icon = SHOP_BLOCK_ICONS[type];
           return (
             <Button

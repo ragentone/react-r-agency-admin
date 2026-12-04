@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 import { saveWithImages } from '../image.save';
 import { ShopItemApi } from '../item.api';
 import { newItemForm, toItemForm, toItemValues } from '../item.form';
-import type { IShopItemForm, ShopItemTab, ShopItemType } from '../item.types';
+import type { IShopItem, IShopItemForm, ShopItemTab, ShopItemType } from '../item.types';
 import type { IShopResult } from '../types';
 import { useImageUpload } from './use.image.upload';
 
@@ -26,7 +26,11 @@ const showInvalid = () =>
   );
 
 /** Form of the article drawer; `form` is null until loaded or a type is picked. */
-export const useItemForm = (id: string | null, done: () => void) => {
+export const useItemForm = (
+  id: string | null,
+  done: () => void,
+  onDuplicated: (copy: IShopItem) => void
+) => {
   const { t } = useTranslation('shop');
   const [form, setForm] = useState<IShopItemForm | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -102,6 +106,16 @@ export const useItemForm = (id: string | null, done: () => void) => {
         ShopItemApi.save(id, { ...values, images })
       );
       finish(result, 'toast.saved');
+    },
+    /* Copies the saved state on the server, not what is typed here. */
+    duplicate: async () => {
+      if (!id) return;
+      setBusy(true);
+      const result = await ShopItemApi.duplicate(id);
+      setBusy(false);
+      if (!result.data) return reject(result.field, result.error ?? 'error.unknown');
+      toast.success(t('toast.duplicated'));
+      onDuplicated(result.data);
     },
     remove: async () => {
       if (!id) return;

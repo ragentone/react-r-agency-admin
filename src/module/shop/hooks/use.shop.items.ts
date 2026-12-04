@@ -10,6 +10,7 @@ export const useShopItems = () => {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [tick, setTick] = useState(0);
+  const [selected, setSelected] = useState<string[]>([]);
   // Only the newest request may write.
   const latest = useRef(0);
 
@@ -39,8 +40,19 @@ export const useShopItems = () => {
     page,
     error,
     busy,
-    change: (patch: Partial<IShopItemFilter>) => setFilter(prev => ({ ...prev, ...patch })),
+    change: (patch: Partial<IShopItemFilter>) => {
+      setSelected([]);
+      setFilter(prev => ({ ...prev, ...patch }));
+    },
+    selected,
+    toggle: (id: string, on: boolean) =>
+      setSelected(prev =>
+        on ? [...prev.filter(item => item !== id), id] : prev.filter(item => item !== id)
+      ),
+    /** Checks or clears the articles of the current page. */
+    toggleAll: (on: boolean) => setSelected(on ? (page?.items.map(item => item.id) ?? []) : []),
     reload: () => {
+      setSelected([]);
       setError(null);
       setTick(value => value + 1);
     },

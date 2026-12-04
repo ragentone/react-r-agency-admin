@@ -35,6 +35,10 @@
     "home": {
       "label": "Startseite",
       "description": "Aus Blöcken bauen"
+    },
+    "pages": {
+      "label": "Seiten & SEO",
+      "description": "Pflichtseiten und Google"
     }
   },
   "tabs": {
@@ -103,6 +107,7 @@
     }
   },
   "toast": {
+    "duplicated": "Kopie als Entwurf angelegt",
     "saved": "Gespeichert",
     "deleted": "Gelöscht"
   },
@@ -163,7 +168,10 @@
     "item_limit": "Zu viele Einträge.",
     "link_invalid": "Nur Adressen mit / oder https://.",
     "phone_invalid": "Keine gültige Telefonnummer.",
-    "block_invalid": "Dieser Block ist ungültig."
+    "block_invalid": "Dieser Block ist ungültig.",
+    "bulk_invalid": "Die Auswahl ist ungültig.",
+    "publish_invalid": "Das Datum ist ungültig.",
+    "hide_invalid": "Das Ausblend-Datum muss nach dem Veröffentlichungstermin liegen."
   },
   "categories": {
     "title": "Kategorien",
@@ -198,7 +206,8 @@
     "addChild": "Unterkategorie anlegen",
     "moveUp": "Nach oben",
     "moveDown": "Nach unten",
-    "drag": "{{name}} ziehen, um zu verschieben"
+    "drag": "{{name}} ziehen, um zu verschieben",
+    "design": "Seite gestalten"
   },
   "channels": {
     "title": "Verkaufskanäle",
@@ -238,6 +247,8 @@
     "noPrice": "Ohne Preis",
     "pickType": "Was möchtest du anlegen? Der Typ lässt sich später nicht ändern.",
     "deleteTitle": "Diesen Artikel löschen?",
+    "duplicate": "Duplizieren",
+    "duplicateTitle": "Gespeicherten Stand als Entwurf kopieren?",
     "tabsLabel": "Bereiche des Artikels",
     "name": "Titel",
     "shortDescription": "Kurzbeschreibung",
@@ -312,7 +323,23 @@
       "active": "Aktiv"
     },
     "count_one": "{{count}} Artikel",
-    "count_other": "{{count}} Artikel"
+    "count_other": "{{count}} Artikel",
+    "bulk": {
+      "select": "Artikel auswählen",
+      "selectAll": "Alle auswählen",
+      "selected": "{{count}} ausgewählt",
+      "activate": "Aktivieren",
+      "deactivate": "Deaktivieren",
+      "category": "Kategorie zuweisen",
+      "clear": "Auswahl aufheben",
+      "done": "{{changed}} geändert, {{skipped}} übersprungen"
+    },
+    "publishAt": "Verfügbar ab",
+    "publishHint": "Bis dahin ist der Artikel ein Entwurf. Die Veröffentlichung läuft automatisch, geprüft alle 5 Minuten.",
+    "scheduledHint": "Gesteuert durch „Verfügbar ab“.",
+    "scheduled": "Geplant: {{date}}",
+    "hideAt": "Ausblenden ab",
+    "hideHint": "Danach ist der Artikel wieder ausgeblendet."
   },
   "images": {
     "add": "Bild hinzufügen",
@@ -493,7 +520,8 @@
       "references": "Referenzen",
       "steps": "So läuft es",
       "faq": "FAQ",
-      "contact": "Kontakt"
+      "contact": "Kontakt",
+      "listing": "Artikelliste"
     },
     "template": {
       "banner": "Willkommen",
@@ -521,6 +549,58 @@
       }
     },
     "count_blocks_one": "{{count}} Block",
-    "count_blocks_other": "{{count}} Blöcke"
+    "count_blocks_other": "{{count}} Blöcke",
+    "categoryTitle": "Kategorie-Seite",
+    "categorySubtitle": "Blöcke über und unter den Artikeln",
+    "standardCategory": "Der Shop zeigt nur die Artikelliste.",
+    "back": "Zurück zu den Kategorien"
+  },
+  "pages": {
+    "title": "Seiten & SEO",
+    "subtitle": "Pflichtseiten und Suchmaschinen",
+    "seo": "Suchmaschinen",
+    "indexing": "Shop bei Google anzeigen",
+    "indexingHint": "Aus: Der Shop steht nicht in der Sitemap und soll nicht gefunden werden.",
+    "missing": "Es fehlt noch: {{pages}}",
+    "legal": "Pflichtseiten",
+    "filled": "Ausgefüllt",
+    "empty": "Leer",
+    "hint": "Nur ausgefüllte Seiten erscheinen im Footer. Die Texte bitte selbst rechtlich prüfen lassen.",
+    "keys": {
+      "imprint": "Impressum",
+      "privacy": "Datenschutz",
+      "terms": "AGB",
+      "withdrawal": "Widerruf",
+      "shipping": "Versand und Zahlung"
+    }
+  },
+  "search": {
+    "open": "Suche öffnen",
+    "placeholder": "Artikel oder Kategorie suchen",
+    "hint": "Mindestens zwei Buchstaben eingeben.",
+    "none": "Nichts gefunden.",
+    "items": "Artikel",
+    "categories": "Kategorien"
+  },
+  "dashboard": {
+    "title": "Aufgaben",
+    "stats": "{{total}} Artikel, davon {{active}} aktiv",
+    "open": "{{count}} offen",
+    "done": "Erledigt",
+    "tasks": {
+      "drafts": "Entwürfe",
+      "withoutPrice": "Artikel ohne Preis",
+      "withoutImage": "Aktive Artikel ohne Bild",
+      "withoutCategory": "Artikel ohne Kategorie",
+      "withoutChannel": "Artikel ohne Verkaufskanal",
+      "referencesInactive": "Referenzen ohne Freigabe",
+      "categoriesInactive": "Ausgeblendete Kategorien"
+    },
+    "schedule": {
+      "title": "Termine",
+      "empty": "Keine Termine geplant.",
+      "publish": "Veröffentlichung",
+      "hide": "Ausblenden"
+    }
   }
 }

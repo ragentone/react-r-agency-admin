@@ -42,6 +42,12 @@ export const ADMIN_SHOP_REFERENCES_ROUTE = `${ADMIN_SHOP_ROUTE}/references`;
 
 export const ADMIN_SHOP_HOME_ROUTE = `${ADMIN_SHOP_ROUTE}/home`;
 
+export const ADMIN_SHOP_CATEGORY_PAGE_ROUTE = `${ADMIN_SHOP_ROUTE}/layout/$categoryId`;
+export const adminShopCategoryPagePath = (categoryId: string) =>
+  ADMIN_SHOP_CATEGORY_PAGE_ROUTE.replace('$categoryId', encodeURIComponent(categoryId));
+
+export const ADMIN_SHOP_PAGES_ROUTE = `${ADMIN_SHOP_ROUTE}/pages`;
+
 export const ADMIN_SHOP_ITEMS_ROUTE = `${ADMIN_SHOP_ROUTE}/items`;
 export const SHOP_ITEM_LIMITS = {
   title: 120,

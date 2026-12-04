@@ -4,6 +4,7 @@ import {
   Image,
   Images,
   LayoutGrid,
+  List,
   ListOrdered,
   Mail,
   PanelTop,
@@ -22,4 +23,5 @@ export const SHOP_BLOCK_ICONS: Record<ShopBlockType, typeof Text> = {
   steps: ListOrdered,
   faq: CircleHelp,
   contact: Mail,
+  listing: List,
 };

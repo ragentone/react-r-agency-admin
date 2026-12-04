@@ -1,0 +1,53 @@
+import { LazyHtmlEditor } from '@core/editor/html/lazy.html-editor.tsx';
+import { AppFormDrawer } from '@ui/patterns/drawer';
+import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
+
+import type { ShopPagesAdmin } from '../hooks/use.shop.pages';
+import type { ShopPageKey } from '../page.api';
+
+/** Text of one mandatory page. Remount (`key`) for a fresh form. */
+export const ShopPageDrawer: React.FC<{
+  admin: ShopPagesAdmin;
+  pageKey: ShopPageKey;
+  content: string;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}> = ({ admin, pageKey, content, open, onOpenChange }) => {
+  const { t } = useTranslation('shop');
+  const [html, setHtml] = useState(content);
+
+  const submit = async () => {
+    const result = await admin.save(pageKey, html);
+    if (!result.ok) {
+      toast.error(t(result.error ?? 'error.unknown'));
+      return;
+    }
+    toast.success(t('toast.saved'));
+    onOpenChange(false);
+  };
+
+  return (
+    <AppFormDrawer
+      open={open}
+      onOpenChange={onOpenChange}
+      title={t(`pages.keys.${pageKey}`)}
+      size="full"
+      busy={admin.saving}
+      submitLabel={t('save')}
+      onSubmit={() => void submit()}
+    >
+      <LazyHtmlEditor
+        id="shop-page-content"
+        value={html}
+        onChange={setHtml}
+        headingLevels={[2, 3, 4]}
+        features={{ preset: 'basic', emoji: false }}
+        minHeight={320}
+        stickyToolbar
+        className="rounded-xl"
+      />
+    </AppFormDrawer>
+  );
+};

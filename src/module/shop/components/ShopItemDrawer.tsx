@@ -16,11 +16,20 @@ export const ShopItemDrawer: React.FC<{
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onChanged: () => void;
-}> = ({ item, meta, open, onOpenChange, onChanged }) => {
-  const editor = useItemForm(item?.id ?? null, () => {
-    onChanged();
-    onOpenChange(false);
-  });
+  /** Opens the copy in a fresh editor. */
+  onDuplicated: (copy: IShopItemSummary) => void;
+}> = ({ item, meta, open, onOpenChange, onChanged, onDuplicated }) => {
+  const editor = useItemForm(
+    item?.id ?? null,
+    () => {
+      onChanged();
+      onOpenChange(false);
+    },
+    copy => {
+      onChanged();
+      onDuplicated(copy);
+    }
+  );
   const [step, setStep] = useState<'type' | 'form'>(item ? 'form' : 'type');
 
   const pick = (type: ShopItemType) => {

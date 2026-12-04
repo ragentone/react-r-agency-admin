@@ -7,7 +7,7 @@ import { saveWithImages } from '../image.save';
 import { useImageUpload } from './use.image.upload';
 import type { ShopLayoutAdmin } from './use.shop.layout';
 
-/** One block in the drawer; "apply" saves it into the draft (new blocks go to the end). */
+/** One block in the drawer; "apply" saves it into the draft (new blocks go to the end, or above the article list). */
 export const useBlockForm = (admin: ShopLayoutAdmin, block: IShopBlock, close: () => void) => {
   const { t } = useTranslation('shop');
   const [values, setValues] = useState(block);
@@ -26,10 +26,14 @@ export const useBlockForm = (admin: ShopLayoutAdmin, block: IShopBlock, close: (
     setBusy(true);
     const result = await saveWithImages('block', values.image ? [values.image] : [], images => {
       const next = { ...values, image: images[0] ?? null };
-      const known = blocks.some(item => item.id === next.id);
-      return admin.save(
-        known ? blocks.map(item => (item.id === next.id ? next : item)) : [...blocks, next]
-      );
+      if (blocks.some(item => item.id === next.id)) {
+        return admin.save(blocks.map(item => (item.id === next.id ? next : item)));
+      }
+      // On a category page new blocks start above the article list.
+      const listing = blocks.findIndex(item => item.type === 'listing');
+      const list = [...blocks];
+      list.splice(listing < 0 ? list.length : listing, 0, next);
+      return admin.save(list);
     });
     setBusy(false);
     if (result.ok) return close();

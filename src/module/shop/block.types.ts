@@ -10,6 +10,7 @@ export const SHOP_BLOCK_TYPES = [
   'steps',
   'faq',
   'contact',
+  'listing',
 ] as const;
 export type ShopBlockType = (typeof SHOP_BLOCK_TYPES)[number];
 export const SHOP_ITEM_SOURCES = ['selected', 'new', 'category', 'used'] as const;

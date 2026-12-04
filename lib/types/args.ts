@@ -438,6 +438,17 @@ export interface IMutationAdminShopChannelSaveArgs {
   values: ScalarJSON;
 }
 
+/** Arguments of `Mutation.adminShopFieldDelete` */
+export interface IMutationAdminShopFieldDeleteArgs {
+  id: ScalarID;
+}
+
+/** Arguments of `Mutation.adminShopFieldSave` */
+export interface IMutationAdminShopFieldSaveArgs {
+  id?: InputMaybe<ScalarID>;
+  values: ScalarJSON;
+}
+
 /** Arguments of `Mutation.adminShopImageDiscard` */
 export interface IMutationAdminShopImageDiscardArgs {
   ids: ScalarJSON;
@@ -449,8 +460,18 @@ export interface IMutationAdminShopImageUploadArgs {
   refType: string;
 }
 
+/** Arguments of `Mutation.adminShopItemBulk` */
+export interface IMutationAdminShopItemBulkArgs {
+  values: ScalarJSON;
+}
+
 /** Arguments of `Mutation.adminShopItemDelete` */
 export interface IMutationAdminShopItemDeleteArgs {
+  id: ScalarID;
+}
+
+/** Arguments of `Mutation.adminShopItemDuplicate` */
+export interface IMutationAdminShopItemDuplicateArgs {
   id: ScalarID;
 }
 
@@ -460,9 +481,53 @@ export interface IMutationAdminShopItemSaveArgs {
   values: ScalarJSON;
 }
 
+/** Arguments of `Mutation.adminShopLayoutDiscard` */
+export interface IMutationAdminShopLayoutDiscardArgs {
+  category?: InputMaybe<ScalarID>;
+}
+
+/** Arguments of `Mutation.adminShopLayoutPublish` */
+export interface IMutationAdminShopLayoutPublishArgs {
+  category?: InputMaybe<ScalarID>;
+}
+
+/** Arguments of `Mutation.adminShopLayoutSave` */
+export interface IMutationAdminShopLayoutSaveArgs {
+  blocks: ScalarJSON;
+  category?: InputMaybe<ScalarID>;
+}
+
 /** Arguments of `Mutation.adminShopNumberSave` */
 export interface IMutationAdminShopNumberSaveArgs {
   key: string;
+  values: ScalarJSON;
+}
+
+/** Arguments of `Mutation.adminShopPageIndexing` */
+export interface IMutationAdminShopPageIndexingArgs {
+  indexing: boolean;
+}
+
+/** Arguments of `Mutation.adminShopPageSave` */
+export interface IMutationAdminShopPageSaveArgs {
+  content: string;
+  key: string;
+}
+
+/** Arguments of `Mutation.adminShopReferenceDelete` */
+export interface IMutationAdminShopReferenceDeleteArgs {
+  id: ScalarID;
+}
+
+/** Arguments of `Mutation.adminShopReferenceMove` */
+export interface IMutationAdminShopReferenceMoveArgs {
+  direction: string;
+  id: ScalarID;
+}
+
+/** Arguments of `Mutation.adminShopReferenceSave` */
+export interface IMutationAdminShopReferenceSaveArgs {
+  id?: InputMaybe<ScalarID>;
   values: ScalarJSON;
 }
 
@@ -1555,6 +1620,11 @@ export interface IQueryAdminPluginTablesArgs {
   pluginId: string;
 }
 
+/** Arguments of `Query.adminShopDashboardDashboard` */
+export interface IQueryAdminShopDashboardDashboardArgs {
+  values?: InputMaybe<ScalarJSON>;
+}
+
 /** Arguments of `Query.adminShopItemGet` */
 export interface IQueryAdminShopItemGetArgs {
   id: ScalarID;
@@ -1562,6 +1632,16 @@ export interface IQueryAdminShopItemGetArgs {
 
 /** Arguments of `Query.adminShopItemList` */
 export interface IQueryAdminShopItemListArgs {
+  values: ScalarJSON;
+}
+
+/** Arguments of `Query.adminShopLayoutGet` */
+export interface IQueryAdminShopLayoutGetArgs {
+  category?: InputMaybe<ScalarID>;
+}
+
+/** Arguments of `Query.adminShopSearchSearch` */
+export interface IQueryAdminShopSearchSearchArgs {
   values: ScalarJSON;
 }
 
@@ -1804,6 +1884,11 @@ export interface IQuerySearchArgs {
   searchTerm: string;
 }
 
+/** Arguments of `Query.shopCategoryPage` */
+export interface IQueryShopCategoryPageArgs {
+  slug: string;
+}
+
 /** Arguments of `Query.shopItem` */
 export interface IQueryShopItemArgs {
   slug: string;
@@ -1815,6 +1900,16 @@ export interface IQueryShopItemsArgs {
   offset?: InputMaybe<number>;
   search?: InputMaybe<string>;
   sort?: InputMaybe<string>;
+}
+
+/** Arguments of `Query.shopPage` */
+export interface IQueryShopPageArgs {
+  key: string;
+}
+
+/** Arguments of `Query.shopReference` */
+export interface IQueryShopReferenceArgs {
+  slug: string;
 }
 
 /** Arguments of `Query.singleSearch` */

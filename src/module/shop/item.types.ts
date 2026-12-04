@@ -18,6 +18,8 @@ export interface IShopItemSummary {
   priceMode: ShopPriceMode;
   active: boolean;
   stock: number | null;
+  /** ISO time or ''. Until then the article is a draft. */
+  publishAt: string;
   /** Url of the first image (list only). */
   cover?: string | null;
 }
@@ -30,6 +32,8 @@ export interface IShopItem extends IShopItemSummary {
   condition: ShopCondition;
   conditionNote: string;
   deliveryTime: string;
+  /** ISO time or ''. The article is hidden again from then on. */
+  hideAt: string;
   weight: number | null;
   mainCategoryId: string | null;
   categoryIds: string[];
@@ -62,4 +66,5 @@ export interface IShopItemFilter {
   type: ShopItemType | null;
   active: boolean | null;
 }
+export type ShopItemBulkAction = 'activate' | 'deactivate' | 'addCategory';
 export type ShopItemTab = 'general' | 'specs' | 'seo';

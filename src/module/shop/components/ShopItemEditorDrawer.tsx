@@ -1,5 +1,6 @@
 import { ConfirmPopoverButton } from '@ui/components/ConfirmPopoverButton.tsx';
 import { AppFormDrawer } from '@ui/patterns/drawer';
+import { Copy } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -22,19 +23,35 @@ export const ShopItemEditorDrawer: React.FC<{
   const { form } = editor;
   const kind = form ? t(`items.types.${form.type}`) : '';
 
-  const remove = item && form && (
-    <ConfirmPopoverButton
-      type="button"
-      variant="outline"
-      size="xl"
-      side="top"
-      confirmVariant="destructive"
-      title={t('items.deleteTitle')}
-      confirmLabel={t('delete')}
-      onConfirm={editor.remove}
-    >
-      {t('delete')}
-    </ConfirmPopoverButton>
+  const actions = item && form && (
+    <>
+      <ConfirmPopoverButton
+        type="button"
+        variant="outline"
+        size="xl"
+        side="top"
+        confirmVariant="destructive"
+        title={t('items.deleteTitle')}
+        confirmLabel={t('delete')}
+        onConfirm={editor.remove}
+      >
+        {t('delete')}
+      </ConfirmPopoverButton>
+      <ConfirmPopoverButton
+        type="button"
+        variant="outline"
+        size="icon-xl"
+        side="top"
+        className="border-border/50"
+        aria-label={t('items.duplicate')}
+        title={t('items.duplicateTitle')}
+        confirmLabel={t('items.duplicate')}
+        disabled={editor.busy || editor.upload.busy}
+        onConfirm={editor.duplicate}
+      >
+        <Copy />
+      </ConfirmPopoverButton>
+    </>
   );
 
   return (
@@ -48,7 +65,7 @@ export const ShopItemEditorDrawer: React.FC<{
       busy={editor.busy}
       submitLabel={form ? t('save') : undefined}
       submitDisabled={!form?.title.trim() || editor.upload.busy}
-      secondaryAction={remove || undefined}
+      secondaryAction={actions || undefined}
       onSubmit={() => void editor.submit()}
     >
       {form ? (

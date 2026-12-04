@@ -7,16 +7,19 @@ import {
   ListChecks,
   Package,
   RadioTower,
+  Scale,
   Settings,
   Store,
 } from 'lucide-react';
 
 import {
   ADMIN_SHOP_CATEGORIES_ROUTE,
+  ADMIN_SHOP_CATEGORY_PAGE_ROUTE,
   ADMIN_SHOP_CHANNELS_ROUTE,
   ADMIN_SHOP_FIELDS_ROUTE,
   ADMIN_SHOP_HOME_ROUTE,
   ADMIN_SHOP_ITEMS_ROUTE,
+  ADMIN_SHOP_PAGES_ROUTE,
   ADMIN_SHOP_REFERENCES_ROUTE,
   ADMIN_SHOP_ROUTE,
   SHOP_ADMIN_ROLE,
@@ -52,6 +55,16 @@ const PageAdminShopReferences = lazyPage(
 const PageAdminShopHome = lazyPage(
   () => import('./pages/PageAdminShopHome.tsx').then(m => m.PageAdminShopHome),
   'PageAdminShopHome'
+);
+
+const PageAdminShopCategoryPage = lazyPage(
+  () => import('./pages/PageAdminShopCategoryPage.tsx').then(m => m.PageAdminShopCategoryPage),
+  'PageAdminShopCategoryPage'
+);
+
+const PageAdminShopPages = lazyPage(
+  () => import('./pages/PageAdminShopPages.tsx').then(m => m.PageAdminShopPages),
+  'PageAdminShopPages'
 );
 
 const PageAdminShopItems = lazyPage(
@@ -105,6 +118,20 @@ Core.router.register({
   path: ADMIN_SHOP_HOME_ROUTE,
   target: 'admin',
   page: PageAdminShopHome,
+  meta: { title: 'Shop' },
+});
+
+Core.router.register({
+  path: ADMIN_SHOP_CATEGORY_PAGE_ROUTE,
+  target: 'admin',
+  page: PageAdminShopCategoryPage,
+  meta: { title: 'Shop' },
+});
+
+Core.router.register({
+  path: ADMIN_SHOP_PAGES_ROUTE,
+  target: 'admin',
+  page: PageAdminShopPages,
   meta: { title: 'Shop' },
 });
 
@@ -173,6 +200,15 @@ Core.menu.register({
       sortOrder: 5,
     },
     {
+      id: 'admin-shop-pages',
+      label: 'shop:menu.pages.label',
+      description: 'shop:menu.pages.description',
+      icon: Scale,
+      to: ADMIN_SHOP_PAGES_ROUTE,
+      roles: SHOP_ADMIN_ROLES,
+      sortOrder: 6,
+    },
+    {
       id: 'admin-shop-settings',
       label: 'shop:menu.settings.label',
       description: 'shop:menu.settings.description',
@@ -181,7 +217,7 @@ Core.menu.register({
       // Would otherwise be active on every sub page.
       exact: true,
       roles: SHOP_ADMIN_ROLES,
-      sortOrder: 6,
+      sortOrder: 7,
     },
   ],
 });

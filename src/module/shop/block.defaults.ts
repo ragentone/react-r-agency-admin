@@ -42,3 +42,7 @@ export const toServerBlock = (block: IShopBlock) => {
   delete values.items;
   return values;
 };
+
+/** A category page always shows where its article list sits. */
+export const withListing = (blocks: IShopBlock[]) =>
+  blocks.some(block => block.type === 'listing') ? blocks : [...blocks, newBlock('listing')];

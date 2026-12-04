@@ -35,6 +35,10 @@
     "home": {
       "label": "Start page",
       "description": "Build it from blocks"
+    },
+    "pages": {
+      "label": "Pages & SEO",
+      "description": "Legal pages and Google"
     }
   },
   "tabs": {
@@ -103,6 +107,7 @@
     }
   },
   "toast": {
+    "duplicated": "Copy created as a draft",
     "saved": "Saved",
     "deleted": "Deleted"
   },
@@ -163,7 +168,10 @@
     "item_limit": "Too many entries.",
     "link_invalid": "Only addresses with / or https://.",
     "phone_invalid": "Not a valid phone number.",
-    "block_invalid": "This block is invalid."
+    "block_invalid": "This block is invalid.",
+    "bulk_invalid": "The selection is invalid.",
+    "publish_invalid": "The date is invalid.",
+    "hide_invalid": "The hide date must be after the publish date."
   },
   "categories": {
     "title": "Categories",
@@ -198,7 +206,8 @@
     "addChild": "Add subcategory",
     "moveUp": "Move up",
     "moveDown": "Move down",
-    "drag": "Drag {{name}} to move it"
+    "drag": "Drag {{name}} to move it",
+    "design": "Design page"
   },
   "channels": {
     "title": "Sales channels",
@@ -238,6 +247,8 @@
     "noPrice": "No price",
     "pickType": "What do you want to create? The type cannot be changed later.",
     "deleteTitle": "Delete this item?",
+    "duplicate": "Duplicate",
+    "duplicateTitle": "Copy the saved version as a draft?",
     "tabsLabel": "Item sections",
     "name": "Title",
     "shortDescription": "Short description",
@@ -312,7 +323,23 @@
       "active": "Active"
     },
     "count_one": "{{count}} item",
-    "count_other": "{{count}} items"
+    "count_other": "{{count}} items",
+    "bulk": {
+      "select": "Select article",
+      "selectAll": "Select all",
+      "selected": "{{count}} selected",
+      "activate": "Publish",
+      "deactivate": "Unpublish",
+      "category": "Assign category",
+      "clear": "Clear selection",
+      "done": "{{changed}} changed, {{skipped}} skipped"
+    },
+    "publishAt": "Available from",
+    "publishHint": "Until then the article stays a draft. It goes live automatically, checked every 5 minutes.",
+    "scheduledHint": "Controlled by “Available from”.",
+    "scheduled": "Scheduled: {{date}}",
+    "hideAt": "Hide from",
+    "hideHint": "Then the article is hidden again."
   },
   "images": {
     "add": "Add image",
@@ -493,7 +520,8 @@
       "references": "References",
       "steps": "How it works",
       "faq": "FAQ",
-      "contact": "Contact"
+      "contact": "Contact",
+      "listing": "Article list"
     },
     "template": {
       "banner": "Welcome",
@@ -521,6 +549,58 @@
       }
     },
     "count_blocks_one": "{{count}} block",
-    "count_blocks_other": "{{count}} blocks"
+    "count_blocks_other": "{{count}} blocks",
+    "categoryTitle": "Category page",
+    "categorySubtitle": "Blocks above and below the articles",
+    "standardCategory": "The shop shows only the article list.",
+    "back": "Back to categories"
+  },
+  "pages": {
+    "title": "Pages & SEO",
+    "subtitle": "Legal pages and search engines",
+    "seo": "Search engines",
+    "indexing": "Show the shop on Google",
+    "indexingHint": "Off: the shop is not in the sitemap and should not be found.",
+    "missing": "Still missing: {{pages}}",
+    "legal": "Legal pages",
+    "filled": "Filled",
+    "empty": "Empty",
+    "hint": "Only filled pages appear in the footer. Have the texts checked legally.",
+    "keys": {
+      "imprint": "Imprint",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "withdrawal": "Withdrawal",
+      "shipping": "Shipping and payment"
+    }
+  },
+  "search": {
+    "open": "Open search",
+    "placeholder": "Search articles or categories",
+    "hint": "Type at least two letters.",
+    "none": "Nothing found.",
+    "items": "Articles",
+    "categories": "Categories"
+  },
+  "dashboard": {
+    "title": "Tasks",
+    "stats": "{{total}} articles, {{active}} published",
+    "open": "{{count}} open",
+    "done": "Done",
+    "tasks": {
+      "drafts": "Drafts",
+      "withoutPrice": "Articles without price",
+      "withoutImage": "Published articles without image",
+      "withoutCategory": "Articles without category",
+      "withoutChannel": "Articles without sales channel",
+      "referencesInactive": "References not approved",
+      "categoriesInactive": "Hidden categories"
+    },
+    "schedule": {
+      "title": "Schedule",
+      "empty": "No dates planned.",
+      "publish": "Publish",
+      "hide": "Hide"
+    }
   }
 }

@@ -1,7 +1,13 @@
 import { parse } from 'graphql';
 
 import { type IRaw, run } from './api.run';
-import type { IShopItem, IShopItemFilter, IShopItemSummary, IShopItemValues } from './item.types';
+import type {
+  IShopItem,
+  IShopItemFilter,
+  IShopItemSummary,
+  IShopItemValues,
+  ShopItemBulkAction,
+} from './item.types';
 
 const ListQuery = parse(`
   query AdminShopItemList($values: JSON!) {
@@ -16,6 +22,16 @@ const GetQuery = parse(`
 const SaveMutation = parse(`
   mutation AdminShopItemSave($id: ID, $values: JSON!) {
     adminShopItemSave(id: $id, values: $values) { success error field item }
+  }
+`);
+const DuplicateMutation = parse(`
+  mutation AdminShopItemDuplicate($id: ID!) {
+    adminShopItemDuplicate(id: $id) { success error item }
+  }
+`);
+const BulkMutation = parse(`
+  mutation AdminShopItemBulk($values: JSON!) {
+    adminShopItemBulk(values: $values) { success error field changed skipped }
   }
 `);
 const DeleteMutation = parse(`
@@ -38,5 +54,14 @@ export const ShopItemApi = {
   get: (id: string) => run(GetQuery, 'adminShopItemGet', item, { id }),
   save: (id: string | null, values: IShopItemValues) =>
     run(SaveMutation, 'adminShopItemSave', item, { id, values }),
+  duplicate: (id: string) => run(DuplicateMutation, 'adminShopItemDuplicate', item, { id }),
+  /** Changed and skipped articles of the action. */
+  bulk: (action: ShopItemBulkAction, ids: string[], categoryId: string) =>
+    run(
+      BulkMutation,
+      'adminShopItemBulk',
+      raw => ({ changed: Number(raw.changed), skipped: Number(raw.skipped) }),
+      { values: { action, ids, categoryId } }
+    ),
   remove: (id: string) => run(DeleteMutation, 'adminShopItemDelete', () => true, { id }),
 };

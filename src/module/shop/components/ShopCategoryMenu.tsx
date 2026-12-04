@@ -6,7 +6,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@ui/shad-cn/components/dropdown-menu.tsx';
-import { ArrowDown, ArrowUp, Ellipsis, FolderPlus, Pencil } from 'lucide-react';
+import { ArrowDown, ArrowUp, Ellipsis, FolderPlus, LayoutTemplate, Pencil } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -37,6 +37,10 @@ export const ShopCategoryMenu: React.FC<{
         <DropdownMenuItem className="min-h-11" onSelect={() => actions.onEdit(category)}>
           <Pencil />
           {t('categories.edit')}
+        </DropdownMenuItem>
+        <DropdownMenuItem className="min-h-11" onSelect={() => actions.onDesign(category)}>
+          <LayoutTemplate />
+          {t('categories.design')}
         </DropdownMenuItem>
         {depth < SHOP_CATEGORY_MAX_DEPTH - 1 && (
           <DropdownMenuItem className="min-h-11" onSelect={() => actions.onAddChild(category)}>

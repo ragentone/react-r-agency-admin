@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import { ADMIN_SCROLL, ADMIN_WIDTH } from '../../admin/ui/AdminPage';
 import { ShopArea } from '../components/ShopArea';
+import { ShopDashboard } from '../components/ShopDashboard';
 import { SHOP_ADMIN_ROLES } from '../const';
 
 /** `/admin/shop`: settings, tax rates, number ranges. */
@@ -19,6 +20,7 @@ export const PageAdminShop: React.FC = () => {
       header={{ title: t('title'), description: t('subtitle') }}
     >
       <RoleGate roles={SHOP_ADMIN_ROLES} fallback={<AdminNoAccess />}>
+        <ShopDashboard />
         <ShopArea />
       </RoleGate>
     </RoutePage>

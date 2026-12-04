@@ -10,7 +10,8 @@ export const ShopLayoutBar: React.FC<{ admin: ShopLayoutAdmin }> = ({ admin }) =
   const { t } = useTranslation('shop');
   const layout = admin.layout;
   if (!layout) return null;
-  const status = layout.dirty ? 'home.dirty' : layout.published ? 'home.live' : 'home.standard';
+  const standard = admin.categoryId ? 'home.standardCategory' : 'home.standard';
+  const status = layout.dirty ? 'home.dirty' : layout.published ? 'home.live' : standard;
   return (
     <div className="flex flex-col gap-2">
       <p aria-live="polite" className="text-caption text-muted-foreground">

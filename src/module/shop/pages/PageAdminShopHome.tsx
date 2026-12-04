@@ -19,7 +19,7 @@ export const PageAdminShopHome: React.FC = () => {
       header={{ title: t('home.title'), description: t('home.subtitle') }}
     >
       <RoleGate roles={SHOP_ADMIN_ROLES} fallback={<AdminNoAccess />}>
-        <ShopLayoutArea />
+        <ShopLayoutArea categoryId={null} />
       </RoleGate>
     </RoutePage>
   );
