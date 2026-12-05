@@ -7,7 +7,7 @@ import { ShopCheckRow } from './ShopCheckRow';
 
 type Entry = { id: string; title: string };
 
-/** Search articles and tick the matching ones; chosen ones stay on top. */
+/** Search articles and tick the matching ones; chosen ones stay on top, list scrolls (max 320px). */
 export const ShopItemPicker: React.FC<{
   chosen: Entry[];
   max: number;
@@ -30,7 +30,7 @@ export const ShopItemPicker: React.FC<{
     };
   }, [search]);
 
-  const others = found.filter(item => !chosen.some(entry => entry.id === item.id)).slice(0, 8);
+  const others = found.filter(item => !chosen.some(entry => entry.id === item.id));
 
   return (
     <div className="space-y-2">
@@ -42,7 +42,7 @@ export const ShopItemPicker: React.FC<{
         aria-label={t('items.search')}
         className="h-12 rounded-full border-border/50 px-4 text-base"
       />
-      <div>
+      <div className="max-h-80 overflow-y-auto rounded-md border border-border/50">
         {[...chosen, ...others].map(item => (
           <ShopCheckRow
             key={item.id}

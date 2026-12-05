@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { type IShopField, SHOP_FIELD_LIMITS } from '../field.types';
-import { ShopCheckRow } from './ShopCheckRow';
+import { ShopCheckList } from './ShopCheckList';
 import { ShopField } from './ShopField';
 import { ShopSelect } from './ShopSelect';
 import { ShopTextarea } from './ShopTextarea';
@@ -23,18 +23,13 @@ export const ShopFieldValue: React.FC<{
     return (
       <fieldset>
         <legend className="text-body font-bold">{label}</legend>
-        {choices.map(choice => (
-          <ShopCheckRow
-            key={choice.value}
-            label={choice.label}
-            checked={chosen.includes(choice.value)}
-            onChange={on =>
-              onChange(
-                (on ? [...chosen, choice.value] : chosen.filter(v => v !== choice.value)).join('\n')
-              )
-            }
-          />
-        ))}
+        <ShopCheckList
+          items={choices.map(choice => ({ id: choice.value, label: choice.label }))}
+          checked={chosen}
+          onToggle={(id, on) =>
+            onChange((on ? [...chosen, id] : chosen.filter(v => v !== id)).join('\n'))
+          }
+        />
       </fieldset>
     );
   }

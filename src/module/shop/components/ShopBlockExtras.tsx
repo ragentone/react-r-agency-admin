@@ -5,10 +5,9 @@ import { SHOP_BLOCK_LIMITS } from '../block.types';
 import type { IShopCategory } from '../category.types';
 import type { BlockForm } from '../hooks/use.block.form';
 import { ShopBannerLink } from './ShopBannerLink';
-import { ShopChoice } from './ShopChoice';
+import { ShopSelect } from './ShopSelect';
 import { ShopField } from './ShopField';
 import { ShopImageField } from './ShopImageField';
-import { ShopTextarea } from './ShopTextarea';
 
 /** Banner, image and contact. */
 export const ShopBlockExtras: React.FC<{ form: BlockForm; categories: IShopCategory[] }> = ({
@@ -54,41 +53,48 @@ export const ShopBlockExtras: React.FC<{ form: BlockForm; categories: IShopCateg
       />
       {values.type === 'banner' && (
         <>
-          <ShopChoice
+          <ShopSelect
+            id="shop-block-width"
             label={t('home.widthLabel')}
             value={values.width ?? 'full'}
-            options={['full', 'contained'] as const}
-            text={option => t(`home.width.${option}`)}
-            onChange={value => set('width', value)}
+            options={[
+              { value: 'full', label: t('home.width.full') },
+              { value: 'contained', label: t('home.width.contained') },
+            ]}
+            onChange={value => set('width', value as 'full' | 'contained')}
           />
-          <ShopChoice
+          <ShopSelect
+            id="shop-block-height"
             label={t('home.heightLabel')}
             value={values.height ?? 'low'}
-            options={['low', 'medium', 'high'] as const}
-            text={option => t(`home.height.${option}`)}
-            onChange={value => set('height', value)}
+            options={[
+              { value: 'low', label: t('home.height.low') },
+              { value: 'medium', label: t('home.height.medium') },
+              { value: 'high', label: t('home.height.high') },
+            ]}
+            onChange={value => set('height', value as 'low' | 'medium' | 'high')}
           />
-          <ShopChoice
+          <ShopSelect
+            id="shop-block-focusX"
             label={t('home.focusXLabel')}
             value={values.focusX ?? 'center'}
-            options={['left', 'center', 'right'] as const}
-            text={option => t(`home.focus.${option}`)}
-            onChange={value => set('focusX', value)}
+            options={[
+              { value: 'left', label: t('home.focus.left') },
+              { value: 'center', label: t('home.focus.center') },
+              { value: 'right', label: t('home.focus.right') },
+            ]}
+            onChange={value => set('focusX', value as 'left' | 'center' | 'right')}
           />
-          <ShopChoice
+          <ShopSelect
+            id="shop-block-focusY"
             label={t('home.focusYLabel')}
             value={values.focusY ?? 'center'}
-            options={['top', 'center', 'bottom'] as const}
-            text={option => t(`home.focus.${option}`)}
-            onChange={value => set('focusY', value)}
-          />
-          <ShopTextarea
-            id="shop-block-text"
-            label={t('home.text')}
-            value={values.text}
-            maxLength={SHOP_BLOCK_LIMITS.text}
-            error={form.errorOf('text')}
-            onChange={value => set('text', value)}
+            options={[
+              { value: 'top', label: t('home.focus.top') },
+              { value: 'center', label: t('home.focus.center') },
+              { value: 'bottom', label: t('home.focus.bottom') },
+            ]}
+            onChange={value => set('focusY', value as 'top' | 'center' | 'bottom')}
           />
           <ShopField
             id="shop-block-button"

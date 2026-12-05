@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { SHOP_FIELD_LIMITS } from '../field.types';
 import type { ItemForm } from '../hooks/use.item.form';
 import type { IShopItemMeta } from '../hooks/use.item.meta';
-import { ShopCheckRow } from './ShopCheckRow';
+import { ShopCheckList } from './ShopCheckList';
 import { ShopFieldValue } from './ShopFieldValue';
 
 /** Card "custom fields": pick sets, fill in what is not asked from the customer. */
@@ -30,27 +30,17 @@ export const ShopItemFields: React.FC<{ editor: ItemForm; meta: IShopItemMeta }>
       {meta.fieldSets.length === 0 && (
         <p className="text-caption text-muted-foreground">{t('fields.noSets')}</p>
       )}
-      <div>
-        {meta.fieldSets.map(item => {
-          const checked = form.fieldSetIds.includes(item.id);
-          return (
-            <ShopCheckRow
-              key={item.id}
-              label={item.name}
-              checked={checked}
-              onChange={on => {
-                if (on && full) return;
-                set(
-                  'fieldSetIds',
-                  on
-                    ? [...form.fieldSetIds, item.id]
-                    : form.fieldSetIds.filter(id => id !== item.id)
-                );
-              }}
-            />
+      <ShopCheckList
+        items={meta.fieldSets.map(item => ({ id: item.id, label: item.name }))}
+        checked={form.fieldSetIds}
+        onToggle={(id, on) => {
+          if (on && full) return;
+          set(
+            'fieldSetIds',
+            on ? [...form.fieldSetIds, id] : form.fieldSetIds.filter(entry => entry !== id)
           );
-        })}
-      </div>
+        }}
+      />
       {own.map(field => (
         <ShopFieldValue
           key={field.id}

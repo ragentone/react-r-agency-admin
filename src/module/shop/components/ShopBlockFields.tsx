@@ -28,7 +28,7 @@ export const ShopBlockFields: React.FC<{ form: BlockForm; categories: IShopCateg
         error={form.errorOf('title')}
         onChange={value => set('title', value)}
       />
-      {values.type === 'text' && (
+      {(values.type === 'text' || values.type === 'banner') && (
         <LazyHtmlEditor
           id="shop-block-html"
           value={values.html}

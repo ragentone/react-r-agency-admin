@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { flattenCategories } from '../category.tree';
 import type { ItemForm } from '../hooks/use.item.form';
 import type { IShopItemMeta } from '../hooks/use.item.meta';
+import { ShopCheckList } from './ShopCheckList';
 import { ShopCheckRow } from './ShopCheckRow';
 import { ShopSelect } from './ShopSelect';
 
@@ -49,15 +50,15 @@ export const ShopItemAssign: React.FC<{ editor: ItemForm; meta: IShopItemMeta }>
         {meta.categories.length === 0 && (
           <p className="pt-2 text-caption text-muted-foreground">{t('items.noCategories')}</p>
         )}
-        {flattenCategories(meta.categories).map(({ category, depth }) => (
-          <ShopCheckRow
-            key={category.id}
-            label={category.name}
-            indent={depth}
-            checked={form.categoryIds.includes(category.id)}
-            onChange={on => set('categoryIds', toggle(form.categoryIds, category.id, on))}
-          />
-        ))}
+        <ShopCheckList
+          items={flattenCategories(meta.categories).map(({ category, depth }) => ({
+            id: category.id,
+            label: category.name,
+            indent: depth,
+          }))}
+          checked={form.categoryIds}
+          onToggle={(id, on) => set('categoryIds', toggle(form.categoryIds, id, on))}
+        />
         {errorOf('categoryIds') && (
           <p role="alert" className="pt-2 text-caption text-destructive">
             {errorOf('categoryIds')}
