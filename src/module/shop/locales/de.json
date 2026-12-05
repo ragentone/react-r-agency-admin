@@ -39,6 +39,10 @@
     "pages": {
       "label": "Seiten & SEO",
       "description": "Pflichtseiten und Google"
+    },
+    "requests": {
+      "label": "Anfragen",
+      "description": "Angebotsanfragen aus dem Shop"
     }
   },
   "tabs": {
@@ -594,13 +598,52 @@
       "withoutCategory": "Artikel ohne Kategorie",
       "withoutChannel": "Artikel ohne Verkaufskanal",
       "referencesInactive": "Referenzen ohne Freigabe",
-      "categoriesInactive": "Ausgeblendete Kategorien"
+      "categoriesInactive": "Ausgeblendete Kategorien",
+      "requestsNew": "Neue Anfragen"
     },
     "schedule": {
       "title": "Termine",
       "empty": "Keine Termine geplant.",
       "publish": "Veröffentlichung",
       "hide": "Ausblenden"
+    }
+  },
+  "requests": {
+    "title": "Anfragen",
+    "subtitle": "Angebotsanfragen aus dem Shop",
+    "filterLabel": "Status filtern",
+    "filter": {
+      "all": "Alle",
+      "new": "Neu",
+      "in_progress": "In Bearbeitung",
+      "done": "Erledigt",
+      "cancelled": "Abgebrochen"
+    },
+    "status": {
+      "label": "Status",
+      "new": "Neu",
+      "in_progress": "In Bearbeitung",
+      "done": "Erledigt",
+      "cancelled": "Abgebrochen"
+    },
+    "emptyTitle": "Keine Anfragen",
+    "emptyText": "Hier erscheinen Anfragen aus dem Shop.",
+    "name": "Name",
+    "email": "E-Mail",
+    "phone": "Telefon",
+    "wishDate": "Wunschtermin",
+    "message": "Nachricht",
+    "items": "Positionen",
+    "onRequest": "Auf Anfrage",
+    "perUnit": "je Einheit",
+    "deleteTitle": "Diese Anfrage löschen?",
+    "count": {
+      "one": "{{count}} Anfrage",
+      "other": "{{count}} Anfragen"
+    },
+    "positions": {
+      "one": "{{count}} Position",
+      "other": "{{count}} Positionen"
     }
   }
 }

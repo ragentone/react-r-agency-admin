@@ -39,6 +39,10 @@
     "pages": {
       "label": "Pages & SEO",
       "description": "Legal pages and Google"
+    },
+    "requests": {
+      "label": "Requests",
+      "description": "Quote requests from the shop"
     }
   },
   "tabs": {
@@ -594,13 +598,52 @@
       "withoutCategory": "Articles without category",
       "withoutChannel": "Articles without sales channel",
       "referencesInactive": "References not approved",
-      "categoriesInactive": "Hidden categories"
+      "categoriesInactive": "Hidden categories",
+      "requestsNew": "New requests"
     },
     "schedule": {
       "title": "Schedule",
       "empty": "No dates planned.",
       "publish": "Publish",
       "hide": "Hide"
+    }
+  },
+  "requests": {
+    "title": "Requests",
+    "subtitle": "Quote requests from the shop",
+    "filterLabel": "Filter by status",
+    "filter": {
+      "all": "All",
+      "new": "New",
+      "in_progress": "In progress",
+      "done": "Done",
+      "cancelled": "Cancelled"
+    },
+    "status": {
+      "label": "Status",
+      "new": "New",
+      "in_progress": "In progress",
+      "done": "Done",
+      "cancelled": "Cancelled"
+    },
+    "emptyTitle": "No requests",
+    "emptyText": "Requests from the shop appear here.",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "wishDate": "Preferred date",
+    "message": "Message",
+    "items": "Items",
+    "onRequest": "On request",
+    "perUnit": "per unit",
+    "deleteTitle": "Delete this request?",
+    "count": {
+      "one": "{{count}} request",
+      "other": "{{count}} requests"
+    },
+    "positions": {
+      "one": "{{count}} item",
+      "other": "{{count}} items"
     }
   }
 }

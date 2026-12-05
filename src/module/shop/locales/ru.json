@@ -39,6 +39,10 @@
     "pages": {
       "label": "Страницы и SEO",
       "description": "Правовые страницы и Google"
+    },
+    "requests": {
+      "label": "Заявки",
+      "description": "Запросы из магазина"
     }
   },
   "tabs": {
@@ -606,13 +610,56 @@
       "withoutCategory": "Товары без категории",
       "withoutChannel": "Товары без канала продаж",
       "referencesInactive": "Референсы без согласия",
-      "categoriesInactive": "Скрытые категории"
+      "categoriesInactive": "Скрытые категории",
+      "requestsNew": "Новые заявки"
     },
     "schedule": {
       "title": "Расписание",
       "empty": "Сроков нет.",
       "publish": "Публикация",
       "hide": "Скрытие"
+    }
+  },
+  "requests": {
+    "title": "Заявки",
+    "subtitle": "Запросы коммерческого предложения из магазина",
+    "filterLabel": "Фильтр по статусу",
+    "filter": {
+      "all": "Все",
+      "new": "Новые",
+      "in_progress": "В работе",
+      "done": "Готово",
+      "cancelled": "Отменено"
+    },
+    "status": {
+      "label": "Статус",
+      "new": "Новая",
+      "in_progress": "В работе",
+      "done": "Готово",
+      "cancelled": "Отменена"
+    },
+    "emptyTitle": "Заявок пока нет",
+    "emptyText": "Здесь появятся заявки из магазина.",
+    "name": "Имя",
+    "email": "E-mail",
+    "phone": "Телефон",
+    "wishDate": "Желаемая дата",
+    "message": "Сообщение",
+    "items": "Позиции",
+    "onRequest": "По запросу",
+    "perUnit": "за единицу",
+    "deleteTitle": "Удалить эту заявку?",
+    "count": {
+      "one": "{{count}} заявка",
+      "few": "{{count}} заявки",
+      "many": "{{count}} заявок",
+      "other": "{{count}} заявок"
+    },
+    "positions": {
+      "one": "{{count}} позиция",
+      "few": "{{count}} позиции",
+      "many": "{{count}} позиций",
+      "other": "{{count}} позиций"
     }
   }
 }

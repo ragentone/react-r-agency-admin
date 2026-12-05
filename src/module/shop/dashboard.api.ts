@@ -26,6 +26,7 @@ export interface IShopDashboard {
   withoutChannel: number;
   referencesInactive: number;
   categoriesInactive: number;
+  requestsNew: number;
   schedule: IShopScheduleEntry[];
 }
 

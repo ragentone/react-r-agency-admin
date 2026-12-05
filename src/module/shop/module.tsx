@@ -3,6 +3,7 @@ import { lazyPage } from '@core/page/lazy.page.ts';
 import {
   FolderTree,
   Images,
+  Inbox,
   LayoutTemplate,
   ListChecks,
   Package,
@@ -21,6 +22,7 @@ import {
   ADMIN_SHOP_ITEMS_ROUTE,
   ADMIN_SHOP_PAGES_ROUTE,
   ADMIN_SHOP_REFERENCES_ROUTE,
+  ADMIN_SHOP_REQUESTS_ROUTE,
   ADMIN_SHOP_ROUTE,
   SHOP_ADMIN_ROLE,
   SHOP_ADMIN_ROLES,
@@ -60,6 +62,11 @@ const PageAdminShopHome = lazyPage(
 const PageAdminShopCategoryPage = lazyPage(
   () => import('./pages/PageAdminShopCategoryPage.tsx').then(m => m.PageAdminShopCategoryPage),
   'PageAdminShopCategoryPage'
+);
+
+const PageAdminShopRequests = lazyPage(
+  () => import('./pages/PageAdminShopRequests.tsx').then(m => m.PageAdminShopRequests),
+  'PageAdminShopRequests'
 );
 
 const PageAdminShopPages = lazyPage(
@@ -129,6 +136,13 @@ Core.router.register({
 });
 
 Core.router.register({
+  path: ADMIN_SHOP_REQUESTS_ROUTE,
+  target: 'admin',
+  page: PageAdminShopRequests,
+  meta: { title: 'Shop' },
+});
+
+Core.router.register({
   path: ADMIN_SHOP_PAGES_ROUTE,
   target: 'admin',
   page: PageAdminShopPages,
@@ -146,13 +160,22 @@ Core.menu.register({
   sortOrder: 24,
   children: [
     {
+      id: 'admin-shop-requests',
+      label: 'shop:menu.requests.label',
+      description: 'shop:menu.requests.description',
+      icon: Inbox,
+      to: ADMIN_SHOP_REQUESTS_ROUTE,
+      roles: SHOP_ADMIN_ROLES,
+      sortOrder: 0,
+    },
+    {
       id: 'admin-shop-items',
       label: 'shop:menu.items.label',
       description: 'shop:menu.items.description',
       icon: Package,
       to: ADMIN_SHOP_ITEMS_ROUTE,
       roles: SHOP_ADMIN_ROLES,
-      sortOrder: 0,
+      sortOrder: 1,
     },
     {
       id: 'admin-shop-categories',
@@ -161,7 +184,7 @@ Core.menu.register({
       icon: FolderTree,
       to: ADMIN_SHOP_CATEGORIES_ROUTE,
       roles: SHOP_ADMIN_ROLES,
-      sortOrder: 1,
+      sortOrder: 2,
     },
     {
       id: 'admin-shop-channels',
@@ -170,7 +193,7 @@ Core.menu.register({
       icon: RadioTower,
       to: ADMIN_SHOP_CHANNELS_ROUTE,
       roles: SHOP_ADMIN_ROLES,
-      sortOrder: 2,
+      sortOrder: 3,
     },
     {
       id: 'admin-shop-fields',
@@ -179,7 +202,7 @@ Core.menu.register({
       icon: ListChecks,
       to: ADMIN_SHOP_FIELDS_ROUTE,
       roles: SHOP_ADMIN_ROLES,
-      sortOrder: 3,
+      sortOrder: 4,
     },
     {
       id: 'admin-shop-references',
@@ -188,7 +211,7 @@ Core.menu.register({
       icon: Images,
       to: ADMIN_SHOP_REFERENCES_ROUTE,
       roles: SHOP_ADMIN_ROLES,
-      sortOrder: 4,
+      sortOrder: 5,
     },
     {
       id: 'admin-shop-home',
@@ -197,7 +220,7 @@ Core.menu.register({
       icon: LayoutTemplate,
       to: ADMIN_SHOP_HOME_ROUTE,
       roles: SHOP_ADMIN_ROLES,
-      sortOrder: 5,
+      sortOrder: 6,
     },
     {
       id: 'admin-shop-pages',
@@ -206,7 +229,7 @@ Core.menu.register({
       icon: Scale,
       to: ADMIN_SHOP_PAGES_ROUTE,
       roles: SHOP_ADMIN_ROLES,
-      sortOrder: 6,
+      sortOrder: 7,
     },
     {
       id: 'admin-shop-settings',
@@ -217,7 +240,7 @@ Core.menu.register({
       // Would otherwise be active on every sub page.
       exact: true,
       roles: SHOP_ADMIN_ROLES,
-      sortOrder: 7,
+      sortOrder: 8,
     },
   ],
 });
