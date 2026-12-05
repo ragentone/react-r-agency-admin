@@ -47,6 +47,10 @@
     "orders": {
       "label": "Aufträge",
       "description": "Angenommene Angebote"
+    },
+    "checkout": {
+      "label": "Versand & Zahlung",
+      "description": "Zahlungs- und Versandarten"
     }
   },
   "tabs": {
@@ -183,7 +187,13 @@
     "offer_invalid": "Angebot: Eingabe prüfen.",
     "offer_date": "Gültig bis muss ab heute liegen.",
     "offer_locked": "Angebot ist gesperrt.",
-    "offer_missing": "Kein Angebot oder keine Positionen."
+    "offer_missing": "Kein Angebot oder keine Positionen.",
+    "text_too_long": "Text ist zu lang.",
+    "payment_required": "Mindestens eine Zahlungsart wählen.",
+    "cash_pickup_only": "Barzahlung gibt es nur bei Abholung.",
+    "position_invalid": "Reihenfolge ist ungültig.",
+    "shipping_limit": "Zu viele Versandarten.",
+    "invalid_value": "Ungültiger Wert."
   },
   "categories": {
     "title": "Kategorien",
@@ -760,6 +770,68 @@
       "done": "Fertig",
       "closed": "Abgeschlossen",
       "cancelled": "Storniert"
+    },
+    "offersTitle": "Aufträge aus Angeboten"
+  },
+  "checkout": {
+    "title": "Versand & Zahlung",
+    "subtitle": "Wie Kunden bezahlen und ihre Bestellung erhalten",
+    "payments": "Zahlungsarten",
+    "shippings": "Versandarten",
+    "paymentEdit": "Zahlungsart bearbeiten",
+    "shippingAdd": "Versandart hinzufügen",
+    "shippingEdit": "Versandart bearbeiten",
+    "name": "Name",
+    "description": "Beschreibung",
+    "paymentHint": "Wird dem Kunden im Checkout gezeigt.",
+    "price": "Preis (€)",
+    "freeFrom": "Versandkostenfrei ab (€)",
+    "freeFromHint": "Leer lassen: keine Grenze.",
+    "freeFromValue": "ab {{value}} frei",
+    "free": "Kostenlos",
+    "deliveryTime": "Lieferzeit",
+    "pickup": "Abholung",
+    "pickupHint": "Ohne Versandkosten. Barzahlung gibt es nur hier.",
+    "paymentKinds": "Erlaubte Zahlungsarten",
+    "cashNeedsPickup": "Nur bei Abholung",
+    "active": "Aktiv",
+    "activeHint": "Inaktive Versandarten sind im Shop nicht wählbar.",
+    "inactive": "Inaktiv",
+    "count_one": "{{count}} Versandart",
+    "count_other": "{{count}} Versandarten",
+    "kind": {
+      "transfer": "Überweisung",
+      "cash": "Barzahlung"
+    }
+  },
+  "sales": {
+    "title": "Shop-Bestellungen",
+    "count_one": "{{count}} Bestellung",
+    "count_other": "{{count}} Bestellungen",
+    "emptyTitle": "Noch keine Shop-Bestellung",
+    "emptyText": "Bestellungen aus dem Warenkorb erscheinen hier.",
+    "statusLabel": "Bestellung",
+    "paymentLabel": "Zahlung",
+    "deliveryLabel": "Lieferung",
+    "pickup": "Abholung",
+    "kind": {
+      "transfer": "Überweisung",
+      "cash": "Barzahlung"
+    },
+    "status": {
+      "new": "Neu",
+      "in_progress": "In Bearbeitung",
+      "done": "Erledigt",
+      "cancelled": "Storniert"
+    },
+    "payment": {
+      "open": "Offen",
+      "paid": "Bezahlt"
+    },
+    "delivery": {
+      "open": "Offen",
+      "shipped": "Versendet",
+      "picked_up": "Abgeholt"
     }
   }
 }

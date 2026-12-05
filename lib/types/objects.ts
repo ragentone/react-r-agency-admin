@@ -747,6 +747,33 @@ export interface IAdminShopChannelSaveReturn {
   success: Maybe<boolean>;
 }
 
+/** GraphQL: `adminShopCheckoutListReturn` */
+export interface IAdminShopCheckoutListReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  payments: Maybe<ScalarJSON>;
+  shippings: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminShopCheckoutPaymentSaveReturn` */
+export interface IAdminShopCheckoutPaymentSaveReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  payments: Maybe<ScalarJSON>;
+  shippings: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminShopCheckoutShippingSaveReturn` */
+export interface IAdminShopCheckoutShippingSaveReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  payments: Maybe<ScalarJSON>;
+  shippings: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
 /** GraphQL: `adminShopDashboardGetReturn` */
 export interface IAdminShopDashboardGetReturn {
   error: Maybe<string>;
@@ -2219,6 +2246,8 @@ export interface IMutation {
   adminShopCategorySave: Maybe<IAdminShopCategorySaveReturn>;
   adminShopChannelDelete: Maybe<IAdminShopChannelDeleteReturn>;
   adminShopChannelSave: Maybe<IAdminShopChannelSaveReturn>;
+  adminShopCheckoutPaymentSave: Maybe<IAdminShopCheckoutPaymentSaveReturn>;
+  adminShopCheckoutShippingSave: Maybe<IAdminShopCheckoutShippingSaveReturn>;
   adminShopFieldDelete: Maybe<IAdminShopFieldDeleteReturn>;
   adminShopFieldSave: Maybe<IAdminShopFieldSaveReturn>;
   adminShopImageDiscard: Maybe<IAdminShopImageDiscardReturn>;
@@ -2755,6 +2784,7 @@ export interface IQuery {
   adminSeoOverview: Maybe<IAdminSeoOverviewReturn>;
   adminShopCategoryList: Maybe<IAdminShopCategoryListReturn>;
   adminShopChannelList: Maybe<IAdminShopChannelListReturn>;
+  adminShopCheckoutList: Maybe<IAdminShopCheckoutListReturn>;
   adminShopDashboardGet: Maybe<IAdminShopDashboardGetReturn>;
   adminShopFieldList: Maybe<IAdminShopFieldListReturn>;
   adminShopItemGet: Maybe<IAdminShopItemGetReturn>;

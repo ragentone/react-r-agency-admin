@@ -438,6 +438,18 @@ export interface IMutationAdminShopChannelSaveArgs {
   values: ScalarJSON;
 }
 
+/** Arguments of `Mutation.adminShopCheckoutPaymentSave` */
+export interface IMutationAdminShopCheckoutPaymentSaveArgs {
+  id: ScalarID;
+  values: ScalarJSON;
+}
+
+/** Arguments of `Mutation.adminShopCheckoutShippingSave` */
+export interface IMutationAdminShopCheckoutShippingSaveArgs {
+  id?: InputMaybe<ScalarID>;
+  values: ScalarJSON;
+}
+
 /** Arguments of `Mutation.adminShopFieldDelete` */
 export interface IMutationAdminShopFieldDeleteArgs {
   id: ScalarID;

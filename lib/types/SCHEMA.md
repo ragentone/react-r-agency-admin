@@ -7,9 +7,9 @@
 
 | Bereich               | Anzahl |
 | --------------------- | -----: |
-| [Query](#query)       |    180 |
-| [Mutation](#mutation) |    281 |
-| Object-Types          |    516 |
+| [Query](#query)       |    181 |
+| [Mutation](#mutation) |    283 |
+| Object-Types          |    519 |
 | Interfaces            |      0 |
 | Unions                |      0 |
 | [Inputs](#inputs)     |     21 |
@@ -225,6 +225,12 @@ Query  ‹IQuery›
 │   ├── channels: JSON
 │   ├── error: String
 │   ├── field: String
+│   └── success: Boolean
+├── adminShopCheckoutList: adminShopCheckoutListReturn  ‹IAdminShopCheckoutListReturn›
+│   ├── error: String
+│   ├── field: String
+│   ├── payments: JSON
+│   ├── shippings: JSON
 │   └── success: Boolean
 ├── adminShopDashboardGet: adminShopDashboardGetReturn  ‹IAdminShopDashboardGetReturn›
 │   ├── $values: JSON
@@ -1756,6 +1762,22 @@ Mutation  ‹IMutation›
 │   ├── channels: JSON
 │   ├── error: String
 │   ├── field: String
+│   └── success: Boolean
+├── adminShopCheckoutPaymentSave: adminShopCheckoutPaymentSaveReturn  ‹IAdminShopCheckoutPaymentSaveReturn›
+│   ├── $id: ID!
+│   ├── $values: JSON!
+│   ├── error: String
+│   ├── field: String
+│   ├── payments: JSON
+│   ├── shippings: JSON
+│   └── success: Boolean
+├── adminShopCheckoutShippingSave: adminShopCheckoutShippingSaveReturn  ‹IAdminShopCheckoutShippingSaveReturn›
+│   ├── $id: ID
+│   ├── $values: JSON!
+│   ├── error: String
+│   ├── field: String
+│   ├── payments: JSON
+│   ├── shippings: JSON
 │   └── success: Boolean
 ├── adminShopFieldDelete: adminShopFieldDeleteReturn  ‹IAdminShopFieldDeleteReturn›
 │   ├── $id: ID!
@@ -3396,6 +3418,9 @@ Inputs
 | `adminShopChannelDeleteReturn`           | Object | `IAdminShopChannelDeleteReturn`           | `objects.ts` |                                                                                  |
 | `adminShopChannelListReturn`             | Object | `IAdminShopChannelListReturn`             | `objects.ts` |                                                                                  |
 | `adminShopChannelSaveReturn`             | Object | `IAdminShopChannelSaveReturn`             | `objects.ts` |                                                                                  |
+| `adminShopCheckoutListReturn`            | Object | `IAdminShopCheckoutListReturn`            | `objects.ts` |                                                                                  |
+| `adminShopCheckoutPaymentSaveReturn`     | Object | `IAdminShopCheckoutPaymentSaveReturn`     | `objects.ts` |                                                                                  |
+| `adminShopCheckoutShippingSaveReturn`    | Object | `IAdminShopCheckoutShippingSaveReturn`    | `objects.ts` |                                                                                  |
 | `adminShopDashboardGetReturn`            | Object | `IAdminShopDashboardGetReturn`            | `objects.ts` |                                                                                  |
 | `adminShopFieldDeleteReturn`             | Object | `IAdminShopFieldDeleteReturn`             | `objects.ts` |                                                                                  |
 | `adminShopFieldListReturn`               | Object | `IAdminShopFieldListReturn`               | `objects.ts` |                                                                                  |

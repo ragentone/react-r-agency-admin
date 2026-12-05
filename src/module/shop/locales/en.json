@@ -47,6 +47,10 @@
     "orders": {
       "label": "Orders",
       "description": "Accepted offers"
+    },
+    "checkout": {
+      "label": "Shipping & payment",
+      "description": "Payment and shipping methods"
     }
   },
   "tabs": {
@@ -183,7 +187,13 @@
     "offer_invalid": "Offer: check the input.",
     "offer_date": "Valid until must be today or later.",
     "offer_locked": "The offer is locked.",
-    "offer_missing": "No offer or no positions."
+    "offer_missing": "No offer or no positions.",
+    "text_too_long": "Text is too long.",
+    "payment_required": "Choose at least one payment method.",
+    "cash_pickup_only": "Cash is only possible at pickup.",
+    "position_invalid": "Position is invalid.",
+    "shipping_limit": "Too many shipping methods.",
+    "invalid_value": "Invalid value."
   },
   "categories": {
     "title": "Categories",
@@ -760,6 +770,68 @@
       "done": "Done",
       "closed": "Closed",
       "cancelled": "Cancelled"
+    },
+    "offersTitle": "Orders from offers"
+  },
+  "checkout": {
+    "title": "Shipping & payment",
+    "subtitle": "How customers pay and receive their order",
+    "payments": "Payment methods",
+    "shippings": "Shipping methods",
+    "paymentEdit": "Edit payment method",
+    "shippingAdd": "Add shipping method",
+    "shippingEdit": "Edit shipping method",
+    "name": "Name",
+    "description": "Description",
+    "paymentHint": "Shown to the customer at checkout.",
+    "price": "Price (€)",
+    "freeFrom": "Free shipping from (€)",
+    "freeFromHint": "Leave empty: no limit.",
+    "freeFromValue": "free from {{value}}",
+    "free": "Free",
+    "deliveryTime": "Delivery time",
+    "pickup": "Pickup",
+    "pickupHint": "No shipping cost. Cash is only possible here.",
+    "paymentKinds": "Allowed payment methods",
+    "cashNeedsPickup": "Pickup only",
+    "active": "Active",
+    "activeHint": "Inactive methods cannot be chosen in the shop.",
+    "inactive": "Inactive",
+    "count_one": "{{count}} shipping method",
+    "count_other": "{{count}} shipping methods",
+    "kind": {
+      "transfer": "Bank transfer",
+      "cash": "Cash"
+    }
+  },
+  "sales": {
+    "title": "Shop orders",
+    "count_one": "{{count}} order",
+    "count_other": "{{count}} orders",
+    "emptyTitle": "No shop orders yet",
+    "emptyText": "Orders from the cart appear here.",
+    "statusLabel": "Order",
+    "paymentLabel": "Payment",
+    "deliveryLabel": "Delivery",
+    "pickup": "Pickup",
+    "kind": {
+      "transfer": "Bank transfer",
+      "cash": "Cash"
+    },
+    "status": {
+      "new": "New",
+      "in_progress": "In progress",
+      "done": "Done",
+      "cancelled": "Cancelled"
+    },
+    "payment": {
+      "open": "Open",
+      "paid": "Paid"
+    },
+    "delivery": {
+      "open": "Open",
+      "shipped": "Shipped",
+      "picked_up": "Picked up"
     }
   }
 }

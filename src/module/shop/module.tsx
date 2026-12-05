@@ -12,12 +12,14 @@ import {
   Scale,
   Settings,
   Store,
+  Truck,
 } from 'lucide-react';
 
 import {
   ADMIN_SHOP_CATEGORIES_ROUTE,
   ADMIN_SHOP_CATEGORY_PAGE_ROUTE,
   ADMIN_SHOP_CHANNELS_ROUTE,
+  ADMIN_SHOP_CHECKOUT_ROUTE,
   ADMIN_SHOP_FIELDS_ROUTE,
   ADMIN_SHOP_HOME_ROUTE,
   ADMIN_SHOP_ITEMS_ROUTE,
@@ -74,6 +76,11 @@ const PageAdminShopRequests = lazyPage(
 const PageAdminShopOrders = lazyPage(
   () => import('./pages/PageAdminShopOrders.tsx').then(m => m.PageAdminShopOrders),
   'PageAdminShopOrders'
+);
+
+const PageAdminShopCheckout = lazyPage(
+  () => import('./pages/PageAdminShopCheckout.tsx').then(m => m.PageAdminShopCheckout),
+  'PageAdminShopCheckout'
 );
 
 const PageAdminShopPages = lazyPage(
@@ -157,6 +164,13 @@ Core.router.register({
 });
 
 Core.router.register({
+  path: ADMIN_SHOP_CHECKOUT_ROUTE,
+  target: 'admin',
+  page: PageAdminShopCheckout,
+  meta: { title: 'Shop' },
+});
+
+Core.router.register({
   path: ADMIN_SHOP_PAGES_ROUTE,
   target: 'admin',
   page: PageAdminShopPages,
@@ -190,6 +204,15 @@ Core.menu.register({
       to: ADMIN_SHOP_ORDERS_ROUTE,
       roles: SHOP_ADMIN_ROLES,
       sortOrder: 0.5,
+    },
+    {
+      id: 'admin-shop-checkout',
+      label: 'shop:menu.checkout.label',
+      description: 'shop:menu.checkout.description',
+      icon: Truck,
+      to: ADMIN_SHOP_CHECKOUT_ROUTE,
+      roles: SHOP_ADMIN_ROLES,
+      sortOrder: 0.6,
     },
     {
       id: 'admin-shop-items',
