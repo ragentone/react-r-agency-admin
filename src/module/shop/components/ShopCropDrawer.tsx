@@ -5,8 +5,11 @@ import { useTranslation } from 'react-i18next';
 
 import type { ShopImageUpload } from '../hooks/use.image.upload';
 
-/** Crop / rotate / zoom before saving. 1:1 first – cards are square. */
-export const ShopCropDrawer: React.FC<{ upload: ShopImageUpload }> = ({ upload }) => {
+/** Crop / rotate / zoom before saving. Cards and references 1:1, banners 16:9 (`aspect`). */
+export const ShopCropDrawer: React.FC<{ upload: ShopImageUpload; aspect?: number }> = ({
+  upload,
+  aspect = 1,
+}) => {
   const { t } = useTranslation('shop');
   const { current } = upload;
   return (
@@ -24,9 +27,9 @@ export const ShopCropDrawer: React.FC<{ upload: ShopImageUpload }> = ({ upload }
           <ImageCropper
             key={`${current.name}-${current.size}-${current.lastModified}`}
             image={current}
-            aspectRatio={1}
+            aspectRatio={aspect}
             aspectRatioOptions={[
-              { label: '1:1', value: 1, shape: 'rectangle' },
+              { label: aspect === 1 ? '1:1' : '16:9', value: aspect, shape: 'rectangle' },
               { label: t('images.free'), value: null, shape: 'rectangle' },
             ]}
             outputMimeType="image/webp"

@@ -557,7 +557,43 @@
     "categoryTitle": "Category page",
     "categorySubtitle": "Blocks above and below the articles",
     "standardCategory": "The shop shows only the article list.",
-    "back": "Back to categories"
+    "back": "Back to categories",
+    "widthLabel": "Width",
+    "width": {
+      "full": "Full width",
+      "contained": "Inside content"
+    },
+    "heightLabel": "Picture height",
+    "height": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "target": {
+      "label": "Target",
+      "category": "Category",
+      "page": "Page",
+      "url": "Link",
+      "none": "No choice",
+      "pages": {
+        "home": "Home",
+        "references": "References",
+        "imprint": "Imprint",
+        "privacy": "Privacy",
+        "terms": "Terms",
+        "withdrawal": "Withdrawal",
+        "shipping": "Shipping"
+      }
+    },
+    "focusXLabel": "Crop horizontal",
+    "focusYLabel": "Crop vertical",
+    "focus": {
+      "left": "Left",
+      "center": "Center",
+      "right": "Right",
+      "top": "Top",
+      "bottom": "Bottom"
+    }
   },
   "pages": {
     "title": "Pages & SEO",
@@ -644,6 +680,13 @@
     "positions": {
       "one": "{{count}} item",
       "other": "{{count}} items"
+    },
+    "notify": {
+      "title": "Notifications",
+      "description": "Who hears about new requests? Customers always get an email.",
+      "mail": "Email to admins",
+      "push": "Push to admins' devices",
+      "inbox": "Notice in the inbox"
     }
   }
 }

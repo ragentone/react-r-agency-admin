@@ -7,9 +7,9 @@
 
 | Bereich               | Anzahl |
 | --------------------- | -----: |
-| [Query](#query)       |    173 |
-| [Mutation](#mutation) |    269 |
-| Object-Types          |    497 |
+| [Query](#query)       |    177 |
+| [Mutation](#mutation) |    273 |
+| Object-Types          |    505 |
 | Interfaces            |      0 |
 | Unions                |      0 |
 | [Inputs](#inputs)     |     21 |
@@ -226,7 +226,7 @@ Query  ‹IQuery›
 │   ├── error: String
 │   ├── field: String
 │   └── success: Boolean
-├── adminShopDashboardDashboard: adminShopDashboardDashboardReturn  ‹IAdminShopDashboardDashboardReturn›
+├── adminShopDashboardGet: adminShopDashboardGetReturn  ‹IAdminShopDashboardGetReturn›
 │   ├── $values: JSON
 │   ├── error: String
 │   ├── field: String
@@ -275,7 +275,24 @@ Query  ‹IQuery›
 │   ├── field: String
 │   ├── references: JSON
 │   └── success: Boolean
-├── adminShopSearchSearch: adminShopSearchSearchReturn  ‹IAdminShopSearchSearchReturn›
+├── adminShopRequestGet: adminShopRequestGetReturn  ‹IAdminShopRequestGetReturn›
+│   ├── $id: ID!
+│   ├── error: String
+│   ├── field: String
+│   ├── request: JSON
+│   └── success: Boolean
+├── adminShopRequestList: adminShopRequestListReturn  ‹IAdminShopRequestListReturn›
+│   ├── $status: String
+│   ├── error: String
+│   ├── field: String
+│   ├── requests: JSON
+│   └── success: Boolean
+├── adminShopRequestNotifyGet: adminShopRequestNotifyGetReturn  ‹IAdminShopRequestNotifyGetReturn›
+│   ├── error: String
+│   ├── field: String
+│   ├── notify: JSON
+│   └── success: Boolean
+├── adminShopSearchFind: adminShopSearchFindReturn  ‹IAdminShopSearchFindReturn›
 │   ├── $values: JSON!
 │   ├── categories: JSON
 │   ├── error: String
@@ -767,6 +784,12 @@ Query  ‹IQuery›
 ├── shopReferences: shopReferencesReturn  ‹IShopReferencesReturn›
 │   ├── error: String
 │   ├── references: JSON
+│   └── success: Boolean
+├── shopRequestStatus: shopRequestStatusReturn  ‹IShopRequestStatusReturn›
+│   ├── $token: String!
+│   ├── error: String
+│   ├── field: String
+│   ├── request: JSON
 │   └── success: Boolean
 ├── singleSearch: singleSearch  ‹ISingleSearch›
 │   ├── $alias: String!
@@ -1828,6 +1851,23 @@ Mutation  ‹IMutation›
 │   ├── field: String
 │   ├── references: JSON
 │   └── success: Boolean
+├── adminShopRequestDelete: adminShopRequestDeleteReturn  ‹IAdminShopRequestDeleteReturn›
+│   ├── $id: ID!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── adminShopRequestNotifySave: adminShopRequestNotifySaveReturn  ‹IAdminShopRequestNotifySaveReturn›
+│   ├── $values: JSON!
+│   ├── error: String
+│   ├── field: String
+│   ├── notify: JSON
+│   └── success: Boolean
+├── adminShopRequestStatus: adminShopRequestStatusReturn  ‹IAdminShopRequestStatusReturn›
+│   ├── $id: ID!
+│   ├── $status: String!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
 ├── adminShopSettingsSave: adminShopSettingsSaveReturn  ‹IAdminShopSettingsSaveReturn›
 │   ├── $values: JSON!
 │   ├── error: String
@@ -2579,6 +2619,13 @@ Mutation  ‹IMutation›
 │   ├── $template: String!
 │   ├── $to: String!
 │   └── sent: Boolean
+├── shopRequestSend: shopRequestSendReturn  ‹IShopRequestSendReturn›
+│   ├── $values: JSON!
+│   ├── error: String
+│   ├── field: String
+│   ├── number: String
+│   ├── success: Boolean
+│   └── token: String
 ├── statsTrack: statsTrackReturn  ‹IStatsTrackReturn›
 │   ├── $data: JSON!
 │   ├── error: String
@@ -3288,7 +3335,7 @@ Inputs
 | `adminShopChannelDeleteReturn`           | Object | `IAdminShopChannelDeleteReturn`           | `objects.ts` |                                                                                  |
 | `adminShopChannelListReturn`             | Object | `IAdminShopChannelListReturn`             | `objects.ts` |                                                                                  |
 | `adminShopChannelSaveReturn`             | Object | `IAdminShopChannelSaveReturn`             | `objects.ts` |                                                                                  |
-| `adminShopDashboardDashboardReturn`      | Object | `IAdminShopDashboardDashboardReturn`      | `objects.ts` |                                                                                  |
+| `adminShopDashboardGetReturn`            | Object | `IAdminShopDashboardGetReturn`            | `objects.ts` |                                                                                  |
 | `adminShopFieldDeleteReturn`             | Object | `IAdminShopFieldDeleteReturn`             | `objects.ts` |                                                                                  |
 | `adminShopFieldListReturn`               | Object | `IAdminShopFieldListReturn`               | `objects.ts` |                                                                                  |
 | `adminShopFieldSaveReturn`               | Object | `IAdminShopFieldSaveReturn`               | `objects.ts` |                                                                                  |
@@ -3313,7 +3360,13 @@ Inputs
 | `adminShopReferenceListReturn`           | Object | `IAdminShopReferenceListReturn`           | `objects.ts` |                                                                                  |
 | `adminShopReferenceMoveReturn`           | Object | `IAdminShopReferenceMoveReturn`           | `objects.ts` |                                                                                  |
 | `adminShopReferenceSaveReturn`           | Object | `IAdminShopReferenceSaveReturn`           | `objects.ts` |                                                                                  |
-| `adminShopSearchSearchReturn`            | Object | `IAdminShopSearchSearchReturn`            | `objects.ts` |                                                                                  |
+| `adminShopRequestDeleteReturn`           | Object | `IAdminShopRequestDeleteReturn`           | `objects.ts` |                                                                                  |
+| `adminShopRequestGetReturn`              | Object | `IAdminShopRequestGetReturn`              | `objects.ts` |                                                                                  |
+| `adminShopRequestListReturn`             | Object | `IAdminShopRequestListReturn`             | `objects.ts` |                                                                                  |
+| `adminShopRequestNotifyGetReturn`        | Object | `IAdminShopRequestNotifyGetReturn`        | `objects.ts` |                                                                                  |
+| `adminShopRequestNotifySaveReturn`       | Object | `IAdminShopRequestNotifySaveReturn`       | `objects.ts` |                                                                                  |
+| `adminShopRequestStatusReturn`           | Object | `IAdminShopRequestStatusReturn`           | `objects.ts` |                                                                                  |
+| `adminShopSearchFindReturn`              | Object | `IAdminShopSearchFindReturn`              | `objects.ts` |                                                                                  |
 | `adminShopSettingsSaveReturn`            | Object | `IAdminShopSettingsSaveReturn`            | `objects.ts` |                                                                                  |
 | `adminShopTaxDeleteReturn`               | Object | `IAdminShopTaxDeleteReturn`               | `objects.ts` |                                                                                  |
 | `adminShopTaxSaveReturn`                 | Object | `IAdminShopTaxSaveReturn`                 | `objects.ts` |                                                                                  |
@@ -3524,6 +3577,8 @@ Inputs
 | `shopPageReturn`                         | Object | `IShopPageReturn`                         | `objects.ts` |                                                                                  |
 | `shopReferenceReturn`                    | Object | `IShopReferenceReturn`                    | `objects.ts` |                                                                                  |
 | `shopReferencesReturn`                   | Object | `IShopReferencesReturn`                   | `objects.ts` |                                                                                  |
+| `shopRequestSendReturn`                  | Object | `IShopRequestSendReturn`                  | `objects.ts` |                                                                                  |
+| `shopRequestStatusReturn`                | Object | `IShopRequestStatusReturn`                | `objects.ts` |                                                                                  |
 | `singleSearch`                           | Object | `ISingleSearch`                           | `objects.ts` |                                                                                  |
 | `sitePageDisplayModeReturn`              | Object | `ISitePageDisplayModeReturn`              | `objects.ts` |                                                                                  |
 | `sitePageGetReturn`                      | Object | `ISitePageGetReturn`                      | `objects.ts` |                                                                                  |

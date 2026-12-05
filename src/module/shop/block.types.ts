@@ -43,6 +43,11 @@ export interface IShopBlock {
   source: (typeof SHOP_ITEM_SOURCES)[number];
   count: number;
   columns: 1 | 2;
+  /** Banner: edge to edge, or inside the centred column. */
+  width: 'full' | 'contained';
+  height: 'low' | 'medium' | 'high';
+  focusX: 'left' | 'center' | 'right';
+  focusY: 'top' | 'center' | 'bottom';
   showPrice: boolean;
   categoryId: string | null;
   itemIds: string[];

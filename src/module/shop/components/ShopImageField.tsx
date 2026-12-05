@@ -14,8 +14,10 @@ export const ShopImageField: React.FC<{
   images: IShopImage[];
   max: number;
   upload: ShopImageUpload;
+  /** Crop ratio (width / height), default 1:1. */
+  aspect?: number;
   onChange: (images: IShopImage[]) => void;
-}> = ({ images, max, upload, onChange }) => {
+}> = ({ images, max, upload, aspect, onChange }) => {
   const { t } = useTranslation('shop');
   const input = useRef<HTMLInputElement>(null);
   const free = max - images.length;
@@ -71,7 +73,7 @@ export const ShopImageField: React.FC<{
       <p className="text-caption text-muted-foreground">
         {t(max > 1 ? 'images.hint' : 'images.hintOne', { max })}
       </p>
-      <ShopCropDrawer upload={upload} />
+      <ShopCropDrawer upload={upload} aspect={aspect} />
     </div>
   );
 };

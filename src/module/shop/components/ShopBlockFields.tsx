@@ -40,8 +40,10 @@ export const ShopBlockFields: React.FC<{ form: BlockForm; categories: IShopCateg
           className="rounded-xl"
         />
       )}
-      {(values.type === 'banner' || values.type === 'image') && <ShopBlockExtras form={form} />}
-      {values.type === 'contact' && <ShopBlockExtras form={form} />}
+      {(values.type === 'banner' || values.type === 'image') && (
+        <ShopBlockExtras form={form} categories={categories} />
+      )}
+      {values.type === 'contact' && <ShopBlockExtras form={form} categories={categories} />}
       {values.type === 'items' && <ShopBlockItems form={form} categories={categories} />}
       {values.type === 'references' && (
         <ShopChoice

@@ -31,3 +31,10 @@ export interface IShopRequestDetail extends Omit<IShopRequestRow, 'count'> {
   message: string;
   items: IShopRequestItem[];
 }
+
+/** Owner channels of new requests. */
+export interface IShopRequestNotify {
+  mail: boolean;
+  push: boolean;
+  inbox: boolean;
+}

@@ -747,8 +747,8 @@ export interface IAdminShopChannelSaveReturn {
   success: Maybe<boolean>;
 }
 
-/** GraphQL: `adminShopDashboardDashboardReturn` */
-export interface IAdminShopDashboardDashboardReturn {
+/** GraphQL: `adminShopDashboardGetReturn` */
+export interface IAdminShopDashboardGetReturn {
   error: Maybe<string>;
   field: Maybe<string>;
   schedule: Maybe<ScalarJSON>;
@@ -953,8 +953,54 @@ export interface IAdminShopReferenceSaveReturn {
   success: Maybe<boolean>;
 }
 
-/** GraphQL: `adminShopSearchSearchReturn` */
-export interface IAdminShopSearchSearchReturn {
+/** GraphQL: `adminShopRequestDeleteReturn` */
+export interface IAdminShopRequestDeleteReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminShopRequestGetReturn` */
+export interface IAdminShopRequestGetReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  request: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminShopRequestListReturn` */
+export interface IAdminShopRequestListReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  requests: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminShopRequestNotifyGetReturn` */
+export interface IAdminShopRequestNotifyGetReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  notify: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminShopRequestNotifySaveReturn` */
+export interface IAdminShopRequestNotifySaveReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  notify: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminShopRequestStatusReturn` */
+export interface IAdminShopRequestStatusReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminShopSearchFindReturn` */
+export interface IAdminShopSearchFindReturn {
   categories: Maybe<ScalarJSON>;
   error: Maybe<string>;
   field: Maybe<string>;
@@ -2131,6 +2177,9 @@ export interface IMutation {
   adminShopReferenceDelete: Maybe<IAdminShopReferenceDeleteReturn>;
   adminShopReferenceMove: Maybe<IAdminShopReferenceMoveReturn>;
   adminShopReferenceSave: Maybe<IAdminShopReferenceSaveReturn>;
+  adminShopRequestDelete: Maybe<IAdminShopRequestDeleteReturn>;
+  adminShopRequestNotifySave: Maybe<IAdminShopRequestNotifySaveReturn>;
+  adminShopRequestStatus: Maybe<IAdminShopRequestStatusReturn>;
   adminShopSettingsSave: Maybe<IAdminShopSettingsSaveReturn>;
   adminShopTaxDelete: Maybe<IAdminShopTaxDeleteReturn>;
   adminShopTaxSave: Maybe<IAdminShopTaxSaveReturn>;
@@ -2236,6 +2285,7 @@ export interface IMutation {
   resumeUpdate: Maybe<IResumeUpdateReturn>;
   resumeUpdateContent: Maybe<IResumeUpdateContentReturn>;
   sendMail: Maybe<ISendMailReturn>;
+  shopRequestSend: Maybe<IShopRequestSendReturn>;
   statsTrack: Maybe<IStatsTrackReturn>;
   storageWrite: Maybe<IStorageWriteReturn>;
   timelineCommentDelete: Maybe<ITimelineCommentDeleteReturn>;
@@ -2638,7 +2688,7 @@ export interface IQuery {
   adminSeoOverview: Maybe<IAdminSeoOverviewReturn>;
   adminShopCategoryList: Maybe<IAdminShopCategoryListReturn>;
   adminShopChannelList: Maybe<IAdminShopChannelListReturn>;
-  adminShopDashboardDashboard: Maybe<IAdminShopDashboardDashboardReturn>;
+  adminShopDashboardGet: Maybe<IAdminShopDashboardGetReturn>;
   adminShopFieldList: Maybe<IAdminShopFieldListReturn>;
   adminShopItemGet: Maybe<IAdminShopItemGetReturn>;
   adminShopItemList: Maybe<IAdminShopItemListReturn>;
@@ -2646,7 +2696,10 @@ export interface IQuery {
   adminShopOverview: Maybe<IAdminShopOverviewReturn>;
   adminShopPageList: Maybe<IAdminShopPageListReturn>;
   adminShopReferenceList: Maybe<IAdminShopReferenceListReturn>;
-  adminShopSearchSearch: Maybe<IAdminShopSearchSearchReturn>;
+  adminShopRequestGet: Maybe<IAdminShopRequestGetReturn>;
+  adminShopRequestList: Maybe<IAdminShopRequestListReturn>;
+  adminShopRequestNotifyGet: Maybe<IAdminShopRequestNotifyGetReturn>;
+  adminShopSearchFind: Maybe<IAdminShopSearchFindReturn>;
   adminStatsLive: Maybe<IAdminStatsLiveReturn>;
   adminStatsNewUsers: Maybe<IAdminStatsNewUsersReturn>;
   adminStatsOverview: Maybe<IAdminStatsOverviewReturn>;
@@ -2715,6 +2768,7 @@ export interface IQuery {
   shopPage: Maybe<IShopPageReturn>;
   shopReference: Maybe<IShopReferenceReturn>;
   shopReferences: Maybe<IShopReferencesReturn>;
+  shopRequestStatus: Maybe<IShopRequestStatusReturn>;
   singleSearch: Maybe<ISingleSearch>;
   sitePageDisplayMode: Maybe<ISitePageDisplayModeReturn>;
   sitePageGet: Maybe<ISitePageGetReturn>;
@@ -2934,6 +2988,23 @@ export interface IShopReferenceReturn {
 export interface IShopReferencesReturn {
   error: Maybe<string>;
   references: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `shopRequestSendReturn` */
+export interface IShopRequestSendReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  number: Maybe<string>;
+  success: Maybe<boolean>;
+  token: Maybe<string>;
+}
+
+/** GraphQL: `shopRequestStatusReturn` */
+export interface IShopRequestStatusReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  request: Maybe<ScalarJSON>;
   success: Maybe<boolean>;
 }
 

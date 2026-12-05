@@ -9,6 +9,7 @@ import { useShopRequests } from '../hooks/use.shop.requests';
 import { SHOP_REQUEST_STATUSES, type ShopRequestFilter } from '../request.types';
 import { ShopLoadState } from './ShopLoadState';
 import { ShopRequestDrawer } from './ShopRequestDrawer';
+import { ShopRequestNotify } from './ShopRequestNotify';
 import { ShopRequestRow } from './ShopRequestRow';
 
 const FILTERS: ShopRequestFilter[] = ['all', ...SHOP_REQUEST_STATUSES];
@@ -62,6 +63,7 @@ export const ShopRequestArea: React.FC = () => {
           />
         ))}
       </AdminPanel>
+      <ShopRequestNotify />
       <ShopRequestDrawer
         key={edit.id ?? ''}
         id={edit.id}

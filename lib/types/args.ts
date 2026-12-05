@@ -531,6 +531,22 @@ export interface IMutationAdminShopReferenceSaveArgs {
   values: ScalarJSON;
 }
 
+/** Arguments of `Mutation.adminShopRequestDelete` */
+export interface IMutationAdminShopRequestDeleteArgs {
+  id: ScalarID;
+}
+
+/** Arguments of `Mutation.adminShopRequestNotifySave` */
+export interface IMutationAdminShopRequestNotifySaveArgs {
+  values: ScalarJSON;
+}
+
+/** Arguments of `Mutation.adminShopRequestStatus` */
+export interface IMutationAdminShopRequestStatusArgs {
+  id: ScalarID;
+  status: string;
+}
+
 /** Arguments of `Mutation.adminShopSettingsSave` */
 export interface IMutationAdminShopSettingsSaveArgs {
   values: ScalarJSON;
@@ -1085,6 +1101,11 @@ export interface IMutationSendMailArgs {
   to: string;
 }
 
+/** Arguments of `Mutation.shopRequestSend` */
+export interface IMutationShopRequestSendArgs {
+  values: ScalarJSON;
+}
+
 /** Arguments of `Mutation.statsTrack` */
 export interface IMutationStatsTrackArgs {
   data: ScalarJSON;
@@ -1620,8 +1641,8 @@ export interface IQueryAdminPluginTablesArgs {
   pluginId: string;
 }
 
-/** Arguments of `Query.adminShopDashboardDashboard` */
-export interface IQueryAdminShopDashboardDashboardArgs {
+/** Arguments of `Query.adminShopDashboardGet` */
+export interface IQueryAdminShopDashboardGetArgs {
   values?: InputMaybe<ScalarJSON>;
 }
 
@@ -1640,8 +1661,18 @@ export interface IQueryAdminShopLayoutGetArgs {
   category?: InputMaybe<ScalarID>;
 }
 
-/** Arguments of `Query.adminShopSearchSearch` */
-export interface IQueryAdminShopSearchSearchArgs {
+/** Arguments of `Query.adminShopRequestGet` */
+export interface IQueryAdminShopRequestGetArgs {
+  id: ScalarID;
+}
+
+/** Arguments of `Query.adminShopRequestList` */
+export interface IQueryAdminShopRequestListArgs {
+  status?: InputMaybe<string>;
+}
+
+/** Arguments of `Query.adminShopSearchFind` */
+export interface IQueryAdminShopSearchFindArgs {
   values: ScalarJSON;
 }
 
@@ -1910,6 +1941,11 @@ export interface IQueryShopPageArgs {
 /** Arguments of `Query.shopReference` */
 export interface IQueryShopReferenceArgs {
   slug: string;
+}
+
+/** Arguments of `Query.shopRequestStatus` */
+export interface IQueryShopRequestStatusArgs {
+  token: string;
 }
 
 /** Arguments of `Query.singleSearch` */

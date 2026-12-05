@@ -557,7 +557,43 @@
     "categoryTitle": "Kategorie-Seite",
     "categorySubtitle": "Blöcke über und unter den Artikeln",
     "standardCategory": "Der Shop zeigt nur die Artikelliste.",
-    "back": "Zurück zu den Kategorien"
+    "back": "Zurück zu den Kategorien",
+    "widthLabel": "Breite",
+    "width": {
+      "full": "Volle Breite",
+      "contained": "Im Inhalt"
+    },
+    "heightLabel": "Bildhöhe",
+    "height": {
+      "low": "Niedrig",
+      "medium": "Mittel",
+      "high": "Hoch"
+    },
+    "target": {
+      "label": "Ziel",
+      "category": "Kategorie",
+      "page": "Seite",
+      "url": "Link",
+      "none": "Keine Auswahl",
+      "pages": {
+        "home": "Startseite",
+        "references": "Referenzen",
+        "imprint": "Impressum",
+        "privacy": "Datenschutz",
+        "terms": "AGB",
+        "withdrawal": "Widerruf",
+        "shipping": "Versand"
+      }
+    },
+    "focusXLabel": "Bildausschnitt horizontal",
+    "focusYLabel": "Bildausschnitt vertikal",
+    "focus": {
+      "left": "Links",
+      "center": "Mitte",
+      "right": "Rechts",
+      "top": "Oben",
+      "bottom": "Unten"
+    }
   },
   "pages": {
     "title": "Seiten & SEO",
@@ -644,6 +680,13 @@
     "positions": {
       "one": "{{count}} Position",
       "other": "{{count}} Positionen"
+    },
+    "notify": {
+      "title": "Benachrichtigungen",
+      "description": "Wer hört von neuen Anfragen? Kunden bekommen immer eine E-Mail.",
+      "mail": "Per E-Mail an Admins",
+      "push": "Push auf Geräte der Admins",
+      "inbox": "Hinweis im Benachrichtigungs-Eingang"
     }
   }
 }
