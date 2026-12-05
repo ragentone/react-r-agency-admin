@@ -31,4 +31,6 @@ export interface IShopOfferAdmin {
     paymentStatus: ShopPaymentStatus;
     depositAmount: number;
   } | null;
+  revision: number;
+  history: { revision: number; total: number; validUntil: string }[];
 }

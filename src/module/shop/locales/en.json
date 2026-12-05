@@ -43,6 +43,10 @@
     "requests": {
       "label": "Requests",
       "description": "Quote requests from the shop"
+    },
+    "orders": {
+      "label": "Orders",
+      "description": "Accepted offers"
     }
   },
   "tabs": {
@@ -734,6 +738,28 @@
       "waiting_deposit": "Waiting for deposit",
       "deposit_paid": "Deposit paid",
       "paid": "Paid"
+    },
+    "withdraw": "Withdraw",
+    "withdrawTitle": "Withdraw offer? The customer cannot accept it until you send it again.",
+    "withdrawn": "Offer withdrawn, it is a draft again",
+    "history": {
+      "title": "Earlier versions",
+      "item": "Version {{revision}} · {{amount}}"
+    }
+  },
+  "orders": {
+    "title": "Orders",
+    "subtitle": "Offers accepted by customers",
+    "emptyTitle": "No orders",
+    "emptyText": "Orders appear here as soon as a customer accepts an offer.",
+    "count": "{{count}} orders",
+    "statusLabel": "Status",
+    "status": {
+      "accepted": "Accepted",
+      "in_progress": "In progress",
+      "done": "Done",
+      "closed": "Closed",
+      "cancelled": "Cancelled"
     }
   }
 }

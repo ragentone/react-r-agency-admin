@@ -503,6 +503,34 @@ export interface IMutationAdminShopNumberSaveArgs {
   values: ScalarJSON;
 }
 
+/** Arguments of `Mutation.adminShopOfferOrderStatus` */
+export interface IMutationAdminShopOfferOrderStatusArgs {
+  orderId: ScalarID;
+  status: string;
+}
+
+/** Arguments of `Mutation.adminShopOfferPayment` */
+export interface IMutationAdminShopOfferPaymentArgs {
+  orderId: ScalarID;
+  status: string;
+}
+
+/** Arguments of `Mutation.adminShopOfferSave` */
+export interface IMutationAdminShopOfferSaveArgs {
+  requestId: ScalarID;
+  values: ScalarJSON;
+}
+
+/** Arguments of `Mutation.adminShopOfferSend` */
+export interface IMutationAdminShopOfferSendArgs {
+  requestId: ScalarID;
+}
+
+/** Arguments of `Mutation.adminShopOfferWithdraw` */
+export interface IMutationAdminShopOfferWithdrawArgs {
+  requestId: ScalarID;
+}
+
 /** Arguments of `Mutation.adminShopPageIndexing` */
 export interface IMutationAdminShopPageIndexingArgs {
   indexing: boolean;
@@ -1101,6 +1129,18 @@ export interface IMutationSendMailArgs {
   to: string;
 }
 
+/** Arguments of `Mutation.shopOfferAccept` */
+export interface IMutationShopOfferAcceptArgs {
+  agb: boolean;
+  token: string;
+}
+
+/** Arguments of `Mutation.shopOfferDecline` */
+export interface IMutationShopOfferDeclineArgs {
+  reason?: InputMaybe<string>;
+  token: string;
+}
+
 /** Arguments of `Mutation.shopRequestFileUpload` */
 export interface IMutationShopRequestFileUploadArgs {
   files: Array<InputMaybe<ScalarUpload>>;
@@ -1664,6 +1704,11 @@ export interface IQueryAdminShopItemListArgs {
 /** Arguments of `Query.adminShopLayoutGet` */
 export interface IQueryAdminShopLayoutGetArgs {
   category?: InputMaybe<ScalarID>;
+}
+
+/** Arguments of `Query.adminShopOfferGet` */
+export interface IQueryAdminShopOfferGetArgs {
+  requestId: ScalarID;
 }
 
 /** Arguments of `Query.adminShopRequestFileLink` */

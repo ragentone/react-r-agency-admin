@@ -43,6 +43,10 @@
     "requests": {
       "label": "Anfragen",
       "description": "Angebotsanfragen aus dem Shop"
+    },
+    "orders": {
+      "label": "Aufträge",
+      "description": "Angenommene Angebote"
     }
   },
   "tabs": {
@@ -734,6 +738,28 @@
       "waiting_deposit": "Wartet auf Anzahlung",
       "deposit_paid": "Anzahlung bezahlt",
       "paid": "Bezahlt"
+    },
+    "withdraw": "Zurückziehen",
+    "withdrawTitle": "Angebot zurückziehen? Der Kunde kann es danach nicht mehr annehmen, bis du es erneut sendest.",
+    "withdrawn": "Angebot zurückgezogen, es ist wieder ein Entwurf",
+    "history": {
+      "title": "Frühere Fassungen",
+      "item": "Fassung {{revision}} · {{amount}}"
+    }
+  },
+  "orders": {
+    "title": "Aufträge",
+    "subtitle": "Vom Kunden angenommene Angebote",
+    "emptyTitle": "Keine Aufträge",
+    "emptyText": "Hier erscheinen Aufträge, sobald ein Kunde ein Angebot annimmt.",
+    "count": "{{count}} Aufträge",
+    "statusLabel": "Status",
+    "status": {
+      "accepted": "Angenommen",
+      "in_progress": "In Arbeit",
+      "done": "Fertig",
+      "closed": "Abgeschlossen",
+      "cancelled": "Storniert"
     }
   }
 }

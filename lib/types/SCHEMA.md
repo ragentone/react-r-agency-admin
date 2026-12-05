@@ -7,9 +7,9 @@
 
 | Bereich               | Anzahl |
 | --------------------- | -----: |
-| [Query](#query)       |    178 |
-| [Mutation](#mutation) |    274 |
-| Object-Types          |    507 |
+| [Query](#query)       |    180 |
+| [Mutation](#mutation) |    281 |
+| Object-Types          |    516 |
 | Interfaces            |      0 |
 | Unions                |      0 |
 | [Inputs](#inputs)     |     21 |
@@ -256,6 +256,17 @@ Query  ‹IQuery›
 │   ├── error: String
 │   ├── field: String
 │   ├── layout: JSON
+│   └── success: Boolean
+├── adminShopOfferGet: adminShopOfferGetReturn  ‹IAdminShopOfferGetReturn›
+│   ├── $requestId: ID!
+│   ├── error: String
+│   ├── field: String
+│   ├── offer: JSON
+│   └── success: Boolean
+├── adminShopOfferOrders: adminShopOfferOrdersReturn  ‹IAdminShopOfferOrdersReturn›
+│   ├── error: String
+│   ├── field: String
+│   ├── orders: JSON
 │   └── success: Boolean
 ├── adminShopOverview: adminShopOverviewReturn  ‹IAdminShopOverviewReturn›
 │   ├── error: String
@@ -1822,6 +1833,34 @@ Mutation  ‹IMutation›
 │   ├── field: String
 │   ├── numberRange: JSON
 │   └── success: Boolean
+├── adminShopOfferOrderStatus: adminShopOfferOrderStatusReturn  ‹IAdminShopOfferOrderStatusReturn›
+│   ├── $orderId: ID!
+│   ├── $status: String!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── adminShopOfferPayment: adminShopOfferPaymentReturn  ‹IAdminShopOfferPaymentReturn›
+│   ├── $orderId: ID!
+│   ├── $status: String!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── adminShopOfferSave: adminShopOfferSaveReturn  ‹IAdminShopOfferSaveReturn›
+│   ├── $requestId: ID!
+│   ├── $values: JSON!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── adminShopOfferSend: adminShopOfferSendReturn  ‹IAdminShopOfferSendReturn›
+│   ├── $requestId: ID!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── adminShopOfferWithdraw: adminShopOfferWithdrawReturn  ‹IAdminShopOfferWithdrawReturn›
+│   ├── $requestId: ID!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
 ├── adminShopPageIndexing: adminShopPageIndexingReturn  ‹IAdminShopPageIndexingReturn›
 │   ├── $indexing: Boolean!
 │   ├── error: String
@@ -2625,6 +2664,17 @@ Mutation  ‹IMutation›
 │   ├── $template: String!
 │   ├── $to: String!
 │   └── sent: Boolean
+├── shopOfferAccept: shopOfferAcceptReturn  ‹IShopOfferAcceptReturn›
+│   ├── $agb: Boolean!
+│   ├── $token: String!
+│   ├── error: String
+│   ├── orderNumber: String
+│   └── success: Boolean
+├── shopOfferDecline: shopOfferDeclineReturn  ‹IShopOfferDeclineReturn›
+│   ├── $reason: String
+│   ├── $token: String!
+│   ├── error: String
+│   └── success: Boolean
 ├── shopRequestFileUpload: shopRequestFileUploadReturn  ‹IShopRequestFileUploadReturn›
 │   ├── $files: [Upload]!
 │   ├── error: String
@@ -3363,6 +3413,13 @@ Inputs
 | `adminShopLayoutPublishReturn`           | Object | `IAdminShopLayoutPublishReturn`           | `objects.ts` |                                                                                  |
 | `adminShopLayoutSaveReturn`              | Object | `IAdminShopLayoutSaveReturn`              | `objects.ts` |                                                                                  |
 | `adminShopNumberSaveReturn`              | Object | `IAdminShopNumberSaveReturn`              | `objects.ts` |                                                                                  |
+| `adminShopOfferGetReturn`                | Object | `IAdminShopOfferGetReturn`                | `objects.ts` |                                                                                  |
+| `adminShopOfferOrdersReturn`             | Object | `IAdminShopOfferOrdersReturn`             | `objects.ts` |                                                                                  |
+| `adminShopOfferOrderStatusReturn`        | Object | `IAdminShopOfferOrderStatusReturn`        | `objects.ts` |                                                                                  |
+| `adminShopOfferPaymentReturn`            | Object | `IAdminShopOfferPaymentReturn`            | `objects.ts` |                                                                                  |
+| `adminShopOfferSaveReturn`               | Object | `IAdminShopOfferSaveReturn`               | `objects.ts` |                                                                                  |
+| `adminShopOfferSendReturn`               | Object | `IAdminShopOfferSendReturn`               | `objects.ts` |                                                                                  |
+| `adminShopOfferWithdrawReturn`           | Object | `IAdminShopOfferWithdrawReturn`           | `objects.ts` |                                                                                  |
 | `adminShopOverviewReturn`                | Object | `IAdminShopOverviewReturn`                | `objects.ts` |                                                                                  |
 | `adminShopPageIndexingReturn`            | Object | `IAdminShopPageIndexingReturn`            | `objects.ts` |                                                                                  |
 | `adminShopPageListReturn`                | Object | `IAdminShopPageListReturn`                | `objects.ts` |                                                                                  |
@@ -3586,6 +3643,8 @@ Inputs
 | `shopHomeReturn`                         | Object | `IShopHomeReturn`                         | `objects.ts` |                                                                                  |
 | `shopItemReturn`                         | Object | `IShopItemReturn`                         | `objects.ts` |                                                                                  |
 | `shopItemsReturn`                        | Object | `IShopItemsReturn`                        | `objects.ts` |                                                                                  |
+| `shopOfferAcceptReturn`                  | Object | `IShopOfferAcceptReturn`                  | `objects.ts` |                                                                                  |
+| `shopOfferDeclineReturn`                 | Object | `IShopOfferDeclineReturn`                 | `objects.ts` |                                                                                  |
 | `shopPageReturn`                         | Object | `IShopPageReturn`                         | `objects.ts` |                                                                                  |
 | `shopReferenceReturn`                    | Object | `IShopReferenceReturn`                    | `objects.ts` |                                                                                  |
 | `shopReferencesReturn`                   | Object | `IShopReferencesReturn`                   | `objects.ts` |                                                                                  |

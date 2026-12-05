@@ -8,6 +8,7 @@ import {
   ListChecks,
   Package,
   RadioTower,
+  Receipt,
   Scale,
   Settings,
   Store,
@@ -20,6 +21,7 @@ import {
   ADMIN_SHOP_FIELDS_ROUTE,
   ADMIN_SHOP_HOME_ROUTE,
   ADMIN_SHOP_ITEMS_ROUTE,
+  ADMIN_SHOP_ORDERS_ROUTE,
   ADMIN_SHOP_PAGES_ROUTE,
   ADMIN_SHOP_REFERENCES_ROUTE,
   ADMIN_SHOP_REQUESTS_ROUTE,
@@ -67,6 +69,11 @@ const PageAdminShopCategoryPage = lazyPage(
 const PageAdminShopRequests = lazyPage(
   () => import('./pages/PageAdminShopRequests.tsx').then(m => m.PageAdminShopRequests),
   'PageAdminShopRequests'
+);
+
+const PageAdminShopOrders = lazyPage(
+  () => import('./pages/PageAdminShopOrders.tsx').then(m => m.PageAdminShopOrders),
+  'PageAdminShopOrders'
 );
 
 const PageAdminShopPages = lazyPage(
@@ -143,6 +150,13 @@ Core.router.register({
 });
 
 Core.router.register({
+  path: ADMIN_SHOP_ORDERS_ROUTE,
+  target: 'admin',
+  page: PageAdminShopOrders,
+  meta: { title: 'Shop' },
+});
+
+Core.router.register({
   path: ADMIN_SHOP_PAGES_ROUTE,
   target: 'admin',
   page: PageAdminShopPages,
@@ -167,6 +181,15 @@ Core.menu.register({
       to: ADMIN_SHOP_REQUESTS_ROUTE,
       roles: SHOP_ADMIN_ROLES,
       sortOrder: 0,
+    },
+    {
+      id: 'admin-shop-orders',
+      label: 'shop:menu.orders.label',
+      description: 'shop:menu.orders.description',
+      icon: Receipt,
+      to: ADMIN_SHOP_ORDERS_ROUTE,
+      roles: SHOP_ADMIN_ROLES,
+      sortOrder: 0.5,
     },
     {
       id: 'admin-shop-items',

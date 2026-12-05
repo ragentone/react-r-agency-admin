@@ -20,6 +20,11 @@ const SendMutation = parse(`
     adminShopOfferSend(requestId: $requestId) { ${RESULT} }
   }
 `);
+const WithdrawMutation = parse(`
+  mutation AdminShopOfferWithdraw($requestId: ID!) {
+    adminShopOfferWithdraw(requestId: $requestId) { ${RESULT} }
+  }
+`);
 const PaymentMutation = parse(`
   mutation AdminShopOrderPayment($orderId: ID!, $status: String!) {
     adminShopOrderPayment(orderId: $orderId, status: $status) { ${RESULT} }
@@ -32,6 +37,8 @@ export const ShopOfferApi = {
   save: (requestId: string, values: Record<string, unknown>) =>
     run(SaveMutation, 'adminShopOfferSave', () => null, { requestId, values }),
   send: (requestId: string) => run(SendMutation, 'adminShopOfferSend', () => null, { requestId }),
+  withdraw: (requestId: string) =>
+    run(WithdrawMutation, 'adminShopOfferWithdraw', () => null, { requestId }),
   payment: (orderId: string, status: string) =>
     run(PaymentMutation, 'adminShopOrderPayment', () => null, { orderId, status }),
 };
