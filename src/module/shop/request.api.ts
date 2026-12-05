@@ -36,6 +36,11 @@ const NotifyMutation = parse(`
     adminShopRequestNotifySave(values: $values) { ${RESULT} notify }
   }
 `);
+const FileLinkQuery = parse(`
+  query AdminShopRequestFileLink($id: ID!) {
+    adminShopRequestFileLink(id: $id) { ${RESULT} token }
+  }
+`);
 const DeleteMutation = parse(`
   mutation AdminShopRequestDelete($id: ID!) {
     adminShopRequestDelete(id: $id) { ${RESULT} }
@@ -57,5 +62,8 @@ export const ShopRequestApi = {
     run(NotifyMutation, 'adminShopRequestNotifySave', raw => raw.notify as IShopRequestNotify, {
       values,
     }),
+  /** One-time download link (60 s); the token goes into the file URL. */
+  fileLink: (id: string) =>
+    run(FileLinkQuery, 'adminShopRequestFileLink', raw => raw.token as string, { id }),
   remove: (id: string) => run(DeleteMutation, 'adminShopRequestDelete', () => null, { id }),
 };

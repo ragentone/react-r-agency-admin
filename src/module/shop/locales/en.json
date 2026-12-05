@@ -175,7 +175,11 @@
     "block_invalid": "This block is invalid.",
     "bulk_invalid": "The selection is invalid.",
     "publish_invalid": "The date is invalid.",
-    "hide_invalid": "The hide date must be after the publish date."
+    "hide_invalid": "The hide date must be after the publish date.",
+    "offer_invalid": "Offer: check the input.",
+    "offer_date": "Valid until must be today or later.",
+    "offer_locked": "The offer is locked.",
+    "offer_missing": "No offer or no positions."
   },
   "categories": {
     "title": "Categories",
@@ -343,7 +347,9 @@
     "scheduledHint": "Controlled by “Available from”.",
     "scheduled": "Scheduled: {{date}}",
     "hideAt": "Hide from",
-    "hideHint": "Then the article is hidden again."
+    "hideHint": "Then the article is hidden again.",
+    "requestUpload": "File upload in requests",
+    "requestUploadHint": "Customers can attach files (PDF, picture) to a request for this service."
   },
   "images": {
     "add": "Add image",
@@ -687,6 +693,47 @@
       "mail": "Email to admins",
       "push": "Push to admins' devices",
       "inbox": "Notice in the inbox"
+    },
+    "files": "Files",
+    "open": "Open",
+    "fileError": "The file could not be opened."
+  },
+  "offer": {
+    "open": "Offer",
+    "title": "Offer",
+    "loading": "Loading …",
+    "unitPrice": "Unit price (€)",
+    "noEstimate": "No guide price: please enter a price.",
+    "priceInvalid": "Please enter every price as an amount.",
+    "validUntil": "Valid until",
+    "depositType": {
+      "label": "Deposit",
+      "none": "None",
+      "percent": "Percent",
+      "amount": "Amount"
+    },
+    "depositPercent": "Deposit in percent",
+    "depositAmount": "Deposit in €",
+    "shipping": "Shipping and pickup",
+    "message": "Message to the customer",
+    "save": "Save",
+    "saved": "Draft saved",
+    "send": "Send",
+    "sendTitle": "Send the offer to the customer? It is locked afterwards.",
+    "sent": "Offer sent",
+    "status": {
+      "draft": "Draft",
+      "sent": "Sent, waiting for answer",
+      "accepted": "Accepted by the customer",
+      "declined": "Declined by the customer"
+    },
+    "order": "Order",
+    "payment": {
+      "label": "Payment",
+      "none": "No deposit needed",
+      "waiting_deposit": "Waiting for deposit",
+      "deposit_paid": "Deposit paid",
+      "paid": "Paid"
     }
   }
 }

@@ -960,6 +960,14 @@ export interface IAdminShopRequestDeleteReturn {
   success: Maybe<boolean>;
 }
 
+/** GraphQL: `adminShopRequestFileLinkReturn` */
+export interface IAdminShopRequestFileLinkReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+  token: Maybe<string>;
+}
+
 /** GraphQL: `adminShopRequestGetReturn` */
 export interface IAdminShopRequestGetReturn {
   error: Maybe<string>;
@@ -2285,6 +2293,7 @@ export interface IMutation {
   resumeUpdate: Maybe<IResumeUpdateReturn>;
   resumeUpdateContent: Maybe<IResumeUpdateContentReturn>;
   sendMail: Maybe<ISendMailReturn>;
+  shopRequestFileUpload: Maybe<IShopRequestFileUploadReturn>;
   shopRequestSend: Maybe<IShopRequestSendReturn>;
   statsTrack: Maybe<IStatsTrackReturn>;
   storageWrite: Maybe<IStorageWriteReturn>;
@@ -2696,6 +2705,7 @@ export interface IQuery {
   adminShopOverview: Maybe<IAdminShopOverviewReturn>;
   adminShopPageList: Maybe<IAdminShopPageListReturn>;
   adminShopReferenceList: Maybe<IAdminShopReferenceListReturn>;
+  adminShopRequestFileLink: Maybe<IAdminShopRequestFileLinkReturn>;
   adminShopRequestGet: Maybe<IAdminShopRequestGetReturn>;
   adminShopRequestList: Maybe<IAdminShopRequestListReturn>;
   adminShopRequestNotifyGet: Maybe<IAdminShopRequestNotifyGetReturn>;
@@ -2988,6 +2998,13 @@ export interface IShopReferenceReturn {
 export interface IShopReferencesReturn {
   error: Maybe<string>;
   references: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `shopRequestFileUploadReturn` */
+export interface IShopRequestFileUploadReturn {
+  error: Maybe<string>;
+  files: Maybe<ScalarJSON>;
   success: Maybe<boolean>;
 }
 

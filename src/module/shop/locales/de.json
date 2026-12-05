@@ -175,7 +175,11 @@
     "block_invalid": "Dieser Block ist ungültig.",
     "bulk_invalid": "Die Auswahl ist ungültig.",
     "publish_invalid": "Das Datum ist ungültig.",
-    "hide_invalid": "Das Ausblend-Datum muss nach dem Veröffentlichungstermin liegen."
+    "hide_invalid": "Das Ausblend-Datum muss nach dem Veröffentlichungstermin liegen.",
+    "offer_invalid": "Angebot: Eingabe prüfen.",
+    "offer_date": "Gültig bis muss ab heute liegen.",
+    "offer_locked": "Angebot ist gesperrt.",
+    "offer_missing": "Kein Angebot oder keine Positionen."
   },
   "categories": {
     "title": "Kategorien",
@@ -343,7 +347,9 @@
     "scheduledHint": "Gesteuert durch „Verfügbar ab“.",
     "scheduled": "Geplant: {{date}}",
     "hideAt": "Ausblenden ab",
-    "hideHint": "Danach ist der Artikel wieder ausgeblendet."
+    "hideHint": "Danach ist der Artikel wieder ausgeblendet.",
+    "requestUpload": "Datei-Upload in Anfragen",
+    "requestUploadHint": "Kunden können bei dieser Leistung Dateien zur Anfrage hochladen (PDF, Bild)."
   },
   "images": {
     "add": "Bild hinzufügen",
@@ -687,6 +693,47 @@
       "mail": "Per E-Mail an Admins",
       "push": "Push auf Geräte der Admins",
       "inbox": "Hinweis im Benachrichtigungs-Eingang"
+    },
+    "files": "Dateien",
+    "open": "Öffnen",
+    "fileError": "Datei konnte nicht geöffnet werden."
+  },
+  "offer": {
+    "open": "Angebot",
+    "title": "Angebot",
+    "loading": "Lädt …",
+    "unitPrice": "Einzelpreis (€)",
+    "noEstimate": "Ohne Richtpreis: bitte einen Preis eintragen.",
+    "priceInvalid": "Bitte alle Preise als Betrag eingeben.",
+    "validUntil": "Gültig bis",
+    "depositType": {
+      "label": "Anzahlung",
+      "none": "Keine",
+      "percent": "Prozent",
+      "amount": "Betrag"
+    },
+    "depositPercent": "Anzahlung in Prozent",
+    "depositAmount": "Anzahlung in €",
+    "shipping": "Versand und Abholung",
+    "message": "Nachricht an den Kunden",
+    "save": "Speichern",
+    "saved": "Entwurf gespeichert",
+    "send": "Senden",
+    "sendTitle": "Angebot an den Kunden senden? Danach ist es gesperrt.",
+    "sent": "Angebot gesendet",
+    "status": {
+      "draft": "Entwurf",
+      "sent": "Gesendet, wartet auf Antwort",
+      "accepted": "Vom Kunden angenommen",
+      "declined": "Vom Kunden abgelehnt"
+    },
+    "order": "Auftrag",
+    "payment": {
+      "label": "Zahlung",
+      "none": "Keine Anzahlung nötig",
+      "waiting_deposit": "Wartet auf Anzahlung",
+      "deposit_paid": "Anzahlung bezahlt",
+      "paid": "Bezahlt"
     }
   }
 }

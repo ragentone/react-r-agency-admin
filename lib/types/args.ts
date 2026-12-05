@@ -1101,6 +1101,11 @@ export interface IMutationSendMailArgs {
   to: string;
 }
 
+/** Arguments of `Mutation.shopRequestFileUpload` */
+export interface IMutationShopRequestFileUploadArgs {
+  files: Array<InputMaybe<ScalarUpload>>;
+}
+
 /** Arguments of `Mutation.shopRequestSend` */
 export interface IMutationShopRequestSendArgs {
   values: ScalarJSON;
@@ -1659,6 +1664,11 @@ export interface IQueryAdminShopItemListArgs {
 /** Arguments of `Query.adminShopLayoutGet` */
 export interface IQueryAdminShopLayoutGetArgs {
   category?: InputMaybe<ScalarID>;
+}
+
+/** Arguments of `Query.adminShopRequestFileLink` */
+export interface IQueryAdminShopRequestFileLinkArgs {
+  id: ScalarID;
 }
 
 /** Arguments of `Query.adminShopRequestGet` */

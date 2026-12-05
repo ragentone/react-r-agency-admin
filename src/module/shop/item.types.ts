@@ -32,6 +32,8 @@ export interface IShopItem extends IShopItemSummary {
   condition: ShopCondition;
   conditionNote: string;
   deliveryTime: string;
+  /** Service only: customers may attach files to their request. */
+  requestUpload: boolean;
   /** ISO time or ''. The article is hidden again from then on. */
   hideAt: string;
   weight: number | null;

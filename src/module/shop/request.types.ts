@@ -25,11 +25,19 @@ export interface IShopRequestItem {
   estimate: number | null;
 }
 
+export interface IShopRequestFile {
+  id: string;
+  name: string;
+  size: number;
+  mime: string;
+}
+
 export interface IShopRequestDetail extends Omit<IShopRequestRow, 'count'> {
   email: string;
   phone: string;
   message: string;
   items: IShopRequestItem[];
+  files: IShopRequestFile[];
 }
 
 /** Owner channels of new requests. */

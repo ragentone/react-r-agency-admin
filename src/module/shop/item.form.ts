@@ -55,6 +55,7 @@ export const newItemForm = (type: ShopItemType, channelIds: string[]): IShopItem
   channelIds,
   images: [],
   active: false,
+  requestUpload: false,
   seoTitle: '',
   seoDescription: '',
   packages: toPackagesForm(),

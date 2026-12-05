@@ -58,6 +58,20 @@ export const ShopItemGeneral: React.FC<{ editor: ItemForm }> = ({ editor }) => {
           onCheckedChange={value => set('active', value)}
         />
       </label>
+      {form.type === 'service' && (
+        <label className="flex min-h-14 cursor-pointer items-center justify-between gap-4">
+          <span>
+            <span className="block text-body font-bold">{t('items.requestUpload')}</span>
+            <span className="block text-caption text-muted-foreground">
+              {t('items.requestUploadHint')}
+            </span>
+          </span>
+          <Switch
+            checked={form.requestUpload}
+            onCheckedChange={value => set('requestUpload', value)}
+          />
+        </label>
+      )}
       <div className="grid gap-4 sm:grid-cols-2">
         <Field className="gap-1.5">
           <FieldLabel htmlFor="shop-item-publish">{t('items.publishAt')}</FieldLabel>
