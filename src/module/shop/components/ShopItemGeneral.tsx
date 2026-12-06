@@ -9,6 +9,7 @@ import { SHOP_ITEM_LIMITS } from '../const';
 import type { ItemForm } from '../hooks/use.item.form';
 import { toLocalInput } from '../item.form';
 import { ShopField } from './ShopField';
+import { ShopItemViewField } from './ShopItemViewField';
 import { ShopTextarea } from './ShopTextarea';
 
 export const ShopItemGeneral: React.FC<{ editor: ItemForm }> = ({ editor }) => {
@@ -73,6 +74,7 @@ export const ShopItemGeneral: React.FC<{ editor: ItemForm }> = ({ editor }) => {
           />
         </label>
       )}
+      <ShopItemViewField value={form.itemView} onChange={value => set('itemView', value)} />
       <div className="grid gap-4 sm:grid-cols-2">
         <Field className="gap-1.5" data-invalid={errorOf('publishAt') ? true : undefined}>
           <FieldLabel htmlFor="shop-item-publish">{t('items.publishAt')}</FieldLabel>

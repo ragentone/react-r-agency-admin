@@ -38,6 +38,9 @@ export interface IShopPriceTierForm {
   price: string;
 }
 
+/** How the storefront opens an article from a list. */
+export type ShopItemView = 'route' | 'drawer';
+
 export interface IShopItem extends IShopItemSummary {
   slug: string;
   /** Products with variants: also count the article stock. */
@@ -47,6 +50,8 @@ export interface IShopItem extends IShopItemSummary {
   taxRateId: string | null;
   condition: ShopCondition;
   conditionNote: string;
+  /** Storefront: opens from a list on its own page or in a drawer. */
+  itemView: ShopItemView;
   deliveryTime: string;
   /** Service only: customers may attach files to their request. */
   requestUpload: boolean;

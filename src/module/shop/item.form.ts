@@ -47,6 +47,7 @@ export const newItemForm = (type: ShopItemType, channelIds: string[]): IShopItem
   taxRateId: null,
   condition: 'new',
   conditionNote: '',
+  itemView: 'route',
   stock: '',
   minQuantity: '1',
   priceTiers: [],

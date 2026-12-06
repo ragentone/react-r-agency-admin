@@ -1062,5 +1062,10 @@
     "metaSize": "Size",
     "gridView": "Grid view",
     "listView": "List view"
+  },
+  "itemView": {
+    "label": "Open articles in a drawer",
+    "routeHint": "Off: the article opens on its own page (like Shopware).",
+    "drawerHint": "On: the article opens over the list. Direct links and Google still use the own page."
   }
 }

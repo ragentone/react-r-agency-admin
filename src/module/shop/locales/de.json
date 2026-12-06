@@ -1062,5 +1062,10 @@
     "metaSize": "Größe",
     "gridView": "Rasteransicht",
     "listView": "Listenansicht"
+  },
+  "itemView": {
+    "label": "Artikel im Drawer öffnen",
+    "routeHint": "Aus: Der Artikel öffnet auf einer eigenen Seite (wie Shopware).",
+    "drawerHint": "An: Der Artikel öffnet über der Liste. Direkte Links und Google nutzen weiter die eigene Seite."
   }
 }
