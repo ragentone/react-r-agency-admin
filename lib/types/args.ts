@@ -1816,6 +1816,11 @@ export interface IQueryAdminShopRequestListArgs {
   status?: InputMaybe<string>;
 }
 
+/** Arguments of `Query.adminShopSaleInvoice` */
+export interface IQueryAdminShopSaleInvoiceArgs {
+  id: string;
+}
+
 /** Arguments of `Query.adminShopSaleList` */
 export interface IQueryAdminShopSaleListArgs {
   delivery?: InputMaybe<string>;
@@ -2091,6 +2096,11 @@ export interface IQueryShopCartCheckArgs {
 /** Arguments of `Query.shopCategoryPage` */
 export interface IQueryShopCategoryPageArgs {
   slug: string;
+}
+
+/** Arguments of `Query.shopInvoice` */
+export interface IQueryShopInvoiceArgs {
+  token: string;
 }
 
 /** Arguments of `Query.shopItem` */

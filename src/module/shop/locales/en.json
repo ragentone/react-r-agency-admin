@@ -210,7 +210,8 @@
     "variant_combination_max": "Too many variants",
     "variant_in_use": "Still used by articles",
     "variant_price": "Invalid price",
-    "variant_stock": "Invalid stock"
+    "variant_stock": "Invalid stock",
+    "invoice_missing": "This order has no invoice number yet."
   },
   "categories": {
     "title": "Categories",
@@ -249,9 +250,9 @@
     "design": "Design page"
   },
   "channels": {
-  "audience": "Customer type",
-  "audienceB2c": "B2C · Consumers",
-  "audienceB2b": "B2B · Business customers",
+    "audience": "Customer type",
+    "audienceB2c": "B2C · Consumers",
+    "audienceB2b": "B2B · Business customers",
     "title": "Sales channels",
     "subtitle": "Where your items appear",
     "add": "Add channel",
@@ -903,7 +904,8 @@
       "status": "Status",
       "payment": "Payment",
       "delivery": "Delivery"
-    }
+    },
+    "invoice": "Invoice as PDF"
   },
   "variants": {
     "title": "Properties",

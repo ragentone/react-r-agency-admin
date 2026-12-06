@@ -1,8 +1,11 @@
 import { AppFormDrawer } from '@ui/patterns/drawer';
+import { Button } from '@ui/shad-cn/components/button';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
+import { downloadPdf } from '../download';
+import { ShopSaleApi } from '../sale.api';
 import {
   type IShopSaleRow,
   SHOP_SALE_DELIVERY_STATUSES,
@@ -75,6 +78,15 @@ export const ShopSaleDrawer: React.FC<{
     onOpenChange(false);
   };
 
+  const downloadInvoice = async () => {
+    const result = await ShopSaleApi.invoice(sale.id);
+    if (!result.ok || !result.data) {
+      toast.error(t(result.error ?? 'error.unknown'));
+      return;
+    }
+    downloadPdf(result.data.pdf, `${result.data.number}.pdf`);
+  };
+
   return (
     <AppFormDrawer
       open={open}
@@ -96,6 +108,9 @@ export const ShopSaleDrawer: React.FC<{
             </React.Fragment>
           ))}
         </dl>
+        <Button variant="outline" size="sm" className="self-start" onClick={() => void downloadInvoice()}>
+          {t('sales.invoice')}
+        </Button>
         {sale.lines.length > 0 && (
           <ul className="flex flex-col gap-1 text-body">
             {sale.lines.map((line, index) => (

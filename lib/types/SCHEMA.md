@@ -7,9 +7,9 @@
 
 | Bereich               | Anzahl |
 | --------------------- | -----: |
-| [Query](#query)       |    193 |
+| [Query](#query)       |    195 |
 | [Mutation](#mutation) |    293 |
-| Object-Types          |    541 |
+| Object-Types          |    543 |
 | Interfaces            |      0 |
 | Unions                |      0 |
 | [Inputs](#inputs)     |     21 |
@@ -332,6 +332,12 @@ Query  ‹IQuery›
 │   ├── error: String
 │   ├── field: String
 │   ├── notify: JSON
+│   └── success: Boolean
+├── adminShopSaleInvoice: adminShopSaleInvoiceReturn  ‹IAdminShopSaleInvoiceReturn›
+│   ├── $id: String!
+│   ├── error: String
+│   ├── field: String
+│   ├── invoice: JSON
 │   └── success: Boolean
 ├── adminShopSaleList: adminShopSaleListReturn  ‹IAdminShopSaleListReturn›
 │   ├── $delivery: String
@@ -856,6 +862,11 @@ Query  ‹IQuery›
 ├── shopHome: shopHomeReturn  ‹IShopHomeReturn›
 │   ├── blocks: JSON
 │   ├── error: String
+│   └── success: Boolean
+├── shopInvoice: shopInvoiceReturn  ‹IShopInvoiceReturn›
+│   ├── $token: String!
+│   ├── error: String
+│   ├── invoice: JSON
 │   └── success: Boolean
 ├── shopItem: shopItemReturn  ‹IShopItemReturn›
 │   ├── $slug: String!
@@ -3613,6 +3624,7 @@ Inputs
 | `adminShopRequestNotifyGetReturn`        | Object | `IAdminShopRequestNotifyGetReturn`        | `objects.ts` |                                                                                  |
 | `adminShopRequestNotifySaveReturn`       | Object | `IAdminShopRequestNotifySaveReturn`       | `objects.ts` |                                                                                  |
 | `adminShopRequestStatusReturn`           | Object | `IAdminShopRequestStatusReturn`           | `objects.ts` |                                                                                  |
+| `adminShopSaleInvoiceReturn`             | Object | `IAdminShopSaleInvoiceReturn`             | `objects.ts` |                                                                                  |
 | `adminShopSaleListReturn`                | Object | `IAdminShopSaleListReturn`                | `objects.ts` |                                                                                  |
 | `adminShopSaleUpdateReturn`              | Object | `IAdminShopSaleUpdateReturn`              | `objects.ts` |                                                                                  |
 | `adminShopSearchFindReturn`              | Object | `IAdminShopSearchFindReturn`              | `objects.ts` |                                                                                  |
@@ -3837,6 +3849,7 @@ Inputs
 | `shopCategoryPageReturn`                 | Object | `IShopCategoryPageReturn`                 | `objects.ts` |                                                                                  |
 | `shopCheckoutSendReturn`                 | Object | `IShopCheckoutSendReturn`                 | `objects.ts` |                                                                                  |
 | `shopHomeReturn`                         | Object | `IShopHomeReturn`                         | `objects.ts` |                                                                                  |
+| `shopInvoiceReturn`                      | Object | `IShopInvoiceReturn`                      | `objects.ts` |                                                                                  |
 | `shopItemReturn`                         | Object | `IShopItemReturn`                         | `objects.ts` |                                                                                  |
 | `shopItemsReturn`                        | Object | `IShopItemsReturn`                        | `objects.ts` |                                                                                  |
 | `shopOfferAcceptReturn`                  | Object | `IShopOfferAcceptReturn`                  | `objects.ts` |                                                                                  |

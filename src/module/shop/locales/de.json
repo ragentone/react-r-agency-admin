@@ -210,7 +210,8 @@
     "variant_combination_max": "Zu viele Varianten",
     "variant_in_use": "Wird noch von Artikeln genutzt",
     "variant_price": "Preis ungültig",
-    "variant_stock": "Bestand ungültig"
+    "variant_stock": "Bestand ungültig",
+    "invoice_missing": "Für diese Bestellung gibt es noch keine Rechnungsnummer."
   },
   "categories": {
     "title": "Kategorien",
@@ -249,9 +250,9 @@
     "design": "Seite gestalten"
   },
   "channels": {
-  "audience": "Kundentyp",
-  "audienceB2c": "B2C · Privatkunden",
-  "audienceB2b": "B2B · Geschäftskunden",
+    "audience": "Kundentyp",
+    "audienceB2c": "B2C · Privatkunden",
+    "audienceB2b": "B2B · Geschäftskunden",
     "title": "Verkaufskanäle",
     "subtitle": "Wo deine Artikel erscheinen",
     "add": "Kanal hinzufügen",
@@ -903,7 +904,8 @@
       "status": "Status",
       "payment": "Zahlung",
       "delivery": "Lieferung"
-    }
+    },
+    "invoice": "Rechnung als PDF"
   },
   "variants": {
     "title": "Eigenschaften",

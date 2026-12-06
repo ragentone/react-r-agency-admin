@@ -34,6 +34,17 @@ const UpdateMutation = parse(`
   }
 `);
 
+export interface IShopInvoiceFile {
+  number: string;
+  pdf: string;
+}
+
+const InvoiceQuery = parse(`
+  query AdminShopSaleInvoice($id: String!) {
+    adminShopSaleInvoice(id: $id) { success error field invoice }
+  }
+`);
+
 const sales = (raw: IRaw) => raw.sales as IShopSaleRow[];
 
 /** Server-side filter; a missing field means no filter. */
@@ -56,6 +67,8 @@ export const ShopSaleApi = {
       raw => ({ rows: sales(raw), total: Number(raw.total ?? 0) }),
       { ...filter, page: Number(page ?? 1), pageSize: Number(pageSize ?? 25) }
     ),
+  invoice: (id: string) =>
+    run(InvoiceQuery, 'adminShopSaleInvoice', raw => raw.invoice as IShopInvoiceFile, { id }),
   update: (id: string, field: 'status' | 'payment' | 'delivery', value: string) =>
     run(UpdateMutation, 'adminShopSaleUpdate', sales, { id, field, value }),
 };

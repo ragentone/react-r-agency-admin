@@ -1111,6 +1111,14 @@ export interface IAdminShopRequestStatusReturn {
   success: Maybe<boolean>;
 }
 
+/** GraphQL: `adminShopSaleInvoiceReturn` */
+export interface IAdminShopSaleInvoiceReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  invoice: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
 /** GraphQL: `adminShopSaleListReturn` */
 export interface IAdminShopSaleListReturn {
   error: Maybe<string>;
@@ -2874,6 +2882,7 @@ export interface IQuery {
   adminShopRequestGet: Maybe<IAdminShopRequestGetReturn>;
   adminShopRequestList: Maybe<IAdminShopRequestListReturn>;
   adminShopRequestNotifyGet: Maybe<IAdminShopRequestNotifyGetReturn>;
+  adminShopSaleInvoice: Maybe<IAdminShopSaleInvoiceReturn>;
   adminShopSaleList: Maybe<IAdminShopSaleListReturn>;
   adminShopSearchFind: Maybe<IAdminShopSearchFindReturn>;
   adminShopVariantGroupList: Maybe<IAdminShopVariantGroupListReturn>;
@@ -2948,6 +2957,7 @@ export interface IQuery {
   shopCatalog: Maybe<IShopCatalogReturn>;
   shopCategoryPage: Maybe<IShopCategoryPageReturn>;
   shopHome: Maybe<IShopHomeReturn>;
+  shopInvoice: Maybe<IShopInvoiceReturn>;
   shopItem: Maybe<IShopItemReturn>;
   shopItems: Maybe<IShopItemsReturn>;
   shopPage: Maybe<IShopPageReturn>;
@@ -3239,6 +3249,13 @@ export interface IShopCheckoutSendReturn {
 export interface IShopHomeReturn {
   blocks: Maybe<ScalarJSON>;
   error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `shopInvoiceReturn` */
+export interface IShopInvoiceReturn {
+  error: Maybe<string>;
+  invoice: Maybe<ScalarJSON>;
   success: Maybe<boolean>;
 }
 

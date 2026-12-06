@@ -210,7 +210,8 @@
     "variant_combination_max": "Слишком много вариантов",
     "variant_in_use": "Ещё используется товарами",
     "variant_price": "Неверная цена",
-    "variant_stock": "Неверный остаток"
+    "variant_stock": "Неверный остаток",
+    "invoice_missing": "Для этого заказа ещё нет номера счёта."
   },
   "categories": {
     "title": "Категории",
@@ -251,9 +252,9 @@
     "design": "Оформить страницу"
   },
   "channels": {
-  "audience": "Тип клиента",
-  "audienceB2c": "B2C · Частные клиенты",
-  "audienceB2b": "B2B · Бизнес-клиенты",
+    "audience": "Тип клиента",
+    "audienceB2c": "B2C · Частные клиенты",
+    "audienceB2b": "B2B · Бизнес-клиенты",
     "title": "Каналы продаж",
     "subtitle": "Где показываются ваши товары",
     "add": "Добавить канал",
@@ -919,7 +920,8 @@
       "status": "Статус",
       "payment": "Оплата",
       "delivery": "Доставка"
-    }
+    },
+    "invoice": "Счёт в PDF"
   },
   "variants": {
     "title": "Свойства",
