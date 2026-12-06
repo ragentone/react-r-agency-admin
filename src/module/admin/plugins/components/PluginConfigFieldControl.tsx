@@ -1,19 +1,13 @@
 import { LazyHtmlEditor } from '@core/editor/html/lazy.html-editor.tsx';
 import { useTheme } from '@core/theme';
 import { Input } from '@ui/shad-cn/components/input.tsx';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@ui/shad-cn/components/select.tsx';
 import { Switch } from '@ui/shad-cn/components/switch.tsx';
 import { Textarea } from '@ui/shad-cn/components/textarea.tsx';
 import CodeMirror from '@uiw/react-codemirror';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { AdminSearchSelect } from '../../ui/AdminSearchSelect';
 import { languageByName } from '../code.language';
 import type { IPluginConfigField, PluginConfigPrimitive } from '../types';
 
@@ -103,18 +97,15 @@ export const PluginConfigFieldControl: React.FC<IPluginConfigFieldControlProps> 
       );
     case 'select':
       return (
-        <Select value={text} onValueChange={next => onChange(next)} disabled={disabled}>
-          <SelectTrigger id={id} aria-invalid={invalid} className="h-12 w-full text-base">
-            <SelectValue placeholder={t('plugins.config.selectPlaceholder')} />
-          </SelectTrigger>
-          <SelectContent>
-            {(field.options ?? []).map(option => (
-              <SelectItem key={option} value={option}>
-                {option}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <AdminSearchSelect
+          id={id}
+          value={text}
+          onChange={next => onChange(next)}
+          disabled={disabled}
+          invalid={invalid}
+          placeholder={t('plugins.config.selectPlaceholder')}
+          options={(field.options ?? []).map(option => ({ value: option, label: option }))}
+        />
       );
     default:
       return (

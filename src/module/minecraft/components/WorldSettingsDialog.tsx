@@ -2,18 +2,12 @@ import { AppDialog } from '@ui/components';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Input } from '@ui/shad-cn/components/input.tsx';
 import { Label } from '@ui/shad-cn/components/label.tsx';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@ui/shad-cn/components/select.tsx';
 import { Skeleton } from '@ui/shad-cn/components/skeleton.tsx';
 import { Switch } from '@ui/shad-cn/components/switch.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { AdminSearchSelect } from '../../admin/ui/AdminSearchSelect';
 import { useWorldSettings } from '../hooks/use-world-settings';
 import { MINECRAFT_DIFFICULTIES, MINECRAFT_PERMISSIONS } from '../types';
 
@@ -60,39 +54,27 @@ export const WorldSettingsDialog: React.FC<{
         <>
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="mc-world-difficulty">{t('world.difficulty')}</Label>
-            <Select
+            <AdminSearchSelect
+              id="mc-world-difficulty"
               value={draft.difficulty}
-              onValueChange={v => w.patch({ difficulty: v as never })}
-            >
-              <SelectTrigger id="mc-world-difficulty">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {MINECRAFT_DIFFICULTIES.map(d => (
-                  <SelectItem key={d} value={d}>
-                    {t(`world.difficultyOption.${d}`)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+              onChange={v => w.patch({ difficulty: v as never })}
+              options={MINECRAFT_DIFFICULTIES.map(d => ({
+                value: d,
+                label: t(`world.difficultyOption.${d}`),
+              }))}
+            />
           </div>
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="mc-world-permission">{t('world.permission')}</Label>
-            <Select
+            <AdminSearchSelect
+              id="mc-world-permission"
               value={draft.permission}
-              onValueChange={v => w.patch({ permission: v as never })}
-            >
-              <SelectTrigger id="mc-world-permission">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {MINECRAFT_PERMISSIONS.map(p => (
-                  <SelectItem key={p} value={p}>
-                    {t(`world.permissionOption.${p}`)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+              onChange={v => w.patch({ permission: v as never })}
+              options={MINECRAFT_PERMISSIONS.map(p => ({
+                value: p,
+                label: t(`world.permissionOption.${p}`),
+              }))}
+            />
           </div>
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="mc-world-view">{t('world.view')}</Label>

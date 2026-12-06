@@ -1,15 +1,9 @@
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@ui/shad-cn/components/select.tsx';
 import { Separator } from '@ui/shad-cn/components/separator.tsx';
 import { Switch } from '@ui/shad-cn/components/switch.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { AdminSearchSelect } from '../../admin/ui/AdminSearchSelect';
 import { SEO_CHANGEFREQS, SEO_PRIORITIES } from '../const';
 import type { SeoChangefreq } from '../types';
 import type { SeoRouteForm } from '../use.seo.route.form';
@@ -54,42 +48,27 @@ export const SeoRouteSitemapOptions: React.FC<{ form: SeoRouteForm; saving: bool
           <Separator className="bg-border/50" />
           <div className="grid grid-cols-2 gap-3 px-3 py-3">
             <SeoField id="seo-changefreq" label={t('form.changefreq')}>
-              <Select
+              <AdminSearchSelect
+                id="seo-changefreq"
                 value={values.changefreq}
-                onValueChange={value => set('changefreq', value as SeoChangefreq)}
+                onChange={value => set('changefreq', value as SeoChangefreq)}
                 disabled={saving}
-              >
-                <SelectTrigger id="seo-changefreq" className={SEO_INPUT}>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {SEO_CHANGEFREQS.map(value => (
-                    <SelectItem key={value} value={value}>
-                      {t(`changefreq.${value}`)}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+                className={SEO_INPUT}
+                options={SEO_CHANGEFREQS.map(value => ({ value, label: t(`changefreq.${value}`) }))}
+              />
             </SeoField>
             <SeoField id="seo-priority" label={t('form.priority')}>
-              <Select
+              <AdminSearchSelect
+                id="seo-priority"
                 value={values.priority.toFixed(1)}
-                onValueChange={value => set('priority', Number(value))}
+                onChange={value => set('priority', Number(value))}
                 disabled={saving}
-              >
-                <SelectTrigger id="seo-priority" className={`${SEO_INPUT} tabular-nums`}>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {SEO_PRIORITIES.map(value => (
-                    <SelectItem key={value} value={value.toFixed(1)} className="tabular-nums">
-                      {value.toFixed(1)}
-                      {value === 1 ? ` · ${t('form.priorityHigh')}` : ''}
-                      {value === 0.5 ? ` · ${t('form.priorityNormal')}` : ''}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+                className={`${SEO_INPUT} tabular-nums`}
+                options={SEO_PRIORITIES.map(value => ({
+                  value: value.toFixed(1),
+                  label: `${value.toFixed(1)}${value === 1 ? ` · ${t('form.priorityHigh')}` : ''}${value === 0.5 ? ` · ${t('form.priorityNormal')}` : ''}`,
+                }))}
+              />
             </SeoField>
           </div>
         </>

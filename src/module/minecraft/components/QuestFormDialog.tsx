@@ -2,17 +2,11 @@ import { AppDialog } from '@ui/components';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Input } from '@ui/shad-cn/components/input.tsx';
 import { Label } from '@ui/shad-cn/components/label.tsx';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@ui/shad-cn/components/select.tsx';
 import { Textarea } from '@ui/shad-cn/components/textarea.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { AdminSearchSelect } from '../../admin/ui/AdminSearchSelect';
 import { useQuestForm } from '../hooks/use-quest-form';
 import type { IMinecraftQuest, IMinecraftQuestItem, MinecraftQuestLang } from '../types.quest';
 import { QuestRewardFields } from './QuestRewardFields';
@@ -83,18 +77,12 @@ export const QuestFormDialog: React.FC<{
       </div>
       <div className="flex flex-col gap-2">
         <Label>{t('quest.form.lang')}</Label>
-        <Select value={form.lang} onValueChange={value => form.setLang(value as MinecraftQuestLang)}>
-          <SelectTrigger aria-label={t('quest.form.lang')}>
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {LANGS.map(([value, label]) => (
-              <SelectItem key={value} value={value}>
-                {label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <AdminSearchSelect
+          value={form.lang}
+          onChange={value => form.setLang(value as MinecraftQuestLang)}
+          aria-label={t('quest.form.lang')}
+          options={LANGS.map(([value, label]) => ({ value, label }))}
+        />
         <p className="text-caption text-muted-foreground">{t('quest.form.langHint')}</p>
       </div>
       <QuestStepsEditor steps={form.steps} onChange={form.setSteps} />

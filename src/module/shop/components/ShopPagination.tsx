@@ -1,14 +1,9 @@
 import { Button } from '@ui/shad-cn/components/button.tsx';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@ui/shad-cn/components/select.tsx';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+
+import { AdminSearchSelect } from '../../admin/ui/AdminSearchSelect';
 
 export const PAGE_SIZES = [10, 25, 50, 100];
 
@@ -26,18 +21,13 @@ export const ShopPagination: React.FC<{
     <div className="flex flex-wrap items-center justify-between gap-3 text-body">
       <label className="flex items-center gap-2">
         <span className="text-muted-foreground">{t('orders.pagination.perPage')}</span>
-        <Select value={String(size)} onValueChange={value => onSize(Number(value))}>
-          <SelectTrigger aria-label={t('orders.pagination.perPage')} className="h-9 w-24 rounded-md border-border/50 text-sm">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {PAGE_SIZES.map(value => (
-              <SelectItem key={value} value={String(value)}>
-                {value}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <AdminSearchSelect
+          value={String(size)}
+          onChange={value => onSize(Number(value))}
+          aria-label={t('orders.pagination.perPage')}
+          className="h-9 w-24 rounded-md border-border/50 text-sm"
+          options={PAGE_SIZES.map(value => ({ value: String(value), label: String(value) }))}
+        />
       </label>
       <div className="flex items-center gap-2">
         <Button

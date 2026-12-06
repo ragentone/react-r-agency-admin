@@ -1,15 +1,9 @@
 import { Input } from '@ui/shad-cn/components/input.tsx';
 import { Label } from '@ui/shad-cn/components/label.tsx';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@ui/shad-cn/components/select.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { AdminSearchSelect } from '../../admin/ui/AdminSearchSelect';
 import type { IMinecraftQuestItem, IMinecraftQuestReward } from '../types.quest';
 
 const NONE = 'none';
@@ -25,24 +19,15 @@ export const QuestRewardFields: React.FC<{
     <div className="grid grid-cols-[1fr_6rem] gap-3">
       <div className="flex flex-col gap-2">
         <Label>{t('quest.form.reward')}</Label>
-        <Select
+        <AdminSearchSelect
           value={reward?.item ?? NONE}
-          onValueChange={item =>
-            onChange(item === NONE ? null : { item, amount: reward?.amount ?? 1 })
-          }
-        >
-          <SelectTrigger aria-label={t('quest.form.reward')}>
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent className="max-h-80">
-            <SelectItem value={NONE}>{t('quest.form.rewardNone')}</SelectItem>
-            {items.map(entry => (
-              <SelectItem key={entry.item} value={entry.item}>
-                {entry.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+          onChange={item => onChange(item === NONE ? null : { item, amount: reward?.amount ?? 1 })}
+          aria-label={t('quest.form.reward')}
+          options={[
+            { value: NONE, label: t('quest.form.rewardNone') },
+            ...items.map(entry => ({ value: entry.item, label: entry.label })),
+          ]}
+        />
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="mc-quest-amount">{t('quest.form.amount')}</Label>

@@ -1,4 +1,9 @@
 {
+  "select": {
+    "pick": "Select …",
+    "search": "Search …",
+    "empty": "No results."
+  },
   "title": "User management",
   "subtitle": "Search users and manage roles",
   "retry": "Try again",

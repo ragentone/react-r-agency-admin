@@ -250,6 +250,11 @@
     "drag": "{{name}} ziehen, um zu verschieben",
     "design": "Seite gestalten"
   },
+  "select": {
+    "pick": "Auswählen …",
+    "search": "Suchen …",
+    "empty": "Keine Treffer."
+  },
   "channels": {
     "defaultPayment": "Standard-Zahlungsart",
     "defaultShipping": "Standard-Versandart",
@@ -272,8 +277,8 @@
       "currencies": "Währungen"
     },
     "sections": "Bereiche des Kanals",
-    "paymentsHint": "Diese Zahlungsarten bietet der Kanal an.",
-    "shippingHint": "Diese Versandarten bietet der Kanal an.",
+    "paymentsHint": "Nur diese Zahlungsarten bietet der Kanal an. Ohne Auswahl gibt es im Shop keine Zahlung.",
+    "shippingHint": "Nur diese Versandarten bietet der Kanal an. Ohne Auswahl gibt es im Shop keinen Versand.",
     "noPayments": "Noch keine Zahlungsarten angelegt.",
     "noShipping": "Noch keine Versandarten angelegt.",
     "audience": "Kundentyp",

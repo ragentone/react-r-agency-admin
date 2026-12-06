@@ -148,7 +148,9 @@ export const PlayersDrawer: React.FC<{
           {t('playerList.noMatch')}
         </p>
       )}
-      {shown.length > 0 && <PlayersTable players={shown} onSelect={p => setSelected(playerKey(p))} />}
+      {shown.length > 0 && (
+        <PlayersTable players={shown} onSelect={p => setSelected(playerKey(p))} />
+      )}
     </AppDrawer>
   );
 };

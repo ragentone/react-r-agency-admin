@@ -1,4 +1,9 @@
 {
+  "select": {
+    "pick": "Auswählen …",
+    "search": "Suchen …",
+    "empty": "Keine Treffer."
+  },
   "title": "Benutzerverwaltung",
   "subtitle": "Benutzer suchen und Rollen verwalten",
   "retry": "Erneut versuchen",

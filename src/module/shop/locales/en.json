@@ -250,6 +250,11 @@
     "drag": "Drag {{name}} to move it",
     "design": "Design page"
   },
+  "select": {
+    "pick": "Select …",
+    "search": "Search …",
+    "empty": "No matches."
+  },
   "channels": {
     "defaultPayment": "Default payment method",
     "defaultShipping": "Default shipping method",
@@ -272,8 +277,8 @@
       "currencies": "Currencies"
     },
     "sections": "Sections of the channel",
-    "paymentsHint": "The channel offers these payment methods.",
-    "shippingHint": "The channel offers these shipping methods.",
+    "paymentsHint": "The channel offers only these payment methods. Without a selection the shop offers no payment.",
+    "shippingHint": "The channel offers only these shipping methods. Without a selection the shop offers no shipping.",
     "noPayments": "No payment methods yet.",
     "noShipping": "No shipping methods yet.",
     "audience": "Customer type",

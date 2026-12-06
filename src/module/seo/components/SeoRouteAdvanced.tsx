@@ -5,17 +5,11 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@ui/shad-cn/components/accordion.tsx';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@ui/shad-cn/components/select.tsx';
 import { Textarea } from '@ui/shad-cn/components/textarea.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { AdminSearchSelect } from '../../admin/ui/AdminSearchSelect';
 import type { ISeoRouteValues } from '../types';
 import type { SeoRouteForm } from '../use.seo.route.form';
 import { SeoField } from './SeoField';
@@ -31,22 +25,15 @@ export const SeoRouteAdvanced: React.FC<{ form: SeoRouteForm; saving: boolean }>
   return (
     <>
       <SeoField id="seo-schema" label={t('form.schemaType')} hint={t('form.schemaTypeHint')}>
-        <Select
+        <AdminSearchSelect
+          id="seo-schema"
           value={values.schemaType}
-          onValueChange={value => set('schemaType', value as ISeoRouteValues['schemaType'])}
+          onChange={value => set('schemaType', value as ISeoRouteValues['schemaType'])}
           disabled={saving}
-        >
-          <SelectTrigger id="seo-schema" className={SEO_INPUT} aria-describedby="seo-schema-hint">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {SEO_SCHEMA_TYPES.map(value => (
-              <SelectItem key={value} value={value}>
-                {t(`schema.${value}`)}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+          className={SEO_INPUT}
+          aria-describedby="seo-schema-hint"
+          options={SEO_SCHEMA_TYPES.map(value => ({ value, label: t(`schema.${value}`) }))}
+        />
       </SeoField>
 
       <Accordion

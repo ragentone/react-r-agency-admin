@@ -2,18 +2,12 @@ import { AppDialog } from '@ui/components';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Input } from '@ui/shad-cn/components/input.tsx';
 import { Label } from '@ui/shad-cn/components/label.tsx';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@ui/shad-cn/components/select.tsx';
 import { Switch } from '@ui/shad-cn/components/switch.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
+import { AdminSearchSelect } from '../../admin/ui/AdminSearchSelect';
 import { AdminMinecraftApi } from '../api';
 import { type IMinecraftGamemode, type IMinecraftServer, MINECRAFT_GAMEMODES } from '../types';
 
@@ -93,18 +87,15 @@ export const ServerFormDialog: React.FC<{
         </div>
         <div className="flex flex-col gap-2">
           <Label>{t('form.gamemode')}</Label>
-          <Select value={gamemode} onValueChange={v => setGamemode(v as IMinecraftGamemode)}>
-            <SelectTrigger>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {MINECRAFT_GAMEMODES.map(mode => (
-                <SelectItem key={mode} value={mode}>
-                  {t(`gamemode.${mode}`)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <AdminSearchSelect
+            value={gamemode}
+            onChange={v => setGamemode(v as IMinecraftGamemode)}
+            aria-label={t('form.gamemode')}
+            options={MINECRAFT_GAMEMODES.map(mode => ({
+              value: mode,
+              label: t(`gamemode.${mode}`),
+            }))}
+          />
         </div>
         <div className="flex flex-col gap-2">
           <Label htmlFor="mc-max">{t('form.maxPlayers')}</Label>

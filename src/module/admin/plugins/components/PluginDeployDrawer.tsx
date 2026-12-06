@@ -1,15 +1,9 @@
 import { AppFormDrawer } from '@ui/patterns';
 import { Button } from '@ui/shad-cn/components/button.tsx';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@ui/shad-cn/components/select.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { AdminSearchSelect } from '../../ui/AdminSearchSelect';
 import type { IPluginListItem } from '../types';
 import { bumpVersion, type PluginBump } from '../version';
 
@@ -56,18 +50,15 @@ export const PluginDeployDrawer: React.FC<IPluginDeployDrawerProps> = ({
     >
       <div className="flex flex-col gap-2 px-4 py-4">
         <span className="text-caption font-medium">{t('plugins.deploy.versionLabel')}</span>
-        <Select value={bump} onValueChange={value => setBump(value as PluginBump)}>
-          <SelectTrigger className="h-12 w-full">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {BUMPS.map(item => (
-              <SelectItem key={item} value={item}>
-                {`${t(`plugins.deploy.bump.${item}`)} · ${bumpVersion(plugin.version, item)}`}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <AdminSearchSelect
+          value={bump}
+          onChange={value => setBump(value as PluginBump)}
+          aria-label={t('plugins.deploy.versionLabel')}
+          options={BUMPS.map(item => ({
+            value: item,
+            label: `${t(`plugins.deploy.bump.${item}`)} · ${bumpVersion(plugin.version, item)}`,
+          }))}
+        />
       </div>
     </AppFormDrawer>
   );
