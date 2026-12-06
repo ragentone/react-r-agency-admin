@@ -1058,5 +1058,12 @@
     "label": "Artikel im Drawer öffnen",
     "routeHint": "Aus: Der Artikel öffnet auf einer eigenen Seite (wie Shopware).",
     "drawerHint": "An: Der Artikel öffnet über der Liste. Direkte Links und Google nutzen weiter die eigene Seite."
+  },
+  "categoryView": {
+    "label": "Standardansicht",
+    "hint": "Ansicht, die Kunden beim Öffnen der Kategorie zuerst sehen. Im Shop kann sie umgeschaltet werden.",
+    "grid4": "4 Spalten (Standard)",
+    "grid3": "3 Spalten",
+    "list": "Liste"
   }
 }

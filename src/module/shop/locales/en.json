@@ -1058,5 +1058,12 @@
     "label": "Open articles in a drawer",
     "routeHint": "Off: the article opens on its own page (like Shopware).",
     "drawerHint": "On: the article opens over the list. Direct links and Google still use the own page."
+  },
+  "categoryView": {
+    "label": "Default view",
+    "hint": "The view customers see first when they open the category. They can switch it in the shop.",
+    "grid4": "4 columns (default)",
+    "grid3": "3 columns",
+    "list": "List"
   }
 }

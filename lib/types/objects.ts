@@ -810,6 +810,7 @@ export interface IAdminShopFieldSaveReturn {
 /** GraphQL: `adminShopFolderRemoveReturn` */
 export interface IAdminShopFolderRemoveReturn {
   error: Maybe<string>;
+  field: Maybe<string>;
   folder: Maybe<ScalarJSON>;
   folders: Maybe<ScalarJSON>;
   item: Maybe<ScalarJSON>;
@@ -820,6 +821,7 @@ export interface IAdminShopFolderRemoveReturn {
 /** GraphQL: `adminShopFolderSaveReturn` */
 export interface IAdminShopFolderSaveReturn {
   error: Maybe<string>;
+  field: Maybe<string>;
   folder: Maybe<ScalarJSON>;
   folders: Maybe<ScalarJSON>;
   item: Maybe<ScalarJSON>;
@@ -950,6 +952,7 @@ export interface IAdminShopLayoutSaveReturn {
 /** GraphQL: `adminShopLibraryCopyReturn` */
 export interface IAdminShopLibraryCopyReturn {
   error: Maybe<string>;
+  field: Maybe<string>;
   folder: Maybe<ScalarJSON>;
   folders: Maybe<ScalarJSON>;
   item: Maybe<ScalarJSON>;
@@ -960,6 +963,7 @@ export interface IAdminShopLibraryCopyReturn {
 /** GraphQL: `adminShopLibraryListReturn` */
 export interface IAdminShopLibraryListReturn {
   error: Maybe<string>;
+  field: Maybe<string>;
   folder: Maybe<ScalarJSON>;
   folders: Maybe<ScalarJSON>;
   item: Maybe<ScalarJSON>;
@@ -970,6 +974,7 @@ export interface IAdminShopLibraryListReturn {
 /** GraphQL: `adminShopLibraryRemoveReturn` */
 export interface IAdminShopLibraryRemoveReturn {
   error: Maybe<string>;
+  field: Maybe<string>;
   folder: Maybe<ScalarJSON>;
   folders: Maybe<ScalarJSON>;
   item: Maybe<ScalarJSON>;
@@ -980,6 +985,7 @@ export interface IAdminShopLibraryRemoveReturn {
 /** GraphQL: `adminShopLibrarySaveReturn` */
 export interface IAdminShopLibrarySaveReturn {
   error: Maybe<string>;
+  field: Maybe<string>;
   folder: Maybe<ScalarJSON>;
   folders: Maybe<ScalarJSON>;
   item: Maybe<ScalarJSON>;
@@ -990,6 +996,7 @@ export interface IAdminShopLibrarySaveReturn {
 /** GraphQL: `adminShopLibraryUploadReturn` */
 export interface IAdminShopLibraryUploadReturn {
   error: Maybe<string>;
+  field: Maybe<string>;
   folder: Maybe<ScalarJSON>;
   folders: Maybe<ScalarJSON>;
   item: Maybe<ScalarJSON>;
@@ -3363,6 +3370,7 @@ export interface IShopItemReturn {
 export interface IShopItemsReturn {
   category: Maybe<string>;
   error: Maybe<string>;
+  facets: Maybe<ScalarJSON>;
   items: Maybe<ScalarJSON>;
   success: Maybe<boolean>;
   total: Maybe<number>;

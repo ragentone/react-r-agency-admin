@@ -1,13 +1,14 @@
 import { LazyHtmlEditor } from '@core/editor/html/lazy.html-editor.tsx';
-import { Field, FieldLabel } from '@ui/shad-cn/components/field.tsx';
+import { Field, FieldDescription, FieldLabel } from '@ui/shad-cn/components/field.tsx';
 import { Switch } from '@ui/shad-cn/components/switch.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { parentOptions } from '../category.tree';
-import type { IShopCategory } from '../category.types';
+import type { IShopCategory, ShopListView } from '../category.types';
 import { SHOP_CATEGORY_LIMITS } from '../const';
 import type { CategoryForm } from '../hooks/use.category.form';
+import { AdminSearchSelect } from '../../admin/ui/AdminSearchSelect';
 import { ShopCategorySelect } from './ShopCategorySelect';
 import { ShopField } from './ShopField';
 import { ShopImageField } from './ShopImageField';
@@ -19,6 +20,7 @@ export const ShopCategoryFields: React.FC<{
 }> = ({ form, categories, id }) => {
   const { t } = useTranslation('shop');
   const { values, set } = form;
+  const views: ShopListView[] = ['grid4', 'grid3', 'list'];
   return (
     <>
       <ShopField
@@ -38,6 +40,20 @@ export const ShopCategoryFields: React.FC<{
         error={form.errorOf('parentId')}
         onChange={value => set('parentId', value)}
       />
+      <Field className="gap-1.5">
+        <FieldLabel htmlFor="shop-category-view">{t('categoryView.label')}</FieldLabel>
+        <AdminSearchSelect
+          id="shop-category-view"
+          value={values.listView}
+          options={views.map(view => ({ value: view, label: t(`categoryView.${view}`) }))}
+          onChange={value => set('listView', value as ShopListView)}
+          title={t('categoryView.label')}
+          placeholder={t('categoryView.label')}
+          searchPlaceholder={t('select.search')}
+          emptyText={t('select.empty')}
+        />
+        <FieldDescription>{t('categoryView.hint')}</FieldDescription>
+      </Field>
       <Field className="gap-1.5">
         <FieldLabel htmlFor="shop-category-description">{t('categories.description')}</FieldLabel>
         <LazyHtmlEditor

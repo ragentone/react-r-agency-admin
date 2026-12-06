@@ -1,5 +1,7 @@
 import type { IShopImage } from './image.types';
 
+export type ShopListView = 'grid4' | 'grid3' | 'list';
+
 export interface IShopCategory {
   id: string;
   parentId: string | null;
@@ -9,6 +11,8 @@ export interface IShopCategory {
   description: string;
   active: boolean;
   position: number;
+  /** Default view of the article list on the shop. */
+  listView: ShopListView;
   images: IShopImage[];
   seoTitle: string;
   seoDescription: string;

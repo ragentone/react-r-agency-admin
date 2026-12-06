@@ -1828,6 +1828,7 @@ export interface IQueryAdminShopLayoutGetArgs {
 
 /** Arguments of `Query.adminShopLibraryList` */
 export interface IQueryAdminShopLibraryListArgs {
+  anyFolder?: InputMaybe<boolean>;
   folderId?: InputMaybe<ScalarID>;
   kind?: InputMaybe<string>;
   search?: InputMaybe<string>;
@@ -2162,6 +2163,7 @@ export interface IQueryShopItemArgs {
 /** Arguments of `Query.shopItems` */
 export interface IQueryShopItemsArgs {
   category?: InputMaybe<string>;
+  filter?: InputMaybe<ScalarJSON>;
   offset?: InputMaybe<number>;
   search?: InputMaybe<string>;
   sort?: InputMaybe<string>;

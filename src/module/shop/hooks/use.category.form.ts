@@ -22,6 +22,7 @@ export const useCategoryForm = (
     slug: category?.slug ?? '',
     description: category?.description ?? '',
     active: category?.active ?? true,
+    listView: category?.listView ?? 'grid4',
     images: category?.images ?? [],
     seoTitle: category?.seoTitle ?? '',
     seoDescription: category?.seoDescription ?? '',

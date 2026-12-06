@@ -270,10 +270,12 @@ Query  ‹IQuery›
 │   ├── layout: JSON
 │   └── success: Boolean
 ├── adminShopLibraryList: adminShopLibraryListReturn  ‹IAdminShopLibraryListReturn›
+│   ├── $anyFolder: Boolean
 │   ├── $folderId: ID
 │   ├── $kind: String
 │   ├── $search: String
 │   ├── error: String
+│   ├── field: String
 │   ├── folder: JSON
 │   ├── folders: JSON
 │   ├── item: JSON
@@ -885,11 +887,13 @@ Query  ‹IQuery›
 │   └── success: Boolean
 ├── shopItems: shopItemsReturn  ‹IShopItemsReturn›
 │   ├── $category: String
+│   ├── $filter: JSON
 │   ├── $offset: Int
 │   ├── $search: String
 │   ├── $sort: String
 │   ├── category: String
 │   ├── error: String
+│   ├── facets: JSON
 │   ├── items: JSON
 │   ├── success: Boolean
 │   └── total: Int
@@ -1899,6 +1903,7 @@ Mutation  ‹IMutation›
 ├── adminShopFolderRemove: adminShopFolderRemoveReturn  ‹IAdminShopFolderRemoveReturn›
 │   ├── $id: ID!
 │   ├── error: String
+│   ├── field: String
 │   ├── folder: JSON
 │   ├── folders: JSON
 │   ├── item: JSON
@@ -1908,6 +1913,7 @@ Mutation  ‹IMutation›
 │   ├── $id: ID
 │   ├── $values: JSON!
 │   ├── error: String
+│   ├── field: String
 │   ├── folder: JSON
 │   ├── folders: JSON
 │   ├── item: JSON
@@ -1988,6 +1994,7 @@ Mutation  ‹IMutation›
 │   ├── $ids: JSON!
 │   ├── $refType: String!
 │   ├── error: String
+│   ├── field: String
 │   ├── folder: JSON
 │   ├── folders: JSON
 │   ├── item: JSON
@@ -1996,6 +2003,7 @@ Mutation  ‹IMutation›
 ├── adminShopLibraryRemove: adminShopLibraryRemoveReturn  ‹IAdminShopLibraryRemoveReturn›
 │   ├── $ids: JSON!
 │   ├── error: String
+│   ├── field: String
 │   ├── folder: JSON
 │   ├── folders: JSON
 │   ├── item: JSON
@@ -2005,6 +2013,7 @@ Mutation  ‹IMutation›
 │   ├── $id: ID!
 │   ├── $values: JSON!
 │   ├── error: String
+│   ├── field: String
 │   ├── folder: JSON
 │   ├── folders: JSON
 │   ├── item: JSON
@@ -2014,6 +2023,7 @@ Mutation  ‹IMutation›
 │   ├── $file: [Upload]!
 │   ├── $folderId: ID
 │   ├── error: String
+│   ├── field: String
 │   ├── folder: JSON
 │   ├── folders: JSON
 │   ├── item: JSON
