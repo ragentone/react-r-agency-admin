@@ -16,7 +16,7 @@ import { ShopLoadState } from './ShopLoadState';
 import { type IShopSort, ShopSortHead } from './ShopSortHead';
 
 const SORTABLE = ['date', 'total', 'status'];
-const COLUMNS = ['order', 'date', 'items', 'total', 'kind', 'status', 'payment', 'delivery'];
+const COLUMNS = ['order', 'date', 'total', 'kind', 'status', 'payment', 'delivery'];
 
 /** Shop orders as a read-only table. A tap on a row opens the details, where the states change. */
 export const ShopSaleTable: React.FC<{
@@ -103,16 +103,6 @@ export const ShopSaleTable: React.FC<{
                 </TableCell>
                 <TableCell className="px-4 tabular-nums">
                   {new Date(sale.createdAt).toLocaleDateString(i18n.language)}
-                </TableCell>
-                <TableCell className="px-4">
-                  <ul className="flex flex-col gap-0.5 text-caption text-muted-foreground">
-                    {sale.lines.map((line, index) => (
-                      <li key={`${line.title}-${index}`}>
-                        {line.quantity} × {line.title}
-                        {line.variantLabel ? ` (${line.variantLabel})` : ''}
-                      </li>
-                    ))}
-                  </ul>
                 </TableCell>
                 <TableCell className="px-4 whitespace-nowrap tabular-nums">
                   {(sale.total / 100).toLocaleString(i18n.language, {
