@@ -12,6 +12,7 @@ import {
   type ShopSurchargeMode,
 } from '../field.types';
 import { ShopField } from './ShopField';
+import { ShopPriceField } from './ShopPriceField';
 import { ShopSelect } from './ShopSelect';
 
 /** Choices of a select field, or the surcharge of a yes/no field. */
@@ -57,10 +58,9 @@ export const ShopFieldOptions: React.FC<{
           )}
           {paid && (
             <div className="grid grid-cols-2 gap-2">
-              <ShopField
+              <ShopPriceField
                 id={`${option.key}-surcharge`}
                 label={t('fields.surcharge')}
-                inputMode="decimal"
                 placeholder="0,00"
                 value={option.surcharge}
                 onChange={surcharge => change(option.key, { surcharge })}

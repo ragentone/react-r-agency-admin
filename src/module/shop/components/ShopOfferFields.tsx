@@ -7,6 +7,7 @@ import type { IShopOfferForm } from '../hooks/use.shop.offer.form';
 import { type IShopOfferAdmin, SHOP_DEPOSIT_TYPES, SHOP_PAYMENT_STATUSES } from '../offer.types';
 import type { IShopRequestDetail } from '../request.types';
 import { ShopField } from './ShopField';
+import { ShopPriceField } from './ShopPriceField';
 import { ShopSelect } from './ShopSelect';
 import { ShopTextarea } from './ShopTextarea';
 
@@ -56,7 +57,7 @@ export const ShopOfferFields: React.FC<{
               {item.quantity} × {item.title}
               {item.packageName ? ` · ${item.packageName}` : ''}
             </p>
-            <ShopField
+            <ShopPriceField
               id={`shop-offer-price-${index}`}
               label={t('offer.unitPrice')}
               value={form.prices[index] ?? ''}

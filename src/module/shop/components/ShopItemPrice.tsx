@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { ItemForm } from '../hooks/use.item.form';
 import type { IShopItemMeta } from '../hooks/use.item.meta';
 import { SHOP_PRICE_MODES, type ShopPriceMode } from '../item.types';
-import { ShopField } from './ShopField';
+import { ShopPriceField } from './ShopPriceField';
 import { ShopSelect } from './ShopSelect';
 
 export const ShopItemPrice: React.FC<{ editor: ItemForm; meta: IShopItemMeta }> = ({
@@ -30,10 +30,9 @@ export const ShopItemPrice: React.FC<{ editor: ItemForm; meta: IShopItemMeta }> 
         />
       )}
       {!fromPackages && (isProduct || form.priceMode !== 'on_request') && (
-        <ShopField
+        <ShopPriceField
           id="shop-item-price"
           label={t('items.price')}
-          inputMode="decimal"
           placeholder="0,00"
           value={form.price}
           error={errorOf('price')}

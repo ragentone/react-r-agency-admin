@@ -1,12 +1,20 @@
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@ui/shad-cn/components/collapsible.tsx';
+import { Input } from '@ui/shad-cn/components/input.tsx';
 import { Switch } from '@ui/shad-cn/components/switch.tsx';
+import { ChevronRight } from 'lucide-react';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { sanitizeDigits } from '../price.input';
 import { centsToText, textToCents } from '../variant.money';
 import type { IShopVariantRow } from '../variant.types';
-import { ShopField } from './ShopField';
+import { PriceInput } from './PriceInput';
 
-/** One generated variant: price, stock and state. Saved on blur and on switch. */
+/** One variant as a tree node: the row shows name and state, opening it shows price and stock. */
 export const ShopItemVariantRow: React.FC<{
   variant: IShopVariantRow;
   label: string;
@@ -16,6 +24,7 @@ export const ShopItemVariantRow: React.FC<{
   ) => Promise<{ ok: boolean; error?: string }>;
 }> = ({ variant, label, busy, onSave }) => {
   const { t } = useTranslation('shop');
+  const [open, setOpen] = useState(false);
   const [price, setPrice] = useState(centsToText(variant.price));
   const [stock, setStock] = useState(variant.stock === null ? '' : String(variant.stock));
   const [error, setError] = useState<string | null>(null);
@@ -37,44 +46,62 @@ export const ShopItemVariantRow: React.FC<{
   };
 
   return (
-    <div className="space-y-3 py-3">
-      <div className="flex items-center justify-between gap-3">
-        <div className="min-w-0">
-          <div className="truncate text-body font-bold">{label || variant.number}</div>
-          <div className="text-caption text-muted-foreground tabular-nums">{variant.number}</div>
+    <li>
+      <Collapsible open={open} onOpenChange={setOpen}>
+        <div className="flex items-center gap-2 rounded-md px-2 hover:bg-accent/50">
+          <CollapsibleTrigger className="flex min-h-11 min-w-0 flex-1 items-center gap-2 text-left">
+            <ChevronRight
+              className={`size-4 shrink-0 text-muted-foreground transition-transform ${open ? 'rotate-90' : ''}`}
+              aria-hidden="true"
+            />
+            <span className="min-w-0">
+              <span className="block truncate font-bold">{label || variant.number}</span>
+              <span className="block text-caption text-muted-foreground tabular-nums">
+                {variant.number}
+              </span>
+            </span>
+          </CollapsibleTrigger>
+          <Switch
+            checked={variant.active}
+            disabled={busy}
+            aria-label={t('variants.active')}
+            onCheckedChange={active => void save({ price, stock, active })}
+          />
         </div>
-        <Switch
-          checked={variant.active}
-          disabled={busy}
-          aria-label={t('variants.active')}
-          onCheckedChange={active => void save({ price, stock, active })}
-        />
-      </div>
-      <div className="grid grid-cols-2 gap-3">
-        <ShopField
-          id={`shop-variant-price-${variant.id}`}
-          label={t('variants.price')}
-          inputMode="decimal"
-          placeholder={t('variants.pricePlaceholder')}
-          value={price}
-          onChange={setPrice}
-          onBlur={() => void save({ price, stock, active: variant.active })}
-        />
-        <ShopField
-          id={`shop-variant-stock-${variant.id}`}
-          label={t('variants.stock')}
-          inputMode="numeric"
-          placeholder={t('variants.unlimited')}
-          value={stock}
-          onChange={setStock}
-          onBlur={() => void save({ price, stock, active: variant.active })}
-        />
-      </div>
-      {error && (
-        <p role="alert" className="text-caption text-destructive">
-          {error}
-        </p>
-      )}
-    </div>
+        <CollapsibleContent className="duration-150 data-[ending-style]:h-0 data-[starting-style]:h-0">
+          <div className="grid grid-cols-2 gap-3 px-2 pt-2 pb-3 pl-8">
+            <label className="space-y-1">
+              <span className="text-caption text-muted-foreground">{t('variants.price')}</span>
+              <PriceInput
+                id={`variant-price-${variant.id}`}
+                value={price}
+                onChange={setPrice}
+                onBlur={() => void save({ price, stock, active: variant.active })}
+                placeholder={t('variants.pricePlaceholder')}
+                disabled={busy}
+                className="h-9"
+              />
+            </label>
+            <label className="space-y-1">
+              <span className="text-caption text-muted-foreground">{t('variants.stock')}</span>
+              <Input
+                inputMode="numeric"
+                placeholder={t('variants.unlimited')}
+                value={stock}
+                disabled={busy}
+                className="h-9 tabular-nums"
+                onChange={event => setStock(sanitizeDigits(event.target.value))}
+                onBlur={() => void save({ price, stock, active: variant.active })}
+              />
+            </label>
+            {error && (
+              <p role="alert" className="col-span-2 text-caption text-destructive">
+                {error}
+              </p>
+            )}
+          </div>
+        </CollapsibleContent>
+      </Collapsible>
+    </li>
   );
 };

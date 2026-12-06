@@ -1193,6 +1193,16 @@ export interface IMutationShopAccountCartSaveArgs {
   lines: ScalarJSON;
 }
 
+/** Arguments of `Mutation.shopAccountOrderCancel` */
+export interface IMutationShopAccountOrderCancelArgs {
+  id: string;
+}
+
+/** Arguments of `Mutation.shopAccountRequestCancel` */
+export interface IMutationShopAccountRequestCancelArgs {
+  id: string;
+}
+
 /** Arguments of `Mutation.shopCheckoutSend` */
 export interface IMutationShopCheckoutSendArgs {
   lines: ScalarJSON;

@@ -7,8 +7,9 @@ import { useShopVariants } from '../hooks/use.shop.variants';
 import { SHOP_VARIANT_LIMITS } from '../variant.types';
 import { ShopItemVariantRow } from './ShopItemVariantRow';
 import { ShopLoadState } from './ShopLoadState';
+import { ShopVariantTree } from './ShopVariantTree';
 
-/** Chosen options of an article, the generated combinations and their price, stock and state. */
+/** Options of an article, then the generated combinations as a table (Shopware style). */
 export const ShopItemVariants: React.FC<{ itemId: string }> = ({ itemId }) => {
   const { t } = useTranslation('shop');
   const groups = useShopVariants();
@@ -75,72 +76,59 @@ export const ShopItemVariants: React.FC<{ itemId: string }> = ({ itemId }) => {
   }
 
   return (
-    <div className="space-y-4">
-      <p className="text-caption text-muted-foreground">{t('variants.itemHint')}</p>
-      {groups.groups.map(group => (
-        <div key={group.id} className="space-y-2">
-          <div className="text-body font-bold">{group.name}</div>
-          <div className="flex flex-wrap gap-2">
-            {group.options.map(option => {
-              const on = selected.includes(option.id);
-              return (
-                <Button
-                  key={option.id}
-                  type="button"
-                  size="xl"
-                  variant={on ? 'default' : 'outline'}
-                  aria-pressed={on}
-                  className="rounded-full border-border/50"
-                  onClick={() => toggle(option.id)}
-                >
-                  {option.color && (
-                    <span
-                      className="size-3 rounded-full border border-border/50"
-                      style={{ backgroundColor: option.color }}
-                    />
-                  )}
-                  {option.label}
-                </Button>
-              );
-            })}
-          </div>
+    <div className="space-y-6">
+      <section className="space-y-3">
+        <div>
+          <h3 className="text-body font-bold">{t('variants.itemTitle')}</h3>
+          <p className="text-caption text-muted-foreground">{t('variants.itemHint')}</p>
         </div>
-      ))}
-      <p className="text-caption text-muted-foreground tabular-nums">
-        {t('variants.combinations', { count: combinations })}
-      </p>
-      {tooMany && (
-        <p role="alert" className="text-caption text-destructive">
-          {t('variants.tooMany')}
-        </p>
-      )}
-      {error && (
-        <p role="alert" className="text-caption text-destructive">
-          {error}
-        </p>
-      )}
-      <Button
-        type="button"
-        variant="outline"
-        size="xl"
-        fullWidth
-        disabled={item.busy || tooMany}
-        onClick={generate}
-      >
-        {t('variants.generate')}
-      </Button>
+        <ShopVariantTree
+          groups={groups.groups}
+          selected={selected}
+          busy={item.busy}
+          onToggle={toggle}
+        />
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-caption text-muted-foreground tabular-nums">
+            {t('variants.combinations', { count: combinations })}
+          </p>
+          <Button
+            type="button"
+            variant="outline"
+            size="lg"
+            disabled={item.busy || tooMany}
+            onClick={generate}
+          >
+            {t('variants.generate')}
+          </Button>
+        </div>
+        {tooMany && (
+          <p role="alert" className="text-caption text-destructive">
+            {t('variants.tooMany')}
+          </p>
+        )}
+        {error && (
+          <p role="alert" className="text-caption text-destructive">
+            {error}
+          </p>
+        )}
+      </section>
+
       {item.data.variants.length > 0 && (
-        <div className="divide-y divide-border/50 border-y border-border/50">
-          {item.data.variants.map(variant => (
-            <ShopItemVariantRow
-              key={variant.id}
-              variant={variant}
-              label={labelOf(variant.key)}
-              busy={item.busy}
-              onSave={values => item.update(variant.id, values)}
-            />
-          ))}
-        </div>
+        <section className="space-y-2">
+          <h3 className="text-body font-bold">{t('variants.listTitle')}</h3>
+          <ul className="rounded-lg border border-border/50 p-1">
+            {item.data.variants.map(variant => (
+              <ShopItemVariantRow
+                key={variant.id}
+                variant={variant}
+                label={labelOf(variant.key)}
+                busy={item.busy}
+                onSave={values => item.update(variant.id, values)}
+              />
+            ))}
+          </ul>
+        </section>
       )}
     </div>
   );

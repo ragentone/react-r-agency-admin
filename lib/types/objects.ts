@@ -2459,6 +2459,8 @@ export interface IMutation {
   shopAccountAddressSave: Maybe<IShopAccountAddressSaveReturn>;
   shopAccountCartMerge: Maybe<IShopAccountCartMergeReturn>;
   shopAccountCartSave: Maybe<IShopAccountCartSaveReturn>;
+  shopAccountOrderCancel: Maybe<IShopAccountOrderCancelReturn>;
+  shopAccountRequestCancel: Maybe<IShopAccountRequestCancelReturn>;
   shopCheckoutSend: Maybe<IShopCheckoutSendReturn>;
   shopOfferAccept: Maybe<IShopOfferAcceptReturn>;
   shopOfferDecline: Maybe<IShopOfferDeclineReturn>;
@@ -3177,6 +3179,13 @@ export interface IShopAccountCartSaveReturn {
   success: Maybe<boolean>;
 }
 
+/** GraphQL: `shopAccountOrderCancelReturn` */
+export interface IShopAccountOrderCancelReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
 /** GraphQL: `shopAccountOrderReturn` */
 export interface IShopAccountOrderReturn {
   error: Maybe<string>;
@@ -3190,6 +3199,13 @@ export interface IShopAccountOrdersReturn {
   error: Maybe<string>;
   field: Maybe<string>;
   orders: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `shopAccountRequestCancelReturn` */
+export interface IShopAccountRequestCancelReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
   success: Maybe<boolean>;
 }
 

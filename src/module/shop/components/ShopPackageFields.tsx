@@ -8,6 +8,7 @@ import { SHOP_ITEM_LIMITS } from '../const';
 import { SHOP_PRICE_MODES, type ShopPriceMode } from '../item.types';
 import { type IShopPackageForm, SHOP_PACKAGE_LIMITS } from '../package.types';
 import { ShopField } from './ShopField';
+import { ShopPriceField } from './ShopPriceField';
 import { ShopSelect } from './ShopSelect';
 
 /** Name, price and delivery time of one package. */
@@ -50,10 +51,9 @@ export const ShopPackageFields: React.FC<{
           onChange={mode => onChange({ priceMode: mode as ShopPriceMode })}
         />
         {value.priceMode !== 'on_request' && (
-          <ShopField
+          <ShopPriceField
             id={`${id}-price`}
             label={t('items.price')}
-            inputMode="decimal"
             placeholder="0,00"
             value={value.price}
             onChange={price => onChange({ price })}

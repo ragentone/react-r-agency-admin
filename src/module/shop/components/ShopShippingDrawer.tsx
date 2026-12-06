@@ -2,10 +2,11 @@ import { AppFormDrawer } from '@ui/patterns/drawer';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { type IShopShipping,SHOP_CHECKOUT_LIMITS, SHOP_PAYMENT_KINDS } from '../checkout.types';
+import { type IShopShipping, SHOP_CHECKOUT_LIMITS, SHOP_PAYMENT_KINDS } from '../checkout.types';
 import { useShippingForm } from '../hooks/use.shipping.form';
 import type { ShopCheckout } from '../hooks/use.shop.checkout';
 import { ShopField } from './ShopField';
+import { ShopPriceField } from './ShopPriceField';
 import { ShopSwitchRow } from './ShopSwitchRow';
 import { ShopTextarea } from './ShopTextarea';
 
@@ -51,19 +52,17 @@ export const ShopShippingDrawer: React.FC<{
           error={form.errorOf('description')}
           onChange={value => form.set('description', value)}
         />
-        <ShopField
+        <ShopPriceField
           id="shipping-price"
           label={t('checkout.price')}
-          inputMode="decimal"
           value={values.price}
           error={form.errorOf('priceCents')}
           onChange={value => form.set('price', value)}
         />
-        <ShopField
+        <ShopPriceField
           id="shipping-free-from"
           label={t('checkout.freeFrom')}
           hint={t('checkout.freeFromHint')}
-          inputMode="decimal"
           value={values.freeFrom}
           error={form.errorOf('freeFromCents')}
           onChange={value => form.set('freeFrom', value)}

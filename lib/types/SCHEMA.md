@@ -8,8 +8,8 @@
 | Bereich               | Anzahl |
 | --------------------- | -----: |
 | [Query](#query)       |    195 |
-| [Mutation](#mutation) |    293 |
-| Object-Types          |    543 |
+| [Mutation](#mutation) |    295 |
+| Object-Types          |    545 |
 | Interfaces            |      0 |
 | Unions                |      0 |
 | [Inputs](#inputs)     |     21 |
@@ -2839,6 +2839,16 @@ Mutation  ‹IMutation›
 │   ├── field: String
 │   ├── lines: JSON
 │   └── success: Boolean
+├── shopAccountOrderCancel: shopAccountOrderCancelReturn  ‹IShopAccountOrderCancelReturn›
+│   ├── $id: String!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── shopAccountRequestCancel: shopAccountRequestCancelReturn  ‹IShopAccountRequestCancelReturn›
+│   ├── $id: String!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
 ├── shopCheckoutSend: shopCheckoutSendReturn  ‹IShopCheckoutSendReturn›
 │   ├── $lines: JSON!
 │   ├── $shippingId: String
@@ -3839,8 +3849,10 @@ Inputs
 | `shopAccountCartGetReturn`               | Object | `IShopAccountCartGetReturn`               | `objects.ts` |                                                                                  |
 | `shopAccountCartMergeReturn`             | Object | `IShopAccountCartMergeReturn`             | `objects.ts` |                                                                                  |
 | `shopAccountCartSaveReturn`              | Object | `IShopAccountCartSaveReturn`              | `objects.ts` |                                                                                  |
+| `shopAccountOrderCancelReturn`           | Object | `IShopAccountOrderCancelReturn`           | `objects.ts` |                                                                                  |
 | `shopAccountOrderReturn`                 | Object | `IShopAccountOrderReturn`                 | `objects.ts` |                                                                                  |
 | `shopAccountOrdersReturn`                | Object | `IShopAccountOrdersReturn`                | `objects.ts` |                                                                                  |
+| `shopAccountRequestCancelReturn`         | Object | `IShopAccountRequestCancelReturn`         | `objects.ts` |                                                                                  |
 | `shopAccountRequestReturn`               | Object | `IShopAccountRequestReturn`               | `objects.ts` |                                                                                  |
 | `shopAccountRequestsReturn`              | Object | `IShopAccountRequestsReturn`              | `objects.ts` |                                                                                  |
 | `shopCaptchaChallengeReturn`             | Object | `IShopCaptchaChallengeReturn`             | `objects.ts` |                                                                                  |
