@@ -1787,6 +1787,16 @@ export interface IQueryAdminShopOfferGetArgs {
   requestId: ScalarID;
 }
 
+/** Arguments of `Query.adminShopOfferOrders` */
+export interface IQueryAdminShopOfferOrdersArgs {
+  page?: InputMaybe<number>;
+  pageSize?: InputMaybe<number>;
+  payment?: InputMaybe<string>;
+  sortBy?: InputMaybe<string>;
+  sortDir?: InputMaybe<string>;
+  status?: InputMaybe<string>;
+}
+
 /** Arguments of `Query.adminShopRequestFileLink` */
 export interface IQueryAdminShopRequestFileLinkArgs {
   id: ScalarID;
@@ -1799,6 +1809,17 @@ export interface IQueryAdminShopRequestGetArgs {
 
 /** Arguments of `Query.adminShopRequestList` */
 export interface IQueryAdminShopRequestListArgs {
+  status?: InputMaybe<string>;
+}
+
+/** Arguments of `Query.adminShopSaleList` */
+export interface IQueryAdminShopSaleListArgs {
+  delivery?: InputMaybe<string>;
+  page?: InputMaybe<number>;
+  pageSize?: InputMaybe<number>;
+  payment?: InputMaybe<string>;
+  sortBy?: InputMaybe<string>;
+  sortDir?: InputMaybe<string>;
   status?: InputMaybe<string>;
 }
 

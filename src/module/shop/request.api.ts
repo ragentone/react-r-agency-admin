@@ -12,8 +12,8 @@ import type {
 const RESULT = 'success error field';
 
 const ListQuery = parse(`
-  query AdminShopRequestList($status: String) {
-    adminShopRequestList(status: $status) { ${RESULT} requests }
+  query AdminShopRequestList($status: String, $page: Int, $pageSize: Int) {
+    adminShopRequestList(status: $status, page: $page, pageSize: $pageSize) { ${RESULT} requests total }
   }
 `);
 const GetQuery = parse(`
@@ -48,10 +48,14 @@ const DeleteMutation = parse(`
 `);
 
 export const ShopRequestApi = {
-  list: (filter: ShopRequestFilter) =>
-    run(ListQuery, 'adminShopRequestList', raw => raw.requests as IShopRequestRow[], {
-      status: filter === 'all' ? null : filter,
-    }),
+  /** One page of the inbox; `total` counts all requests of the filter. */
+  list: (filter: ShopRequestFilter, page: number, pageSize: number) =>
+    run(
+      ListQuery,
+      'adminShopRequestList',
+      raw => ({ rows: raw.requests as IShopRequestRow[], total: Number(raw.total ?? 0) }),
+      { status: filter === 'all' ? null : filter, page, pageSize }
+    ),
   get: (id: string) =>
     run(GetQuery, 'adminShopRequestGet', raw => raw.request as IShopRequestDetail, { id }),
   setStatus: (id: string, status: ShopRequestStatus) =>

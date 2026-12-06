@@ -949,6 +949,7 @@ export interface IAdminShopOfferOrdersReturn {
   field: Maybe<string>;
   orders: Maybe<ScalarJSON>;
   success: Maybe<boolean>;
+  total: Maybe<number>;
 }
 
 /** GraphQL: `adminShopOfferOrderStatusReturn` */
@@ -1115,6 +1116,7 @@ export interface IAdminShopSaleListReturn {
   field: Maybe<string>;
   sales: Maybe<ScalarJSON>;
   success: Maybe<boolean>;
+  total: Maybe<number>;
 }
 
 /** GraphQL: `adminShopSaleUpdateReturn` */

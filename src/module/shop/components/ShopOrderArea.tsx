@@ -17,10 +17,12 @@ import {
   SHOP_SALE_STATUSES,
 } from '../sale.types';
 import { ShopOrderDrawer } from './ShopOrderDrawer';
+import { ShopPagination } from './ShopPagination';
 import { type IShopFilterField, ShopOrderFilters } from './ShopOrderFilters';
 import { ShopOrderTable } from './ShopOrderTable';
 import { ShopSaleDrawer } from './ShopSaleDrawer';
 import { ShopSaleTable } from './ShopSaleTable';
+import { type IShopSort, nextSort } from './ShopSortHead';
 
 type OrderTab = 'sales' | 'orders';
 type Edit<T> = { id: string | null; open: boolean; row: T | null };
@@ -36,8 +38,24 @@ export const ShopOrderArea: React.FC = () => {
   const [order, setOrder] = useState<Edit<IShopOrderRow>>({ id: null, open: false, row: null });
   const [saleFilter, setSaleFilter] = useState<Filter>({});
   const [orderFilter, setOrderFilter] = useState<Filter>({});
-  const sales = useShopSales(saleFilter);
-  const orders = useShopOrders(orderFilter);
+  const [saleSort, setSaleSort] = useState<IShopSort>({ by: 'date', dir: 'desc' });
+  const [orderSort, setOrderSort] = useState<IShopSort>({ by: 'order', dir: 'desc' });
+  const [salePage, setSalePage] = useState({ page: 1, size: 25 });
+  const [orderPage, setOrderPage] = useState({ page: 1, size: 25 });
+  const sales = useShopSales({
+    ...saleFilter,
+    sortBy: saleSort.by,
+    sortDir: saleSort.dir,
+    page: String(salePage.page),
+    pageSize: String(salePage.size),
+  });
+  const orders = useShopOrders({
+    ...orderFilter,
+    sortBy: orderSort.by,
+    sortDir: orderSort.dir,
+    page: String(orderPage.page),
+    pageSize: String(orderPage.size),
+  });
 
   // The row snapshot keeps the drawer open when a change moves the row out of the filter.
   const saleRow = sales.rows?.find(row => row.id === sale.id) ?? sale.row;
@@ -112,29 +130,63 @@ export const ShopOrderArea: React.FC = () => {
           <ShopOrderFilters
             fields={saleFields}
             values={saleFilter}
-            onChange={(key, value) => setSaleFilter(previous => ({ ...previous, [key]: value }))}
+            onChange={(key, value) => {
+              setSaleFilter(previous => ({ ...previous, [key]: value }));
+              setSalePage(previous => ({ ...previous, page: 1 }));
+            }}
           />
           <ShopSaleTable
             rows={sales.rows}
             filtered={filtered(saleFilter)}
+            sort={saleSort}
+            onSort={column => {
+              setSaleSort(current => nextSort(current, column));
+              setSalePage(previous => ({ ...previous, page: 1 }));
+            }}
             error={sales.error}
             reload={sales.reload}
             onOpen={id => setSale({ id, open: true, row: sales.rows?.find(row => row.id === id) ?? null })}
           />
+          {sales.rows && (
+            <ShopPagination
+              page={salePage.page}
+              size={salePage.size}
+              total={sales.total}
+              onPage={page => setSalePage(previous => ({ ...previous, page }))}
+              onSize={size => setSalePage({ page: 1, size })}
+            />
+          )}
         </TabsContent>
         <TabsContent value="orders" className="mt-0 flex flex-col gap-4">
           <ShopOrderFilters
             fields={orderFields}
             values={orderFilter}
-            onChange={(key, value) => setOrderFilter(previous => ({ ...previous, [key]: value }))}
+            onChange={(key, value) => {
+              setOrderFilter(previous => ({ ...previous, [key]: value }));
+              setOrderPage(previous => ({ ...previous, page: 1 }));
+            }}
           />
           <ShopOrderTable
             rows={orders.rows}
             filtered={filtered(orderFilter)}
+            sort={orderSort}
+            onSort={column => {
+              setOrderSort(current => nextSort(current, column));
+              setOrderPage(previous => ({ ...previous, page: 1 }));
+            }}
             error={orders.error}
             reload={orders.reload}
             onOpen={id => setOrder({ id, open: true, row: orders.rows?.find(row => row.id === id) ?? null })}
           />
+          {orders.rows && (
+            <ShopPagination
+              page={orderPage.page}
+              size={orderPage.size}
+              total={orders.total}
+              onPage={page => setOrderPage(previous => ({ ...previous, page }))}
+              onSize={size => setOrderPage({ page: 1, size })}
+            />
+          )}
         </TabsContent>
       </Tabs>
       <ShopSaleDrawer

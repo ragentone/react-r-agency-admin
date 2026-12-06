@@ -809,9 +809,17 @@
     },
     "tabsLabel": "Order types",
     "filter": {
-      "all": "All"
+      "all": "All",
+      "title": "Filter",
+      "reset": "Reset"
     },
-    "filterEmpty": "No matches for this filter."
+    "filterEmpty": "No matches for this filter.",
+    "pagination": {
+      "perPage": "Per page",
+      "page": "Page {{page}} of {{pages}}",
+      "prev": "Previous",
+      "next": "Next"
+    }
   },
   "checkout": {
     "title": "Shipping & payment",

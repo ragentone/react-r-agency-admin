@@ -809,9 +809,17 @@
     },
     "tabsLabel": "Bestellarten",
     "filter": {
-      "all": "Alle"
+      "all": "Alle",
+      "title": "Filter",
+      "reset": "Zurücksetzen"
     },
-    "filterEmpty": "Keine Treffer für diesen Filter."
+    "filterEmpty": "Keine Treffer für diesen Filter.",
+    "pagination": {
+      "perPage": "Pro Seite",
+      "page": "Seite {{page}} von {{pages}}",
+      "prev": "Zurück",
+      "next": "Weiter"
+    }
   },
   "checkout": {
     "title": "Versand & Zahlung",

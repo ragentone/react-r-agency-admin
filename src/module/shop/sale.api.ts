@@ -6,8 +6,24 @@ import type { IShopSaleRow } from './sale.types';
 const RESULT = 'success error field sales';
 
 const ListQuery = parse(`
-  query AdminShopSaleList($status: String, $payment: String, $delivery: String) {
-    adminShopSaleList(status: $status, payment: $payment, delivery: $delivery) { ${RESULT} }
+  query AdminShopSaleList(
+    $status: String
+    $payment: String
+    $delivery: String
+    $sortBy: String
+    $sortDir: String
+    $page: Int
+    $pageSize: Int
+  ) {
+    adminShopSaleList(
+      status: $status
+      payment: $payment
+      delivery: $delivery
+      sortBy: $sortBy
+      sortDir: $sortDir
+      page: $page
+      pageSize: $pageSize
+    ) { ${RESULT} total }
   }
 `);
 const UpdateMutation = parse(`
@@ -23,10 +39,20 @@ export type IShopSaleFilter = {
   status?: string;
   payment?: string;
   delivery?: string;
+  sortBy?: string;
+  sortDir?: string;
+  page?: string;
+  pageSize?: string;
 };
 
 export const ShopSaleApi = {
-  list: (filter: IShopSaleFilter = {}) => run(ListQuery, 'adminShopSaleList', sales, filter),
+  list: ({ page, pageSize, ...filter }: IShopSaleFilter = {}) =>
+    run(
+      ListQuery,
+      'adminShopSaleList',
+      raw => ({ rows: sales(raw), total: Number(raw.total ?? 0) }),
+      { ...filter, page: Number(page ?? 1), pageSize: Number(pageSize ?? 25) }
+    ),
   update: (id: string, field: 'status' | 'payment' | 'delivery', value: string) =>
     run(UpdateMutation, 'adminShopSaleUpdate', sales, { id, field, value }),
 };

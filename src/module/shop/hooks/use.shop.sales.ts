@@ -11,6 +11,7 @@ export const activeFilter = (filter: Record<string, string>) =>
 export const useShopSales = (filter: Record<string, string> = {}) => {
   const [rows, setRows] = useState<IShopSaleRow[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [total, setTotal] = useState(0);
   const [tick, setTick] = useState(0);
   const key = JSON.stringify(activeFilter(filter));
 
@@ -19,7 +20,8 @@ export const useShopSales = (filter: Record<string, string> = {}) => {
     void ShopSaleApi.list(JSON.parse(key) as IShopSaleFilter).then(result => {
       if (cancelled) return;
       setError(result.ok ? null : (result.error ?? 'error.unknown'));
-      setRows(result.data ?? null);
+      setRows(result.data?.rows ?? null);
+      setTotal(result.data?.total ?? 0);
     });
     return () => {
       cancelled = true;
@@ -38,7 +40,7 @@ export const useShopSales = (filter: Record<string, string> = {}) => {
     return result;
   };
 
-  return { rows, error, reload, update };
+  return { rows, total, error, reload, update };
 };
 
 export type ShopSales = ReturnType<typeof useShopSales>;

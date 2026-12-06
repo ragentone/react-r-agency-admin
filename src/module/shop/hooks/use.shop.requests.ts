@@ -3,28 +3,39 @@ import { useCallback, useEffect, useState } from 'react';
 import { ShopRequestApi } from '../request.api';
 import type { IShopRequestRow, ShopRequestFilter } from '../request.types';
 
-/** Inbox of `/admin/shop/requests` for one status (`all` = every status). */
-export const useShopRequests = (filter: ShopRequestFilter) => {
+export interface IShopRequestPaging {
+  page: number;
+  size: number;
+}
+
+/** Inbox of `/admin/shop/requests` for one status (`all` = every status), one page at a time. */
+export const useShopRequests = (
+  filter: ShopRequestFilter,
+  paging: IShopRequestPaging = { page: 1, size: 25 }
+) => {
   const [rows, setRows] = useState<IShopRequestRow[] | null>(null);
+  const [total, setTotal] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [tick, setTick] = useState(0);
+  const { page, size } = paging;
 
   useEffect(() => {
     let cancelled = false;
-    void ShopRequestApi.list(filter).then(result => {
+    void ShopRequestApi.list(filter, page, size).then(result => {
       if (cancelled) return;
       setError(result.ok ? null : (result.error ?? 'error.unknown'));
-      setRows(result.data ?? null);
+      setRows(result.data?.rows ?? null);
+      setTotal(result.data?.total ?? 0);
     });
     return () => {
       cancelled = true;
     };
-  }, [filter, tick]);
+  }, [filter, page, size, tick]);
 
   const reload = useCallback(() => {
     setError(null);
     setTick(value => value + 1);
   }, []);
 
-  return { rows, error, reload };
+  return { rows, total, error, reload };
 };

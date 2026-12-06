@@ -8,6 +8,7 @@ import { activeFilter } from './use.shop.sales';
 export const useShopOrders = (filter: Record<string, string> = {}) => {
   const [rows, setRows] = useState<IShopOrderRow[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [total, setTotal] = useState(0);
   const [tick, setTick] = useState(0);
   const key = JSON.stringify(activeFilter(filter));
 
@@ -16,7 +17,8 @@ export const useShopOrders = (filter: Record<string, string> = {}) => {
     void ShopOrderApi.list(JSON.parse(key)).then(result => {
       if (cancelled) return;
       setError(result.ok ? null : (result.error ?? 'error.unknown'));
-      setRows(result.data ?? null);
+      setRows(result.data?.rows ?? null);
+      setTotal(result.data?.total ?? 0);
     });
     return () => {
       cancelled = true;
@@ -28,5 +30,5 @@ export const useShopOrders = (filter: Record<string, string> = {}) => {
     setTick(value => value + 1);
   }, []);
 
-  return { rows, error, reload };
+  return { rows, total, error, reload };
 };

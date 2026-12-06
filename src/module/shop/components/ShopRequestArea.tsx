@@ -4,29 +4,34 @@ import { useTranslation } from 'react-i18next';
 
 import { AdminPage } from '../../admin/ui/AdminPage';
 import { AdminTabsBar } from '../../admin/ui/AdminTabsBar';
-import { useShopRequests } from '../hooks/use.shop.requests';
+import { type IShopRequestPaging, useShopRequests } from '../hooks/use.shop.requests';
 import { SHOP_REQUEST_STATUSES, type ShopRequestFilter } from '../request.types';
+import { ShopPagination } from './ShopPagination';
 import { ShopRequestDrawer } from './ShopRequestDrawer';
 import { ShopRequestNotify } from './ShopRequestNotify';
 import { ShopRequestTable } from './ShopRequestTable';
 
 const FILTERS: ShopRequestFilter[] = ['all', ...SHOP_REQUEST_STATUSES];
 
-/** Inbox: status tabs, table of requests, a tap opens the drawer. */
+/** Inbox: status tabs, paged table of requests, a tap opens the drawer. */
 export const ShopRequestArea: React.FC = () => {
   const { t } = useTranslation('shop');
   const [filter, setFilter] = useState<ShopRequestFilter>('new');
+  const [paging, setPaging] = useState<IShopRequestPaging>({ page: 1, size: 25 });
   const [edit, setEdit] = useState<{ id: string | null; open: boolean }>({
     id: null,
     open: false,
   });
-  const { rows, error, reload } = useShopRequests(filter);
+  const { rows, total, error, reload } = useShopRequests(filter, paging);
 
   return (
     <AdminPage slot="admin-shop-requests">
       <Tabs
         value={filter}
-        onValueChange={value => setFilter(value as ShopRequestFilter)}
+        onValueChange={value => {
+          setFilter(value as ShopRequestFilter);
+          setPaging(previous => ({ ...previous, page: 1 }));
+        }}
         className="flex flex-col gap-4"
       >
         <AdminTabsBar
@@ -36,7 +41,7 @@ export const ShopRequestArea: React.FC = () => {
         />
         {rows && (
           <p className="text-body text-muted-foreground tabular-nums">
-            {t('requests.count', { count: rows.length })}
+            {t('requests.count', { count: total })}
           </p>
         )}
         <ShopRequestTable
@@ -45,6 +50,15 @@ export const ShopRequestArea: React.FC = () => {
           reload={reload}
           onOpen={id => setEdit({ id, open: true })}
         />
+        {rows && (
+          <ShopPagination
+            page={paging.page}
+            size={paging.size}
+            total={total}
+            onPage={page => setPaging(previous => ({ ...previous, page }))}
+            onSize={size => setPaging({ page: 1, size })}
+          />
+        )}
       </Tabs>
       <ShopRequestNotify />
       <ShopRequestDrawer

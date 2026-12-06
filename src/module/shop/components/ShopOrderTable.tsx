@@ -13,7 +13,9 @@ import { useTranslation } from 'react-i18next';
 import { AdminPanel } from '../../admin/ui/AdminPanel';
 import type { IShopOrderRow } from '../order.types';
 import { ShopLoadState } from './ShopLoadState';
+import { type IShopSort, ShopSortHead } from './ShopSortHead';
 
+const SORTABLE = ['order', 'total', 'status'];
 const COLUMNS = ['order', 'offer', 'total', 'status', 'payment'];
 
 /** Accepted offers as a read-only table. A tap on a row opens the details, where the states change. */
@@ -24,7 +26,9 @@ export const ShopOrderTable: React.FC<{
   onOpen: (id: string) => void;
   /** A filter is active: the empty state says so. */
   filtered: boolean;
-}> = ({ rows, error, reload, onOpen, filtered }) => {
+  sort: IShopSort;
+  onSort: (column: string) => void;
+}> = ({ rows, error, reload, onOpen, filtered, sort, onSort }) => {
   const { t, i18n } = useTranslation('shop');
 
   if (!rows) {
@@ -61,7 +65,16 @@ export const ShopOrderTable: React.FC<{
             <TableRow className="border-border/50">
               {COLUMNS.map(column => (
                 <TableHead key={column} className="px-4">
-                  {t(`orders.columns.${column}`)}
+                  {SORTABLE.includes(column) ? (
+                    <ShopSortHead
+                      label={t(`orders.columns.${column}`)}
+                      column={column}
+                      sort={sort}
+                      onSort={onSort}
+                    />
+                  ) : (
+                    t(`orders.columns.${column}`)
+                  )}
                 </TableHead>
               ))}
             </TableRow>
