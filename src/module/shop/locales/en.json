@@ -212,7 +212,12 @@
     "variant_in_use": "Still used by articles",
     "variant_price": "Invalid price",
     "variant_stock": "Invalid stock",
-    "invoice_missing": "This order has no invoice number yet."
+    "invoice_missing": "This order has no invoice number yet.",
+    "quantity_invalid": "Please enter a whole number from 1.",
+    "minQuantity_invalid": "Please enter a whole number from 1.",
+    "tier_invalid": "Tiers: quantity from 2, price from 0 €, each quantity once.",
+    "priceTiers_invalid": "Tiers: quantity from 2, price from 0 €, each quantity once.",
+    "tier_limit": "No more than 10 tiers are possible."
   },
   "categories": {
     "title": "Categories",
@@ -421,7 +426,15 @@
     "hideHint": "Then the article is hidden again.",
     "requestUpload": "File upload in requests",
     "requestUploadHint": "Customers can attach files (PDF, picture) to a request for this service.",
-    "stockByItem": "Also count article stock"
+    "stockByItem": "Also count article stock",
+    "minQuantity": "Minimum order quantity",
+    "minQuantityHint": "Smallest quantity that can go into the cart. Smaller quantities are raised to it.",
+    "tiers": "Price tiers",
+    "tiersHint": "From this quantity on, the price applies. Below it the normal price applies.",
+    "tierFrom": "from quantity",
+    "tierPrice": "Price per piece",
+    "tierRemove": "Remove tier",
+    "tierAdd": "Add tier"
   },
   "images": {
     "add": "Add image",

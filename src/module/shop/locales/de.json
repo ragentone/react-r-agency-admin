@@ -212,7 +212,12 @@
     "variant_in_use": "Wird noch von Artikeln genutzt",
     "variant_price": "Preis ungültig",
     "variant_stock": "Bestand ungültig",
-    "invoice_missing": "Für diese Bestellung gibt es noch keine Rechnungsnummer."
+    "invoice_missing": "Für diese Bestellung gibt es noch keine Rechnungsnummer.",
+    "quantity_invalid": "Bitte eine ganze Zahl ab 1 eingeben.",
+    "minQuantity_invalid": "Bitte eine ganze Zahl ab 1 eingeben.",
+    "tier_invalid": "Staffeln: Menge ab 2, Preis ab 0 €, jede Menge nur einmal.",
+    "priceTiers_invalid": "Staffeln: Menge ab 2, Preis ab 0 €, jede Menge nur einmal.",
+    "tier_limit": "Mehr als 10 Staffeln sind nicht möglich."
   },
   "categories": {
     "title": "Kategorien",
@@ -421,7 +426,15 @@
     "hideHint": "Danach ist der Artikel wieder ausgeblendet.",
     "requestUpload": "Datei-Upload in Anfragen",
     "requestUploadHint": "Kunden können bei dieser Leistung Dateien zur Anfrage hochladen (PDF, Bild).",
-    "stockByItem": "Artikelbestand auch zählen"
+    "stockByItem": "Artikelbestand auch zählen",
+    "minQuantity": "Mindestbestellmenge",
+    "minQuantityHint": "Kleinste Menge, die in den Warenkorb geht. Darunter wird die Menge automatisch erhöht.",
+    "tiers": "Staffelpreise",
+    "tiersHint": "Ab dieser Menge gilt der Preis. Darunter gilt der normale Preis.",
+    "tierFrom": "ab Menge",
+    "tierPrice": "Preis je Stück",
+    "tierRemove": "Staffel entfernen",
+    "tierAdd": "Staffel hinzufügen"
   },
   "images": {
     "add": "Bild hinzufügen",

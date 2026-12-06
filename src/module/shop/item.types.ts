@@ -24,6 +24,17 @@ export interface IShopItemSummary {
   cover?: string | null;
 }
 
+export interface IShopPriceTier {
+  fromQuantity: number;
+  /** Cents. */
+  priceCents: number;
+}
+
+export interface IShopPriceTierForm {
+  fromQuantity: string;
+  price: string;
+}
+
 export interface IShopItem extends IShopItemSummary {
   slug: string;
   /** Products with variants: also count the article stock. */
@@ -49,13 +60,22 @@ export interface IShopItem extends IShopItemSummary {
   packages?: IShopPackages;
   fieldSetIds?: string[];
   fieldValues?: Record<string, string>;
+  minQuantity?: number;
+  priceTiers?: IShopPriceTier[];
 }
 
 export type IShopItemValues = Omit<IShopItem, 'id' | 'number'>;
 /** Form state: numbers stay text while typing. */
 export type IShopItemForm = Omit<
   IShopItemValues,
-  'price' | 'stock' | 'weight' | 'packages' | 'fieldSetIds' | 'fieldValues'
+  | 'price'
+  | 'stock'
+  | 'weight'
+  | 'packages'
+  | 'fieldSetIds'
+  | 'fieldValues'
+  | 'priceTiers'
+  | 'minQuantity'
 > & {
   packages: IShopPackagesForm;
   fieldSetIds: string[];
@@ -63,6 +83,8 @@ export type IShopItemForm = Omit<
   price: string;
   stock: string;
   weight: string;
+  minQuantity: string;
+  priceTiers: IShopPriceTierForm[];
 };
 
 export interface IShopItemFilter {
@@ -71,11 +93,4 @@ export interface IShopItemFilter {
   active: boolean | null;
 }
 export type ShopItemBulkAction = 'activate' | 'deactivate' | 'addCategory';
-export type ShopItemTab =
-  | 'general'
-  | 'media'
-  | 'variants'
-  | 'specs'
-  | 'fields'
-  | 'assign'
-  | 'seo';
+export type ShopItemTab = 'general' | 'media' | 'variants' | 'specs' | 'fields' | 'assign' | 'seo';

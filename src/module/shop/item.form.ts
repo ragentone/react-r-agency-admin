@@ -46,6 +46,8 @@ export const newItemForm = (type: ShopItemType, channelIds: string[]): IShopItem
   condition: 'new',
   conditionNote: '',
   stock: '',
+  minQuantity: '1',
+  priceTiers: [],
   variantStockByItem: false,
   deliveryTime: '',
   weight: '',
@@ -74,6 +76,11 @@ export const toItemForm = (item: IShopItem): IShopItemForm => {
     fieldSetIds: item.fieldSetIds ?? [],
     fieldValues: item.fieldValues ?? {},
     price: item.price === null ? '' : (item.price / 100).toFixed(2).replace('.', ','),
+    minQuantity: asText(item.minQuantity ?? 1),
+    priceTiers: (item.priceTiers ?? []).map(tier => ({
+      fromQuantity: String(tier.fromQuantity),
+      price: (tier.priceCents / 100).toFixed(2).replace('.', ','),
+    })),
     stock: asText(item.stock),
     weight: asText(item.weight),
     publishAt: toLocalInput(item.publishAt),
@@ -84,7 +91,9 @@ export const toItemForm = (item: IShopItem): IShopItemForm => {
 /** Returns the field that is not a number, or the values to send. */
 export const toItemValues = (
   form: IShopItemForm
-): { field: 'price' | 'stock' | 'weight' | 'packages' } | { values: IShopItemValues } => {
+):
+  | { field: 'price' | 'stock' | 'weight' | 'packages' | 'minQuantity' | 'priceTiers' }
+  | { values: IShopItemValues } => {
   const isService = form.type === 'service';
   const packages = isService ? toPackages(form.packages, parseMoney) : undefined;
   if (packages === null) return { field: 'packages' };
@@ -95,12 +104,23 @@ export const toItemValues = (
   if (price === undefined) return { field: 'price' };
   if (stock === undefined) return { field: 'stock' };
   if (weight === undefined) return { field: 'weight' };
+  const minQuantity = parseCount(form.minQuantity);
+  if (!minQuantity) return { field: 'minQuantity' };
+  const priceTiers = form.priceTiers.map(tier => ({
+    fromQuantity: parseCount(tier.fromQuantity),
+    priceCents: parseMoney(tier.price),
+  }));
+  if (priceTiers.some(tier => !tier.fromQuantity || !tier.priceCents)) {
+    return { field: 'priceTiers' };
+  }
   return {
     values: {
       ...form,
       price,
       stock,
       weight,
+      minQuantity,
+      priceTiers: priceTiers as { fromQuantity: number; priceCents: number }[],
       packages,
       publishAt: fromLocalInput(form.publishAt),
       hideAt: fromLocalInput(form.hideAt),
