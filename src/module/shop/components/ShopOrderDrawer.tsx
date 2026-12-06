@@ -1,8 +1,11 @@
 import { AppFormDrawer } from '@ui/patterns/drawer';
+import { Tabs, TabsContent } from '@ui/shad-cn/components/tabs.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
+import { AdminTabsBar } from '../../admin/ui/AdminTabsBar';
+import { SHOP_DETAIL_DRAWER } from '../const';
 import { SHOP_PAYMENT_STATUSES } from '../offer.types';
 import { type IShopOrderRow, SHOP_ORDER_STATUSES } from '../order.types';
 import { ShopSelect } from './ShopSelect';
@@ -58,13 +61,21 @@ export const ShopOrderDrawer: React.FC<{
       onOpenChange={close}
       title={order.customerName || order.number}
       description={order.number}
-      size="auto"
+      size="full"
+      direction="right"
+      contentProps={SHOP_DETAIL_DRAWER}
       submitLabel={t('save')}
       busy={busy}
       submitDisabled={Object.keys(draft).length === 0}
       onSubmit={() => void save()}
     >
-      <div className="flex flex-col gap-6 p-4">
+      <Tabs defaultValue="details" className="flex flex-col gap-4">
+        <AdminTabsBar
+          label={t('detailTabs.label')}
+          fill={true}
+          tabs={[{ value: 'details', label: t('detailTabs.details') }, { value: 'status', label: t('detailTabs.status') }]}
+        />
+        <TabsContent value="details" className="mt-0 flex flex-col gap-6">
         <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-body">
           {facts.map(([label, text]) => (
             <React.Fragment key={label}>
@@ -73,7 +84,9 @@ export const ShopOrderDrawer: React.FC<{
             </React.Fragment>
           ))}
         </dl>
-        <div className="grid grid-cols-1 gap-3">
+        </TabsContent>
+        <TabsContent value="status" className="mt-0">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <ShopSelect
             id={`shop-order-drawer-status-${order.id}`}
             label={t('orders.statusLabel')}
@@ -95,7 +108,8 @@ export const ShopOrderDrawer: React.FC<{
             onChange={next => setDraft(current => ({ ...current, payment: next }))}
           />
         </div>
-      </div>
+        </TabsContent>
+      </Tabs>
     </AppFormDrawer>
   );
 };

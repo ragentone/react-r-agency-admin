@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react';
+
 /** Shop admin. Backend: runtime apps/shop (`adminShop*`). */
 export const ADMIN_SHOP_ROUTE = '/admin/shop';
 
@@ -41,7 +43,6 @@ export const ADMIN_SHOP_FIELDS_ROUTE = `${ADMIN_SHOP_ROUTE}/fields`;
 export const ADMIN_SHOP_VARIANTS_ROUTE = `${ADMIN_SHOP_ROUTE}/variants`;
 
 export const ADMIN_SHOP_REFERENCES_ROUTE = `${ADMIN_SHOP_ROUTE}/references`;
-export const ADMIN_SHOP_REQUESTS_ROUTE = `${ADMIN_SHOP_ROUTE}/requests`;
 export const ADMIN_SHOP_ORDERS_ROUTE = `${ADMIN_SHOP_ROUTE}/orders`;
 export const ADMIN_SHOP_CHECKOUT_ROUTE = `${ADMIN_SHOP_ROUTE}/checkout`;
 
@@ -63,3 +64,8 @@ export const SHOP_ITEM_LIMITS = {
   seoTitle: 120,
   seoDescription: 320,
 } as const;
+
+/** Order and request details: a right drawer, wider than the default side drawer. */
+export const SHOP_DETAIL_DRAWER = {
+  style: { '--drawer-content-width': 'min(94dvw, 56rem)' } as CSSProperties,
+};

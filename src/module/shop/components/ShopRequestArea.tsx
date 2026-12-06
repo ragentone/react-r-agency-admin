@@ -2,16 +2,15 @@ import { Tabs } from '@ui/shad-cn/components/tabs.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPage } from '../../admin/ui/AdminPage';
 import { AdminTabsBar } from '../../admin/ui/AdminTabsBar';
 import { useDebounced } from '../hooks/use.shop.debounce';
 import { type IShopRequestPaging, useShopRequests } from '../hooks/use.shop.requests';
 import { SHOP_REQUEST_STATUSES, type ShopRequestFilter } from '../request.types';
 import { ShopPagination } from './ShopPagination';
-import { ShopSearchInput } from './ShopSearchInput';
 import { ShopRequestDrawer } from './ShopRequestDrawer';
 import { ShopRequestNotify } from './ShopRequestNotify';
 import { ShopRequestTable } from './ShopRequestTable';
+import { ShopSearchInput } from './ShopSearchInput';
 
 const FILTERS: ShopRequestFilter[] = ['all', ...SHOP_REQUEST_STATUSES];
 
@@ -29,7 +28,7 @@ export const ShopRequestArea: React.FC = () => {
   const { rows, total, error, reload } = useShopRequests(filter, { ...paging, search });
 
   return (
-    <AdminPage slot="admin-shop-requests">
+    <>
       <Tabs
         value={filter}
         onValueChange={value => {
@@ -79,6 +78,6 @@ export const ShopRequestArea: React.FC = () => {
         onOpenChange={open => setEdit(previous => ({ ...previous, open }))}
         onChanged={reload}
       />
-    </AdminPage>
+    </>
   );
 };

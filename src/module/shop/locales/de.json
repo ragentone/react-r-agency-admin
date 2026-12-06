@@ -904,7 +904,10 @@
       "kind": "Zahlungsart",
       "status": "Status",
       "payment": "Zahlung",
-      "delivery": "Lieferung"
+      "delivery": "Lieferung",
+      "quantity": "Menge",
+      "article": "Artikel",
+      "variant": "Variante"
     },
     "invoice": "Rechnung als PDF"
   },
@@ -943,5 +946,11 @@
   "stock": {
     "releaseLabel": "Lagerreservierung bei Storno freigeben",
     "releaseHint": "Storniert der Kunde oder der Shop eine Bestellung, wird der Bestand wieder gutgeschrieben."
+  },
+  "detailTabs": {
+    "label": "Bereiche",
+    "details": "Details",
+    "status": "Status",
+    "positions": "Positionen"
   }
 }

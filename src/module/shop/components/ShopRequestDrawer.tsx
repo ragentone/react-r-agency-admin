@@ -1,10 +1,13 @@
 import { ConfirmPopoverButton } from '@ui/components/ConfirmPopoverButton.tsx';
 import { AppFormDrawer } from '@ui/patterns/drawer';
 import { Button } from '@ui/shad-cn/components/button.tsx';
+import { Tabs, TabsContent } from '@ui/shad-cn/components/tabs.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
+import { AdminTabsBar } from '../../admin/ui/AdminTabsBar';
+import { SHOP_DETAIL_DRAWER } from '../const';
 import { useShopRequestDetail } from '../hooks/use.shop.request.detail';
 import { ShopRequestApi } from '../request.api';
 import { SHOP_REQUEST_STATUSES, type ShopRequestStatus } from '../request.types';
@@ -56,9 +59,18 @@ export const ShopRequestDrawer: React.FC<{
         onOpenChange={onOpenChange}
         title={detail?.number ?? t('requests.title')}
         size="full"
+        direction="right"
+        contentProps={SHOP_DETAIL_DRAWER}
         busy={busy}
         submitLabel={t('save')}
         submitDisabled={!detail || current === detail.status}
+        footer={
+          detail ? (
+            <Button variant="outline" size="xl" className="w-full" onClick={() => setOfferOpen(true)}>
+              {t('offer.open')}
+            </Button>
+          ) : undefined
+        }
         secondaryAction={
           detail ? (
             <ConfirmPopoverButton
@@ -79,11 +91,19 @@ export const ShopRequestDrawer: React.FC<{
       >
         {!detail && <ShopLoadState error={error} onRetry={retry} />}
         {detail && (
-          <div className="flex flex-col gap-6">
-            <ShopRequestDetail request={detail} />
-            <Button variant="outline" size="xl" onClick={() => setOfferOpen(true)}>
-              {t('offer.open')}
-            </Button>
+          <Tabs defaultValue="details" className="flex flex-col gap-4">
+            <AdminTabsBar
+              label={t('detailTabs.label')}
+              fill={true}
+              tabs={[
+                { value: 'details', label: t('detailTabs.details') },
+                { value: 'status', label: t('detailTabs.status') },
+              ]}
+            />
+            <TabsContent value="details" className="mt-0">
+              <ShopRequestDetail request={detail} />
+            </TabsContent>
+            <TabsContent value="status" className="mt-0">
             <ShopSelect
               id="shop-request-status"
               label={t('requests.status.label')}
@@ -94,7 +114,8 @@ export const ShopRequestDrawer: React.FC<{
               }))}
               onChange={value => setStatus(value as ShopRequestStatus)}
             />
-          </div>
+            </TabsContent>
+          </Tabs>
         )}
       </AppFormDrawer>
       {detail && (

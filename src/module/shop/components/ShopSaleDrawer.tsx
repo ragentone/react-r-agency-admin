@@ -1,9 +1,12 @@
 import { AppFormDrawer } from '@ui/patterns/drawer';
 import { Button } from '@ui/shad-cn/components/button';
+import { Tabs, TabsContent } from '@ui/shad-cn/components/tabs.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
+import { AdminTabsBar } from '../../admin/ui/AdminTabsBar';
+import { SHOP_DETAIL_DRAWER } from '../const';
 import { downloadPdf } from '../download';
 import { ShopSaleApi } from '../sale.api';
 import {
@@ -12,6 +15,7 @@ import {
   SHOP_SALE_PAYMENT_STATUSES,
   SHOP_SALE_STATUSES,
 } from '../sale.types';
+import { ShopSaleLines } from './ShopSaleLines';
 import { ShopSelect } from './ShopSelect';
 
 type Field = 'status' | 'payment' | 'delivery';
@@ -93,13 +97,23 @@ export const ShopSaleDrawer: React.FC<{
       onOpenChange={close}
       title={sale.name || sale.number}
       description={sale.number}
-      size="auto"
+      size="full"
+      direction="right"
+      contentProps={SHOP_DETAIL_DRAWER}
       submitLabel={t('save')}
       busy={busy}
       submitDisabled={Object.keys(draft).length === 0}
       onSubmit={() => void save()}
     >
-      <div className="flex flex-col gap-6 p-4">
+      <Tabs defaultValue="details" className="flex flex-col gap-4">
+        <AdminTabsBar
+          label={t('detailTabs.label')}
+          fill={true}
+          tabs={[{ value: 'details', label: t('detailTabs.details') }, { value: 'status', label: t('detailTabs.status') },
+            { value: 'positions', label: t('detailTabs.positions') },
+          ]}
+        />
+        <TabsContent value="details" className="mt-0 flex flex-col gap-6">
         <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-body">
           {facts.map(([label, text]) => (
             <React.Fragment key={label}>
@@ -111,17 +125,9 @@ export const ShopSaleDrawer: React.FC<{
         <Button variant="outline" size="sm" className="self-start" onClick={() => void downloadInvoice()}>
           {t('sales.invoice')}
         </Button>
-        {sale.lines.length > 0 && (
-          <ul className="flex flex-col gap-1 text-body">
-            {sale.lines.map((line, index) => (
-              <li key={`${line.title}-${index}`}>
-                {line.quantity} × {line.title}
-                {line.variantLabel ? ` (${line.variantLabel})` : ''}
-              </li>
-            ))}
-          </ul>
-        )}
-        <div className="grid grid-cols-1 gap-3">
+        </TabsContent>
+        <TabsContent value="status" className="mt-0">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
           <ShopSelect
             id={`shop-sale-drawer-status-${sale.id}`}
             label={t('sales.statusLabel')}
@@ -150,7 +156,11 @@ export const ShopSaleDrawer: React.FC<{
             onChange={next => setDraft(current => ({ ...current, delivery: next }))}
           />
         </div>
-      </div>
+        </TabsContent>
+        <TabsContent value="positions" className="mt-0">
+          <ShopSaleLines lines={sale.lines} />
+        </TabsContent>
+      </Tabs>
     </AppFormDrawer>
   );
 };

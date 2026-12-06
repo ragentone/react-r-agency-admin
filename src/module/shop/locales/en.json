@@ -904,7 +904,10 @@
       "kind": "Payment method",
       "status": "Status",
       "payment": "Payment",
-      "delivery": "Delivery"
+      "delivery": "Delivery",
+      "quantity": "Quantity",
+      "article": "Item",
+      "variant": "Variant"
     },
     "invoice": "Invoice as PDF"
   },
@@ -943,5 +946,11 @@
   "stock": {
     "releaseLabel": "Release stock reservation on cancel",
     "releaseHint": "When a customer or the shop cancels an order, its stock is added back."
+  },
+  "detailTabs": {
+    "label": "Sections",
+    "details": "Details",
+    "status": "Status",
+    "positions": "Positions"
   }
 }

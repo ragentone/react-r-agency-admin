@@ -6,8 +6,8 @@ import { AdminPanel } from '../../admin/ui/AdminPanel';
 import {
   ADMIN_SHOP_CATEGORIES_ROUTE,
   ADMIN_SHOP_ITEMS_ROUTE,
+  ADMIN_SHOP_ORDERS_ROUTE,
   ADMIN_SHOP_REFERENCES_ROUTE,
-  ADMIN_SHOP_REQUESTS_ROUTE,
 } from '../const';
 import { useShopDashboard } from '../hooks/use.shop.dashboard';
 import { formatPublishAt } from '../item.form';
@@ -36,7 +36,7 @@ export const ShopDashboard: React.FC = () => {
     { key: 'withoutCategory', count: data.withoutCategory, to: ADMIN_SHOP_ITEMS_ROUTE },
     { key: 'withoutChannel', count: data.withoutChannel, to: ADMIN_SHOP_ITEMS_ROUTE },
     { key: 'referencesInactive', count: data.referencesInactive, to: ADMIN_SHOP_REFERENCES_ROUTE },
-    { key: 'requestsNew', count: data.requestsNew, to: ADMIN_SHOP_REQUESTS_ROUTE },
+    { key: 'requestsNew', count: data.requestsNew, to: ADMIN_SHOP_ORDERS_ROUTE },
     { key: 'categoriesInactive', count: data.categoriesInactive, to: ADMIN_SHOP_CATEGORIES_ROUTE },
   ];
 

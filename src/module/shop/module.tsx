@@ -3,7 +3,6 @@ import { lazyPage } from '@core/page/lazy.page.ts';
 import {
   FolderTree,
   Images,
-  Inbox,
   LayoutTemplate,
   ListChecks,
   Package,
@@ -27,7 +26,6 @@ import {
   ADMIN_SHOP_ORDERS_ROUTE,
   ADMIN_SHOP_PAGES_ROUTE,
   ADMIN_SHOP_REFERENCES_ROUTE,
-  ADMIN_SHOP_REQUESTS_ROUTE,
   ADMIN_SHOP_ROUTE,
   ADMIN_SHOP_VARIANTS_ROUTE,
   SHOP_ADMIN_ROLE,
@@ -73,11 +71,6 @@ const PageAdminShopHome = lazyPage(
 const PageAdminShopCategoryPage = lazyPage(
   () => import('./pages/PageAdminShopCategoryPage.tsx').then(m => m.PageAdminShopCategoryPage),
   'PageAdminShopCategoryPage'
-);
-
-const PageAdminShopRequests = lazyPage(
-  () => import('./pages/PageAdminShopRequests.tsx').then(m => m.PageAdminShopRequests),
-  'PageAdminShopRequests'
 );
 
 const PageAdminShopOrders = lazyPage(
@@ -164,13 +157,6 @@ Core.router.register({
 });
 
 Core.router.register({
-  path: ADMIN_SHOP_REQUESTS_ROUTE,
-  target: 'admin',
-  page: PageAdminShopRequests,
-  meta: { title: 'Shop' },
-});
-
-Core.router.register({
   path: ADMIN_SHOP_ORDERS_ROUTE,
   target: 'admin',
   page: PageAdminShopOrders,
@@ -201,15 +187,6 @@ Core.menu.register({
   roles: SHOP_ADMIN_ROLES,
   sortOrder: 24,
   children: [
-    {
-      id: 'admin-shop-requests',
-      label: 'shop:menu.requests.label',
-      description: 'shop:menu.requests.description',
-      icon: Inbox,
-      to: ADMIN_SHOP_REQUESTS_ROUTE,
-      roles: SHOP_ADMIN_ROLES,
-      sortOrder: 0,
-    },
     {
       id: 'admin-shop-orders',
       label: 'shop:menu.orders.label',

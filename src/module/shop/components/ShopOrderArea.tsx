@@ -10,7 +10,7 @@ import { useShopSales } from '../hooks/use.shop.sales';
 import { ShopOfferApi } from '../offer.api';
 import { SHOP_PAYMENT_STATUSES } from '../offer.types';
 import { ShopOrderApi } from '../order.api';
-import { SHOP_ORDER_STATUSES, type IShopOrderRow, type ShopOrderStatus } from '../order.types';
+import { type IShopOrderRow, SHOP_ORDER_STATUSES, type ShopOrderStatus } from '../order.types';
 import {
   type IShopSaleRow,
   SHOP_SALE_DELIVERY_STATUSES,
@@ -18,15 +18,16 @@ import {
   SHOP_SALE_STATUSES,
 } from '../sale.types';
 import { ShopOrderDrawer } from './ShopOrderDrawer';
-import { ShopPagination } from './ShopPagination';
-import { ShopSearchInput } from './ShopSearchInput';
 import { type IShopFilterField, ShopOrderFilters } from './ShopOrderFilters';
 import { ShopOrderTable } from './ShopOrderTable';
+import { ShopPagination } from './ShopPagination';
+import { ShopRequestArea } from './ShopRequestArea';
 import { ShopSaleDrawer } from './ShopSaleDrawer';
 import { ShopSaleTable } from './ShopSaleTable';
+import { ShopSearchInput } from './ShopSearchInput';
 import { type IShopSort, nextSort } from './ShopSortHead';
 
-type OrderTab = 'sales' | 'orders';
+type OrderTab = 'sales' | 'requests' | 'orders';
 type Edit<T> = { id: string | null; open: boolean; row: T | null };
 type Filter = Record<string, string>;
 
@@ -131,6 +132,7 @@ export const ShopOrderArea: React.FC = () => {
           fill={true}
           tabs={[
             { value: 'sales', label: t('sales.title'), count: sales.rows?.length },
+            { value: 'requests', label: t('requests.title') },
             { value: 'orders', label: t('orders.offersTitle'), count: orders.rows?.length },
           ]}
         />
@@ -173,6 +175,9 @@ export const ShopOrderArea: React.FC = () => {
               onSize={size => setSalePage({ page: 1, size })}
             />
           )}
+        </TabsContent>
+        <TabsContent value="requests" className="mt-0">
+          <ShopRequestArea />
         </TabsContent>
         <TabsContent value="orders" className="mt-0 flex flex-col gap-4">
           <div className="flex flex-wrap items-center gap-2">
