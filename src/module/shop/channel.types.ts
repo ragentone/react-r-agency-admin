@@ -1,3 +1,5 @@
+export type ShopAudience = 'b2c' | 'b2b';
+
 export interface IShopChannel {
   id: string;
   name: string;
@@ -6,5 +8,6 @@ export interface IShopChannel {
   rootCategoryId: string | null;
   active: boolean;
   isDefault: boolean;
+  audience: ShopAudience;
 }
 export type IShopChannelValues = Omit<IShopChannel, 'id' | 'isDefault'>;

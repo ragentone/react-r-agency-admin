@@ -20,6 +20,7 @@ export const SHOP_SETTING_LIMITS = {
   bankHolder: 120,
   iban: 42,
   bic: 11,
+  taxNote: 300,
 } as const;
 export const SHOP_TAX_NAME_MAX = 40;
 export const SHOP_NUMBER_DIGITS = [3, 4, 5, 6, 7, 8] as const;

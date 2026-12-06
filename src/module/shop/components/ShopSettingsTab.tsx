@@ -13,7 +13,7 @@ import { ShopField } from './ShopField';
 const SECTIONS: { id: string; fields: ShopSettingField[] }[] = [
   { id: 'shop', fields: ['shopName', 'companyName', 'ownerName', 'street', 'zip', 'city'] },
   { id: 'contact', fields: ['email', 'phone'] },
-  { id: 'tax', fields: ['taxNumber', 'vatId'] },
+  { id: 'tax', fields: ['taxNumber', 'vatId', 'taxNote'] },
   { id: 'bank', fields: ['bankHolder', 'iban', 'bic'] },
 ];
 const TYPES: Partial<Record<ShopSettingField, string>> = { email: 'email', phone: 'tel' };

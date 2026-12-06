@@ -1085,6 +1085,7 @@ export interface IAdminShopRequestListReturn {
   field: Maybe<string>;
   requests: Maybe<ScalarJSON>;
   success: Maybe<boolean>;
+  total: Maybe<number>;
 }
 
 /** GraphQL: `adminShopRequestNotifyGetReturn` */

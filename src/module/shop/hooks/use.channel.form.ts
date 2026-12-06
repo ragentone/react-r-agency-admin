@@ -18,6 +18,7 @@ export const useChannelForm = (
     slug: channel?.slug ?? '',
     rootCategoryId: channel?.rootCategoryId ?? null,
     active: channel?.active ?? true,
+    audience: channel?.audience ?? 'b2c',
   });
   const [invalid, setInvalid] = useState<{ field: string; error: string } | null>(null);
 

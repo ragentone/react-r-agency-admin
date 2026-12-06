@@ -93,6 +93,12 @@ export const ShopSaleTable: React.FC<{
                     <span className="block text-caption text-muted-foreground tabular-nums">
                       {sale.number}
                     </span>
+                    {sale.company && (
+                      <span className="block text-caption text-muted-foreground">
+                        {sale.company}
+                        {sale.vatId ? ` · ${t('sales.vatIdLabel')} ${sale.vatId}` : ''}
+                      </span>
+                    )}
                   </button>
                 </TableCell>
                 <TableCell className="px-4 tabular-nums">
@@ -113,6 +119,16 @@ export const ShopSaleTable: React.FC<{
                     style: 'currency',
                     currency: 'EUR',
                   })}
+                  {sale.taxTotal > 0 && (
+                    <span className="block text-caption text-muted-foreground">
+                      {t('sales.taxIncluded', {
+                        amount: (sale.taxTotal / 100).toLocaleString(i18n.language, {
+                          style: 'currency',
+                          currency: 'EUR',
+                        }),
+                      })}
+                    </span>
+                  )}
                 </TableCell>
                 <TableCell className="px-4 whitespace-nowrap">
                   {t(`sales.kind.${sale.paymentKind}`)}

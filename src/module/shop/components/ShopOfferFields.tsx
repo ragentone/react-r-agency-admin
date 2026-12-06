@@ -72,6 +72,18 @@ export const ShopOfferFields: React.FC<{
           </div>
         ))}
       </div>
+      {offer && (
+        <div className="grid gap-1 text-body tabular-nums">
+          <p className="font-bold">
+            {t('offer.totalLabel')}: {amount(offer.total)}
+          </p>
+          {offer.taxCents !== null && (
+            <p className="text-caption text-muted-foreground">
+              {t('sales.taxIncluded', { amount: amount(offer.taxCents) })}
+            </p>
+          )}
+        </div>
+      )}
       <Field className="gap-1.5">
         <FieldLabel htmlFor="shop-offer-valid">{t('offer.validUntil')}</FieldLabel>
         <DateTimeSelector

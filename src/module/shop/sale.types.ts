@@ -22,6 +22,9 @@ export interface IShopSaleRow {
   pickup: boolean;
   total: number;
   name: string;
+  company: string;
+  vatId: string;
+  taxTotal: number;
   createdAt: string;
   lines: IShopSaleAdminLine[];
 }

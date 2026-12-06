@@ -83,6 +83,7 @@
     "email": "Email",
     "phone": "Phone",
     "taxNumber": "Tax number",
+    "taxNote": "Note without VAT (small business)",
     "vatId": "VAT ID",
     "bankHolder": "Account holder",
     "iban": "IBAN",
@@ -162,6 +163,7 @@
     "weight_invalid": "Invalid weight.",
     "type_invalid": "Invalid type.",
     "channel_invalid": "This sales channel does not exist.",
+    "audience_invalid": "This customer type does not exist.",
     "tax_invalid": "This tax rate does not exist.",
     "tax_in_use": "Items use this tax rate.",
     "category_has_items": "This category still contains items.",
@@ -247,6 +249,9 @@
     "design": "Design page"
   },
   "channels": {
+  "audience": "Customer type",
+  "audienceB2c": "B2C · Consumers",
+  "audienceB2b": "B2B · Business customers",
     "title": "Sales channels",
     "subtitle": "Where your items appear",
     "add": "Add channel",
@@ -741,6 +746,7 @@
     }
   },
   "offer": {
+    "totalLabel": "Total",
     "open": "Offer",
     "title": "Offer",
     "loading": "Loading …",
@@ -856,6 +862,10 @@
     }
   },
   "sales": {
+    "company": "Company",
+    "tax": "VAT",
+    "taxIncluded": "incl. VAT {{amount}}",
+    "vatIdLabel": "VAT ID",
     "title": "Shop orders",
     "count_one": "{{count}} order",
     "count_other": "{{count}} orders",

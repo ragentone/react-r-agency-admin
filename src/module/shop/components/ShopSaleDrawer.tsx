@@ -47,6 +47,16 @@ export const ShopSaleDrawer: React.FC<{
       `${t(`sales.kind.${sale.paymentKind}`)}${sale.pickup ? ` · ${t('sales.pickup')}` : ''}`,
     ],
   ];
+  // Business orders: company, USt-IdNr. and the VAT part; consumer orders show none of them.
+  if (sale.company) facts.push([t('sales.company'), sale.company]);
+  if (sale.vatId) facts.push([t('sales.vatIdLabel'), sale.vatId]);
+  if (sale.taxTotal > 0) {
+    const vat = (sale.taxTotal / 100).toLocaleString(i18n.language, {
+      style: 'currency',
+      currency: 'EUR',
+    });
+    facts.push([t('sales.tax'), vat]);
+  }
 
   const close = (next: boolean) => {
     if (!next) setDraft({});

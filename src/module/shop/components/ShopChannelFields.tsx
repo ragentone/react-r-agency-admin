@@ -5,9 +5,11 @@ import { useTranslation } from 'react-i18next';
 import { flattenCategories } from '../category.tree';
 import type { IShopCategory } from '../category.types';
 import { SHOP_CHANNEL_LIMITS } from '../const';
+import type { ShopAudience } from '../channel.types';
 import type { ChannelForm } from '../hooks/use.channel.form';
 import { ShopCategorySelect } from './ShopCategorySelect';
 import { ShopField } from './ShopField';
+import { ShopSelect } from './ShopSelect';
 
 export const ShopChannelFields: React.FC<{
   form: ChannelForm;
@@ -46,6 +48,17 @@ export const ShopChannelFields: React.FC<{
         value={values.rootCategoryId}
         error={form.errorOf('rootCategoryId')}
         onChange={value => set('rootCategoryId', value)}
+      />
+      <ShopSelect
+        id="shop-channel-audience"
+        label={t('channels.audience')}
+        value={values.audience}
+        options={[
+          { value: 'b2c', label: t('channels.audienceB2c') },
+          { value: 'b2b', label: t('channels.audienceB2b') },
+        ]}
+        error={form.errorOf('audience')}
+        onChange={value => set('audience', value as ShopAudience)}
       />
       <label className="flex min-h-14 cursor-pointer items-center justify-between gap-4">
         <span>

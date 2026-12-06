@@ -1792,6 +1792,7 @@ export interface IQueryAdminShopOfferOrdersArgs {
   page?: InputMaybe<number>;
   pageSize?: InputMaybe<number>;
   payment?: InputMaybe<string>;
+  search?: InputMaybe<string>;
   sortBy?: InputMaybe<string>;
   sortDir?: InputMaybe<string>;
   status?: InputMaybe<string>;
@@ -1809,6 +1810,9 @@ export interface IQueryAdminShopRequestGetArgs {
 
 /** Arguments of `Query.adminShopRequestList` */
 export interface IQueryAdminShopRequestListArgs {
+  page?: InputMaybe<number>;
+  pageSize?: InputMaybe<number>;
+  search?: InputMaybe<string>;
   status?: InputMaybe<string>;
 }
 
@@ -1818,6 +1822,7 @@ export interface IQueryAdminShopSaleListArgs {
   page?: InputMaybe<number>;
   pageSize?: InputMaybe<number>;
   payment?: InputMaybe<string>;
+  search?: InputMaybe<string>;
   sortBy?: InputMaybe<string>;
   sortDir?: InputMaybe<string>;
   status?: InputMaybe<string>;

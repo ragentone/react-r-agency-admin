@@ -23,6 +23,8 @@ export interface IShopOfferAdmin {
     unitPrice: number;
   }[];
   total: number;
+  /** Cents of VAT in total; null without VAT. */
+  taxCents: number | null;
   deposit: number;
   order: {
     id: string;

@@ -83,6 +83,7 @@
     "email": "E-Mail",
     "phone": "Telefon",
     "taxNumber": "Steuernummer",
+    "taxNote": "Hinweis ohne USt (Kleinunternehmer)",
     "vatId": "USt-IdNr.",
     "bankHolder": "Kontoinhaber",
     "iban": "IBAN",
@@ -162,6 +163,7 @@
     "weight_invalid": "Gewicht ist ungültig.",
     "type_invalid": "Typ ist ungültig.",
     "channel_invalid": "Diesen Verkaufskanal gibt es nicht.",
+    "audience_invalid": "Diesen Kundentyp gibt es nicht.",
     "tax_invalid": "Diesen Steuersatz gibt es nicht.",
     "tax_in_use": "Artikel nutzen diesen Steuersatz.",
     "category_has_items": "In dieser Kategorie sind noch Artikel.",
@@ -247,6 +249,9 @@
     "design": "Seite gestalten"
   },
   "channels": {
+  "audience": "Kundentyp",
+  "audienceB2c": "B2C · Privatkunden",
+  "audienceB2b": "B2B · Geschäftskunden",
     "title": "Verkaufskanäle",
     "subtitle": "Wo deine Artikel erscheinen",
     "add": "Kanal hinzufügen",
@@ -741,6 +746,7 @@
     }
   },
   "offer": {
+    "totalLabel": "Gesamt",
     "open": "Angebot",
     "title": "Angebot",
     "loading": "Lädt …",
@@ -856,6 +862,10 @@
     }
   },
   "sales": {
+    "company": "Firma",
+    "tax": "MwSt.",
+    "taxIncluded": "davon MwSt. {{amount}}",
+    "vatIdLabel": "USt-IdNr.",
     "title": "Shop-Bestellungen",
     "count_one": "{{count}} Bestellung",
     "count_other": "{{count}} Bestellungen",

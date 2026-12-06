@@ -279,6 +279,7 @@ Query  ‹IQuery›
 │   ├── $page: Int
 │   ├── $pageSize: Int
 │   ├── $payment: String
+│   ├── $search: String
 │   ├── $sortBy: String
 │   ├── $sortDir: String
 │   ├── $status: String
@@ -318,11 +319,15 @@ Query  ‹IQuery›
 │   ├── request: JSON
 │   └── success: Boolean
 ├── adminShopRequestList: adminShopRequestListReturn  ‹IAdminShopRequestListReturn›
+│   ├── $page: Int
+│   ├── $pageSize: Int
+│   ├── $search: String
 │   ├── $status: String
 │   ├── error: String
 │   ├── field: String
 │   ├── requests: JSON
-│   └── success: Boolean
+│   ├── success: Boolean
+│   └── total: Int
 ├── adminShopRequestNotifyGet: adminShopRequestNotifyGetReturn  ‹IAdminShopRequestNotifyGetReturn›
 │   ├── error: String
 │   ├── field: String
@@ -333,6 +338,7 @@ Query  ‹IQuery›
 │   ├── $page: Int
 │   ├── $pageSize: Int
 │   ├── $payment: String
+│   ├── $search: String
 │   ├── $sortBy: String
 │   ├── $sortDir: String
 │   ├── $status: String
