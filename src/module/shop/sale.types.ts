@@ -6,6 +6,12 @@ export type ShopSalePaymentStatus = (typeof SHOP_SALE_PAYMENT_STATUSES)[number];
 export const SHOP_SALE_DELIVERY_STATUSES = ['open', 'shipped', 'picked_up'] as const;
 export type ShopSaleDeliveryStatus = (typeof SHOP_SALE_DELIVERY_STATUSES)[number];
 
+export interface IShopSaleAdminLine {
+  title: string;
+  variantLabel: string | null;
+  quantity: number;
+}
+
 export interface IShopSaleRow {
   id: string;
   number: string;
@@ -17,4 +23,5 @@ export interface IShopSaleRow {
   total: number;
   name: string;
   createdAt: string;
+  lines: IShopSaleAdminLine[];
 }

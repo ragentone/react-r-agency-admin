@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { AdminPanel } from '../../admin/ui/AdminPanel';
 import type { VariantGroupForm } from '../hooks/use.variant.group.form';
 import { SHOP_VARIANT_LIMITS } from '../variant.types';
+import { ShopColorField } from './ShopColorField';
 import { ShopField } from './ShopField';
 
 /** Name of the group and its options (label and optional colour). */
@@ -35,11 +36,9 @@ export const ShopVariantGroupForm: React.FC<{ form: VariantGroupForm }> = ({ for
                   maxLength={SHOP_VARIANT_LIMITS.name}
                   onChange={label => form.changeOption(option.key, { label })}
                 />
-                <ShopField
+                <ShopColorField
                   id={`shop-variant-color-${option.key}`}
                   label={t('variants.color')}
-                  placeholder="#a1b2c3"
-                  maxLength={7}
                   value={option.color}
                   onChange={color => form.changeOption(option.key, { color })}
                 />

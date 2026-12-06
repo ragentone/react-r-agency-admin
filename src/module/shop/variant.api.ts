@@ -27,8 +27,8 @@ const GroupDelete = parse(`
   }
 `);
 const ItemQuery = parse(`
-  query AdminShopItemVariants($itemId: ID!) {
-    adminShopItemVariants(itemId: $itemId) { ${ITEM_RESULT} }
+  query AdminShopItemVariantList($itemId: ID!) {
+    adminShopItemVariantList(itemId: $itemId) { ${ITEM_RESULT} }
   }
 `);
 const ItemSave = parse(`
@@ -53,7 +53,7 @@ export const ShopVariantApi = {
   saveGroup: (id: string | null, values: IShopVariantGroupValues) =>
     run(GroupSave, 'adminShopVariantGroupSave', groups, { id, values }),
   removeGroup: (id: string) => run(GroupDelete, 'adminShopVariantGroupDelete', groups, { id }),
-  item: (itemId: string) => run(ItemQuery, 'adminShopItemVariants', item, { itemId }),
+  item: (itemId: string) => run(ItemQuery, 'adminShopItemVariantList', item, { itemId }),
   saveItem: (itemId: string, optionIds: string[]) =>
     run(ItemSave, 'adminShopItemVariantSave', item, { itemId, optionIds }),
   updateVariant: (

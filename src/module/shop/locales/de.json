@@ -882,6 +882,8 @@
     "active": "Aktiv",
     "invalidPrice": "Preis ungültig, z. B. 12,50",
     "invalidStock": "Bestand ungültig",
-    "saveFirst": "Speichere den Artikel, dann kannst du Varianten erzeugen."
+    "saveFirst": "Speichere den Artikel, dann kannst du Varianten erzeugen.",
+    "noColor": "Keine Farbe",
+    "useColor": "Übernehmen"
   }
 }

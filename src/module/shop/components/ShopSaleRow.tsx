@@ -33,6 +33,16 @@ export const ShopSaleRow: React.FC<{
           {sale.pickup ? ` · ${t('sales.pickup')}` : ''}
         </span>
       </div>
+      {sale.lines.length > 0 && (
+        <ul className="mt-2 flex flex-col gap-0.5 text-caption text-muted-foreground">
+          {sale.lines.map((line, index) => (
+            <li key={`${line.title}-${index}`}>
+              {line.quantity} × {line.title}
+              {line.variantLabel ? ` (${line.variantLabel})` : ''}
+            </li>
+          ))}
+        </ul>
+      )}
       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <ShopSelect
           id={`shop-sale-status-${sale.id}`}

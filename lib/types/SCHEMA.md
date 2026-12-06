@@ -7,9 +7,9 @@
 
 | Bereich               | Anzahl |
 | --------------------- | -----: |
-| [Query](#query)       |    181 |
-| [Mutation](#mutation) |    283 |
-| Object-Types          |    519 |
+| [Query](#query)       |    187 |
+| [Mutation](#mutation) |    291 |
+| Object-Types          |    533 |
 | Interfaces            |      0 |
 | Unions                |      0 |
 | [Inputs](#inputs)     |     21 |
@@ -257,6 +257,12 @@ Query  ‹IQuery›
 │   ├── items: JSON
 │   ├── success: Boolean
 │   └── total: Int
+├── adminShopItemVariantList: adminShopItemVariantListReturn  ‹IAdminShopItemVariantListReturn›
+│   ├── $itemId: ID!
+│   ├── error: String
+│   ├── optionIds: JSON
+│   ├── success: Boolean
+│   └── variants: JSON
 ├── adminShopLayoutGet: adminShopLayoutGetReturn  ‹IAdminShopLayoutGetReturn›
 │   ├── $category: ID
 │   ├── error: String
@@ -315,12 +321,21 @@ Query  ‹IQuery›
 │   ├── field: String
 │   ├── notify: JSON
 │   └── success: Boolean
+├── adminShopSaleList: adminShopSaleListReturn  ‹IAdminShopSaleListReturn›
+│   ├── error: String
+│   ├── field: String
+│   ├── sales: JSON
+│   └── success: Boolean
 ├── adminShopSearchFind: adminShopSearchFindReturn  ‹IAdminShopSearchFindReturn›
 │   ├── $values: JSON!
 │   ├── categories: JSON
 │   ├── error: String
 │   ├── field: String
 │   ├── items: JSON
+│   └── success: Boolean
+├── adminShopVariantGroupList: adminShopVariantGroupListReturn  ‹IAdminShopVariantGroupListReturn›
+│   ├── error: String
+│   ├── groups: JSON
 │   └── success: Boolean
 ├── adminStatsLive: adminStatsLiveReturn  ‹IAdminStatsLiveReturn›
 │   ├── error: String
@@ -766,6 +781,17 @@ Query  ‹IQuery›
 │   ├── routes: JSON
 │   ├── settings: JSON
 │   └── success: Boolean
+├── shopAccountCartGet: shopAccountCartGetReturn  ‹IShopAccountCartGetReturn›
+│   ├── error: String
+│   ├── field: String
+│   ├── lines: JSON
+│   └── success: Boolean
+├── shopCartCheck: shopCartCheckReturn  ‹IShopCartCheckReturn›
+│   ├── $lines: JSON!
+│   ├── $shippingId: String
+│   ├── cart: JSON
+│   ├── error: String
+│   └── success: Boolean
 ├── shopCatalog: shopCatalogReturn  ‹IShopCatalogReturn›
 │   ├── catalog: JSON
 │   ├── error: String
@@ -813,6 +839,11 @@ Query  ‹IQuery›
 │   ├── error: String
 │   ├── field: String
 │   ├── request: JSON
+│   └── success: Boolean
+├── shopSaleStatus: shopSaleStatusReturn  ‹IShopSaleStatusReturn›
+│   ├── $token: String!
+│   ├── error: String
+│   ├── sale: JSON
 │   └── success: Boolean
 ├── singleSearch: singleSearch  ‹ISingleSearch›
 │   ├── $alias: String!
@@ -1829,6 +1860,21 @@ Mutation  ‹IMutation›
 │   ├── field: String
 │   ├── item: JSON
 │   └── success: Boolean
+├── adminShopItemVariantSave: adminShopItemVariantSaveReturn  ‹IAdminShopItemVariantSaveReturn›
+│   ├── $itemId: ID!
+│   ├── $optionIds: JSON!
+│   ├── error: String
+│   ├── optionIds: JSON
+│   ├── success: Boolean
+│   └── variants: JSON
+├── adminShopItemVariantUpdate: adminShopItemVariantUpdateReturn  ‹IAdminShopItemVariantUpdateReturn›
+│   ├── $itemId: ID!
+│   ├── $values: JSON!
+│   ├── $variantId: ID!
+│   ├── error: String
+│   ├── optionIds: JSON
+│   ├── success: Boolean
+│   └── variants: JSON
 ├── adminShopLayoutDiscard: adminShopLayoutDiscardReturn  ‹IAdminShopLayoutDiscardReturn›
 │   ├── $category: ID
 │   ├── error: String
@@ -1935,6 +1981,14 @@ Mutation  ‹IMutation›
 │   ├── error: String
 │   ├── field: String
 │   └── success: Boolean
+├── adminShopSaleUpdate: adminShopSaleUpdateReturn  ‹IAdminShopSaleUpdateReturn›
+│   ├── $field: String!
+│   ├── $id: ID!
+│   ├── $value: String!
+│   ├── error: String
+│   ├── field: String
+│   ├── sales: JSON
+│   └── success: Boolean
 ├── adminShopSettingsSave: adminShopSettingsSaveReturn  ‹IAdminShopSettingsSaveReturn›
 │   ├── $values: JSON!
 │   ├── error: String
@@ -1954,6 +2008,17 @@ Mutation  ‹IMutation›
 │   ├── field: String
 │   ├── success: Boolean
 │   └── taxRates: JSON
+├── adminShopVariantGroupDelete: adminShopVariantGroupDeleteReturn  ‹IAdminShopVariantGroupDeleteReturn›
+│   ├── $id: ID!
+│   ├── error: String
+│   ├── groups: JSON
+│   └── success: Boolean
+├── adminShopVariantGroupSave: adminShopVariantGroupSaveReturn  ‹IAdminShopVariantGroupSaveReturn›
+│   ├── $id: ID
+│   ├── $values: JSON!
+│   ├── error: String
+│   ├── groups: JSON
+│   └── success: Boolean
 ├── adminSystemBuildDeploy: adminSystemBuildDeployReturn  ‹IAdminSystemBuildDeployReturn›
 │   ├── $app: String
 │   ├── error: String
@@ -2686,6 +2751,25 @@ Mutation  ‹IMutation›
 │   ├── $template: String!
 │   ├── $to: String!
 │   └── sent: Boolean
+├── shopAccountCartMerge: shopAccountCartMergeReturn  ‹IShopAccountCartMergeReturn›
+│   ├── $lines: JSON!
+│   ├── error: String
+│   ├── field: String
+│   ├── lines: JSON
+│   └── success: Boolean
+├── shopAccountCartSave: shopAccountCartSaveReturn  ‹IShopAccountCartSaveReturn›
+│   ├── $lines: JSON!
+│   ├── error: String
+│   ├── field: String
+│   ├── lines: JSON
+│   └── success: Boolean
+├── shopCheckoutSend: shopCheckoutSendReturn  ‹IShopCheckoutSendReturn›
+│   ├── $lines: JSON!
+│   ├── $shippingId: String
+│   ├── $values: JSON!
+│   ├── error: String
+│   ├── sale: JSON
+│   └── success: Boolean
 ├── shopOfferAccept: shopOfferAcceptReturn  ‹IShopOfferAcceptReturn›
 │   ├── $agb: Boolean!
 │   ├── $token: String!
@@ -3433,6 +3517,9 @@ Inputs
 | `adminShopItemGetReturn`                 | Object | `IAdminShopItemGetReturn`                 | `objects.ts` |                                                                                  |
 | `adminShopItemListReturn`                | Object | `IAdminShopItemListReturn`                | `objects.ts` |                                                                                  |
 | `adminShopItemSaveReturn`                | Object | `IAdminShopItemSaveReturn`                | `objects.ts` |                                                                                  |
+| `adminShopItemVariantListReturn`         | Object | `IAdminShopItemVariantListReturn`         | `objects.ts` |                                                                                  |
+| `adminShopItemVariantSaveReturn`         | Object | `IAdminShopItemVariantSaveReturn`         | `objects.ts` |                                                                                  |
+| `adminShopItemVariantUpdateReturn`       | Object | `IAdminShopItemVariantUpdateReturn`       | `objects.ts` |                                                                                  |
 | `adminShopLayoutDiscardReturn`           | Object | `IAdminShopLayoutDiscardReturn`           | `objects.ts` |                                                                                  |
 | `adminShopLayoutGetReturn`               | Object | `IAdminShopLayoutGetReturn`               | `objects.ts` |                                                                                  |
 | `adminShopLayoutPublishReturn`           | Object | `IAdminShopLayoutPublishReturn`           | `objects.ts` |                                                                                  |
@@ -3460,10 +3547,15 @@ Inputs
 | `adminShopRequestNotifyGetReturn`        | Object | `IAdminShopRequestNotifyGetReturn`        | `objects.ts` |                                                                                  |
 | `adminShopRequestNotifySaveReturn`       | Object | `IAdminShopRequestNotifySaveReturn`       | `objects.ts` |                                                                                  |
 | `adminShopRequestStatusReturn`           | Object | `IAdminShopRequestStatusReturn`           | `objects.ts` |                                                                                  |
+| `adminShopSaleListReturn`                | Object | `IAdminShopSaleListReturn`                | `objects.ts` |                                                                                  |
+| `adminShopSaleUpdateReturn`              | Object | `IAdminShopSaleUpdateReturn`              | `objects.ts` |                                                                                  |
 | `adminShopSearchFindReturn`              | Object | `IAdminShopSearchFindReturn`              | `objects.ts` |                                                                                  |
 | `adminShopSettingsSaveReturn`            | Object | `IAdminShopSettingsSaveReturn`            | `objects.ts` |                                                                                  |
 | `adminShopTaxDeleteReturn`               | Object | `IAdminShopTaxDeleteReturn`               | `objects.ts` |                                                                                  |
 | `adminShopTaxSaveReturn`                 | Object | `IAdminShopTaxSaveReturn`                 | `objects.ts` |                                                                                  |
+| `adminShopVariantGroupDeleteReturn`      | Object | `IAdminShopVariantGroupDeleteReturn`      | `objects.ts` |                                                                                  |
+| `adminShopVariantGroupListReturn`        | Object | `IAdminShopVariantGroupListReturn`        | `objects.ts` |                                                                                  |
+| `adminShopVariantGroupSaveReturn`        | Object | `IAdminShopVariantGroupSaveReturn`        | `objects.ts` |                                                                                  |
 | `adminStatsLiveReturn`                   | Object | `IAdminStatsLiveReturn`                   | `objects.ts` |                                                                                  |
 | `adminStatsNewUsersReturn`               | Object | `IAdminStatsNewUsersReturn`               | `objects.ts` |                                                                                  |
 | `adminStatsOverviewReturn`               | Object | `IAdminStatsOverviewReturn`               | `objects.ts` |                                                                                  |
@@ -3663,8 +3755,13 @@ Inputs
 | `sendMailContext`                        | Input  | `ISendMailContext`                        | `inputs.ts`  |                                                                                  |
 | `sendMailReturn`                         | Object | `ISendMailReturn`                         | `objects.ts` |                                                                                  |
 | `seoConfigReturn`                        | Object | `ISeoConfigReturn`                        | `objects.ts` |                                                                                  |
+| `shopAccountCartGetReturn`               | Object | `IShopAccountCartGetReturn`               | `objects.ts` |                                                                                  |
+| `shopAccountCartMergeReturn`             | Object | `IShopAccountCartMergeReturn`             | `objects.ts` |                                                                                  |
+| `shopAccountCartSaveReturn`              | Object | `IShopAccountCartSaveReturn`              | `objects.ts` |                                                                                  |
+| `shopCartCheckReturn`                    | Object | `IShopCartCheckReturn`                    | `objects.ts` |                                                                                  |
 | `shopCatalogReturn`                      | Object | `IShopCatalogReturn`                      | `objects.ts` |                                                                                  |
 | `shopCategoryPageReturn`                 | Object | `IShopCategoryPageReturn`                 | `objects.ts` |                                                                                  |
+| `shopCheckoutSendReturn`                 | Object | `IShopCheckoutSendReturn`                 | `objects.ts` |                                                                                  |
 | `shopHomeReturn`                         | Object | `IShopHomeReturn`                         | `objects.ts` |                                                                                  |
 | `shopItemReturn`                         | Object | `IShopItemReturn`                         | `objects.ts` |                                                                                  |
 | `shopItemsReturn`                        | Object | `IShopItemsReturn`                        | `objects.ts` |                                                                                  |
@@ -3676,6 +3773,7 @@ Inputs
 | `shopRequestFileUploadReturn`            | Object | `IShopRequestFileUploadReturn`            | `objects.ts` |                                                                                  |
 | `shopRequestSendReturn`                  | Object | `IShopRequestSendReturn`                  | `objects.ts` |                                                                                  |
 | `shopRequestStatusReturn`                | Object | `IShopRequestStatusReturn`                | `objects.ts` |                                                                                  |
+| `shopSaleStatusReturn`                   | Object | `IShopSaleStatusReturn`                   | `objects.ts` |                                                                                  |
 | `singleSearch`                           | Object | `ISingleSearch`                           | `objects.ts` |                                                                                  |
 | `sitePageDisplayModeReturn`              | Object | `ISitePageDisplayModeReturn`              | `objects.ts` |                                                                                  |
 | `sitePageGetReturn`                      | Object | `ISitePageGetReturn`                      | `objects.ts` |                                                                                  |

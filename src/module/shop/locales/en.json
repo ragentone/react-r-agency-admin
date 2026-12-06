@@ -882,6 +882,8 @@
     "active": "Active",
     "invalidPrice": "Invalid price, e.g. 12.50",
     "invalidStock": "Invalid stock",
-    "saveFirst": "Save the article first, then you can generate variants."
+    "saveFirst": "Save the article first, then you can generate variants.",
+    "noColor": "No colour",
+    "useColor": "Apply"
   }
 }

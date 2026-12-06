@@ -493,6 +493,19 @@ export interface IMutationAdminShopItemSaveArgs {
   values: ScalarJSON;
 }
 
+/** Arguments of `Mutation.adminShopItemVariantSave` */
+export interface IMutationAdminShopItemVariantSaveArgs {
+  itemId: ScalarID;
+  optionIds: ScalarJSON;
+}
+
+/** Arguments of `Mutation.adminShopItemVariantUpdate` */
+export interface IMutationAdminShopItemVariantUpdateArgs {
+  itemId: ScalarID;
+  values: ScalarJSON;
+  variantId: ScalarID;
+}
+
 /** Arguments of `Mutation.adminShopLayoutDiscard` */
 export interface IMutationAdminShopLayoutDiscardArgs {
   category?: InputMaybe<ScalarID>;
@@ -587,6 +600,13 @@ export interface IMutationAdminShopRequestStatusArgs {
   status: string;
 }
 
+/** Arguments of `Mutation.adminShopSaleUpdate` */
+export interface IMutationAdminShopSaleUpdateArgs {
+  field: string;
+  id: ScalarID;
+  value: string;
+}
+
 /** Arguments of `Mutation.adminShopSettingsSave` */
 export interface IMutationAdminShopSettingsSaveArgs {
   values: ScalarJSON;
@@ -599,6 +619,17 @@ export interface IMutationAdminShopTaxDeleteArgs {
 
 /** Arguments of `Mutation.adminShopTaxSave` */
 export interface IMutationAdminShopTaxSaveArgs {
+  id?: InputMaybe<ScalarID>;
+  values: ScalarJSON;
+}
+
+/** Arguments of `Mutation.adminShopVariantGroupDelete` */
+export interface IMutationAdminShopVariantGroupDeleteArgs {
+  id: ScalarID;
+}
+
+/** Arguments of `Mutation.adminShopVariantGroupSave` */
+export interface IMutationAdminShopVariantGroupSaveArgs {
   id?: InputMaybe<ScalarID>;
   values: ScalarJSON;
 }
@@ -1139,6 +1170,23 @@ export interface IMutationSendMailArgs {
   subject?: InputMaybe<string>;
   template: string;
   to: string;
+}
+
+/** Arguments of `Mutation.shopAccountCartMerge` */
+export interface IMutationShopAccountCartMergeArgs {
+  lines: ScalarJSON;
+}
+
+/** Arguments of `Mutation.shopAccountCartSave` */
+export interface IMutationShopAccountCartSaveArgs {
+  lines: ScalarJSON;
+}
+
+/** Arguments of `Mutation.shopCheckoutSend` */
+export interface IMutationShopCheckoutSendArgs {
+  lines: ScalarJSON;
+  shippingId?: InputMaybe<string>;
+  values: ScalarJSON;
 }
 
 /** Arguments of `Mutation.shopOfferAccept` */
@@ -1713,6 +1761,11 @@ export interface IQueryAdminShopItemListArgs {
   values: ScalarJSON;
 }
 
+/** Arguments of `Query.adminShopItemVariantList` */
+export interface IQueryAdminShopItemVariantListArgs {
+  itemId: ScalarID;
+}
+
 /** Arguments of `Query.adminShopLayoutGet` */
 export interface IQueryAdminShopLayoutGetArgs {
   category?: InputMaybe<ScalarID>;
@@ -1982,6 +2035,12 @@ export interface IQuerySearchArgs {
   searchTerm: string;
 }
 
+/** Arguments of `Query.shopCartCheck` */
+export interface IQueryShopCartCheckArgs {
+  lines: ScalarJSON;
+  shippingId?: InputMaybe<string>;
+}
+
 /** Arguments of `Query.shopCategoryPage` */
 export interface IQueryShopCategoryPageArgs {
   slug: string;
@@ -2012,6 +2071,11 @@ export interface IQueryShopReferenceArgs {
 
 /** Arguments of `Query.shopRequestStatus` */
 export interface IQueryShopRequestStatusArgs {
+  token: string;
+}
+
+/** Arguments of `Query.shopSaleStatus` */
+export interface IQueryShopSaleStatusArgs {
   token: string;
 }
 
