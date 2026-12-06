@@ -731,7 +731,14 @@
     },
     "files": "Dateien",
     "open": "Öffnen",
-    "fileError": "Datei konnte nicht geöffnet werden."
+    "fileError": "Datei konnte nicht geöffnet werden.",
+    "columns": {
+      "request": "Anfrage",
+      "created": "Eingegangen",
+      "wishDate": "Wunschtermin",
+      "items": "Positionen",
+      "status": "Status"
+    }
   },
   "offer": {
     "open": "Angebot",
@@ -792,7 +799,19 @@
       "closed": "Abgeschlossen",
       "cancelled": "Storniert"
     },
-    "offersTitle": "Aufträge aus Angeboten"
+    "offersTitle": "Aufträge aus Angeboten",
+    "columns": {
+      "order": "Auftrag",
+      "offer": "Angebot",
+      "total": "Betrag",
+      "status": "Status",
+      "payment": "Zahlung"
+    },
+    "tabsLabel": "Bestellarten",
+    "filter": {
+      "all": "Alle"
+    },
+    "filterEmpty": "Keine Treffer für diesen Filter."
   },
   "checkout": {
     "title": "Versand & Zahlung",
@@ -853,6 +872,16 @@
       "open": "Offen",
       "shipped": "Versendet",
       "picked_up": "Abgeholt"
+    },
+    "columns": {
+      "order": "Bestellung",
+      "date": "Datum",
+      "items": "Positionen",
+      "total": "Betrag",
+      "kind": "Zahlungsart",
+      "status": "Status",
+      "payment": "Zahlung",
+      "delivery": "Lieferung"
     }
   },
   "variants": {

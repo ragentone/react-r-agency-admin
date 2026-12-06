@@ -1,0 +1,131 @@
+import { AppFormDrawer } from '@ui/patterns/drawer';
+import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
+
+import {
+  type IShopSaleRow,
+  SHOP_SALE_DELIVERY_STATUSES,
+  SHOP_SALE_PAYMENT_STATUSES,
+  SHOP_SALE_STATUSES,
+} from '../sale.types';
+import { ShopSelect } from './ShopSelect';
+
+type Field = 'status' | 'payment' | 'delivery';
+type Draft = Partial<Record<Field, string>>;
+type Result = { ok: boolean; error?: string | null };
+
+const SALE_KEY = { status: 'status', payment: 'paymentStatus', delivery: 'deliveryStatus' } as const;
+
+/** Order details. Changes stay in the drawer until the save button is pressed. */
+export const ShopSaleDrawer: React.FC<{
+  sale: IShopSaleRow | null;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onSave: (changes: Draft) => Promise<Result>;
+}> = ({ sale, open, onOpenChange, onSave }) => {
+  const { t, i18n } = useTranslation('shop');
+  const [draft, setDraft] = useState<Draft>({});
+  const [busy, setBusy] = useState(false);
+  if (!sale) return null;
+
+  const value = (field: Field): string => draft[field] ?? sale[SALE_KEY[field]];
+  // Pickup is handed over, shipping is sent: each has its own delivery state.
+  const deliveryValues = sale.pickup
+    ? SHOP_SALE_DELIVERY_STATUSES.filter(item => item !== 'shipped')
+    : SHOP_SALE_DELIVERY_STATUSES.filter(item => item !== 'picked_up');
+  const amount = (sale.total / 100).toLocaleString(i18n.language, {
+    style: 'currency',
+    currency: 'EUR',
+  });
+  const facts = [
+    [t('sales.columns.order'), sale.number],
+    [t('sales.columns.date'), new Date(sale.createdAt).toLocaleDateString(i18n.language)],
+    [t('sales.columns.total'), amount],
+    [
+      t('sales.columns.kind'),
+      `${t(`sales.kind.${sale.paymentKind}`)}${sale.pickup ? ` · ${t('sales.pickup')}` : ''}`,
+    ],
+  ];
+
+  const close = (next: boolean) => {
+    if (!next) setDraft({});
+    onOpenChange(next);
+  };
+
+  const save = async () => {
+    setBusy(true);
+    const result = await onSave(draft);
+    setBusy(false);
+    if (!result.ok) {
+      toast.error(t(result.error ?? 'error.unknown'));
+      return;
+    }
+    setDraft({});
+    onOpenChange(false);
+  };
+
+  return (
+    <AppFormDrawer
+      open={open}
+      onOpenChange={close}
+      title={sale.name || sale.number}
+      description={sale.number}
+      size="auto"
+      submitLabel={t('save')}
+      busy={busy}
+      submitDisabled={Object.keys(draft).length === 0}
+      onSubmit={() => void save()}
+    >
+      <div className="flex flex-col gap-6 p-4">
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-body">
+          {facts.map(([label, text]) => (
+            <React.Fragment key={label}>
+              <dt className="text-muted-foreground">{label}</dt>
+              <dd className="tabular-nums">{text}</dd>
+            </React.Fragment>
+          ))}
+        </dl>
+        {sale.lines.length > 0 && (
+          <ul className="flex flex-col gap-1 text-body">
+            {sale.lines.map((line, index) => (
+              <li key={`${line.title}-${index}`}>
+                {line.quantity} × {line.title}
+                {line.variantLabel ? ` (${line.variantLabel})` : ''}
+              </li>
+            ))}
+          </ul>
+        )}
+        <div className="grid grid-cols-1 gap-3">
+          <ShopSelect
+            id={`shop-sale-drawer-status-${sale.id}`}
+            label={t('sales.statusLabel')}
+            value={value('status')}
+            options={SHOP_SALE_STATUSES.map(item => ({ value: item, label: t(`sales.status.${item}`) }))}
+            onChange={next => setDraft(current => ({ ...current, status: next }))}
+          />
+          <ShopSelect
+            id={`shop-sale-drawer-payment-${sale.id}`}
+            label={t('sales.paymentLabel')}
+            value={value('payment')}
+            options={SHOP_SALE_PAYMENT_STATUSES.map(item => ({
+              value: item,
+              label: t(`sales.payment.${item}`),
+            }))}
+            onChange={next => setDraft(current => ({ ...current, payment: next }))}
+          />
+          <ShopSelect
+            id={`shop-sale-drawer-delivery-${sale.id}`}
+            label={t('sales.deliveryLabel')}
+            value={value('delivery')}
+            options={deliveryValues.map(item => ({
+              value: item,
+              label: t(`sales.delivery.${item}`),
+            }))}
+            onChange={next => setDraft(current => ({ ...current, delivery: next }))}
+          />
+        </div>
+      </div>
+    </AppFormDrawer>
+  );
+};

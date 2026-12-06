@@ -1172,6 +1172,17 @@ export interface IMutationSendMailArgs {
   to: string;
 }
 
+/** Arguments of `Mutation.shopAccountAddressRemove` */
+export interface IMutationShopAccountAddressRemoveArgs {
+  id: string;
+}
+
+/** Arguments of `Mutation.shopAccountAddressSave` */
+export interface IMutationShopAccountAddressSaveArgs {
+  id?: InputMaybe<string>;
+  values: ScalarJSON;
+}
+
 /** Arguments of `Mutation.shopAccountCartMerge` */
 export interface IMutationShopAccountCartMergeArgs {
   lines: ScalarJSON;
@@ -2033,6 +2044,16 @@ export interface IQuerySearchArgs {
   active: ScalarJSON;
   options: ISearchOptions;
   searchTerm: string;
+}
+
+/** Arguments of `Query.shopAccountOrder` */
+export interface IQueryShopAccountOrderArgs {
+  id: string;
+}
+
+/** Arguments of `Query.shopAccountRequest` */
+export interface IQueryShopAccountRequestArgs {
+  id: string;
 }
 
 /** Arguments of `Query.shopCartCheck` */

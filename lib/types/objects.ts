@@ -2444,6 +2444,8 @@ export interface IMutation {
   resumeUpdate: Maybe<IResumeUpdateReturn>;
   resumeUpdateContent: Maybe<IResumeUpdateContentReturn>;
   sendMail: Maybe<ISendMailReturn>;
+  shopAccountAddressRemove: Maybe<IShopAccountAddressRemoveReturn>;
+  shopAccountAddressSave: Maybe<IShopAccountAddressSaveReturn>;
   shopAccountCartMerge: Maybe<IShopAccountCartMergeReturn>;
   shopAccountCartSave: Maybe<IShopAccountCartSaveReturn>;
   shopCheckoutSend: Maybe<IShopCheckoutSendReturn>;
@@ -2932,7 +2934,13 @@ export interface IQuery {
   search: Maybe<ISearch>;
   searchConfig: Maybe<ISearchConfig>;
   seoConfig: Maybe<ISeoConfigReturn>;
+  shopAccountAddresses: Maybe<IShopAccountAddressesReturn>;
   shopAccountCartGet: Maybe<IShopAccountCartGetReturn>;
+  shopAccountOrder: Maybe<IShopAccountOrderReturn>;
+  shopAccountOrders: Maybe<IShopAccountOrdersReturn>;
+  shopAccountRequest: Maybe<IShopAccountRequestReturn>;
+  shopAccountRequests: Maybe<IShopAccountRequestsReturn>;
+  shopCaptchaChallenge: Maybe<IShopCaptchaChallengeReturn>;
   shopCartCheck: Maybe<IShopCartCheckReturn>;
   shopCatalog: Maybe<IShopCatalogReturn>;
   shopCategoryPage: Maybe<IShopCategoryPageReturn>;
@@ -3108,6 +3116,30 @@ export interface ISeoConfigReturn {
   success: Maybe<boolean>;
 }
 
+/** GraphQL: `shopAccountAddressesReturn` */
+export interface IShopAccountAddressesReturn {
+  addresses: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `shopAccountAddressRemoveReturn` */
+export interface IShopAccountAddressRemoveReturn {
+  addresses: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `shopAccountAddressSaveReturn` */
+export interface IShopAccountAddressSaveReturn {
+  addresses: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
 /** GraphQL: `shopAccountCartGetReturn` */
 export interface IShopAccountCartGetReturn {
   error: Maybe<string>;
@@ -3129,6 +3161,45 @@ export interface IShopAccountCartSaveReturn {
   error: Maybe<string>;
   field: Maybe<string>;
   lines: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `shopAccountOrderReturn` */
+export interface IShopAccountOrderReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  sale: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `shopAccountOrdersReturn` */
+export interface IShopAccountOrdersReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  orders: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `shopAccountRequestReturn` */
+export interface IShopAccountRequestReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  request: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `shopAccountRequestsReturn` */
+export interface IShopAccountRequestsReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  requests: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `shopCaptchaChallengeReturn` */
+export interface IShopCaptchaChallengeReturn {
+  challenge: Maybe<ScalarJSON>;
+  error: Maybe<string>;
   success: Maybe<boolean>;
 }
 
@@ -3156,6 +3227,7 @@ export interface IShopCategoryPageReturn {
 /** GraphQL: `shopCheckoutSendReturn` */
 export interface IShopCheckoutSendReturn {
   error: Maybe<string>;
+  field: Maybe<string>;
   sale: Maybe<ScalarJSON>;
   success: Maybe<boolean>;
 }

@@ -7,9 +7,9 @@
 
 | Bereich               | Anzahl |
 | --------------------- | -----: |
-| [Query](#query)       |    187 |
-| [Mutation](#mutation) |    291 |
-| Object-Types          |    533 |
+| [Query](#query)       |    193 |
+| [Mutation](#mutation) |    293 |
+| Object-Types          |    541 |
 | Interfaces            |      0 |
 | Unions                |      0 |
 | [Inputs](#inputs)     |     21 |
@@ -781,10 +781,41 @@ Query  ‹IQuery›
 │   ├── routes: JSON
 │   ├── settings: JSON
 │   └── success: Boolean
+├── shopAccountAddresses: shopAccountAddressesReturn  ‹IShopAccountAddressesReturn›
+│   ├── addresses: JSON
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
 ├── shopAccountCartGet: shopAccountCartGetReturn  ‹IShopAccountCartGetReturn›
 │   ├── error: String
 │   ├── field: String
 │   ├── lines: JSON
+│   └── success: Boolean
+├── shopAccountOrder: shopAccountOrderReturn  ‹IShopAccountOrderReturn›
+│   ├── $id: String!
+│   ├── error: String
+│   ├── field: String
+│   ├── sale: JSON
+│   └── success: Boolean
+├── shopAccountOrders: shopAccountOrdersReturn  ‹IShopAccountOrdersReturn›
+│   ├── error: String
+│   ├── field: String
+│   ├── orders: JSON
+│   └── success: Boolean
+├── shopAccountRequest: shopAccountRequestReturn  ‹IShopAccountRequestReturn›
+│   ├── $id: String!
+│   ├── error: String
+│   ├── field: String
+│   ├── request: JSON
+│   └── success: Boolean
+├── shopAccountRequests: shopAccountRequestsReturn  ‹IShopAccountRequestsReturn›
+│   ├── error: String
+│   ├── field: String
+│   ├── requests: JSON
+│   └── success: Boolean
+├── shopCaptchaChallenge: shopCaptchaChallengeReturn  ‹IShopCaptchaChallengeReturn›
+│   ├── challenge: JSON
+│   ├── error: String
 │   └── success: Boolean
 ├── shopCartCheck: shopCartCheckReturn  ‹IShopCartCheckReturn›
 │   ├── $lines: JSON!
@@ -2751,6 +2782,19 @@ Mutation  ‹IMutation›
 │   ├── $template: String!
 │   ├── $to: String!
 │   └── sent: Boolean
+├── shopAccountAddressRemove: shopAccountAddressRemoveReturn  ‹IShopAccountAddressRemoveReturn›
+│   ├── $id: String!
+│   ├── addresses: JSON
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── shopAccountAddressSave: shopAccountAddressSaveReturn  ‹IShopAccountAddressSaveReturn›
+│   ├── $id: String
+│   ├── $values: JSON!
+│   ├── addresses: JSON
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
 ├── shopAccountCartMerge: shopAccountCartMergeReturn  ‹IShopAccountCartMergeReturn›
 │   ├── $lines: JSON!
 │   ├── error: String
@@ -2768,6 +2812,7 @@ Mutation  ‹IMutation›
 │   ├── $shippingId: String
 │   ├── $values: JSON!
 │   ├── error: String
+│   ├── field: String
 │   ├── sale: JSON
 │   └── success: Boolean
 ├── shopOfferAccept: shopOfferAcceptReturn  ‹IShopOfferAcceptReturn›
@@ -3755,9 +3800,17 @@ Inputs
 | `sendMailContext`                        | Input  | `ISendMailContext`                        | `inputs.ts`  |                                                                                  |
 | `sendMailReturn`                         | Object | `ISendMailReturn`                         | `objects.ts` |                                                                                  |
 | `seoConfigReturn`                        | Object | `ISeoConfigReturn`                        | `objects.ts` |                                                                                  |
+| `shopAccountAddressesReturn`             | Object | `IShopAccountAddressesReturn`             | `objects.ts` |                                                                                  |
+| `shopAccountAddressRemoveReturn`         | Object | `IShopAccountAddressRemoveReturn`         | `objects.ts` |                                                                                  |
+| `shopAccountAddressSaveReturn`           | Object | `IShopAccountAddressSaveReturn`           | `objects.ts` |                                                                                  |
 | `shopAccountCartGetReturn`               | Object | `IShopAccountCartGetReturn`               | `objects.ts` |                                                                                  |
 | `shopAccountCartMergeReturn`             | Object | `IShopAccountCartMergeReturn`             | `objects.ts` |                                                                                  |
 | `shopAccountCartSaveReturn`              | Object | `IShopAccountCartSaveReturn`              | `objects.ts` |                                                                                  |
+| `shopAccountOrderReturn`                 | Object | `IShopAccountOrderReturn`                 | `objects.ts` |                                                                                  |
+| `shopAccountOrdersReturn`                | Object | `IShopAccountOrdersReturn`                | `objects.ts` |                                                                                  |
+| `shopAccountRequestReturn`               | Object | `IShopAccountRequestReturn`               | `objects.ts` |                                                                                  |
+| `shopAccountRequestsReturn`              | Object | `IShopAccountRequestsReturn`              | `objects.ts` |                                                                                  |
+| `shopCaptchaChallengeReturn`             | Object | `IShopCaptchaChallengeReturn`             | `objects.ts` |                                                                                  |
 | `shopCartCheckReturn`                    | Object | `IShopCartCheckReturn`                    | `objects.ts` |                                                                                  |
 | `shopCatalogReturn`                      | Object | `IShopCatalogReturn`                      | `objects.ts` |                                                                                  |
 | `shopCategoryPageReturn`                 | Object | `IShopCategoryPageReturn`                 | `objects.ts` |                                                                                  |

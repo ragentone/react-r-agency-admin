@@ -1,66 +1,154 @@
-import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@ui/shad-cn/components/empty.tsx';
+import { Tabs, TabsContent } from '@ui/shad-cn/components/tabs.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AdminPage } from '../../admin/ui/AdminPage';
-import { AdminPanel } from '../../admin/ui/AdminPanel';
+import { AdminTabsBar } from '../../admin/ui/AdminTabsBar';
 import { useShopOrders } from '../hooks/use.shop.orders';
+import { useShopSales } from '../hooks/use.shop.sales';
 import { ShopOfferApi } from '../offer.api';
+import { SHOP_PAYMENT_STATUSES } from '../offer.types';
 import { ShopOrderApi } from '../order.api';
-import type { ShopOrderStatus } from '../order.types';
-import { ShopLoadState } from './ShopLoadState';
-import { ShopOrderRow } from './ShopOrderRow';
-import { ShopSaleArea } from './ShopSaleArea';
+import { SHOP_ORDER_STATUSES, type IShopOrderRow, type ShopOrderStatus } from '../order.types';
+import {
+  type IShopSaleRow,
+  SHOP_SALE_DELIVERY_STATUSES,
+  SHOP_SALE_PAYMENT_STATUSES,
+  SHOP_SALE_STATUSES,
+} from '../sale.types';
+import { ShopOrderDrawer } from './ShopOrderDrawer';
+import { type IShopFilterField, ShopOrderFilters } from './ShopOrderFilters';
+import { ShopOrderTable } from './ShopOrderTable';
+import { ShopSaleDrawer } from './ShopSaleDrawer';
+import { ShopSaleTable } from './ShopSaleTable';
 
-type Change = () => Promise<{ ok: boolean; error?: string | null }>;
+type OrderTab = 'sales' | 'orders';
+type Edit<T> = { id: string | null; open: boolean; row: T | null };
+type Filter = Record<string, string>;
 
-/** Orders: status and payment status per order, changed in place. */
+const filtered = (filter: Filter) => Object.values(filter).some(value => value && value !== 'all');
+
+/** `/admin/shop/orders`: shop orders and accepted offers as tables, filtered; details open in a drawer. */
 export const ShopOrderArea: React.FC = () => {
   const { t } = useTranslation('shop');
-  const { rows, error, reload } = useShopOrders();
-  const [failed, setFailed] = useState<string | null>(null);
+  const [tab, setTab] = useState<OrderTab>('sales');
+  const [sale, setSale] = useState<Edit<IShopSaleRow>>({ id: null, open: false, row: null });
+  const [order, setOrder] = useState<Edit<IShopOrderRow>>({ id: null, open: false, row: null });
+  const [saleFilter, setSaleFilter] = useState<Filter>({});
+  const [orderFilter, setOrderFilter] = useState<Filter>({});
+  const sales = useShopSales(saleFilter);
+  const orders = useShopOrders(orderFilter);
 
-  const change = async (run: Change) => {
-    const result = await run();
-    setFailed(result.ok ? null : (result.error ?? 'error.unknown'));
-    reload();
+  // The row snapshot keeps the drawer open when a change moves the row out of the filter.
+  const saleRow = sales.rows?.find(row => row.id === sale.id) ?? sale.row;
+  const orderRow = orders.rows?.find(row => row.id === order.id) ?? order.row;
+  const saleFields: IShopFilterField[] = [
+    {
+      key: 'status',
+      label: t('sales.statusLabel'),
+      options: SHOP_SALE_STATUSES.map(value => ({ value, label: t(`sales.status.${value}`) })),
+    },
+    {
+      key: 'payment',
+      label: t('sales.paymentLabel'),
+      options: SHOP_SALE_PAYMENT_STATUSES.map(value => ({ value, label: t(`sales.payment.${value}`) })),
+    },
+    {
+      key: 'delivery',
+      label: t('sales.deliveryLabel'),
+      options: SHOP_SALE_DELIVERY_STATUSES.map(value => ({ value, label: t(`sales.delivery.${value}`) })),
+    },
+  ];
+  const orderFields: IShopFilterField[] = [
+    {
+      key: 'status',
+      label: t('orders.statusLabel'),
+      options: SHOP_ORDER_STATUSES.map(value => ({ value, label: t(`orders.status.${value}`) })),
+    },
+    {
+      key: 'payment',
+      label: t('offer.payment.label'),
+      options: SHOP_PAYMENT_STATUSES.map(value => ({ value, label: t(`offer.payment.${value}`) })),
+    },
+  ];
+
+  const saveSale = async (changes: Partial<Record<'status' | 'payment' | 'delivery', string>>) => {
+    if (!sale.id) return { ok: false, error: 'error.unknown' };
+    for (const [field, value] of Object.entries(changes) as ['status' | 'payment' | 'delivery', string][]) {
+      const result = await sales.update(sale.id, field, value);
+      if (!result.ok) return result;
+    }
+    return { ok: true };
+  };
+
+  const saveOrder = async (changes: Partial<Record<'status' | 'payment', string>>) => {
+    if (!order.id) return { ok: false, error: 'error.unknown' };
+    for (const [field, value] of Object.entries(changes) as ['status' | 'payment', string][]) {
+      const result =
+        field === 'status'
+          ? await ShopOrderApi.setStatus(order.id, value as ShopOrderStatus)
+          : await ShopOfferApi.payment(order.id, value);
+      if (!result.ok) {
+        orders.reload();
+        return result;
+      }
+    }
+    orders.reload();
+    return { ok: true };
   };
 
   return (
     <AdminPage slot="admin-shop-orders">
-      <ShopSaleArea />
-      <h2 className="px-1 pt-2 text-caption font-bold text-muted-foreground">{t('orders.offersTitle')}</h2>
-      {rows && (
-        <p className="text-body text-muted-foreground tabular-nums">
-          {t('orders.count', { count: rows.length })}
-        </p>
-      )}
-      {failed && (
-        <p role="alert" className="text-caption text-destructive">
-          {t(failed)}
-        </p>
-      )}
-      <AdminPanel flush={true}>
-        {!rows && <ShopLoadState error={error} onRetry={reload} />}
-        {rows?.length === 0 && (
-          <Empty className="border-0">
-            <EmptyHeader>
-              <EmptyTitle>{t('orders.emptyTitle')}</EmptyTitle>
-              <EmptyDescription>{t('orders.emptyText')}</EmptyDescription>
-            </EmptyHeader>
-          </Empty>
-        )}
-        {rows?.map(order => (
-          <ShopOrderRow
-            key={order.id}
-            order={order}
-            onStatus={value =>
-              void change(() => ShopOrderApi.setStatus(order.id, value as ShopOrderStatus))
-            }
-            onPayment={value => void change(() => ShopOfferApi.payment(order.id, value))}
+      <Tabs value={tab} onValueChange={value => setTab(value as OrderTab)} className="flex flex-col gap-4">
+        <AdminTabsBar
+          label={t('orders.tabsLabel')}
+          fill={true}
+          tabs={[
+            { value: 'sales', label: t('sales.title'), count: sales.rows?.length },
+            { value: 'orders', label: t('orders.offersTitle'), count: orders.rows?.length },
+          ]}
+        />
+        <TabsContent value="sales" className="mt-0 flex flex-col gap-4">
+          <ShopOrderFilters
+            fields={saleFields}
+            values={saleFilter}
+            onChange={(key, value) => setSaleFilter(previous => ({ ...previous, [key]: value }))}
           />
-        ))}
-      </AdminPanel>
+          <ShopSaleTable
+            rows={sales.rows}
+            filtered={filtered(saleFilter)}
+            error={sales.error}
+            reload={sales.reload}
+            onOpen={id => setSale({ id, open: true, row: sales.rows?.find(row => row.id === id) ?? null })}
+          />
+        </TabsContent>
+        <TabsContent value="orders" className="mt-0 flex flex-col gap-4">
+          <ShopOrderFilters
+            fields={orderFields}
+            values={orderFilter}
+            onChange={(key, value) => setOrderFilter(previous => ({ ...previous, [key]: value }))}
+          />
+          <ShopOrderTable
+            rows={orders.rows}
+            filtered={filtered(orderFilter)}
+            error={orders.error}
+            reload={orders.reload}
+            onOpen={id => setOrder({ id, open: true, row: orders.rows?.find(row => row.id === id) ?? null })}
+          />
+        </TabsContent>
+      </Tabs>
+      <ShopSaleDrawer
+        sale={saleRow}
+        open={sale.open}
+        onOpenChange={open => setSale(previous => ({ ...previous, open }))}
+        onSave={saveSale}
+      />
+      <ShopOrderDrawer
+        order={orderRow}
+        open={order.open}
+        onOpenChange={open => setOrder(previous => ({ ...previous, open }))}
+        onSave={saveOrder}
+      />
     </AdminPage>
   );
 };

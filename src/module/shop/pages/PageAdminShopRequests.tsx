@@ -4,7 +4,7 @@ import { RoutePage } from '@router/components';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ADMIN_SCROLL, ADMIN_WIDTH } from '../../admin/ui/AdminPage';
+import { ADMIN_SCROLL } from '../../admin/ui/AdminPage';
 import { ShopRequestArea } from '../components/ShopRequestArea';
 import { SHOP_ADMIN_ROLES } from '../const';
 
@@ -13,7 +13,7 @@ export const PageAdminShopRequests: React.FC = () => {
   const { t } = useTranslation('shop');
   return (
     <RoutePage
-      width={ADMIN_WIDTH.narrow}
+      width="100%"
       scrollable={true}
       classes={{ scroll: ADMIN_SCROLL }}
       header={{ title: t('requests.title'), description: t('requests.subtitle') }}

@@ -731,7 +731,14 @@
     },
     "files": "Files",
     "open": "Open",
-    "fileError": "The file could not be opened."
+    "fileError": "The file could not be opened.",
+    "columns": {
+      "request": "Request",
+      "created": "Received",
+      "wishDate": "Wish date",
+      "items": "Items",
+      "status": "Status"
+    }
   },
   "offer": {
     "open": "Offer",
@@ -792,7 +799,19 @@
       "closed": "Closed",
       "cancelled": "Cancelled"
     },
-    "offersTitle": "Orders from offers"
+    "offersTitle": "Orders from offers",
+    "columns": {
+      "order": "Job",
+      "offer": "Offer",
+      "total": "Total",
+      "status": "Status",
+      "payment": "Payment"
+    },
+    "tabsLabel": "Order types",
+    "filter": {
+      "all": "All"
+    },
+    "filterEmpty": "No matches for this filter."
   },
   "checkout": {
     "title": "Shipping & payment",
@@ -853,6 +872,16 @@
       "open": "Open",
       "shipped": "Shipped",
       "picked_up": "Picked up"
+    },
+    "columns": {
+      "order": "Order",
+      "date": "Date",
+      "items": "Items",
+      "total": "Total",
+      "kind": "Payment method",
+      "status": "Status",
+      "payment": "Payment",
+      "delivery": "Delivery"
     }
   },
   "variants": {
