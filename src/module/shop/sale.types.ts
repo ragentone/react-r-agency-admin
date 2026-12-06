@@ -24,7 +24,15 @@ export interface IShopSaleRow {
   name: string;
   company: string;
   vatId: string;
+  street: string;
+  zip: string;
+  city: string;
+  billingName: string;
+  billingStreet: string;
+  billingZip: string;
+  billingCity: string;
   taxTotal: number;
+  taxByRate: { rate: number; taxCents: number }[];
   createdAt: string;
   lines: IShopSaleAdminLine[];
 }

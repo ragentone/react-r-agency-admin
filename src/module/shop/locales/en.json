@@ -434,7 +434,9 @@
     "tierFrom": "from quantity",
     "tierPrice": "Price per piece",
     "tierRemove": "Remove tier",
-    "tierAdd": "Add tier"
+    "tierAdd": "Add tier",
+    "priceNet": "Price net",
+    "priceGross": "Gross"
   },
   "images": {
     "add": "Add image",
@@ -952,7 +954,12 @@
       "article": "Item",
       "variant": "Variant"
     },
-    "invoice": "Invoice as PDF"
+    "invoice": "Invoice as PDF",
+    "deliveryAddress": "Delivery address",
+    "billingAddress": "Billing address",
+    "vatRate": "VAT {{rate}} %",
+    "totalGross": "Total gross",
+    "totalNet": "Total net"
   },
   "variants": {
     "title": "Properties",

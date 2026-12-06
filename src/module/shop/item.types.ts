@@ -5,6 +5,9 @@ export const SHOP_ITEM_TYPES = ['service', 'product', 'custom'] as const;
 export type ShopItemType = (typeof SHOP_ITEM_TYPES)[number];
 export const SHOP_PRICE_MODES = ['fixed', 'from', 'hourly', 'on_request'] as const;
 export type ShopPriceMode = (typeof SHOP_PRICE_MODES)[number];
+export const SHOP_PRICE_INPUTS = ['gross', 'net'] as const;
+/** Which price field was typed last (Shopware keeps it on tax changes). */
+export type ShopPriceInput = (typeof SHOP_PRICE_INPUTS)[number];
 export const SHOP_CONDITIONS = ['new', 'like_new', 'good', 'used', 'defective'] as const;
 export type ShopCondition = (typeof SHOP_CONDITIONS)[number];
 
@@ -62,6 +65,9 @@ export interface IShopItem extends IShopItemSummary {
   fieldValues?: Record<string, string>;
   minQuantity?: number;
   priceTiers?: IShopPriceTier[];
+  priceInput: ShopPriceInput;
+  /** Cents, net of VAT; used while priceInput is net. */
+  priceNet: number | null;
 }
 
 export type IShopItemValues = Omit<IShopItem, 'id' | 'number'>;
@@ -76,11 +82,13 @@ export type IShopItemForm = Omit<
   | 'fieldValues'
   | 'priceTiers'
   | 'minQuantity'
+  | 'priceNet'
 > & {
   packages: IShopPackagesForm;
   fieldSetIds: string[];
   fieldValues: Record<string, string>;
   price: string;
+  priceNet: string;
   stock: string;
   weight: string;
   minQuantity: string;

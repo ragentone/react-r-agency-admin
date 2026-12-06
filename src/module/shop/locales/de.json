@@ -434,7 +434,9 @@
     "tierFrom": "ab Menge",
     "tierPrice": "Preis je Stück",
     "tierRemove": "Staffel entfernen",
-    "tierAdd": "Staffel hinzufügen"
+    "tierAdd": "Staffel hinzufügen",
+    "priceNet": "Preis netto",
+    "priceGross": "Brutto"
   },
   "images": {
     "add": "Bild hinzufügen",
@@ -952,7 +954,12 @@
       "article": "Artikel",
       "variant": "Variante"
     },
-    "invoice": "Rechnung als PDF"
+    "invoice": "Rechnung als PDF",
+    "deliveryAddress": "Lieferadresse",
+    "billingAddress": "Rechnungsadresse",
+    "vatRate": "MwSt. {{rate}} %",
+    "totalGross": "Gesamtsumme brutto",
+    "totalNet": "Gesamtnettosumme"
   },
   "variants": {
     "title": "Eigenschaften",

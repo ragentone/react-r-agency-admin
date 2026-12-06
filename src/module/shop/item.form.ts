@@ -41,6 +41,8 @@ export const newItemForm = (type: ShopItemType, channelIds: string[]): IShopItem
   shortDescription: '',
   description: '',
   price: '',
+  priceNet: '',
+  priceInput: 'gross',
   priceMode: 'fixed',
   taxRateId: null,
   condition: 'new',
@@ -76,6 +78,7 @@ export const toItemForm = (item: IShopItem): IShopItemForm => {
     fieldSetIds: item.fieldSetIds ?? [],
     fieldValues: item.fieldValues ?? {},
     price: item.price === null ? '' : (item.price / 100).toFixed(2).replace('.', ','),
+    priceNet: item.priceNet === null ? '' : (item.priceNet / 100).toFixed(2).replace('.', ','),
     minQuantity: asText(item.minQuantity ?? 1),
     priceTiers: (item.priceTiers ?? []).map(tier => ({
       fromQuantity: String(tier.fromQuantity),
@@ -102,6 +105,10 @@ export const toItemValues = (
   const stock = parseCount(form.stock);
   const weight = parseCount(form.weight);
   if (price === undefined) return { field: 'price' };
+  // Net entry: the net price is kept, the gross price is sent along.
+  const netEntry = form.priceInput === 'net' && price !== null;
+  const priceNet = netEntry ? parseMoney(form.priceNet) : null;
+  if (priceNet === undefined || (netEntry && priceNet === null)) return { field: 'price' };
   if (stock === undefined) return { field: 'stock' };
   if (weight === undefined) return { field: 'weight' };
   const minQuantity = parseCount(form.minQuantity);
@@ -117,6 +124,7 @@ export const toItemValues = (
     values: {
       ...form,
       price,
+      priceNet,
       stock,
       weight,
       minQuantity,

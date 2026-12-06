@@ -440,7 +440,9 @@
     "tierFrom": "от количества",
     "tierPrice": "Цена за штуку",
     "tierRemove": "Удалить уровень",
-    "tierAdd": "Добавить уровень"
+    "tierAdd": "Добавить уровень",
+    "priceNet": "Цена без НДС",
+    "priceGross": "Брутто"
   },
   "images": {
     "add": "Добавить фото",
@@ -968,7 +970,12 @@
       "article": "Товар",
       "variant": "Вариант"
     },
-    "invoice": "Счёт в PDF"
+    "invoice": "Счёт в PDF",
+    "deliveryAddress": "Адрес доставки",
+    "billingAddress": "Адрес для счёта",
+    "vatRate": "НДС {{rate}} %",
+    "totalGross": "Итого с НДС",
+    "totalNet": "Итого без НДС"
   },
   "variants": {
     "title": "Свойства",
