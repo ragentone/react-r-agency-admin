@@ -1,4 +1,11 @@
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ui/shad-cn/components/table';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@ui/shad-cn/components/table';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -23,7 +30,9 @@ export const ShopSaleLines: React.FC<{ lines: IShopSaleAdminLine[] }> = ({ lines
             <TableRow key={`${line.title}-${index}`} className="border-border/50">
               <TableCell className="tabular-nums">{line.quantity}</TableCell>
               <TableCell className="whitespace-normal font-medium">{line.title}</TableCell>
-              <TableCell className="whitespace-normal text-muted-foreground">{line.variantLabel || '–'}</TableCell>
+              <TableCell className="whitespace-normal text-muted-foreground">
+                {line.variantLabel || '–'}
+              </TableCell>
             </TableRow>
           ))}
         </TableBody>

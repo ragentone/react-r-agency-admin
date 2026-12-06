@@ -1,7 +1,7 @@
 import { ConfirmPopoverButton } from '@ui/components/ConfirmPopoverButton.tsx';
 import { AppFormDrawer } from '@ui/patterns/drawer';
 import { Copy } from 'lucide-react';
-import React from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { ItemForm, useItemForm } from '../hooks/use.item.form';
@@ -9,6 +9,7 @@ import type { IShopItemMeta } from '../hooks/use.item.meta';
 import type { IShopItemSummary } from '../item.types';
 import { ShopItemForm } from './ShopItemForm';
 import { ShopLoadState } from './ShopLoadState';
+import { ShopPickingContext } from './ShopPickingContext';
 
 export const ShopItemEditorDrawer: React.FC<{
   editor: ReturnType<typeof useItemForm>;
@@ -21,6 +22,8 @@ export const ShopItemEditorDrawer: React.FC<{
 }> = ({ editor, item, meta, open, onOpenChange, onBack }) => {
   const { t } = useTranslation('shop');
   const { form } = editor;
+  // Mediathek picker open → this drawer is locked (see ShopPickingContext).
+  const [picking, setPicking] = useState(false);
   const kind = form ? t(`items.types.${form.type}`) : '';
 
   const actions = item && form && (
@@ -64,17 +67,20 @@ export const ShopItemEditorDrawer: React.FC<{
       wide
       bodyClassName="px-0 pt-0"
       busy={editor.busy}
+      locked={picking}
       submitLabel={form ? t('save') : undefined}
       submitDisabled={!form?.title.trim() || editor.upload.busy}
       secondaryAction={actions || undefined}
       onSubmit={() => void editor.submit()}
     >
       {form ? (
-        <ShopItemForm
-          editor={{ ...editor, form } as ItemForm}
-          meta={meta}
-          itemId={item?.id ?? null}
-        />
+        <ShopPickingContext.Provider value={setPicking}>
+          <ShopItemForm
+            editor={{ ...editor, form } as ItemForm}
+            meta={meta}
+            itemId={item?.id ?? null}
+          />
+        </ShopPickingContext.Provider>
       ) : (
         <ShopLoadState error={editor.loadError} onRetry={editor.reload} />
       )}

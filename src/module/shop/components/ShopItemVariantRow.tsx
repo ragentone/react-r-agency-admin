@@ -85,6 +85,7 @@ export const ShopItemVariantRow: React.FC<{
             <label className="space-y-1">
               <span className="text-caption text-muted-foreground">{t('variants.stock')}</span>
               <Input
+                size="xl"
                 inputMode="numeric"
                 placeholder={t('variants.unlimited')}
                 value={stock}

@@ -22,6 +22,7 @@ export const ShopField: React.FC<IShopFieldProps> = ({
   <Field data-invalid={Boolean(error) || undefined} className="gap-1.5">
     <FieldLabel htmlFor={id}>{label}</FieldLabel>
     <Input
+      size="xl"
       {...input}
       id={id}
       onChange={event => onChange(event.target.value)}

@@ -78,12 +78,18 @@ export const ShopOrderArea: React.FC = () => {
     {
       key: 'payment',
       label: t('sales.paymentLabel'),
-      options: SHOP_SALE_PAYMENT_STATUSES.map(value => ({ value, label: t(`sales.payment.${value}`) })),
+      options: SHOP_SALE_PAYMENT_STATUSES.map(value => ({
+        value,
+        label: t(`sales.payment.${value}`),
+      })),
     },
     {
       key: 'delivery',
       label: t('sales.deliveryLabel'),
-      options: SHOP_SALE_DELIVERY_STATUSES.map(value => ({ value, label: t(`sales.delivery.${value}`) })),
+      options: SHOP_SALE_DELIVERY_STATUSES.map(value => ({
+        value,
+        label: t(`sales.delivery.${value}`),
+      })),
     },
   ];
   const orderFields: IShopFilterField[] = [
@@ -101,7 +107,10 @@ export const ShopOrderArea: React.FC = () => {
 
   const saveSale = async (changes: Partial<Record<'status' | 'payment' | 'delivery', string>>) => {
     if (!sale.id) return { ok: false, error: 'error.unknown' };
-    for (const [field, value] of Object.entries(changes) as ['status' | 'payment' | 'delivery', string][]) {
+    for (const [field, value] of Object.entries(changes) as [
+      'status' | 'payment' | 'delivery',
+      string,
+    ][]) {
       const result = await sales.update(sale.id, field, value);
       if (!result.ok) return result;
     }
@@ -126,7 +135,11 @@ export const ShopOrderArea: React.FC = () => {
 
   return (
     <AdminPage slot="admin-shop-orders">
-      <Tabs value={tab} onValueChange={value => setTab(value as OrderTab)} className="flex flex-col gap-4">
+      <Tabs
+        value={tab}
+        onValueChange={value => setTab(value as OrderTab)}
+        className="flex flex-col gap-4"
+      >
         <AdminTabsBar
           label={t('orders.tabsLabel')}
           fill={true}
@@ -164,7 +177,9 @@ export const ShopOrderArea: React.FC = () => {
             }}
             error={sales.error}
             reload={sales.reload}
-            onOpen={id => setSale({ id, open: true, row: sales.rows?.find(row => row.id === id) ?? null })}
+            onOpen={id =>
+              setSale({ id, open: true, row: sales.rows?.find(row => row.id === id) ?? null })
+            }
           />
           {sales.rows && (
             <ShopPagination
@@ -207,7 +222,9 @@ export const ShopOrderArea: React.FC = () => {
             }}
             error={orders.error}
             reload={orders.reload}
-            onOpen={id => setOrder({ id, open: true, row: orders.rows?.find(row => row.id === id) ?? null })}
+            onOpen={id =>
+              setOrder({ id, open: true, row: orders.rows?.find(row => row.id === id) ?? null })
+            }
           />
           {orders.rows && (
             <ShopPagination

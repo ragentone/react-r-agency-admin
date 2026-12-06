@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
-import { type IShopPayment,SHOP_CHECKOUT_LIMITS } from '../checkout.types';
+import { type IShopPayment, SHOP_CHECKOUT_LIMITS } from '../checkout.types';
 import type { ShopCheckout } from '../hooks/use.shop.checkout';
 import { ShopField } from './ShopField';
 import { ShopSwitchRow } from './ShopSwitchRow';

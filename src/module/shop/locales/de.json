@@ -55,6 +55,10 @@
     "variants": {
       "label": "Eigenschaften",
       "description": "Varianten wie Farbe oder Größe"
+    },
+    "media": {
+      "label": "Mediathek",
+      "description": "Bilder, PDFs und Videos"
     }
   },
   "tabs": {
@@ -217,7 +221,9 @@
     "minQuantity_invalid": "Bitte eine ganze Zahl ab 1 eingeben.",
     "tier_invalid": "Staffeln: Menge ab 2, Preis ab 0 €, jede Menge nur einmal.",
     "priceTiers_invalid": "Staffeln: Menge ab 2, Preis ab 0 €, jede Menge nur einmal.",
-    "tier_limit": "Mehr als 10 Staffeln sind nicht möglich."
+    "tier_limit": "Mehr als 10 Staffeln sind nicht möglich.",
+    "folder_not_empty": "Der Ordner ist nicht leer.",
+    "folder_invalid": "Der Ordner kann nicht hierher verschoben werden."
   },
   "categories": {
     "title": "Kategorien",
@@ -396,7 +402,8 @@
       "seo": "Adresse und Suchmaschinen",
       "packages": "Pakete",
       "fields": "Zusatzfelder",
-      "variants": "Varianten"
+      "variants": "Varianten",
+      "files": "Dokumente und Videos"
     },
     "columns": {
       "name": "Name",
@@ -436,7 +443,11 @@
     "tierRemove": "Staffel entfernen",
     "tierAdd": "Staffel hinzufügen",
     "priceNet": "Preis netto",
-    "priceGross": "Brutto"
+    "priceGross": "Brutto",
+    "files": {
+      "hint": "PDFs und Videos aus der Mediathek. Bis {{max}} Dateien.",
+      "remove": "Entfernen"
+    }
   },
   "images": {
     "add": "Bild hinzufügen",
@@ -1006,5 +1017,50 @@
     "details": "Details",
     "status": "Status",
     "positions": "Positionen"
+  },
+  "library": {
+    "title": "Mediathek",
+    "subtitle": "Bilder, PDFs und Videos für Artikel und Seiten",
+    "search": "Medien suchen",
+    "kindLabel": "Medientyp",
+    "kindAll": "Alle Medien",
+    "kind": {
+      "image": "Bild",
+      "document": "PDF",
+      "video": "Video"
+    },
+    "upload": "Hochladen",
+    "folderAdd": "Neuer Ordner",
+    "folderEdit": "Ordner bearbeiten",
+    "folderLabel": "Ordner",
+    "root": "Mediathek",
+    "back": "Zurück",
+    "emptyTitle": "Noch keine Medien",
+    "emptyText": "Lade Bilder, PDFs oder Videos hoch.",
+    "drawerTitle": "Medium bearbeiten",
+    "titleField": "Titel",
+    "altField": "Alt-Text",
+    "folderField": "Ordner",
+    "openFile": "PDF öffnen",
+    "deleteTitle": "Medium löschen?",
+    "saved": "Gespeichert.",
+    "folderName": "Name",
+    "folderParent": "Übergeordneter Ordner",
+    "folderSaved": "Ordner gespeichert.",
+    "folderDeleted": "Ordner gelöscht.",
+    "folderDeleteTitle": "Ordner löschen?",
+    "pick": "Aus Mediathek",
+    "pickTitle": "Aus Mediathek übernehmen",
+    "pickAction": "Übernehmen ({{count}})",
+    "folders": "Ordner",
+    "path": "Pfad",
+    "expand": "Ordner öffnen",
+    "collapse": "Ordner schließen",
+    "close": "Schließen",
+    "download": "Herunterladen",
+    "metaType": "Typ",
+    "metaSize": "Größe",
+    "gridView": "Rasteransicht",
+    "listView": "Listenansicht"
   }
 }

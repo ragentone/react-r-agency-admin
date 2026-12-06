@@ -12,6 +12,7 @@ export const ShopItemFilters: React.FC<{ list: ShopItems }> = ({ list }) => {
   return (
     <div className="space-y-2 border-b border-border/50 p-4 md:flex md:items-center md:gap-2 md:space-y-0">
       <Input
+        size="xl"
         type="search"
         value={filter.search}
         placeholder={t('items.search')}

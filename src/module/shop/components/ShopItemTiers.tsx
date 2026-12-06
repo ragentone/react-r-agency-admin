@@ -25,6 +25,7 @@ export const ShopItemTiers = ({ editor }: { editor: ItemForm }) => {
       <Field>
         <FieldLabel htmlFor="shop-item-min-quantity">{t('items.minQuantity')}</FieldLabel>
         <Input
+          size="xl"
           id="shop-item-min-quantity"
           inputMode="numeric"
           value={form.minQuantity}
@@ -41,6 +42,7 @@ export const ShopItemTiers = ({ editor }: { editor: ItemForm }) => {
             <Field>
               <FieldLabel htmlFor={`shop-item-tier-qty-${index}`}>{t('items.tierFrom')}</FieldLabel>
               <Input
+                size="xl"
                 id={`shop-item-tier-qty-${index}`}
                 inputMode="numeric"
                 value={tier.fromQuantity}

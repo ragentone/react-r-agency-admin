@@ -66,7 +66,12 @@ export const ShopRequestDrawer: React.FC<{
         submitDisabled={!detail || current === detail.status}
         footer={
           detail ? (
-            <Button variant="outline" size="xl" className="w-full" onClick={() => setOfferOpen(true)}>
+            <Button
+              variant="outline"
+              size="xl"
+              className="w-full"
+              onClick={() => setOfferOpen(true)}
+            >
               {t('offer.open')}
             </Button>
           ) : undefined
@@ -104,16 +109,16 @@ export const ShopRequestDrawer: React.FC<{
               <ShopRequestDetail request={detail} />
             </TabsContent>
             <TabsContent value="status" className="mt-0">
-            <ShopSelect
-              id="shop-request-status"
-              label={t('requests.status.label')}
-              value={current}
-              options={SHOP_REQUEST_STATUSES.map(value => ({
-                value,
-                label: t(`requests.status.${value}`),
-              }))}
-              onChange={value => setStatus(value as ShopRequestStatus)}
-            />
+              <ShopSelect
+                id="shop-request-status"
+                label={t('requests.status.label')}
+                value={current}
+                options={SHOP_REQUEST_STATUSES.map(value => ({
+                  value,
+                  label: t(`requests.status.${value}`),
+                }))}
+                onChange={value => setStatus(value as ShopRequestStatus)}
+              />
             </TabsContent>
           </Tabs>
         )}

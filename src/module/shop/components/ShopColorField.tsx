@@ -87,6 +87,7 @@ export const ShopColorField: React.FC<{
           </div>
           <div className="flex gap-2">
             <Input
+              size="xl"
               value={draft}
               onChange={event => setDraft(event.target.value)}
               placeholder="#a1b2c3"

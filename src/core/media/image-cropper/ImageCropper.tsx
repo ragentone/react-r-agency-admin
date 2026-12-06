@@ -332,8 +332,8 @@ export const ImageCropper: React.FC<ImageCropperProps> = ({
           </div>
 
           {/* Tools + actions */}
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="-mx-1 flex items-center justify-between sm:justify-start sm:gap-1">
+          <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+            <div className="-mx-1 flex flex-wrap items-center justify-between gap-y-2 sm:justify-start sm:gap-1">
               <button
                 type="button"
                 className={toolButton()}

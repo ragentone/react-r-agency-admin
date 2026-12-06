@@ -807,6 +807,26 @@ export interface IAdminShopFieldSaveReturn {
   success: Maybe<boolean>;
 }
 
+/** GraphQL: `adminShopFolderRemoveReturn` */
+export interface IAdminShopFolderRemoveReturn {
+  error: Maybe<string>;
+  folder: Maybe<ScalarJSON>;
+  folders: Maybe<ScalarJSON>;
+  item: Maybe<ScalarJSON>;
+  items: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminShopFolderSaveReturn` */
+export interface IAdminShopFolderSaveReturn {
+  error: Maybe<string>;
+  folder: Maybe<ScalarJSON>;
+  folders: Maybe<ScalarJSON>;
+  item: Maybe<ScalarJSON>;
+  items: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
 /** GraphQL: `adminShopImageDiscardReturn` */
 export interface IAdminShopImageDiscardReturn {
   error: Maybe<string>;
@@ -924,6 +944,56 @@ export interface IAdminShopLayoutSaveReturn {
   error: Maybe<string>;
   field: Maybe<string>;
   layout: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminShopLibraryCopyReturn` */
+export interface IAdminShopLibraryCopyReturn {
+  error: Maybe<string>;
+  folder: Maybe<ScalarJSON>;
+  folders: Maybe<ScalarJSON>;
+  item: Maybe<ScalarJSON>;
+  items: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminShopLibraryListReturn` */
+export interface IAdminShopLibraryListReturn {
+  error: Maybe<string>;
+  folder: Maybe<ScalarJSON>;
+  folders: Maybe<ScalarJSON>;
+  item: Maybe<ScalarJSON>;
+  items: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminShopLibraryRemoveReturn` */
+export interface IAdminShopLibraryRemoveReturn {
+  error: Maybe<string>;
+  folder: Maybe<ScalarJSON>;
+  folders: Maybe<ScalarJSON>;
+  item: Maybe<ScalarJSON>;
+  items: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminShopLibrarySaveReturn` */
+export interface IAdminShopLibrarySaveReturn {
+  error: Maybe<string>;
+  folder: Maybe<ScalarJSON>;
+  folders: Maybe<ScalarJSON>;
+  item: Maybe<ScalarJSON>;
+  items: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminShopLibraryUploadReturn` */
+export interface IAdminShopLibraryUploadReturn {
+  error: Maybe<string>;
+  folder: Maybe<ScalarJSON>;
+  folders: Maybe<ScalarJSON>;
+  item: Maybe<ScalarJSON>;
+  items: Maybe<ScalarJSON>;
   success: Maybe<boolean>;
 }
 
@@ -2322,6 +2392,8 @@ export interface IMutation {
   adminShopCheckoutShippingSave: Maybe<IAdminShopCheckoutShippingSaveReturn>;
   adminShopFieldDelete: Maybe<IAdminShopFieldDeleteReturn>;
   adminShopFieldSave: Maybe<IAdminShopFieldSaveReturn>;
+  adminShopFolderRemove: Maybe<IAdminShopFolderRemoveReturn>;
+  adminShopFolderSave: Maybe<IAdminShopFolderSaveReturn>;
   adminShopImageDiscard: Maybe<IAdminShopImageDiscardReturn>;
   adminShopImageUpload: Maybe<IAdminShopImageUploadReturn>;
   adminShopItemBulk: Maybe<IAdminShopItemBulkReturn>;
@@ -2333,6 +2405,10 @@ export interface IMutation {
   adminShopLayoutDiscard: Maybe<IAdminShopLayoutDiscardReturn>;
   adminShopLayoutPublish: Maybe<IAdminShopLayoutPublishReturn>;
   adminShopLayoutSave: Maybe<IAdminShopLayoutSaveReturn>;
+  adminShopLibraryCopy: Maybe<IAdminShopLibraryCopyReturn>;
+  adminShopLibraryRemove: Maybe<IAdminShopLibraryRemoveReturn>;
+  adminShopLibrarySave: Maybe<IAdminShopLibrarySaveReturn>;
+  adminShopLibraryUpload: Maybe<IAdminShopLibraryUploadReturn>;
   adminShopNumberSave: Maybe<IAdminShopNumberSaveReturn>;
   adminShopOfferOrderStatus: Maybe<IAdminShopOfferOrderStatusReturn>;
   adminShopOfferPayment: Maybe<IAdminShopOfferPaymentReturn>;
@@ -2875,6 +2951,7 @@ export interface IQuery {
   adminShopItemList: Maybe<IAdminShopItemListReturn>;
   adminShopItemVariantList: Maybe<IAdminShopItemVariantListReturn>;
   adminShopLayoutGet: Maybe<IAdminShopLayoutGetReturn>;
+  adminShopLibraryList: Maybe<IAdminShopLibraryListReturn>;
   adminShopOfferGet: Maybe<IAdminShopOfferGetReturn>;
   adminShopOfferOrders: Maybe<IAdminShopOfferOrdersReturn>;
   adminShopOverview: Maybe<IAdminShopOverviewReturn>;

@@ -35,6 +35,7 @@ export const ShopItemPicker: React.FC<{
   return (
     <div className="space-y-2">
       <Input
+        size="xl"
         type="search"
         value={search}
         onChange={event => setSearch(event.target.value)}

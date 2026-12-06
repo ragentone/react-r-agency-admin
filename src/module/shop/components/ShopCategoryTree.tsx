@@ -41,6 +41,7 @@ export const ShopCategoryTree: React.FC<{
     <>
       <div className="flex items-center gap-2 border-b border-border/50 p-3">
         <Input
+          size="xl"
           type="search"
           value={query}
           onChange={event => setQuery(event.target.value)}

@@ -73,41 +73,44 @@ export const ShopOrderDrawer: React.FC<{
         <AdminTabsBar
           label={t('detailTabs.label')}
           fill={true}
-          tabs={[{ value: 'details', label: t('detailTabs.details') }, { value: 'status', label: t('detailTabs.status') }]}
+          tabs={[
+            { value: 'details', label: t('detailTabs.details') },
+            { value: 'status', label: t('detailTabs.status') },
+          ]}
         />
         <TabsContent value="details" className="mt-0 flex flex-col gap-6">
-        <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-body">
-          {facts.map(([label, text]) => (
-            <React.Fragment key={label}>
-              <dt className="text-muted-foreground">{label}</dt>
-              <dd className="tabular-nums">{text}</dd>
-            </React.Fragment>
-          ))}
-        </dl>
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-body">
+            {facts.map(([label, text]) => (
+              <React.Fragment key={label}>
+                <dt className="text-muted-foreground">{label}</dt>
+                <dd className="tabular-nums">{text}</dd>
+              </React.Fragment>
+            ))}
+          </dl>
         </TabsContent>
         <TabsContent value="status" className="mt-0">
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-          <ShopSelect
-            id={`shop-order-drawer-status-${order.id}`}
-            label={t('orders.statusLabel')}
-            value={value('status')}
-            options={SHOP_ORDER_STATUSES.map(item => ({
-              value: item,
-              label: t(`orders.status.${item}`),
-            }))}
-            onChange={next => setDraft(current => ({ ...current, status: next }))}
-          />
-          <ShopSelect
-            id={`shop-order-drawer-payment-${order.id}`}
-            label={t('offer.payment.label')}
-            value={value('payment')}
-            options={SHOP_PAYMENT_STATUSES.map(item => ({
-              value: item,
-              label: t(`offer.payment.${item}`),
-            }))}
-            onChange={next => setDraft(current => ({ ...current, payment: next }))}
-          />
-        </div>
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <ShopSelect
+              id={`shop-order-drawer-status-${order.id}`}
+              label={t('orders.statusLabel')}
+              value={value('status')}
+              options={SHOP_ORDER_STATUSES.map(item => ({
+                value: item,
+                label: t(`orders.status.${item}`),
+              }))}
+              onChange={next => setDraft(current => ({ ...current, status: next }))}
+            />
+            <ShopSelect
+              id={`shop-order-drawer-payment-${order.id}`}
+              label={t('offer.payment.label')}
+              value={value('payment')}
+              options={SHOP_PAYMENT_STATUSES.map(item => ({
+                value: item,
+                label: t(`offer.payment.${item}`),
+              }))}
+              onChange={next => setDraft(current => ({ ...current, payment: next }))}
+            />
+          </div>
         </TabsContent>
       </Tabs>
     </AppFormDrawer>

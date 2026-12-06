@@ -43,6 +43,7 @@ export const adminShopChannelPagePath = (channelId: string) =>
 export const SHOP_CHANNEL_LIMITS = { name: 60, slug: 60 } as const;
 
 export const ADMIN_SHOP_FIELDS_ROUTE = `${ADMIN_SHOP_ROUTE}/fields`;
+export const ADMIN_SHOP_MEDIA_ROUTE = `${ADMIN_SHOP_ROUTE}/media`;
 export const ADMIN_SHOP_VARIANTS_ROUTE = `${ADMIN_SHOP_ROUTE}/variants`;
 
 export const ADMIN_SHOP_REFERENCES_ROUTE = `${ADMIN_SHOP_ROUTE}/references`;

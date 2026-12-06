@@ -30,6 +30,7 @@ export const ShopImageRow: React.FC<{
       />
       <div className="min-w-0 flex-1 space-y-2">
         <Input
+          size="xl"
           value={image.alt}
           maxLength={SHOP_IMAGE_ALT_MAX}
           placeholder={t('images.alt')}

@@ -10,6 +10,7 @@ import { ShopImageField } from './ShopImageField';
 import { ShopItemAssign } from './ShopItemAssign';
 import { ShopItemDelivery } from './ShopItemDelivery';
 import { ShopItemFields } from './ShopItemFields';
+import { ShopItemFiles } from './ShopItemFiles';
 import { ShopItemGeneral } from './ShopItemGeneral';
 import { ShopItemPrice } from './ShopItemPrice';
 import { ShopItemSpecs } from './ShopItemSpecs';
@@ -21,6 +22,7 @@ type CardId =
   | 'price'
   | 'packages'
   | 'media'
+  | 'files'
   | 'variants'
   | 'specs'
   | 'delivery'
@@ -30,7 +32,7 @@ type CardId =
 /** Which cards each tab shows. Services have no specs or variants card of their own. */
 const LAYOUT: Record<ShopItemTab, CardId[]> = {
   general: ['basic', 'price'],
-  media: ['media'],
+  media: ['media', 'files'],
   variants: ['variants'],
   specs: ['specs', 'delivery'],
   fields: ['fields'],
@@ -58,9 +60,11 @@ export const ShopItemCards: React.FC<{
         images={editor.form.images}
         max={SHOP_ITEM_IMAGE_MAX}
         upload={editor.upload}
+        library={true}
         onChange={images => editor.set('images', images)}
       />
     ),
+    files: <ShopItemFiles editor={editor} />,
     variants: itemId ? (
       <ShopItemVariants itemId={itemId} />
     ) : (

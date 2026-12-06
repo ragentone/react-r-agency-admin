@@ -55,6 +55,10 @@
     "variants": {
       "label": "Свойства",
       "description": "Варианты, например цвет или размер"
+    },
+    "media": {
+      "label": "Медиа",
+      "description": "Изображения, PDF и видео"
     }
   },
   "tabs": {
@@ -217,7 +221,9 @@
     "minQuantity_invalid": "Введите целое число от 1.",
     "tier_invalid": "Уровни: количество от 2, цена от 0 €, каждое количество один раз.",
     "priceTiers_invalid": "Уровни: количество от 2, цена от 0 €, каждое количество один раз.",
-    "tier_limit": "Не более 10 уровней."
+    "tier_limit": "Не более 10 уровней.",
+    "folder_not_empty": "Папка не пуста.",
+    "folder_invalid": "Папку нельзя переместить сюда."
   },
   "categories": {
     "title": "Категории",
@@ -400,7 +406,8 @@
       "seo": "Адрес и поисковики",
       "packages": "Пакеты",
       "fields": "Дополнительные поля",
-      "variants": "Варианты"
+      "variants": "Варианты",
+      "files": "Документы и видео"
     },
     "columns": {
       "name": "Название",
@@ -442,7 +449,11 @@
     "tierRemove": "Удалить уровень",
     "tierAdd": "Добавить уровень",
     "priceNet": "Цена без НДС",
-    "priceGross": "Брутто"
+    "priceGross": "Брутто",
+    "files": {
+      "hint": "PDF и видео из медиатеки. До {{max}} файлов.",
+      "remove": "Удалить"
+    }
   },
   "images": {
     "add": "Добавить фото",
@@ -1022,5 +1033,50 @@
     "details": "Детали",
     "status": "Статус",
     "positions": "Позиции"
+  },
+  "library": {
+    "title": "Медиа",
+    "subtitle": "Изображения, PDF и видео для товаров и страниц",
+    "search": "Поиск медиа",
+    "kindLabel": "Тип медиа",
+    "kindAll": "Все медиа",
+    "kind": {
+      "image": "Изображение",
+      "document": "PDF",
+      "video": "Видео"
+    },
+    "upload": "Загрузить",
+    "folderAdd": "Новая папка",
+    "folderEdit": "Редактировать папку",
+    "folderLabel": "Папка",
+    "root": "Медиа",
+    "back": "Назад",
+    "emptyTitle": "Медиа пока нет",
+    "emptyText": "Загрузите изображения, PDF или видео.",
+    "drawerTitle": "Редактировать медиа",
+    "titleField": "Название",
+    "altField": "Альтернативный текст",
+    "folderField": "Папка",
+    "openFile": "Открыть PDF",
+    "deleteTitle": "Удалить медиа?",
+    "saved": "Сохранено.",
+    "folderName": "Название",
+    "folderParent": "Родительская папка",
+    "folderSaved": "Папка сохранена.",
+    "folderDeleted": "Папка удалена.",
+    "folderDeleteTitle": "Удалить папку?",
+    "pick": "Из медиатеки",
+    "pickTitle": "Взять из медиатеки",
+    "pickAction": "Взять ({{count}})",
+    "folders": "Папки",
+    "path": "Путь",
+    "expand": "Открыть папку",
+    "collapse": "Закрыть папку",
+    "close": "Закрыть",
+    "download": "Скачать",
+    "metaType": "Тип",
+    "metaSize": "Размер",
+    "gridView": "Вид сеткой",
+    "listView": "Список"
   }
 }

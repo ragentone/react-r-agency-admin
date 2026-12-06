@@ -8,6 +8,7 @@ import type { ShopImageUpload } from '../hooks/use.image.upload';
 import { type IShopImage, SHOP_IMAGE_ACCEPT } from '../image.types';
 import { ShopCropDrawer } from './ShopCropDrawer';
 import { ShopImageRow } from './ShopImageRow';
+import { ShopLibraryPick } from './ShopLibraryPick';
 
 /** Images with order, alt text and the upload workflow. The first one is the cover. */
 export const ShopImageField: React.FC<{
@@ -17,7 +18,9 @@ export const ShopImageField: React.FC<{
   /** Crop ratio (width / height), default 1:1. */
   aspect?: number;
   onChange: (images: IShopImage[]) => void;
-}> = ({ images, max, upload, aspect, onChange }) => {
+  /** Article images: also pick them from the Mediathek. */
+  library?: boolean;
+}> = ({ images, max, upload, aspect, onChange, library = false }) => {
   const { t } = useTranslation('shop');
   const input = useRef<HTMLInputElement>(null);
   const free = max - images.length;
@@ -69,6 +72,14 @@ export const ShopImageField: React.FC<{
           {upload.busy ? <Spinner className="size-4" /> : <ImagePlus className="size-4" />}
           {t(upload.busy ? 'images.uploading' : 'images.add')}
         </Button>
+      )}
+      {library && (
+        <ShopLibraryPick
+          refType="item"
+          kinds={['image']}
+          max={free}
+          onPick={picked => onChange([...images, ...picked])}
+        />
       )}
       <p className="text-caption text-muted-foreground">
         {t(max > 1 ? 'images.hint' : 'images.hintOne', { max })}

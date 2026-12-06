@@ -23,6 +23,7 @@ export const ShopPackageFeature: React.FC<{
     <li className="space-y-2 border-b border-border/50 pb-3">
       <div className="flex items-center gap-2">
         <Input
+          size="xl"
           value={label}
           maxLength={SHOP_PACKAGE_LIMITS.feature}
           placeholder={t('packages.featurePlaceholder')}
@@ -61,6 +62,7 @@ export const ShopPackageFeature: React.FC<{
             </label>
             {value !== null && (
               <Input
+                size="xl"
                 value={value}
                 maxLength={SHOP_PACKAGE_LIMITS.value}
                 placeholder={t('packages.valuePlaceholder')}

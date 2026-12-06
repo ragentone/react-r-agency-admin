@@ -7,9 +7,9 @@
 
 | Bereich               | Anzahl |
 | --------------------- | -----: |
-| [Query](#query)       |    195 |
-| [Mutation](#mutation) |    295 |
-| Object-Types          |    545 |
+| [Query](#query)       |    196 |
+| [Mutation](#mutation) |    301 |
+| Object-Types          |    552 |
 | Interfaces            |      0 |
 | Unions                |      0 |
 | [Inputs](#inputs)     |     21 |
@@ -268,6 +268,16 @@ Query  ‹IQuery›
 │   ├── error: String
 │   ├── field: String
 │   ├── layout: JSON
+│   └── success: Boolean
+├── adminShopLibraryList: adminShopLibraryListReturn  ‹IAdminShopLibraryListReturn›
+│   ├── $folderId: ID
+│   ├── $kind: String
+│   ├── $search: String
+│   ├── error: String
+│   ├── folder: JSON
+│   ├── folders: JSON
+│   ├── item: JSON
+│   ├── items: JSON
 │   └── success: Boolean
 ├── adminShopOfferGet: adminShopOfferGetReturn  ‹IAdminShopOfferGetReturn›
 │   ├── $requestId: ID!
@@ -1886,6 +1896,23 @@ Mutation  ‹IMutation›
 │   ├── field: String
 │   ├── sets: JSON
 │   └── success: Boolean
+├── adminShopFolderRemove: adminShopFolderRemoveReturn  ‹IAdminShopFolderRemoveReturn›
+│   ├── $id: ID!
+│   ├── error: String
+│   ├── folder: JSON
+│   ├── folders: JSON
+│   ├── item: JSON
+│   ├── items: JSON
+│   └── success: Boolean
+├── adminShopFolderSave: adminShopFolderSaveReturn  ‹IAdminShopFolderSaveReturn›
+│   ├── $id: ID
+│   ├── $values: JSON!
+│   ├── error: String
+│   ├── folder: JSON
+│   ├── folders: JSON
+│   ├── item: JSON
+│   ├── items: JSON
+│   └── success: Boolean
 ├── adminShopImageDiscard: adminShopImageDiscardReturn  ‹IAdminShopImageDiscardReturn›
 │   ├── $ids: JSON!
 │   ├── error: String
@@ -1956,6 +1983,41 @@ Mutation  ‹IMutation›
 │   ├── error: String
 │   ├── field: String
 │   ├── layout: JSON
+│   └── success: Boolean
+├── adminShopLibraryCopy: adminShopLibraryCopyReturn  ‹IAdminShopLibraryCopyReturn›
+│   ├── $ids: JSON!
+│   ├── $refType: String!
+│   ├── error: String
+│   ├── folder: JSON
+│   ├── folders: JSON
+│   ├── item: JSON
+│   ├── items: JSON
+│   └── success: Boolean
+├── adminShopLibraryRemove: adminShopLibraryRemoveReturn  ‹IAdminShopLibraryRemoveReturn›
+│   ├── $ids: JSON!
+│   ├── error: String
+│   ├── folder: JSON
+│   ├── folders: JSON
+│   ├── item: JSON
+│   ├── items: JSON
+│   └── success: Boolean
+├── adminShopLibrarySave: adminShopLibrarySaveReturn  ‹IAdminShopLibrarySaveReturn›
+│   ├── $id: ID!
+│   ├── $values: JSON!
+│   ├── error: String
+│   ├── folder: JSON
+│   ├── folders: JSON
+│   ├── item: JSON
+│   ├── items: JSON
+│   └── success: Boolean
+├── adminShopLibraryUpload: adminShopLibraryUploadReturn  ‹IAdminShopLibraryUploadReturn›
+│   ├── $file: [Upload]!
+│   ├── $folderId: ID
+│   ├── error: String
+│   ├── folder: JSON
+│   ├── folders: JSON
+│   ├── item: JSON
+│   ├── items: JSON
 │   └── success: Boolean
 ├── adminShopNumberSave: adminShopNumberSaveReturn  ‹IAdminShopNumberSaveReturn›
 │   ├── $key: String!
@@ -3596,6 +3658,8 @@ Inputs
 | `adminShopFieldDeleteReturn`             | Object | `IAdminShopFieldDeleteReturn`             | `objects.ts` |                                                                                  |
 | `adminShopFieldListReturn`               | Object | `IAdminShopFieldListReturn`               | `objects.ts` |                                                                                  |
 | `adminShopFieldSaveReturn`               | Object | `IAdminShopFieldSaveReturn`               | `objects.ts` |                                                                                  |
+| `adminShopFolderRemoveReturn`            | Object | `IAdminShopFolderRemoveReturn`            | `objects.ts` |                                                                                  |
+| `adminShopFolderSaveReturn`              | Object | `IAdminShopFolderSaveReturn`              | `objects.ts` |                                                                                  |
 | `adminShopImageDiscardReturn`            | Object | `IAdminShopImageDiscardReturn`            | `objects.ts` |                                                                                  |
 | `adminShopImageUploadReturn`             | Object | `IAdminShopImageUploadReturn`             | `objects.ts` |                                                                                  |
 | `adminShopItemBulkReturn`                | Object | `IAdminShopItemBulkReturn`                | `objects.ts` |                                                                                  |
@@ -3611,6 +3675,11 @@ Inputs
 | `adminShopLayoutGetReturn`               | Object | `IAdminShopLayoutGetReturn`               | `objects.ts` |                                                                                  |
 | `adminShopLayoutPublishReturn`           | Object | `IAdminShopLayoutPublishReturn`           | `objects.ts` |                                                                                  |
 | `adminShopLayoutSaveReturn`              | Object | `IAdminShopLayoutSaveReturn`              | `objects.ts` |                                                                                  |
+| `adminShopLibraryCopyReturn`             | Object | `IAdminShopLibraryCopyReturn`             | `objects.ts` |                                                                                  |
+| `adminShopLibraryListReturn`             | Object | `IAdminShopLibraryListReturn`             | `objects.ts` |                                                                                  |
+| `adminShopLibraryRemoveReturn`           | Object | `IAdminShopLibraryRemoveReturn`           | `objects.ts` |                                                                                  |
+| `adminShopLibrarySaveReturn`             | Object | `IAdminShopLibrarySaveReturn`             | `objects.ts` |                                                                                  |
+| `adminShopLibraryUploadReturn`           | Object | `IAdminShopLibraryUploadReturn`           | `objects.ts` |                                                                                  |
 | `adminShopNumberSaveReturn`              | Object | `IAdminShopNumberSaveReturn`              | `objects.ts` |                                                                                  |
 | `adminShopOfferGetReturn`                | Object | `IAdminShopOfferGetReturn`                | `objects.ts` |                                                                                  |
 | `adminShopOfferOrdersReturn`             | Object | `IAdminShopOfferOrdersReturn`             | `objects.ts` |                                                                                  |

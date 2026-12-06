@@ -57,6 +57,8 @@ export interface IShopItem extends IShopItemSummary {
   categoryIds: string[];
   channelIds: string[];
   images: IShopImage[];
+  /** PDFs and videos of the article (Mediathek). */
+  files?: IShopImage[];
   seoTitle: string;
   seoDescription: string;
   /** Services only. */
@@ -83,6 +85,7 @@ export type IShopItemForm = Omit<
   | 'priceTiers'
   | 'minQuantity'
   | 'priceNet'
+  | 'files'
 > & {
   packages: IShopPackagesForm;
   fieldSetIds: string[];
@@ -93,6 +96,7 @@ export type IShopItemForm = Omit<
   weight: string;
   minQuantity: string;
   priceTiers: IShopPriceTierForm[];
+  files: IShopImage[];
 };
 
 export interface IShopItemFilter {

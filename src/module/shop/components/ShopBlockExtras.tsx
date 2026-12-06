@@ -5,9 +5,9 @@ import { SHOP_BLOCK_LIMITS } from '../block.types';
 import type { IShopCategory } from '../category.types';
 import type { BlockForm } from '../hooks/use.block.form';
 import { ShopBannerLink } from './ShopBannerLink';
-import { ShopSelect } from './ShopSelect';
 import { ShopField } from './ShopField';
 import { ShopImageField } from './ShopImageField';
+import { ShopSelect } from './ShopSelect';
 
 /** Banner, image and contact. */
 export const ShopBlockExtras: React.FC<{ form: BlockForm; categories: IShopCategory[] }> = ({

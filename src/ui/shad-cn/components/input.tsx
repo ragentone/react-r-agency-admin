@@ -30,6 +30,8 @@ export const inputVariants = tv({
       sm: ['h-7'],
       md: ['h-8'],
       lg: ['h-9'],
+      // Same height as the selects and xl buttons (48 px).
+      xl: ['h-12 rounded-xl px-3 text-base'],
     },
   },
   defaultVariants: {

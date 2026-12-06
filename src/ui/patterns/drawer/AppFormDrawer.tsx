@@ -90,6 +90,9 @@ export const AppFormDrawer: React.FC<IAppFormDrawerProps> = ({
           noValidate
           onSubmit={event => {
             event.preventDefault();
+            // Nested drawer forms (e.g. Mediathek picker in the article): the submit must not
+            // bubble through the React tree to the parent form, which would save and close it.
+            event.stopPropagation();
             if (!blocked) onSubmit(event);
           }}
         >

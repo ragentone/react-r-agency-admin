@@ -1,12 +1,13 @@
+import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import { SHOP_BLOCK_LIMITS } from '../block.types';
+import { flattenCategories } from '../category.tree';
+import type { IShopCategory } from '../category.types';
+import type { BlockForm } from '../hooks/use.block.form';
 import { ShopCategorySelect } from './ShopCategorySelect';
 import { ShopField } from './ShopField';
 import { ShopSelect } from './ShopSelect';
-import { SHOP_BLOCK_LIMITS } from '../block.types';
-import type { IShopCategory } from '../category.types';
-import { flattenCategories } from '../category.tree';
-import type { BlockForm } from '../hooks/use.block.form';
-import { useTranslation } from 'react-i18next';
-import React, { useState } from 'react';
 
 type Target = 'category' | 'page' | 'url';
 

@@ -461,6 +461,17 @@ export interface IMutationAdminShopFieldSaveArgs {
   values: ScalarJSON;
 }
 
+/** Arguments of `Mutation.adminShopFolderRemove` */
+export interface IMutationAdminShopFolderRemoveArgs {
+  id: ScalarID;
+}
+
+/** Arguments of `Mutation.adminShopFolderSave` */
+export interface IMutationAdminShopFolderSaveArgs {
+  id?: InputMaybe<ScalarID>;
+  values: ScalarJSON;
+}
+
 /** Arguments of `Mutation.adminShopImageDiscard` */
 export interface IMutationAdminShopImageDiscardArgs {
   ids: ScalarJSON;
@@ -520,6 +531,29 @@ export interface IMutationAdminShopLayoutPublishArgs {
 export interface IMutationAdminShopLayoutSaveArgs {
   blocks: ScalarJSON;
   category?: InputMaybe<ScalarID>;
+}
+
+/** Arguments of `Mutation.adminShopLibraryCopy` */
+export interface IMutationAdminShopLibraryCopyArgs {
+  ids: ScalarJSON;
+  refType: string;
+}
+
+/** Arguments of `Mutation.adminShopLibraryRemove` */
+export interface IMutationAdminShopLibraryRemoveArgs {
+  ids: ScalarJSON;
+}
+
+/** Arguments of `Mutation.adminShopLibrarySave` */
+export interface IMutationAdminShopLibrarySaveArgs {
+  id: ScalarID;
+  values: ScalarJSON;
+}
+
+/** Arguments of `Mutation.adminShopLibraryUpload` */
+export interface IMutationAdminShopLibraryUploadArgs {
+  file: Array<InputMaybe<ScalarUpload>>;
+  folderId?: InputMaybe<ScalarID>;
 }
 
 /** Arguments of `Mutation.adminShopNumberSave` */
@@ -1790,6 +1824,13 @@ export interface IQueryAdminShopItemVariantListArgs {
 /** Arguments of `Query.adminShopLayoutGet` */
 export interface IQueryAdminShopLayoutGetArgs {
   category?: InputMaybe<ScalarID>;
+}
+
+/** Arguments of `Query.adminShopLibraryList` */
+export interface IQueryAdminShopLibraryListArgs {
+  folderId?: InputMaybe<ScalarID>;
+  kind?: InputMaybe<string>;
+  search?: InputMaybe<string>;
 }
 
 /** Arguments of `Query.adminShopOfferGet` */

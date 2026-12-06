@@ -24,6 +24,7 @@ import {
   ADMIN_SHOP_FIELDS_ROUTE,
   ADMIN_SHOP_HOME_ROUTE,
   ADMIN_SHOP_ITEMS_ROUTE,
+  ADMIN_SHOP_MEDIA_ROUTE,
   ADMIN_SHOP_ORDERS_ROUTE,
   ADMIN_SHOP_PAGES_ROUTE,
   ADMIN_SHOP_REFERENCES_ROUTE,
@@ -57,6 +58,11 @@ const PageAdminShopChannels = lazyPage(
 const PageAdminShopFields = lazyPage(
   () => import('./pages/PageAdminShopFields.tsx').then(m => m.PageAdminShopFields),
   'PageAdminShopFields'
+);
+
+const PageAdminShopMedia = lazyPage(
+  () => import('./pages/PageAdminShopMedia.tsx').then(m => m.PageAdminShopMedia),
+  'PageAdminShopMedia'
 );
 
 const PageAdminShopVariants = lazyPage(
@@ -138,6 +144,12 @@ Core.router.register({
   path: ADMIN_SHOP_FIELDS_ROUTE,
   target: 'admin',
   page: PageAdminShopFields,
+  meta: { title: 'Shop' },
+});
+Core.router.register({
+  path: ADMIN_SHOP_MEDIA_ROUTE,
+  target: 'admin',
+  page: PageAdminShopMedia,
   meta: { title: 'Shop' },
 });
 
@@ -253,6 +265,15 @@ Core.menu.register({
       to: ADMIN_SHOP_FIELDS_ROUTE,
       roles: SHOP_ADMIN_ROLES,
       sortOrder: 4,
+    },
+    {
+      id: 'admin-shop-media',
+      label: 'shop:menu.media.label',
+      description: 'shop:menu.media.description',
+      icon: Images,
+      to: ADMIN_SHOP_MEDIA_ROUTE,
+      roles: SHOP_ADMIN_ROLES,
+      sortOrder: 4.2,
     },
     {
       id: 'admin-shop-variants',

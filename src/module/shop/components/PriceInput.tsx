@@ -31,6 +31,7 @@ export const PriceInput: React.FC<{
   return (
     <div className="relative">
       <Input
+        size="xl"
         id={id}
         inputMode="decimal"
         autoComplete="off"

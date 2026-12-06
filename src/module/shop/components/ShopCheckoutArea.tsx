@@ -33,7 +33,9 @@ export const ShopCheckoutArea: React.FC = () => {
   const shippingValue = (row: IShopShipping) => {
     const price = row.priceCents === 0 ? t('checkout.free') : money(row.priceCents);
     const limit =
-      row.freeFromCents === null ? '' : ` · ${t('checkout.freeFromValue', { value: money(row.freeFromCents) })}`;
+      row.freeFromCents === null
+        ? ''
+        : ` · ${t('checkout.freeFromValue', { value: money(row.freeFromCents) })}`;
     return `${price}${limit}`;
   };
   const nextPosition = (setup?.shippings.length ?? 0) * 10 + 10;
@@ -52,9 +54,7 @@ export const ShopCheckoutArea: React.FC = () => {
                 key={row.id}
                 title={row.name}
                 value={row.description || kindLabel(row.kind)}
-                badge={
-                  !row.active && <Badge variant="secondary">{t('checkout.inactive')}</Badge>
-                }
+                badge={!row.active && <Badge variant="secondary">{t('checkout.inactive')}</Badge>}
                 onClick={() =>
                   setPayment(previous => ({ item: row, open: true, key: previous.key + 1 }))
                 }
@@ -78,9 +78,7 @@ export const ShopCheckoutArea: React.FC = () => {
                 key={row.id}
                 title={row.name}
                 value={`${shippingValue(row)} · ${row.paymentKinds.map(kindLabel).join(', ')}`}
-                badge={
-                  !row.active && <Badge variant="secondary">{t('checkout.inactive')}</Badge>
-                }
+                badge={!row.active && <Badge variant="secondary">{t('checkout.inactive')}</Badge>}
                 onClick={() =>
                   setShipping(previous => ({ item: row, open: true, key: previous.key + 1 }))
                 }

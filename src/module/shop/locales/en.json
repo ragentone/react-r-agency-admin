@@ -55,6 +55,10 @@
     "variants": {
       "label": "Properties",
       "description": "Variants such as colour or size"
+    },
+    "media": {
+      "label": "Media library",
+      "description": "Images, PDFs and videos"
     }
   },
   "tabs": {
@@ -217,7 +221,9 @@
     "minQuantity_invalid": "Please enter a whole number from 1.",
     "tier_invalid": "Tiers: quantity from 2, price from 0 €, each quantity once.",
     "priceTiers_invalid": "Tiers: quantity from 2, price from 0 €, each quantity once.",
-    "tier_limit": "No more than 10 tiers are possible."
+    "tier_limit": "No more than 10 tiers are possible.",
+    "folder_not_empty": "The folder is not empty.",
+    "folder_invalid": "The folder cannot be moved there."
   },
   "categories": {
     "title": "Categories",
@@ -396,7 +402,8 @@
       "seo": "Address and search engines",
       "packages": "Packages",
       "fields": "Custom fields",
-      "variants": "Variants"
+      "variants": "Variants",
+      "files": "Documents and videos"
     },
     "columns": {
       "name": "Name",
@@ -436,7 +443,11 @@
     "tierRemove": "Remove tier",
     "tierAdd": "Add tier",
     "priceNet": "Price net",
-    "priceGross": "Gross"
+    "priceGross": "Gross",
+    "files": {
+      "hint": "PDFs and videos from the media library. Up to {{max}} files.",
+      "remove": "Remove"
+    }
   },
   "images": {
     "add": "Add image",
@@ -1006,5 +1017,50 @@
     "details": "Details",
     "status": "Status",
     "positions": "Positions"
+  },
+  "library": {
+    "title": "Media library",
+    "subtitle": "Images, PDFs and videos for articles and pages",
+    "search": "Search media",
+    "kindLabel": "Media type",
+    "kindAll": "All media",
+    "kind": {
+      "image": "Image",
+      "document": "PDF",
+      "video": "Video"
+    },
+    "upload": "Upload",
+    "folderAdd": "New folder",
+    "folderEdit": "Edit folder",
+    "folderLabel": "Folder",
+    "root": "Media library",
+    "back": "Back",
+    "emptyTitle": "No media yet",
+    "emptyText": "Upload images, PDFs or videos.",
+    "drawerTitle": "Edit media",
+    "titleField": "Title",
+    "altField": "Alt text",
+    "folderField": "Folder",
+    "openFile": "Open PDF",
+    "deleteTitle": "Delete media?",
+    "saved": "Saved.",
+    "folderName": "Name",
+    "folderParent": "Parent folder",
+    "folderSaved": "Folder saved.",
+    "folderDeleted": "Folder deleted.",
+    "folderDeleteTitle": "Delete folder?",
+    "pick": "From media library",
+    "pickTitle": "Take from media library",
+    "pickAction": "Take ({{count}})",
+    "folders": "Folders",
+    "path": "Path",
+    "expand": "Open folder",
+    "collapse": "Close folder",
+    "close": "Close",
+    "download": "Download",
+    "metaType": "Type",
+    "metaSize": "Size",
+    "gridView": "Grid view",
+    "listView": "List view"
   }
 }
