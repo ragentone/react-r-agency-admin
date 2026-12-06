@@ -1,3 +1,4 @@
+import { DateTimeSelector } from '@ui/base';
 import { cn } from '@ui/lib/utils';
 import { Input } from '@ui/shad-cn/components/input.tsx';
 import { Switch } from '@ui/shad-cn/components/switch.tsx';
@@ -331,25 +332,19 @@ export const DateTimeField: React.FC<
   IFieldProps & { value: string; onChange: (value: string) => void }
 > = ({ label, hint, value, onChange, disabled }) => {
   const id = useId();
-  const date = new Date(value);
-  const local = Number.isNaN(date.getTime())
-    ? ''
-    : new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
   return (
     <div>
       <label htmlFor={id} className={LABEL}>
         {label}
       </label>
-      <Input
+      <DateTimeSelector
         id={id}
-        type="datetime-local"
-        value={local}
-        onChange={e => {
-          const next = new Date(e.target.value);
-          if (!Number.isNaN(next.getTime())) onChange(next.toISOString());
-        }}
+        mode="datetime"
+        title={label}
+        value={value || null}
         disabled={disabled}
-        className={cn('h-11', CONTROL)}
+        clearable
+        onChange={date => onChange(date ? date.toISOString() : '')}
       />
       {hint && <p className="mt-1 text-caption text-muted-foreground">{hint}</p>}
     </div>

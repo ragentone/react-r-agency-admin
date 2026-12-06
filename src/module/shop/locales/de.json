@@ -51,6 +51,10 @@
     "checkout": {
       "label": "Versand & Zahlung",
       "description": "Zahlungs- und Versandarten"
+    },
+    "variants": {
+      "label": "Eigenschaften",
+      "description": "Varianten wie Farbe oder Größe"
     }
   },
   "tabs": {
@@ -193,7 +197,18 @@
     "cash_pickup_only": "Barzahlung gibt es nur bei Abholung.",
     "position_invalid": "Reihenfolge ist ungültig.",
     "shipping_limit": "Zu viele Versandarten.",
-    "invalid_value": "Ungültiger Wert."
+    "invalid_value": "Ungültiger Wert.",
+    "variant_name": "Name fehlt",
+    "variant_option_count": "Zwischen 1 und 30 Optionen",
+    "variant_label": "Bezeichnung fehlt",
+    "variant_label_taken": "Bezeichnung doppelt",
+    "variant_color": "Farbe als #rrggbb",
+    "variant_option_invalid": "Optionen ungültig",
+    "variant_group_max": "Zu viele Eigenschaften",
+    "variant_combination_max": "Zu viele Varianten",
+    "variant_in_use": "Wird noch von Artikeln genutzt",
+    "variant_price": "Preis ungültig",
+    "variant_stock": "Bestand ungültig"
   },
   "categories": {
     "title": "Kategorien",
@@ -309,8 +324,12 @@
     },
     "tabs": {
       "general": "Allgemein",
-      "specs": "Spezifikationen",
-      "seo": "SEO"
+      "specs": "Details",
+      "seo": "SEO",
+      "media": "Medien",
+      "variants": "Varianten",
+      "fields": "Zusatzfelder",
+      "assign": "Struktur"
     },
     "modes": {
       "fixed": "Festpreis",
@@ -334,7 +353,8 @@
       "specs": "Spezifikationen",
       "seo": "Adresse und Suchmaschinen",
       "packages": "Pakete",
-      "fields": "Zusatzfelder"
+      "fields": "Zusatzfelder",
+      "variants": "Varianten"
     },
     "columns": {
       "name": "Name",
@@ -833,5 +853,35 @@
       "shipped": "Versendet",
       "picked_up": "Abgeholt"
     }
+  },
+  "variants": {
+    "title": "Eigenschaften",
+    "subtitle": "Gruppen für Varianten, z. B. Holzart oder Größe",
+    "count": "{{count}} Eigenschaften",
+    "add": "Eigenschaft anlegen",
+    "edit": "Eigenschaft bearbeiten",
+    "emptyTitle": "Noch keine Eigenschaften",
+    "emptyText": "Lege die erste Eigenschaft an, z. B. Holzart oder Größe.",
+    "noOptions": "Ohne Optionen",
+    "name": "Name der Eigenschaft",
+    "options": "Optionen",
+    "label": "Bezeichnung",
+    "color": "Farbe (optional)",
+    "addOption": "Option hinzufügen",
+    "removeOption": "Option {{number}} entfernen",
+    "deleteTitle": "Diese Eigenschaft löschen? Artikel verlieren ihre Optionen.",
+    "itemEmpty": "Noch keine Eigenschaften. Lege sie unter Shop → Eigenschaften an.",
+    "itemHint": "Wähle die Optionen. Der Shop erzeugt daraus alle Kombinationen.",
+    "combinations": "{{count}} Varianten",
+    "tooMany": "Zu viele Varianten: höchstens 3 Eigenschaften und 50 Kombinationen.",
+    "generate": "Varianten erzeugen",
+    "price": "Preis €",
+    "pricePlaceholder": "Artikelpreis",
+    "stock": "Bestand",
+    "unlimited": "unbegrenzt",
+    "active": "Aktiv",
+    "invalidPrice": "Preis ungültig, z. B. 12,50",
+    "invalidStock": "Bestand ungültig",
+    "saveFirst": "Speichere den Artikel, dann kannst du Varianten erzeugen."
   }
 }

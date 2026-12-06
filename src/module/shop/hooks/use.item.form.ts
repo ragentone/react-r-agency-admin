@@ -9,10 +9,18 @@ import type { IShopItem, IShopItemForm, ShopItemTab, ShopItemType } from '../ite
 import type { IShopResult } from '../types';
 import { useImageUpload } from './use.image.upload';
 
-/** Fields that are not on the "general" tab. */
+/** Tab of a field with an error (default: "general"). */
 const TAB_OF: Record<string, ShopItemTab> = {
   weight: 'specs',
   conditionNote: 'specs',
+  condition: 'specs',
+  deliveryTime: 'specs',
+  images: 'media',
+  fieldSetIds: 'fields',
+  fieldValues: 'fields',
+  categoryIds: 'assign',
+  channelIds: 'assign',
+  mainCategoryId: 'assign',
   slug: 'seo',
   seoTitle: 'seo',
   seoDescription: 'seo',

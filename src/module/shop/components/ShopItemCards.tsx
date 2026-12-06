@@ -5,47 +5,85 @@ import { AdminPanel } from '../../admin/ui/AdminPanel';
 import type { ItemForm } from '../hooks/use.item.form';
 import type { IShopItemMeta } from '../hooks/use.item.meta';
 import { SHOP_ITEM_IMAGE_MAX } from '../image.types';
+import type { ShopItemTab } from '../item.types';
 import { ShopImageField } from './ShopImageField';
 import { ShopItemAssign } from './ShopItemAssign';
 import { ShopItemDelivery } from './ShopItemDelivery';
 import { ShopItemFields } from './ShopItemFields';
 import { ShopItemGeneral } from './ShopItemGeneral';
 import { ShopItemPrice } from './ShopItemPrice';
+import { ShopItemSpecs } from './ShopItemSpecs';
+import { ShopItemVariants } from './ShopItemVariants';
 import { ShopPackagesField } from './ShopPackagesField';
 
-/** Cards of the "general" tab, in Shopware's order. */
-export const ShopItemCards: React.FC<{ editor: ItemForm; meta: IShopItemMeta }> = ({
-  editor,
-  meta,
-}) => {
+type CardId =
+  | 'basic'
+  | 'price'
+  | 'packages'
+  | 'media'
+  | 'variants'
+  | 'specs'
+  | 'delivery'
+  | 'fields'
+  | 'assign';
+
+/** Which cards each tab shows. Services have no specs or variants card of their own. */
+const LAYOUT: Record<ShopItemTab, CardId[]> = {
+  general: ['basic', 'price'],
+  media: ['media'],
+  variants: ['variants'],
+  specs: ['specs', 'delivery'],
+  fields: ['fields'],
+  assign: ['assign'],
+  seo: [],
+};
+
+/** Cards of one editor tab, in Shopware's order. */
+export const ShopItemCards: React.FC<{
+  tab: ShopItemTab;
+  editor: ItemForm;
+  meta: IShopItemMeta;
+  itemId: string | null;
+}> = ({ tab, editor, meta, itemId }) => {
   const { t } = useTranslation('shop');
-  const cards = [
-    { id: 'basic', body: <ShopItemGeneral editor={editor} /> },
-    { id: 'price', body: <ShopItemPrice editor={editor} meta={meta} /> },
-    ...(editor.form.type === 'service'
-      ? [{ id: 'packages', body: <ShopPackagesField editor={editor} /> }]
-      : []),
-    { id: 'fields', body: <ShopItemFields editor={editor} meta={meta} /> },
-    { id: 'delivery', body: <ShopItemDelivery editor={editor} /> },
-    {
-      id: 'media',
-      body: (
-        <ShopImageField
-          images={editor.form.images}
-          max={SHOP_ITEM_IMAGE_MAX}
-          upload={editor.upload}
-          onChange={images => editor.set('images', images)}
-        />
-      ),
-    },
-    { id: 'assign', body: <ShopItemAssign editor={editor} meta={meta} /> },
-  ];
+  const isService = editor.form.type === 'service';
+  const isProduct = editor.form.type === 'product';
+
+  const bodies: Record<CardId, React.ReactNode> = {
+    basic: <ShopItemGeneral editor={editor} />,
+    price: <ShopItemPrice editor={editor} meta={meta} />,
+    packages: <ShopPackagesField editor={editor} />,
+    media: (
+      <ShopImageField
+        images={editor.form.images}
+        max={SHOP_ITEM_IMAGE_MAX}
+        upload={editor.upload}
+        onChange={images => editor.set('images', images)}
+      />
+    ),
+    variants: itemId ? (
+      <ShopItemVariants itemId={itemId} />
+    ) : (
+      <p className="text-caption text-muted-foreground">{t('variants.saveFirst')}</p>
+    ),
+    specs: <ShopItemSpecs editor={editor} />,
+    delivery: <ShopItemDelivery editor={editor} />,
+    fields: <ShopItemFields editor={editor} meta={meta} />,
+    assign: <ShopItemAssign editor={editor} meta={meta} />,
+  };
+
+  // The specs card (condition, weight) is for products only; delivery stays for all types.
+  const ids: CardId[] =
+    tab === 'general' && isService
+      ? [...LAYOUT.general, 'packages']
+      : LAYOUT[tab].filter(id => id !== 'specs' || isProduct);
+
   return (
     <>
-      {cards.map(card => (
+      {ids.map(id => (
         // Visible overflow: the editor toolbar stays sticky inside the card.
-        <AdminPanel key={card.id} title={t(`items.cards.${card.id}`)} className="overflow-visible">
-          <div className="space-y-4">{card.body}</div>
+        <AdminPanel key={id} title={t(`items.cards.${id}`)} className="overflow-visible">
+          <div className="space-y-4">{bodies[id]}</div>
         </AdminPanel>
       ))}
     </>

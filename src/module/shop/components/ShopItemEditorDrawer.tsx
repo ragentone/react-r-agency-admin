@@ -61,6 +61,7 @@ export const ShopItemEditorDrawer: React.FC<{
       onBack={onBack}
       title={item ? [item.number, kind].filter(Boolean).join(' · ') : kind}
       size="full"
+      wide
       bodyClassName="px-0 pt-0"
       busy={editor.busy}
       submitLabel={form ? t('save') : undefined}
@@ -69,7 +70,11 @@ export const ShopItemEditorDrawer: React.FC<{
       onSubmit={() => void editor.submit()}
     >
       {form ? (
-        <ShopItemForm editor={{ ...editor, form } as ItemForm} meta={meta} />
+        <ShopItemForm
+          editor={{ ...editor, form } as ItemForm}
+          meta={meta}
+          itemId={item?.id ?? null}
+        />
       ) : (
         <ShopLoadState error={editor.loadError} onRetry={editor.reload} />
       )}

@@ -1,12 +1,13 @@
 import { LazyHtmlEditor } from '@core/editor/html/lazy.html-editor.tsx';
+import { DateTimeSelector } from '@ui/base';
 import { Field, FieldLabel } from '@ui/shad-cn/components/field.tsx';
-import { Input } from '@ui/shad-cn/components/input.tsx';
 import { Switch } from '@ui/shad-cn/components/switch.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { SHOP_ITEM_LIMITS } from '../const';
 import type { ItemForm } from '../hooks/use.item.form';
+import { toLocalInput } from '../item.form';
 import { ShopField } from './ShopField';
 import { ShopTextarea } from './ShopTextarea';
 
@@ -73,14 +74,16 @@ export const ShopItemGeneral: React.FC<{ editor: ItemForm }> = ({ editor }) => {
         </label>
       )}
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field className="gap-1.5">
+        <Field className="gap-1.5" data-invalid={errorOf('publishAt') ? true : undefined}>
           <FieldLabel htmlFor="shop-item-publish">{t('items.publishAt')}</FieldLabel>
-          <Input
+          <DateTimeSelector
             id="shop-item-publish"
-            type="datetime-local"
+            mode="datetime"
+            title={t('items.publishAt')}
             value={form.publishAt}
-            onChange={event => set('publishAt', event.target.value)}
-            className="h-12 rounded-xl border-border/50 text-base"
+            invalid={Boolean(errorOf('publishAt'))}
+            clearable
+            onChange={date => set('publishAt', date ? toLocalInput(date.toISOString()) : '')}
           />
           <p className="text-caption text-muted-foreground">{t('items.publishHint')}</p>
           {errorOf('publishAt') && (
@@ -91,12 +94,14 @@ export const ShopItemGeneral: React.FC<{ editor: ItemForm }> = ({ editor }) => {
         </Field>
         <Field className="gap-1.5" data-invalid={errorOf('hideAt') ? true : undefined}>
           <FieldLabel htmlFor="shop-item-hide">{t('items.hideAt')}</FieldLabel>
-          <Input
+          <DateTimeSelector
             id="shop-item-hide"
-            type="datetime-local"
+            mode="datetime"
+            title={t('items.hideAt')}
             value={form.hideAt}
-            onChange={event => set('hideAt', event.target.value)}
-            className="h-12 rounded-xl border-border/50 text-base"
+            invalid={Boolean(errorOf('hideAt'))}
+            clearable
+            onChange={date => set('hideAt', date ? toLocalInput(date.toISOString()) : '')}
           />
           <p className="text-caption text-muted-foreground">{t('items.hideHint')}</p>
           {errorOf('hideAt') && (

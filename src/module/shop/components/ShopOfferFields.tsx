@@ -1,5 +1,5 @@
+import { DateTimeSelector, toISODateString } from '@ui/base';
 import { Field, FieldLabel } from '@ui/shad-cn/components/field.tsx';
-import { Input } from '@ui/shad-cn/components/input.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -74,13 +74,14 @@ export const ShopOfferFields: React.FC<{
       </div>
       <Field className="gap-1.5">
         <FieldLabel htmlFor="shop-offer-valid">{t('offer.validUntil')}</FieldLabel>
-        <Input
+        <DateTimeSelector
           id="shop-offer-valid"
-          type="date"
+          mode="date"
+          title={t('offer.validUntil')}
           value={form.validUntil}
           disabled={locked}
-          onChange={event => set('validUntil', event.target.value)}
-          className="h-12 rounded-xl border-border/50 text-base"
+          clearable
+          onChange={date => set('validUntil', date ? toISODateString(date) : '')}
         />
       </Field>
       <ShopSelect

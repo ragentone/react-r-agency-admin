@@ -51,6 +51,10 @@
     "checkout": {
       "label": "Shipping & payment",
       "description": "Payment and shipping methods"
+    },
+    "variants": {
+      "label": "Properties",
+      "description": "Variants such as colour or size"
     }
   },
   "tabs": {
@@ -193,7 +197,18 @@
     "cash_pickup_only": "Cash is only possible at pickup.",
     "position_invalid": "Position is invalid.",
     "shipping_limit": "Too many shipping methods.",
-    "invalid_value": "Invalid value."
+    "invalid_value": "Invalid value.",
+    "variant_name": "Name missing",
+    "variant_option_count": "Between 1 and 30 options",
+    "variant_label": "Label missing",
+    "variant_label_taken": "Label used twice",
+    "variant_color": "Colour as #rrggbb",
+    "variant_option_invalid": "Options invalid",
+    "variant_group_max": "Too many properties",
+    "variant_combination_max": "Too many variants",
+    "variant_in_use": "Still used by articles",
+    "variant_price": "Invalid price",
+    "variant_stock": "Invalid stock"
   },
   "categories": {
     "title": "Categories",
@@ -309,8 +324,12 @@
     },
     "tabs": {
       "general": "General",
-      "specs": "Specifications",
-      "seo": "SEO"
+      "specs": "Details",
+      "seo": "SEO",
+      "media": "Media",
+      "variants": "Variants",
+      "fields": "Custom fields",
+      "assign": "Structure"
     },
     "modes": {
       "fixed": "Fixed price",
@@ -334,7 +353,8 @@
       "specs": "Specifications",
       "seo": "Address and search engines",
       "packages": "Packages",
-      "fields": "Custom fields"
+      "fields": "Custom fields",
+      "variants": "Variants"
     },
     "columns": {
       "name": "Name",
@@ -833,5 +853,35 @@
       "shipped": "Shipped",
       "picked_up": "Picked up"
     }
+  },
+  "variants": {
+    "title": "Properties",
+    "subtitle": "Groups for variants, e.g. wood or size",
+    "count": "{{count}} properties",
+    "add": "Add property",
+    "edit": "Edit property",
+    "emptyTitle": "No properties yet",
+    "emptyText": "Add the first property, e.g. wood or size.",
+    "noOptions": "No options",
+    "name": "Property name",
+    "options": "Options",
+    "label": "Label",
+    "color": "Colour (optional)",
+    "addOption": "Add option",
+    "removeOption": "Remove option {{number}}",
+    "deleteTitle": "Delete this property? Articles lose its options.",
+    "itemEmpty": "No properties yet. Add them under Shop → Properties.",
+    "itemHint": "Choose the options. The shop builds all combinations from them.",
+    "combinations": "{{count}} variants",
+    "tooMany": "Too many variants: at most 3 properties and 50 combinations.",
+    "generate": "Generate variants",
+    "price": "Price €",
+    "pricePlaceholder": "Article price",
+    "stock": "Stock",
+    "unlimited": "unlimited",
+    "active": "Active",
+    "invalidPrice": "Invalid price, e.g. 12.50",
+    "invalidStock": "Invalid stock",
+    "saveFirst": "Save the article first, then you can generate variants."
   }
 }

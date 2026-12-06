@@ -9,17 +9,24 @@ import type { IShopItemMeta } from '../hooks/use.item.meta';
 import type { ShopItemTab } from '../item.types';
 import { ShopItemCards } from './ShopItemCards';
 import { ShopItemSeo } from './ShopItemSeo';
-import { ShopItemSpecs } from './ShopItemSpecs';
 
-/** Article editor like Shopware: tabs "general", "specifications", "SEO" made of cards. */
-export const ShopItemForm: React.FC<{ editor: ItemForm; meta: IShopItemMeta }> = ({
-  editor,
-  meta,
-}) => {
+/** Article editor: one tab per topic, cards inside. Variants only for products. */
+export const ShopItemForm: React.FC<{
+  editor: ItemForm;
+  meta: IShopItemMeta;
+  itemId: string | null;
+}> = ({ editor, meta, itemId }) => {
   const { t } = useTranslation('shop');
-  // Condition and weight only exist for physical products.
-  const tabs: ShopItemTab[] =
-    editor.form.type === 'product' ? ['general', 'specs', 'seo'] : ['general', 'seo'];
+  const isProduct = editor.form.type === 'product';
+  const tabs: ShopItemTab[] = [
+    'general',
+    'media',
+    ...(isProduct ? (['variants'] as ShopItemTab[]) : []),
+    'specs',
+    'fields',
+    'assign',
+    'seo',
+  ];
 
   return (
     <Tabs
@@ -32,23 +39,19 @@ export const ShopItemForm: React.FC<{ editor: ItemForm; meta: IShopItemMeta }> =
         label={t('items.tabsLabel')}
         tabs={tabs.map(value => ({ value, label: t(`items.tabs.${value}`) }))}
       />
-      <TabsContent value="general" className="space-y-4 pt-2">
-        <ShopItemCards editor={editor} meta={meta} />
-      </TabsContent>
-      <TabsContent value="specs" className="pt-2">
-        <AdminPanel title={t('items.cards.specs')}>
-          <div className="space-y-4">
-            <ShopItemSpecs editor={editor} />
-          </div>
-        </AdminPanel>
-      </TabsContent>
-      <TabsContent value="seo" className="pt-2">
-        <AdminPanel title={t('items.cards.seo')}>
-          <div className="space-y-4">
-            <ShopItemSeo editor={editor} />
-          </div>
-        </AdminPanel>
-      </TabsContent>
+      {tabs.map(tab => (
+        <TabsContent key={tab} value={tab} className="space-y-4 pt-2">
+          {tab === 'seo' ? (
+            <AdminPanel title={t('items.cards.seo')}>
+              <div className="space-y-4">
+                <ShopItemSeo editor={editor} />
+              </div>
+            </AdminPanel>
+          ) : (
+            <ShopItemCards tab={tab} editor={editor} meta={meta} itemId={itemId} />
+          )}
+        </TabsContent>
+      ))}
     </Tabs>
   );
 };

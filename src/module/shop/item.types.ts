@@ -69,4 +69,11 @@ export interface IShopItemFilter {
   active: boolean | null;
 }
 export type ShopItemBulkAction = 'activate' | 'deactivate' | 'addCategory';
-export type ShopItemTab = 'general' | 'specs' | 'seo';
+export type ShopItemTab =
+  | 'general'
+  | 'media'
+  | 'variants'
+  | 'specs'
+  | 'fields'
+  | 'assign'
+  | 'seo';

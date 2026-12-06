@@ -76,6 +76,8 @@ export interface IAppDrawerProps {
   wrapper?: (children: React.ReactNode) => React.ReactNode;
   children: React.ReactNode;
   direction?: 'up' | 'down' | 'left' | 'right';
+  /** Bottom and top drawers: wider column on desktop (for dense forms). Default `false`: 600px. */
+  wide?: boolean;
   /** `full` only: the height follows the content instead of the fixed drawer height. */
   autoHeight?: boolean;
   /** Browser / Android back closes the drawer. Default `true`. */
@@ -101,6 +103,7 @@ export const AppDrawer: React.FC<IAppDrawerProps> = ({
   onBack,
   backLabel,
   size = 'full',
+  wide = false,
   hideHeader,
   showSwipeHandle = true,
   hideSwipeHandle = true,
@@ -140,7 +143,7 @@ export const AppDrawer: React.FC<IAppDrawerProps> = ({
             'm-0 border-0 border-r border-border/50': isLeft,
             'm-0 border-0 border-l border-border/50': isRight,
           })
-        : cn('mx-auto w-full max-w-150', {
+        : cn('mx-auto w-full', wide ? 'max-w-5xl' : 'max-w-150', {
             'rounded-b-none border-b-0 border-border/50': isBottom,
             'rounded-t-none border-t-0 border-border/50': isTop,
             'h-dvh': isSide,

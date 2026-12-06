@@ -11,6 +11,7 @@ import {
   Receipt,
   Scale,
   Settings,
+  SlidersHorizontal,
   Store,
   Truck,
 } from 'lucide-react';
@@ -28,6 +29,7 @@ import {
   ADMIN_SHOP_REFERENCES_ROUTE,
   ADMIN_SHOP_REQUESTS_ROUTE,
   ADMIN_SHOP_ROUTE,
+  ADMIN_SHOP_VARIANTS_ROUTE,
   SHOP_ADMIN_ROLE,
   SHOP_ADMIN_ROLES,
 } from './const';
@@ -51,6 +53,11 @@ const PageAdminShopChannels = lazyPage(
 const PageAdminShopFields = lazyPage(
   () => import('./pages/PageAdminShopFields.tsx').then(m => m.PageAdminShopFields),
   'PageAdminShopFields'
+);
+
+const PageAdminShopVariants = lazyPage(
+  () => import('./pages/PageAdminShopVariants.tsx').then(m => m.PageAdminShopVariants),
+  'PageAdminShopVariants'
 );
 
 const PageAdminShopReferences = lazyPage(
@@ -125,6 +132,13 @@ Core.router.register({
   path: ADMIN_SHOP_FIELDS_ROUTE,
   target: 'admin',
   page: PageAdminShopFields,
+  meta: { title: 'Shop' },
+});
+
+Core.router.register({
+  path: ADMIN_SHOP_VARIANTS_ROUTE,
+  target: 'admin',
+  page: PageAdminShopVariants,
   meta: { title: 'Shop' },
 });
 
@@ -249,6 +263,15 @@ Core.menu.register({
       to: ADMIN_SHOP_FIELDS_ROUTE,
       roles: SHOP_ADMIN_ROLES,
       sortOrder: 4,
+    },
+    {
+      id: 'admin-shop-variants',
+      label: 'shop:menu.variants.label',
+      description: 'shop:menu.variants.description',
+      icon: SlidersHorizontal,
+      to: ADMIN_SHOP_VARIANTS_ROUTE,
+      roles: SHOP_ADMIN_ROLES,
+      sortOrder: 4.5,
     },
     {
       id: 'admin-shop-references',
