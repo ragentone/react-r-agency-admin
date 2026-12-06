@@ -4,15 +4,15 @@ import { useTranslation } from 'react-i18next';
 
 import { flattenCategories } from '../category.tree';
 import type { IShopCategory } from '../category.types';
-import { SHOP_CHANNEL_LIMITS } from '../const';
 import type { ShopAudience } from '../channel.types';
+import { SHOP_CHANNEL_LIMITS } from '../const';
 import type { ChannelForm } from '../hooks/use.channel.form';
 import { ShopCategorySelect } from './ShopCategorySelect';
 import { ShopField } from './ShopField';
 import { ShopSelect } from './ShopSelect';
 
 export const ShopChannelFields: React.FC<{
-  form: ChannelForm;
+  form: Pick<ChannelForm, 'values' | 'set' | 'errorOf'>;
   categories: IShopCategory[];
   isDefault: boolean;
 }> = ({ form, categories, isDefault }) => {

@@ -18,6 +18,7 @@ import {
 import {
   ADMIN_SHOP_CATEGORIES_ROUTE,
   ADMIN_SHOP_CATEGORY_PAGE_ROUTE,
+  ADMIN_SHOP_CHANNEL_PAGE_ROUTE,
   ADMIN_SHOP_CHANNELS_ROUTE,
   ADMIN_SHOP_CHECKOUT_ROUTE,
   ADMIN_SHOP_FIELDS_ROUTE,
@@ -41,6 +42,11 @@ const PageAdminShop = lazyPage(
 const PageAdminShopCategories = lazyPage(
   () => import('./pages/PageAdminShopCategories.tsx').then(m => m.PageAdminShopCategories),
   'PageAdminShopCategories'
+);
+
+const PageAdminShopChannelPage = lazyPage(
+  () => import('./pages/PageAdminShopChannelPage.tsx').then(m => m.PageAdminShopChannelPage),
+  'PageAdminShopChannelPage'
 );
 
 const PageAdminShopChannels = lazyPage(
@@ -104,6 +110,13 @@ Core.router.register({
   path: ADMIN_SHOP_CATEGORIES_ROUTE,
   target: 'admin',
   page: PageAdminShopCategories,
+  meta: { title: 'Shop' },
+});
+
+Core.router.register({
+  path: ADMIN_SHOP_CHANNEL_PAGE_ROUTE,
+  target: 'admin',
+  page: PageAdminShopChannelPage,
   meta: { title: 'Shop' },
 });
 

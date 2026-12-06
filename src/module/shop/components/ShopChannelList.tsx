@@ -1,3 +1,4 @@
+import { useNavigate } from '@tanstack/react-router';
 import { Badge } from '@ui/shad-cn/components/badge.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -5,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { AdminPanel } from '../../admin/ui/AdminPanel';
 import type { IShopCategory } from '../category.types';
 import type { IShopChannel } from '../channel.types';
+import { adminShopChannelPagePath } from '../const';
 import type { ShopChannels } from '../hooks/use.shop.channels';
 import { ShopChannelDrawer } from './ShopChannelDrawer';
 import { ShopRow } from './ShopRow';
@@ -16,6 +18,7 @@ export const ShopChannelList: React.FC<{
   categories: IShopCategory[];
 }> = ({ admin, channels, categories }) => {
   const { t } = useTranslation('shop');
+  const navigate = useNavigate();
   const [edit, setEdit] = useState<{ channel: IShopChannel | null; open: boolean; key: number }>({
     channel: null,
     open: false,
@@ -46,7 +49,7 @@ export const ShopChannelList: React.FC<{
                 </Badge>
               )
             }
-            onClick={() => open(channel)}
+            onClick={() => void navigate({ to: adminShopChannelPagePath(channel.id) })}
           />
         ))}
       </AdminPanel>

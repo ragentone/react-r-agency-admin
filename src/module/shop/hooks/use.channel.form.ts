@@ -19,6 +19,16 @@ export const useChannelForm = (
     rootCategoryId: channel?.rootCategoryId ?? null,
     active: channel?.active ?? true,
     audience: channel?.audience ?? 'b2c',
+    defaultPaymentId: channel?.defaultPaymentId ?? null,
+    defaultShippingId: channel?.defaultShippingId ?? null,
+    defaultCountry: channel?.defaultCountry ?? 'DE',
+    defaultLanguage: channel?.defaultLanguage ?? 'de',
+    defaultCurrency: channel?.defaultCurrency ?? 'EUR',
+    paymentIds: channel?.paymentIds ?? [],
+    shippingIds: channel?.shippingIds ?? [],
+    countries: channel?.countries ?? [],
+    languages: channel?.languages ?? [],
+    currencies: channel?.currencies ?? [],
   });
   const [invalid, setInvalid] = useState<{ field: string; error: string } | null>(null);
 
