@@ -66,7 +66,8 @@
     "shop": "Anbieter",
     "contact": "Kontakt",
     "tax": "Steuern",
-    "bank": "Bankverbindung"
+    "bank": "Bankverbindung",
+    "stock": "Lager"
   },
   "vatMode": {
     "label": "Umsatzsteuer ausweisen",
@@ -938,5 +939,9 @@
     "saveFirst": "Speichere den Artikel, dann kannst du Varianten erzeugen.",
     "noColor": "Keine Farbe",
     "useColor": "Übernehmen"
+  },
+  "stock": {
+    "releaseLabel": "Lagerreservierung bei Storno freigeben",
+    "releaseHint": "Storniert der Kunde oder der Shop eine Bestellung, wird der Bestand wieder gutgeschrieben."
   }
 }

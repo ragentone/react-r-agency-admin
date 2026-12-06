@@ -14,6 +14,7 @@ const SECTIONS: { id: string; fields: ShopSettingField[] }[] = [
   { id: 'shop', fields: ['shopName', 'companyName', 'ownerName', 'street', 'zip', 'city'] },
   { id: 'contact', fields: ['email', 'phone'] },
   { id: 'tax', fields: ['taxNumber', 'vatId', 'taxNote'] },
+  { id: 'stock', fields: [] },
   { id: 'bank', fields: ['bankHolder', 'iban', 'bic'] },
 ];
 const TYPES: Partial<Record<ShopSettingField, string>> = { email: 'email', phone: 'tel' };
@@ -64,6 +65,20 @@ export const ShopSettingsTab: React.FC<{ admin: ShopAdmin; settings: IShopSettin
                   <Switch
                     checked={form.taxMode === 'vat'}
                     onCheckedChange={on => set({ taxMode: on ? 'vat' : 'small_business' })}
+                  />
+                </label>
+              )}
+              {section.id === 'stock' && (
+                <label className="flex min-h-14 cursor-pointer items-center gap-4">
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-body font-bold">{t('stock.releaseLabel')}</span>
+                    <span className="block text-caption text-muted-foreground">
+                      {t('stock.releaseHint')}
+                    </span>
+                  </span>
+                  <Switch
+                    checked={form.releaseStockOnCancel}
+                    onCheckedChange={on => set({ releaseStockOnCancel: on })}
                   />
                 </label>
               )}

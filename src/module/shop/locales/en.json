@@ -66,7 +66,8 @@
     "shop": "Provider",
     "contact": "Contact",
     "tax": "Taxes",
-    "bank": "Bank account"
+    "bank": "Bank account",
+    "stock": "Stock"
   },
   "vatMode": {
     "label": "Charge VAT",
@@ -938,5 +939,9 @@
     "saveFirst": "Save the article first, then you can generate variants.",
     "noColor": "No colour",
     "useColor": "Apply"
+  },
+  "stock": {
+    "releaseLabel": "Release stock reservation on cancel",
+    "releaseHint": "When a customer or the shop cancels an order, its stock is added back."
   }
 }

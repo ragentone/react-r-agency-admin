@@ -2,7 +2,10 @@ import type { SHOP_SETTING_LIMITS } from './const';
 
 export type ShopSettingField = keyof typeof SHOP_SETTING_LIMITS;
 export type ShopTaxMode = 'small_business' | 'vat';
-export type IShopSettings = Record<ShopSettingField, string> & { taxMode: ShopTaxMode };
+export type IShopSettings = Record<ShopSettingField, string> & {
+  taxMode: ShopTaxMode;
+  releaseStockOnCancel: boolean;
+};
 
 export interface IShopTaxRate {
   id: string;
