@@ -819,6 +819,9 @@
       "page": "Page {{page}} of {{pages}}",
       "prev": "Previous",
       "next": "Next"
+    },
+    "search": {
+      "placeholder": "Number, name or email"
     }
   },
   "checkout": {

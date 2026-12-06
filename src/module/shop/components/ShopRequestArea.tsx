@@ -4,9 +4,11 @@ import { useTranslation } from 'react-i18next';
 
 import { AdminPage } from '../../admin/ui/AdminPage';
 import { AdminTabsBar } from '../../admin/ui/AdminTabsBar';
+import { useDebounced } from '../hooks/use.shop.debounce';
 import { type IShopRequestPaging, useShopRequests } from '../hooks/use.shop.requests';
 import { SHOP_REQUEST_STATUSES, type ShopRequestFilter } from '../request.types';
 import { ShopPagination } from './ShopPagination';
+import { ShopSearchInput } from './ShopSearchInput';
 import { ShopRequestDrawer } from './ShopRequestDrawer';
 import { ShopRequestNotify } from './ShopRequestNotify';
 import { ShopRequestTable } from './ShopRequestTable';
@@ -17,12 +19,14 @@ const FILTERS: ShopRequestFilter[] = ['all', ...SHOP_REQUEST_STATUSES];
 export const ShopRequestArea: React.FC = () => {
   const { t } = useTranslation('shop');
   const [filter, setFilter] = useState<ShopRequestFilter>('new');
-  const [paging, setPaging] = useState<IShopRequestPaging>({ page: 1, size: 25 });
+  const [searchText, setSearchText] = useState('');
+  const search = useDebounced(searchText);
+  const [paging, setPaging] = useState<Omit<IShopRequestPaging, 'search'>>({ page: 1, size: 25 });
   const [edit, setEdit] = useState<{ id: string | null; open: boolean }>({
     id: null,
     open: false,
   });
-  const { rows, total, error, reload } = useShopRequests(filter, paging);
+  const { rows, total, error, reload } = useShopRequests(filter, { ...paging, search });
 
   return (
     <AdminPage slot="admin-shop-requests">
@@ -38,6 +42,13 @@ export const ShopRequestArea: React.FC = () => {
           label={t('requests.filterLabel')}
           fill={true}
           tabs={FILTERS.map(value => ({ value, label: t(`requests.filter.${value}`) }))}
+        />
+        <ShopSearchInput
+          value={searchText}
+          onChange={value => {
+            setSearchText(value);
+            setPaging(previous => ({ ...previous, page: 1 }));
+          }}
         />
         {rows && (
           <p className="text-body text-muted-foreground tabular-nums">

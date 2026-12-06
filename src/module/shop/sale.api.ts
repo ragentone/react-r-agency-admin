@@ -14,6 +14,7 @@ const ListQuery = parse(`
     $sortDir: String
     $page: Int
     $pageSize: Int
+    $search: String
   ) {
     adminShopSaleList(
       status: $status
@@ -23,6 +24,7 @@ const ListQuery = parse(`
       sortDir: $sortDir
       page: $page
       pageSize: $pageSize
+      search: $search
     ) { ${RESULT} total }
   }
 `);
@@ -43,6 +45,7 @@ export type IShopSaleFilter = {
   sortDir?: string;
   page?: string;
   pageSize?: string;
+  search?: string;
 };
 
 export const ShopSaleApi = {

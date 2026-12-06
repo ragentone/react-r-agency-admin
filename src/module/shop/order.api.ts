@@ -13,6 +13,7 @@ const ListQuery = parse(`
     $sortDir: String
     $page: Int
     $pageSize: Int
+    $search: String
   ) {
     adminShopOfferOrders(
       status: $status
@@ -21,6 +22,7 @@ const ListQuery = parse(`
       sortDir: $sortDir
       page: $page
       pageSize: $pageSize
+      search: $search
     ) { ${RESULT} orders total }
   }
 `);
@@ -36,7 +38,7 @@ export const ShopOrderApi = {
     page,
     pageSize,
     ...filter
-  }: { status?: string; payment?: string; sortBy?: string; sortDir?: string; page?: string; pageSize?: string } = {}) =>
+  }: { status?: string; payment?: string; sortBy?: string; sortDir?: string; page?: string; pageSize?: string; search?: string } = {}) =>
     run(
       ListQuery,
       'adminShopOfferOrders',

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { AdminPage } from '../../admin/ui/AdminPage';
 import { AdminTabsBar } from '../../admin/ui/AdminTabsBar';
+import { useDebounced } from '../hooks/use.shop.debounce';
 import { useShopOrders } from '../hooks/use.shop.orders';
 import { useShopSales } from '../hooks/use.shop.sales';
 import { ShopOfferApi } from '../offer.api';
@@ -18,6 +19,7 @@ import {
 } from '../sale.types';
 import { ShopOrderDrawer } from './ShopOrderDrawer';
 import { ShopPagination } from './ShopPagination';
+import { ShopSearchInput } from './ShopSearchInput';
 import { type IShopFilterField, ShopOrderFilters } from './ShopOrderFilters';
 import { ShopOrderTable } from './ShopOrderTable';
 import { ShopSaleDrawer } from './ShopSaleDrawer';
@@ -40,10 +42,15 @@ export const ShopOrderArea: React.FC = () => {
   const [orderFilter, setOrderFilter] = useState<Filter>({});
   const [saleSort, setSaleSort] = useState<IShopSort>({ by: 'date', dir: 'desc' });
   const [orderSort, setOrderSort] = useState<IShopSort>({ by: 'order', dir: 'desc' });
+  const [saleSearchText, setSaleSearchText] = useState('');
+  const [orderSearchText, setOrderSearchText] = useState('');
+  const saleSearch = useDebounced(saleSearchText);
+  const orderSearch = useDebounced(orderSearchText);
   const [salePage, setSalePage] = useState({ page: 1, size: 25 });
   const [orderPage, setOrderPage] = useState({ page: 1, size: 25 });
   const sales = useShopSales({
     ...saleFilter,
+    search: saleSearch,
     sortBy: saleSort.by,
     sortDir: saleSort.dir,
     page: String(salePage.page),
@@ -51,6 +58,7 @@ export const ShopOrderArea: React.FC = () => {
   });
   const orders = useShopOrders({
     ...orderFilter,
+    search: orderSearch,
     sortBy: orderSort.by,
     sortDir: orderSort.dir,
     page: String(orderPage.page),
@@ -127,14 +135,23 @@ export const ShopOrderArea: React.FC = () => {
           ]}
         />
         <TabsContent value="sales" className="mt-0 flex flex-col gap-4">
-          <ShopOrderFilters
-            fields={saleFields}
-            values={saleFilter}
-            onChange={(key, value) => {
-              setSaleFilter(previous => ({ ...previous, [key]: value }));
-              setSalePage(previous => ({ ...previous, page: 1 }));
-            }}
-          />
+          <div className="flex flex-wrap items-center gap-2">
+            <ShopSearchInput
+              value={saleSearchText}
+              onChange={value => {
+                setSaleSearchText(value);
+                setSalePage(previous => ({ ...previous, page: 1 }));
+              }}
+            />
+            <ShopOrderFilters
+              fields={saleFields}
+              values={saleFilter}
+              onChange={(key, value) => {
+                setSaleFilter(previous => ({ ...previous, [key]: value }));
+                setSalePage(previous => ({ ...previous, page: 1 }));
+              }}
+            />
+          </div>
           <ShopSaleTable
             rows={sales.rows}
             filtered={filtered(saleFilter)}
@@ -158,14 +175,23 @@ export const ShopOrderArea: React.FC = () => {
           )}
         </TabsContent>
         <TabsContent value="orders" className="mt-0 flex flex-col gap-4">
-          <ShopOrderFilters
-            fields={orderFields}
-            values={orderFilter}
-            onChange={(key, value) => {
-              setOrderFilter(previous => ({ ...previous, [key]: value }));
-              setOrderPage(previous => ({ ...previous, page: 1 }));
-            }}
-          />
+          <div className="flex flex-wrap items-center gap-2">
+            <ShopSearchInput
+              value={orderSearchText}
+              onChange={value => {
+                setOrderSearchText(value);
+                setOrderPage(previous => ({ ...previous, page: 1 }));
+              }}
+            />
+            <ShopOrderFilters
+              fields={orderFields}
+              values={orderFilter}
+              onChange={(key, value) => {
+                setOrderFilter(previous => ({ ...previous, [key]: value }));
+                setOrderPage(previous => ({ ...previous, page: 1 }));
+              }}
+            />
+          </div>
           <ShopOrderTable
             rows={orders.rows}
             filtered={filtered(orderFilter)}

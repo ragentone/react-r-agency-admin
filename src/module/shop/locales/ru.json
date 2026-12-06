@@ -835,6 +835,9 @@
       "page": "Страница {{page}} из {{pages}}",
       "prev": "Назад",
       "next": "Вперёд"
+    },
+    "search": {
+      "placeholder": "Номер, имя или e-mail"
     }
   },
   "checkout": {
