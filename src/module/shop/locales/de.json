@@ -383,7 +383,8 @@
     "hideAt": "Ausblenden ab",
     "hideHint": "Danach ist der Artikel wieder ausgeblendet.",
     "requestUpload": "Datei-Upload in Anfragen",
-    "requestUploadHint": "Kunden können bei dieser Leistung Dateien zur Anfrage hochladen (PDF, Bild)."
+    "requestUploadHint": "Kunden können bei dieser Leistung Dateien zur Anfrage hochladen (PDF, Bild).",
+    "stockByItem": "Artikelbestand auch zählen"
   },
   "images": {
     "add": "Bild hinzufügen",

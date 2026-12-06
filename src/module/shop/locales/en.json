@@ -383,7 +383,8 @@
     "hideAt": "Hide from",
     "hideHint": "Then the article is hidden again.",
     "requestUpload": "File upload in requests",
-    "requestUploadHint": "Customers can attach files (PDF, picture) to a request for this service."
+    "requestUploadHint": "Customers can attach files (PDF, picture) to a request for this service.",
+    "stockByItem": "Also count article stock"
   },
   "images": {
     "add": "Add image",

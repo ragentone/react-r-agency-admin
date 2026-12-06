@@ -46,6 +46,7 @@ export const newItemForm = (type: ShopItemType, channelIds: string[]): IShopItem
   condition: 'new',
   conditionNote: '',
   stock: '',
+  variantStockByItem: false,
   deliveryTime: '',
   weight: '',
   publishAt: '',

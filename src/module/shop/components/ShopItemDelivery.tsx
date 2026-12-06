@@ -1,3 +1,4 @@
+import { Switch } from '@ui/shad-cn/components/switch.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -21,6 +22,15 @@ export const ShopItemDelivery: React.FC<{ editor: ItemForm }> = ({ editor }) => 
           error={errorOf('stock')}
           onChange={value => set('stock', value)}
         />
+      )}
+      {isProduct && (
+        <label className="flex items-center justify-between gap-3 rounded-xl border border-border/50 px-3 py-2 text-body sm:col-span-2">
+          <span>{t('items.stockByItem')}</span>
+          <Switch
+            checked={form.variantStockByItem}
+            onCheckedChange={checked => set('variantStockByItem', checked === true)}
+          />
+        </label>
       )}
       <ShopField
         id="shop-item-delivery"

@@ -26,6 +26,8 @@ export interface IShopItemSummary {
 
 export interface IShopItem extends IShopItemSummary {
   slug: string;
+  /** Products with variants: also count the article stock. */
+  variantStockByItem: boolean;
   shortDescription: string;
   description: string;
   taxRateId: string | null;
