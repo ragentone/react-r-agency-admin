@@ -10,7 +10,7 @@ import { ShopPickingContext } from './ShopPickingContext';
 
 /** Button that opens the Mediathek picker; picked items come back as unsaved article copies. */
 export const ShopLibraryPick: React.FC<{
-  refType: 'item' | 'file';
+  refType: 'item' | 'file' | 'category';
   kinds: ShopLibraryKind[];
   max: number;
   onPick: (images: IShopImage[]) => void;

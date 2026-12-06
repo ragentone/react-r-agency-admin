@@ -60,7 +60,7 @@ export const listLibrary = (query: ILibraryQuery) =>
   );
 
 /** Unsaved copies for an article: `item` (images) or `file` (PDFs, videos). */
-export const copyLibraryItems = (ids: string[], refType: 'item' | 'file') =>
+export const copyLibraryItems = (ids: string[], refType: 'item' | 'file' | 'category') =>
   run(CopyMutation, 'adminShopLibraryCopy', raw => raw.items as IShopImage[], { ids, refType });
 
 export const uploadLibraryFile = (file: File, folderId: string | null) =>

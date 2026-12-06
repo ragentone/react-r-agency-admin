@@ -57,6 +57,8 @@ export const ShopCategoryFields: React.FC<{
           images={values.images}
           max={1}
           upload={form.upload}
+          library
+          libraryRef="category"
           onChange={images => set('images', images)}
         />
       </section>

@@ -13,7 +13,7 @@ import { ShopLoadState } from './ShopLoadState';
 
 /** Picks Mediathek items for an article; `max` limits the count. Opens fresh each time. */
 export const ShopLibraryPicker: React.FC<{
-  refType: 'item' | 'file';
+  refType: 'item' | 'file' | 'category';
   kinds: ShopLibraryKind[];
   max: number;
   onPick: (images: IShopImage[]) => void;

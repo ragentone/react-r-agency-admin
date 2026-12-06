@@ -18,9 +18,11 @@ export const ShopImageField: React.FC<{
   /** Crop ratio (width / height), default 1:1. */
   aspect?: number;
   onChange: (images: IShopImage[]) => void;
-  /** Article images: also pick them from the Mediathek. */
+  /** Also pick images from the Mediathek (articles, categories). */
   library?: boolean;
-}> = ({ images, max, upload, aspect, onChange, library = false }) => {
+  /** Which object the picked images belong to; default article. */
+  libraryRef?: 'item' | 'category';
+}> = ({ images, max, upload, aspect, onChange, library = false, libraryRef = 'item' }) => {
   const { t } = useTranslation('shop');
   const input = useRef<HTMLInputElement>(null);
   const free = max - images.length;
@@ -75,7 +77,7 @@ export const ShopImageField: React.FC<{
       )}
       {library && (
         <ShopLibraryPick
-          refType="item"
+          refType={libraryRef}
           kinds={['image']}
           max={free}
           onPick={picked => onChange([...images, ...picked])}
