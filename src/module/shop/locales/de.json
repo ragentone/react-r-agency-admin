@@ -71,7 +71,8 @@
     "contact": "Kontakt",
     "tax": "Steuern",
     "bank": "Bankverbindung",
-    "stock": "Lager"
+    "stock": "Lager",
+    "cart": "Warenkorb"
   },
   "vatMode": {
     "label": "Umsatzsteuer ausweisen",
@@ -727,20 +728,6 @@
     "categories": "Kategorien"
   },
   "dashboard": {
-    "title": "Aufgaben",
-    "stats": "{{total}} Artikel, davon {{active}} aktiv",
-    "open": "{{count}} offen",
-    "done": "Erledigt",
-    "tasks": {
-      "drafts": "Entwürfe",
-      "withoutPrice": "Artikel ohne Preis",
-      "withoutImage": "Aktive Artikel ohne Bild",
-      "withoutCategory": "Artikel ohne Kategorie",
-      "withoutChannel": "Artikel ohne Verkaufskanal",
-      "referencesInactive": "Referenzen ohne Freigabe",
-      "categoriesInactive": "Ausgeblendete Kategorien",
-      "requestsNew": "Neue Anfragen"
-    },
     "schedule": {
       "title": "Termine",
       "empty": "Keine Termine geplant.",
@@ -1007,6 +994,10 @@
     "saveFirst": "Speichere den Artikel, dann kannst du Varianten erzeugen.",
     "noColor": "Keine Farbe",
     "useColor": "Übernehmen"
+  },
+  "cartDrawer": {
+    "openLabel": "Warenkorb nach „In den Warenkorb“ öffnen",
+    "openHint": "Aus: Der Artikel wird nur hinzugefügt. Der Kunde bleibt auf der Seite und sieht eine Meldung."
   },
   "stock": {
     "releaseLabel": "Lagerreservierung bei Storno freigeben",

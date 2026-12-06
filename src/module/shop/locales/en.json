@@ -71,7 +71,8 @@
     "contact": "Contact",
     "tax": "Taxes",
     "bank": "Bank account",
-    "stock": "Stock"
+    "stock": "Stock",
+    "cart": "Cart"
   },
   "vatMode": {
     "label": "Charge VAT",
@@ -727,20 +728,6 @@
     "categories": "Categories"
   },
   "dashboard": {
-    "title": "Tasks",
-    "stats": "{{total}} articles, {{active}} published",
-    "open": "{{count}} open",
-    "done": "Done",
-    "tasks": {
-      "drafts": "Drafts",
-      "withoutPrice": "Articles without price",
-      "withoutImage": "Published articles without image",
-      "withoutCategory": "Articles without category",
-      "withoutChannel": "Articles without sales channel",
-      "referencesInactive": "References not approved",
-      "categoriesInactive": "Hidden categories",
-      "requestsNew": "New requests"
-    },
     "schedule": {
       "title": "Schedule",
       "empty": "No dates planned.",
@@ -1007,6 +994,10 @@
     "saveFirst": "Save the article first, then you can generate variants.",
     "noColor": "No colour",
     "useColor": "Apply"
+  },
+  "cartDrawer": {
+    "openLabel": "Open cart after “Add to cart”",
+    "openHint": "Off: the item is only added. The customer stays on the page and sees a message."
   },
   "stock": {
     "releaseLabel": "Release stock reservation on cancel",

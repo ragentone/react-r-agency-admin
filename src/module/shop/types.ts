@@ -5,6 +5,7 @@ export type ShopTaxMode = 'small_business' | 'vat';
 export type IShopSettings = Record<ShopSettingField, string> & {
   taxMode: ShopTaxMode;
   releaseStockOnCancel: boolean;
+  openCartAfterAdd: boolean;
 };
 
 export interface IShopTaxRate {

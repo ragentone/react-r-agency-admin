@@ -15,6 +15,7 @@ const SECTIONS: { id: string; fields: ShopSettingField[] }[] = [
   { id: 'contact', fields: ['email', 'phone'] },
   { id: 'tax', fields: ['taxNumber', 'vatId', 'taxNote'] },
   { id: 'stock', fields: [] },
+  { id: 'cart', fields: [] },
   { id: 'bank', fields: ['bankHolder', 'iban', 'bic'] },
 ];
 const TYPES: Partial<Record<ShopSettingField, string>> = { email: 'email', phone: 'tel' };
@@ -79,6 +80,20 @@ export const ShopSettingsTab: React.FC<{ admin: ShopAdmin; settings: IShopSettin
                   <Switch
                     checked={form.releaseStockOnCancel}
                     onCheckedChange={on => set({ releaseStockOnCancel: on })}
+                  />
+                </label>
+              )}
+              {section.id === 'cart' && (
+                <label className="flex min-h-14 cursor-pointer items-center gap-4">
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-body font-bold">{t('cartDrawer.openLabel')}</span>
+                    <span className="block text-caption text-muted-foreground">
+                      {t('cartDrawer.openHint')}
+                    </span>
+                  </span>
+                  <Switch
+                    checked={form.openCartAfterAdd}
+                    onCheckedChange={on => set({ openCartAfterAdd: on })}
                   />
                 </label>
               )}
