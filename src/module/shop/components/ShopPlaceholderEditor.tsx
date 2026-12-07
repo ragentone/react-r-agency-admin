@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { insertPlaceholder, type IPlaceholderMenu, ShopPlaceholder } from './flow.placeholder';
 import { ShopPlaceholderMenu } from './ShopPlaceholderMenu';
 
-const isHtml = (value: string) => /<\/?[a-z][^>]*>/i.test(value);
+const isHtml = (value: string) => /<\/?(p|br|strong|b|em|i|u|s|mark|span|a|ul|ol|li|h[1-3]|blockquote|hr)\b/i.test(value);
 
 /** Plain text saved before the editor existed: one paragraph per line. */
 const toHtml = (value: string) =>
