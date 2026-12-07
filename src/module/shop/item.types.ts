@@ -60,6 +60,13 @@ export interface IShopItem extends IShopItemSummary {
   /** ISO time or ''. The article is hidden again from then on. */
   hideAt: string;
   weight: number | null;
+  /** Products: barcode, digits only, '' = none. */
+  ean: string;
+  lengthMm: number | null;
+  widthMm: number | null;
+  heightMm: number | null;
+  /** Cents; the old price, struck through in the shop. null = none. */
+  compareAtPrice: number | null;
   mainCategoryId: string | null;
   categoryIds: string[];
   channelIds: string[];
@@ -87,6 +94,10 @@ export type IShopItemForm = Omit<
   | 'stock'
   | 'minStock'
   | 'weight'
+  | 'compareAtPrice'
+  | 'lengthMm'
+  | 'widthMm'
+  | 'heightMm'
   | 'packages'
   | 'fieldSetIds'
   | 'fieldValues'
@@ -103,6 +114,10 @@ export type IShopItemForm = Omit<
   stock: string;
   minStock: string;
   weight: string;
+  compareAtPrice: string;
+  lengthMm: string;
+  widthMm: string;
+  heightMm: string;
   minQuantity: string;
   priceTiers: IShopPriceTierForm[];
   files: IShopImage[];

@@ -14,6 +14,7 @@ import { ShopItemFiles } from './ShopItemFiles';
 import { ShopItemGeneral } from './ShopItemGeneral';
 import { ShopItemPrice } from './ShopItemPrice';
 import { ShopItemSpecs } from './ShopItemSpecs';
+import { ShopItemStock } from './ShopItemStock';
 import { ShopItemVariants } from './ShopItemVariants';
 import { ShopPackagesField } from './ShopPackagesField';
 
@@ -25,6 +26,7 @@ type CardId =
   | 'files'
   | 'variants'
   | 'specs'
+  | 'stock'
   | 'delivery'
   | 'fields'
   | 'assign';
@@ -34,7 +36,7 @@ const LAYOUT: Record<ShopItemTab, CardId[]> = {
   general: ['basic', 'price'],
   media: ['media', 'files'],
   variants: ['variants'],
-  specs: ['specs', 'delivery'],
+  specs: ['specs', 'stock', 'delivery'],
   fields: ['fields'],
   assign: ['assign'],
   seo: [],
@@ -71,16 +73,17 @@ export const ShopItemCards: React.FC<{
       <p className="text-caption text-muted-foreground">{t('variants.saveFirst')}</p>
     ),
     specs: <ShopItemSpecs editor={editor} />,
+    stock: <ShopItemStock editor={editor} />,
     delivery: <ShopItemDelivery editor={editor} />,
     fields: <ShopItemFields editor={editor} meta={meta} />,
     assign: <ShopItemAssign editor={editor} meta={meta} />,
   };
 
-  // The specs card (condition, weight) is for products only; delivery stays for all types.
+  // Specs and stock cards are for products only; delivery stays for all types.
   const ids: CardId[] =
     tab === 'general' && isService
       ? [...LAYOUT.general, 'packages']
-      : LAYOUT[tab].filter(id => id !== 'specs' || isProduct);
+      : LAYOUT[tab].filter(id => (id !== 'specs' && id !== 'stock') || isProduct);
 
   return (
     <>

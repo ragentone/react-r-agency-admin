@@ -1,6 +1,18 @@
+import { useNavigate } from '@tanstack/react-router';
+import { Button } from '@ui/shad-cn/components/button.tsx';
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from '@ui/shad-cn/components/empty.tsx';
+import { ListChecks } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { ADMIN_SHOP_FIELDS_ROUTE } from '../const';
 import { SHOP_FIELD_LIMITS } from '../field.types';
 import type { ItemForm } from '../hooks/use.item.form';
 import type { IShopItemMeta } from '../hooks/use.item.meta';
@@ -14,6 +26,26 @@ export const ShopItemFields: React.FC<{ editor: ItemForm; meta: IShopItemMeta }>
 }) => {
   const { t } = useTranslation('shop');
   const { form, set, errorOf } = editor;
+  const navigate = useNavigate();
+  // No sets yet: say what to do, instead of an empty search field.
+  if (meta.fieldSets.length === 0) {
+    return (
+      <Empty className="border-0 p-4">
+        <EmptyHeader>
+          <EmptyMedia variant="icon">
+            <ListChecks className="size-5" />
+          </EmptyMedia>
+          <EmptyTitle>{t('fields.noSetsTitle')}</EmptyTitle>
+          <EmptyDescription>{t('fields.noSets')}</EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent>
+          <Button variant="outline" onClick={() => void navigate({ to: ADMIN_SHOP_FIELDS_ROUTE })}>
+            {t('fields.openSets')}
+          </Button>
+        </EmptyContent>
+      </Empty>
+    );
+  }
   const chosen = form.fieldSetIds.flatMap(id => meta.fieldSets.filter(item => item.id === id));
   const own = chosen.flatMap(item => item.fields).filter(field => field.usage !== 'customer');
   const asked = chosen.flatMap(item => item.fields).filter(field => field.usage === 'customer');
@@ -26,9 +58,6 @@ export const ShopItemFields: React.FC<{ editor: ItemForm; meta: IShopItemMeta }>
         <p role="alert" className="text-caption text-destructive">
           {error}
         </p>
-      )}
-      {meta.fieldSets.length === 0 && (
-        <p className="text-caption text-muted-foreground">{t('fields.noSets')}</p>
       )}
       <ShopCheckList
         items={meta.fieldSets.map(item => ({ id: item.id, label: item.name }))}

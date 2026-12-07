@@ -55,6 +55,11 @@ export const newItemForm = (type: ShopItemType, channelIds: string[]): IShopItem
   variantStockByItem: false,
   deliveryTime: '',
   weight: '',
+  ean: '',
+  compareAtPrice: '',
+  lengthMm: '',
+  widthMm: '',
+  heightMm: '',
   publishAt: '',
   hideAt: '',
   mainCategoryId: null,
@@ -91,6 +96,12 @@ export const toItemForm = (item: IShopItem): IShopItemForm => {
     stock: asText(item.stock),
     minStock: asText(item.minStock),
     weight: asText(item.weight),
+    ean: item.ean ?? '',
+    compareAtPrice:
+      item.compareAtPrice === null ? '' : (item.compareAtPrice / 100).toFixed(2).replace('.', ','),
+    lengthMm: asText(item.lengthMm),
+    widthMm: asText(item.widthMm),
+    heightMm: asText(item.heightMm),
     publishAt: toLocalInput(item.publishAt),
     hideAt: toLocalInput(item.hideAt),
   };
@@ -100,7 +111,19 @@ export const toItemForm = (item: IShopItem): IShopItemForm => {
 export const toItemValues = (
   form: IShopItemForm
 ):
-  | { field: 'price' | 'stock' | 'weight' | 'packages' | 'minQuantity' | 'priceTiers' }
+  | {
+      field:
+        | 'price'
+        | 'stock'
+        | 'weight'
+        | 'packages'
+        | 'minQuantity'
+        | 'priceTiers'
+        | 'compareAtPrice'
+        | 'lengthMm'
+        | 'widthMm'
+        | 'heightMm';
+    }
   | { values: IShopItemValues } => {
   const isService = form.type === 'service';
   const packages = isService ? toPackages(form.packages, parseMoney) : undefined;
@@ -117,6 +140,14 @@ export const toItemValues = (
   if (priceNet === undefined || (netEntry && priceNet === null)) return { field: 'price' };
   if (stock === undefined || minStock === undefined) return { field: 'stock' };
   if (weight === undefined) return { field: 'weight' };
+  const compareAtPrice = parseMoney(form.compareAtPrice);
+  if (compareAtPrice === undefined) return { field: 'compareAtPrice' };
+  const lengthMm = parseCount(form.lengthMm);
+  if (lengthMm === undefined) return { field: 'lengthMm' };
+  const widthMm = parseCount(form.widthMm);
+  if (widthMm === undefined) return { field: 'widthMm' };
+  const heightMm = parseCount(form.heightMm);
+  if (heightMm === undefined) return { field: 'heightMm' };
   const minQuantity = parseCount(form.minQuantity);
   if (!minQuantity) return { field: 'minQuantity' };
   const priceTiers = form.priceTiers.map(tier => ({
@@ -134,6 +165,11 @@ export const toItemValues = (
       stock,
       minStock,
       weight,
+      ean: form.ean.trim(),
+      compareAtPrice,
+      lengthMm,
+      widthMm,
+      heightMm,
       minQuantity,
       priceTiers: priceTiers as { fromQuantity: number; priceCents: number }[],
       packages,

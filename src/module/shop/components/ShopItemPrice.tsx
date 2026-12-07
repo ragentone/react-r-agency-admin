@@ -94,6 +94,17 @@ export const ShopItemPrice: React.FC<{ editor: ItemForm; meta: IShopItemMeta }> 
             error={errorOf('price')}
             onChange={typeGross}
           />
+          {(isProduct || form.priceMode === 'fixed') && (
+            <ShopPriceField
+              id="shop-item-compare-price"
+              label={t('items.compareAtPrice')}
+              hint={t('items.compareAtHint')}
+              placeholder="0,00"
+              value={form.compareAtPrice}
+              error={errorOf('compareAtPrice')}
+              onChange={value => set('compareAtPrice', value)}
+            />
+          )}
         </>
       )}
       {isProduct && <ShopItemTiers editor={editor} />}
