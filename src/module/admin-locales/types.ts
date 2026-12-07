@@ -4,6 +4,7 @@ export interface ILocaleItem {
   name: string;
   active: boolean;
   isBase: boolean;
+  timezone: string;
 }
 
 /** Result of `adminLocaleList`: all languages (base first) and the time zone. */

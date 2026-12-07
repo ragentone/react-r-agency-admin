@@ -15,7 +15,7 @@
   "delete": "Löschen",
   "deleted": "Gelöscht",
   "deleteTitle": "Diesen Baustein in allen Sprachen löschen?",
-  "metaHint": "Titel, Typ und Sichtbarkeit werden auf Deutsch geändert. Hier geht es nur um den Text dieser Sprache.",
+  "metaHint": "Titel, Typ und Sichtbarkeit werden in der Basissprache Englisch geändert. Hier bearbeitest du nur den Text dieser Sprache.",
   "drawer": {
     "new": "Neuer Baustein",
     "edit": "{{key}}"

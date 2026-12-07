@@ -16,7 +16,7 @@ export interface ITextBlockMeta {
 export interface ITextBlockItem extends ITextBlockMeta {
   key: string;
   namespace: string;
-  /** Text of every language, German included. */
+  /** Text of every language, the base language (English) included. */
   values: Record<string, string>;
   states: Record<string, TextBlockState>;
 }

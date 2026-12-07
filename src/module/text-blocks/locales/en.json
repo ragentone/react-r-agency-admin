@@ -15,7 +15,7 @@
   "delete": "Delete",
   "deleted": "Deleted",
   "deleteTitle": "Delete this block in all languages?",
-  "metaHint": "Title, type and visibility are changed in German. Here you only edit the text of this language.",
+  "metaHint": "Title, type and visibility are changed in the base language (English). Here you only edit the text of this language.",
   "drawer": {
     "new": "New block",
     "edit": "{{key}}"

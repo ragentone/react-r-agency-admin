@@ -1,4 +1,5 @@
 import { AppDrawer } from '@ui/patterns/drawer';
+import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Field, FieldLabel } from '@ui/shad-cn/components/field.tsx';
 import { Switch } from '@ui/shad-cn/components/switch.tsx';
 import React from 'react';
@@ -7,21 +8,48 @@ import { useTranslation } from 'react-i18next';
 import type { ILocaleItem } from '../types';
 import { LocaleZoneSelect } from './LocaleZoneSelect';
 
-/** Config of one language: on or off, and its time zone. Each change saves right away. */
-export const LocaleConfigDrawer: React.FC<{
+/** Changes not saved yet. Only the fields the user touched are set. */
+export interface ILocaleDraft {
+  active?: boolean;
+  timezone?: string;
+}
+
+interface IProps {
   locale: ILocaleItem | null;
+  draft: ILocaleDraft;
   busy: boolean;
+  dirty: boolean;
+  onDraft: (draft: ILocaleDraft) => void;
+  onSave: () => void;
   onOpenChange: (open: boolean) => void;
-  onToggle: (active: boolean) => void;
-  onTimezone: (zone: string) => void;
-}> = ({ locale, busy, onOpenChange, onToggle, onTimezone }) => {
+}
+
+/** Config of one language: on or off, and its time zone. Changes are saved with the footer button. */
+export const LocaleConfigDrawer: React.FC<IProps> = ({
+  locale,
+  draft,
+  busy,
+  dirty,
+  onDraft,
+  onSave,
+  onOpenChange,
+}) => {
   const { t } = useTranslation('admin-locales');
+  const active = draft.active ?? locale?.active ?? false;
+  const zone = draft.timezone ?? locale?.timezone ?? 'UTC';
+
   return (
     <AppDrawer
       open={locale !== null}
       onOpenChange={onOpenChange}
       title={locale ? `${locale.name} (${locale.code})` : ''}
       size="auto"
+      locked={busy}
+      footer={
+        <Button className="w-full font-bold" disabled={!dirty || busy} onClick={onSave}>
+          {t('save')}
+        </Button>
+      }
     >
       {locale && (
         <div className="flex flex-col gap-6 p-4">
@@ -33,19 +61,19 @@ export const LocaleConfigDrawer: React.FC<{
               </span>
             </div>
             <Switch
-              checked={locale.active}
+              checked={active}
               disabled={busy || locale.isBase}
               aria-label={t('active')}
-              onCheckedChange={onToggle}
+              onCheckedChange={value => onDraft({ ...draft, active: value })}
             />
           </div>
           <Field>
             <FieldLabel>{t('column.zone')}</FieldLabel>
             <LocaleZoneSelect
-              value={locale.timezone}
+              value={zone}
               disabled={busy}
               label={t('column.zone')}
-              onChange={onTimezone}
+              onChange={value => onDraft({ ...draft, timezone: value })}
             />
           </Field>
         </div>

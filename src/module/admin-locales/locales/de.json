@@ -32,5 +32,6 @@
   },
   "activeHint": "Aus: die Sprache wird im Frontend und im Admin nicht angeboten.",
   "zoneSearch": "Zeitzone suchen …",
-  "zoneEmpty": "Keine Zeitzone gefunden."
+  "zoneEmpty": "Keine Zeitzone gefunden.",
+  "save": "Speichern"
 }

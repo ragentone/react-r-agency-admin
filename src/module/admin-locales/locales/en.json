@@ -32,5 +32,6 @@
   },
   "activeHint": "Off: the language is not offered in the frontend or the admin.",
   "zoneSearch": "Search time zone …",
-  "zoneEmpty": "No time zone found."
+  "zoneEmpty": "No time zone found.",
+  "save": "Save"
 }

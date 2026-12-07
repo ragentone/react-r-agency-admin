@@ -89,7 +89,6 @@ export interface IAdminLocaleListReturn {
   field: Maybe<string>;
   locales: Maybe<ScalarJSON>;
   success: Maybe<boolean>;
-  timezone: Maybe<string>;
 }
 
 /** GraphQL: `adminLocaleSetActiveReturn` */
@@ -104,8 +103,8 @@ export interface IAdminLocaleSetActiveReturn {
 export interface IAdminLocaleSetTimezoneReturn {
   error: Maybe<string>;
   field: Maybe<string>;
+  locale: Maybe<ScalarJSON>;
   success: Maybe<boolean>;
-  timezone: Maybe<string>;
 }
 
 /** GraphQL: `adminMinecraftBackupLinkReturn` */
@@ -2225,7 +2224,6 @@ export interface ILoadNewsArticlesTeaserImage {
 export interface ILocaleResolverLocalesReturn {
   base: Maybe<string>;
   locales: Maybe<ScalarJSON>;
-  timezone: Maybe<string>;
 }
 
 /** GraphQL: `locationReverseReturn` */

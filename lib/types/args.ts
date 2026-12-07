@@ -87,6 +87,7 @@ export interface IMutationAdminLocaleSetActiveArgs {
 
 /** Arguments of `Mutation.adminLocaleSetTimezone` */
 export interface IMutationAdminLocaleSetTimezoneArgs {
+  code: string;
   timezone: string;
 }
 

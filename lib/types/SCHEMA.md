@@ -73,8 +73,7 @@ Query  ‹IQuery›
 │   ├── error: String
 │   ├── field: String
 │   ├── locales: JSON
-│   ├── success: Boolean
-│   └── timezone: String
+│   └── success: Boolean
 ├── adminMinecraftBackups: adminMinecraftBackupsReturn  ‹IAdminMinecraftBackupsReturn›
 │   ├── $serverId: String!
 │   ├── backups: JSON
@@ -682,8 +681,7 @@ Query  ‹IQuery›
 │   └── type: String
 ├── localeResolverLocales: localeResolverLocalesReturn  ‹ILocaleResolverLocalesReturn›
 │   ├── base: String
-│   ├── locales: JSON
-│   └── timezone: String
+│   └── locales: JSON
 ├── locationReverse: locationReverseReturn  ‹ILocationReverseReturn›
 │   ├── $lat: String!
 │   ├── $lon: String!
@@ -1597,11 +1595,12 @@ Mutation  ‹IMutation›
 │   ├── locale: JSON
 │   └── success: Boolean
 ├── adminLocaleSetTimezone: adminLocaleSetTimezoneReturn  ‹IAdminLocaleSetTimezoneReturn›
+│   ├── $code: String!
 │   ├── $timezone: String!
 │   ├── error: String
 │   ├── field: String
-│   ├── success: Boolean
-│   └── timezone: String
+│   ├── locale: JSON
+│   └── success: Boolean
 ├── adminMinecraftBackup: adminMinecraftBackupReturn  ‹IAdminMinecraftBackupReturn›
 │   ├── $serverId: String!
 │   ├── error: String

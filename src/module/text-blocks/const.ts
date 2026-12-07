@@ -9,4 +9,4 @@ export const TEXT_BLOCK_KEY_MAX = 120;
 export const TEXT_BLOCK_TITLE_MAX = 120;
 export const TEXT_BLOCK_KEY_PATTERN = /^[a-z0-9]+(?:[.-][a-z0-9]+)*$/;
 export const TEXT_BLOCK_LOCALES = ['de', 'en', 'ru'] as const;
-export const TEXT_BLOCK_SOURCE_LOCALE = 'de';
+export const TEXT_BLOCK_SOURCE_LOCALE = 'en';

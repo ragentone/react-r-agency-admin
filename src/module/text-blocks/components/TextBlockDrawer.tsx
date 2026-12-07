@@ -20,7 +20,7 @@ import { TextBlockValue } from './TextBlockValue';
 
 const EMPTY_META: ITextBlockMeta = { title: '', type: 'text', visibility: 'internal' };
 
-/** Create (`block` = null) or change a block. Other languages are translations of the German text. */
+/** Create (`block` = null) or change a block. Other languages are translations of the English base text. */
 export const TextBlockDrawer: React.FC<{
   block: ITextBlockItem | null;
   open: boolean;
@@ -43,7 +43,7 @@ export const TextBlockDrawer: React.FC<{
     keyValue.trim().length > 0 &&
     keyValue.trim().length <= TEXT_BLOCK_KEY_MAX &&
     TEXT_BLOCK_KEY_PATTERN.test(keyValue.trim());
-  // An HTML block that becomes plain text: the German text loses its formatting.
+  // An HTML block that becomes plain text: the base text loses its formatting.
   const losesFormat = Boolean(block) && block?.type === 'html' && meta.type !== 'html';
   const submitDisabled =
     !meta.title.trim() || (isNew && !keyOk) || (losesFormat && !confirmed && !translating);
