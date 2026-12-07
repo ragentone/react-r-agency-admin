@@ -1,0 +1,31 @@
+{
+  "title": "Sprachen",
+  "subtitle": "Sprachen der Plattform und Zeitzone für Datumsangaben",
+  "menu": {
+    "label": "Sprachen",
+    "description": "Sprachen und Zeitzone"
+  },
+  "languages": "Sprachen",
+  "loading": "Lädt …",
+  "retry": "Erneut versuchen",
+  "saved": "Gespeichert",
+  "base": "Basis",
+  "baseHint": "Basissprache: Quelle aller Textbausteine und Ersatz für fehlende Übersetzungen. Sie bleibt aktiv.",
+  "active": "Aktiv",
+  "inactive": "Inaktiv",
+  "timezone": {
+    "title": "Zeitzone",
+    "hint": "Datumsangaben in Mails und Textbausteinen nutzen diese Zeitzone.",
+    "save": "Speichern",
+    "now": "Jetzt dort: {{time}}"
+  },
+  "error": {
+    "load": "Die Sprachen konnten nicht geladen werden.",
+    "network": "Netzwerkfehler.",
+    "unknown": "Etwas ist schiefgegangen.",
+    "notAuthorized": "Keine Berechtigung.",
+    "baseInactive": "Die Basissprache kann nicht deaktiviert werden.",
+    "notFound": "Sprache nicht gefunden.",
+    "timezone": "Unbekannte Zeitzone."
+  }
+}

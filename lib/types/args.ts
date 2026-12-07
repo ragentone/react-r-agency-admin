@@ -79,6 +79,17 @@ export interface IMutationAdminCronRunArgs {
   name: string;
 }
 
+/** Arguments of `Mutation.adminLocaleSetActive` */
+export interface IMutationAdminLocaleSetActiveArgs {
+  active: boolean;
+  code: string;
+}
+
+/** Arguments of `Mutation.adminLocaleSetTimezone` */
+export interface IMutationAdminLocaleSetTimezoneArgs {
+  timezone: string;
+}
+
 /** Arguments of `Mutation.adminMinecraftBackup` */
 export interface IMutationAdminMinecraftBackupArgs {
   serverId: string;
@@ -450,6 +461,12 @@ export interface IMutationAdminShopCheckoutShippingSaveArgs {
   values: ScalarJSON;
 }
 
+/** Arguments of `Mutation.adminShopCustomerSave` */
+export interface IMutationAdminShopCustomerSaveArgs {
+  id: ScalarID;
+  values: ScalarJSON;
+}
+
 /** Arguments of `Mutation.adminShopFieldDelete` */
 export interface IMutationAdminShopFieldDeleteArgs {
   id: ScalarID;
@@ -457,6 +474,17 @@ export interface IMutationAdminShopFieldDeleteArgs {
 
 /** Arguments of `Mutation.adminShopFieldSave` */
 export interface IMutationAdminShopFieldSaveArgs {
+  id?: InputMaybe<ScalarID>;
+  values: ScalarJSON;
+}
+
+/** Arguments of `Mutation.adminShopFlowDelete` */
+export interface IMutationAdminShopFlowDeleteArgs {
+  id: ScalarID;
+}
+
+/** Arguments of `Mutation.adminShopFlowSave` */
+export interface IMutationAdminShopFlowSaveArgs {
   id?: InputMaybe<ScalarID>;
   values: ScalarJSON;
 }
@@ -554,6 +582,24 @@ export interface IMutationAdminShopLibrarySaveArgs {
 export interface IMutationAdminShopLibraryUploadArgs {
   file: Array<InputMaybe<ScalarUpload>>;
   folderId?: InputMaybe<ScalarID>;
+}
+
+/** Arguments of `Mutation.adminShopMailReset` */
+export interface IMutationAdminShopMailResetArgs {
+  key: string;
+}
+
+/** Arguments of `Mutation.adminShopMailSave` */
+export interface IMutationAdminShopMailSaveArgs {
+  key: string;
+  values: ScalarJSON;
+}
+
+/** Arguments of `Mutation.adminShopMailTest` */
+export interface IMutationAdminShopMailTestArgs {
+  email: string;
+  key: string;
+  values: ScalarJSON;
 }
 
 /** Arguments of `Mutation.adminShopNumberSave` */
@@ -680,6 +726,21 @@ export interface IMutationAdminSystemReleasePlanArgs {
   bump?: InputMaybe<string>;
   notes?: InputMaybe<string>;
   required?: InputMaybe<boolean>;
+}
+
+/** Arguments of `Mutation.adminTextBlockRemove` */
+export interface IMutationAdminTextBlockRemoveArgs {
+  key: string;
+}
+
+/** Arguments of `Mutation.adminTextBlockSave` */
+export interface IMutationAdminTextBlockSaveArgs {
+  key: string;
+  locale: string;
+  title: string;
+  type: string;
+  value?: InputMaybe<string>;
+  visibility: string;
 }
 
 /** Arguments of `Mutation.adminUserCreate` */
@@ -1807,9 +1868,38 @@ export interface IQueryAdminPluginTablesArgs {
   pluginId: string;
 }
 
+/** Arguments of `Query.adminShopCustomerGet` */
+export interface IQueryAdminShopCustomerGetArgs {
+  id: ScalarID;
+}
+
+/** Arguments of `Query.adminShopCustomerList` */
+export interface IQueryAdminShopCustomerListArgs {
+  page?: InputMaybe<number>;
+  pageSize?: InputMaybe<number>;
+  search?: InputMaybe<string>;
+}
+
 /** Arguments of `Query.adminShopDashboardGet` */
 export interface IQueryAdminShopDashboardGetArgs {
   values?: InputMaybe<ScalarJSON>;
+}
+
+/** Arguments of `Query.adminShopFlowGet` */
+export interface IQueryAdminShopFlowGetArgs {
+  id: ScalarID;
+}
+
+/** Arguments of `Query.adminShopFlowList` */
+export interface IQueryAdminShopFlowListArgs {
+  page?: InputMaybe<number>;
+  pageSize?: InputMaybe<number>;
+  search?: InputMaybe<string>;
+}
+
+/** Arguments of `Query.adminShopFlowLogs` */
+export interface IQueryAdminShopFlowLogsArgs {
+  id: ScalarID;
 }
 
 /** Arguments of `Query.adminShopItemGet` */
@@ -1838,6 +1928,17 @@ export interface IQueryAdminShopLibraryListArgs {
   folderId?: InputMaybe<ScalarID>;
   kind?: InputMaybe<string>;
   search?: InputMaybe<string>;
+}
+
+/** Arguments of `Query.adminShopMailGet` */
+export interface IQueryAdminShopMailGetArgs {
+  key: string;
+}
+
+/** Arguments of `Query.adminShopMailPreview` */
+export interface IQueryAdminShopMailPreviewArgs {
+  key: string;
+  values: ScalarJSON;
 }
 
 /** Arguments of `Query.adminShopOfferGet` */
@@ -2227,6 +2328,11 @@ export interface IQuerySystemVersionArgs {
 export interface IQueryTemplateRenderArgs {
   context?: InputMaybe<ScalarJSON>;
   template: string;
+}
+
+/** Arguments of `Query.textBlockBlock` */
+export interface IQueryTextBlockBlockArgs {
+  key: string;
 }
 
 /** Arguments of `Query.timelineBestEntries` */

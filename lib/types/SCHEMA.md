@@ -7,9 +7,9 @@
 
 | Bereich               | Anzahl |
 | --------------------- | -----: |
-| [Query](#query)       |    197 |
-| [Mutation](#mutation) |    302 |
-| Object-Types          |    554 |
+| [Query](#query)       |    209 |
+| [Mutation](#mutation) |    312 |
+| Object-Types          |    576 |
 | Interfaces            |      0 |
 | Unions                |      0 |
 | [Inputs](#inputs)     |     21 |
@@ -69,6 +69,12 @@ Query  ‹IQuery›
 │   ├── error: String
 │   ├── report: JSON
 │   └── success: Boolean
+├── adminLocaleList: adminLocaleListReturn  ‹IAdminLocaleListReturn›
+│   ├── error: String
+│   ├── field: String
+│   ├── locales: JSON
+│   ├── success: Boolean
+│   └── timezone: String
 ├── adminMinecraftBackups: adminMinecraftBackupsReturn  ‹IAdminMinecraftBackupsReturn›
 │   ├── $serverId: String!
 │   ├── backups: JSON
@@ -232,6 +238,21 @@ Query  ‹IQuery›
 │   ├── payments: JSON
 │   ├── shippings: JSON
 │   └── success: Boolean
+├── adminShopCustomerGet: adminShopCustomerGetReturn  ‹IAdminShopCustomerGetReturn›
+│   ├── $id: ID!
+│   ├── customer: JSON
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── adminShopCustomerList: adminShopCustomerListReturn  ‹IAdminShopCustomerListReturn›
+│   ├── $page: Int
+│   ├── $pageSize: Int
+│   ├── $search: String
+│   ├── customers: JSON
+│   ├── error: String
+│   ├── field: String
+│   ├── success: Boolean
+│   └── total: Int
 ├── adminShopDashboardGet: adminShopDashboardGetReturn  ‹IAdminShopDashboardGetReturn›
 │   ├── $values: JSON
 │   ├── error: String
@@ -243,6 +264,27 @@ Query  ‹IQuery›
 │   ├── error: String
 │   ├── field: String
 │   ├── sets: JSON
+│   └── success: Boolean
+├── adminShopFlowGet: adminShopFlowGetReturn  ‹IAdminShopFlowGetReturn›
+│   ├── $id: ID!
+│   ├── error: String
+│   ├── field: String
+│   ├── flow: JSON
+│   └── success: Boolean
+├── adminShopFlowList: adminShopFlowListReturn  ‹IAdminShopFlowListReturn›
+│   ├── $page: Int
+│   ├── $pageSize: Int
+│   ├── $search: String
+│   ├── error: String
+│   ├── field: String
+│   ├── flows: JSON
+│   ├── success: Boolean
+│   └── total: Int
+├── adminShopFlowLogs: adminShopFlowLogsReturn  ‹IAdminShopFlowLogsReturn›
+│   ├── $id: ID!
+│   ├── error: String
+│   ├── field: String
+│   ├── logs: JSON
 │   └── success: Boolean
 ├── adminShopItemGet: adminShopItemGetReturn  ‹IAdminShopItemGetReturn›
 │   ├── $id: ID!
@@ -280,6 +322,24 @@ Query  ‹IQuery›
 │   ├── folders: JSON
 │   ├── item: JSON
 │   ├── items: JSON
+│   └── success: Boolean
+├── adminShopMailGet: adminShopMailGetReturn  ‹IAdminShopMailGetReturn›
+│   ├── $key: String!
+│   ├── error: String
+│   ├── field: String
+│   ├── mail: JSON
+│   └── success: Boolean
+├── adminShopMailList: adminShopMailListReturn  ‹IAdminShopMailListReturn›
+│   ├── error: String
+│   ├── field: String
+│   ├── mails: JSON
+│   └── success: Boolean
+├── adminShopMailPreview: adminShopMailPreviewReturn  ‹IAdminShopMailPreviewReturn›
+│   ├── $key: String!
+│   ├── $values: JSON!
+│   ├── error: String
+│   ├── field: String
+│   ├── preview: JSON
 │   └── success: Boolean
 ├── adminShopOfferGet: adminShopOfferGetReturn  ‹IAdminShopOfferGetReturn›
 │   ├── $requestId: ID!
@@ -427,6 +487,11 @@ Query  ‹IQuery›
 │   ├── error: String
 │   ├── field: String
 │   ├── storage: JSON
+│   └── success: Boolean
+├── adminTextBlockList: adminTextBlockListReturn  ‹IAdminTextBlockListReturn›
+│   ├── blocks: JSON
+│   ├── error: String
+│   ├── field: String
 │   └── success: Boolean
 ├── adminUserGet: adminUserGetReturn  ‹IAdminUserGetReturn›
 │   ├── $userId: ID!
@@ -615,6 +680,10 @@ Query  ‹IQuery›
 │   │   └── type: String
 │   ├── nextPage: String
 │   └── type: String
+├── localeResolverLocales: localeResolverLocalesReturn  ‹ILocaleResolverLocalesReturn›
+│   ├── base: String
+│   ├── locales: JSON
+│   └── timezone: String
 ├── locationReverse: locationReverseReturn  ‹ILocationReverseReturn›
 │   ├── $lat: String!
 │   ├── $lon: String!
@@ -971,6 +1040,11 @@ Query  ‹IQuery›
 │   ├── $context: JSON
 │   ├── $template: String!
 │   ├── html: String
+│   └── success: Boolean
+├── textBlockBlock: textBlockBlockReturn  ‹ITextBlockBlockReturn›
+│   ├── $key: String!
+│   ├── block: JSON
+│   ├── error: String
 │   └── success: Boolean
 ├── timelineBestEntries: timelineBestEntriesReturn  ‹ITimelineBestEntriesReturn›
 │   ├── $limit: Int
@@ -1515,6 +1589,19 @@ Mutation  ‹IMutation›
 │   ├── error: String
 │   ├── run: JSON
 │   └── success: Boolean
+├── adminLocaleSetActive: adminLocaleSetActiveReturn  ‹IAdminLocaleSetActiveReturn›
+│   ├── $active: Boolean!
+│   ├── $code: String!
+│   ├── error: String
+│   ├── field: String
+│   ├── locale: JSON
+│   └── success: Boolean
+├── adminLocaleSetTimezone: adminLocaleSetTimezoneReturn  ‹IAdminLocaleSetTimezoneReturn›
+│   ├── $timezone: String!
+│   ├── error: String
+│   ├── field: String
+│   ├── success: Boolean
+│   └── timezone: String
 ├── adminMinecraftBackup: adminMinecraftBackupReturn  ‹IAdminMinecraftBackupReturn›
 │   ├── $serverId: String!
 │   ├── error: String
@@ -1893,6 +1980,12 @@ Mutation  ‹IMutation›
 │   ├── payments: JSON
 │   ├── shippings: JSON
 │   └── success: Boolean
+├── adminShopCustomerSave: adminShopCustomerSaveReturn  ‹IAdminShopCustomerSaveReturn›
+│   ├── $id: ID!
+│   ├── $values: JSON!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
 ├── adminShopFieldDelete: adminShopFieldDeleteReturn  ‹IAdminShopFieldDeleteReturn›
 │   ├── $id: ID!
 │   ├── error: String
@@ -1905,6 +1998,18 @@ Mutation  ‹IMutation›
 │   ├── error: String
 │   ├── field: String
 │   ├── sets: JSON
+│   └── success: Boolean
+├── adminShopFlowDelete: adminShopFlowDeleteReturn  ‹IAdminShopFlowDeleteReturn›
+│   ├── $id: ID!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── adminShopFlowSave: adminShopFlowSaveReturn  ‹IAdminShopFlowSaveReturn›
+│   ├── $id: ID
+│   ├── $values: JSON!
+│   ├── error: String
+│   ├── field: String
+│   ├── id: ID
 │   └── success: Boolean
 ├── adminShopFolderRemove: adminShopFolderRemoveReturn  ‹IAdminShopFolderRemoveReturn›
 │   ├── $id: ID!
@@ -2034,6 +2139,24 @@ Mutation  ‹IMutation›
 │   ├── folders: JSON
 │   ├── item: JSON
 │   ├── items: JSON
+│   └── success: Boolean
+├── adminShopMailReset: adminShopMailResetReturn  ‹IAdminShopMailResetReturn›
+│   ├── $key: String!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── adminShopMailSave: adminShopMailSaveReturn  ‹IAdminShopMailSaveReturn›
+│   ├── $key: String!
+│   ├── $values: JSON!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── adminShopMailTest: adminShopMailTestReturn  ‹IAdminShopMailTestReturn›
+│   ├── $email: String!
+│   ├── $key: String!
+│   ├── $values: JSON!
+│   ├── error: String
+│   ├── field: String
 │   └── success: Boolean
 ├── adminShopNumberSave: adminShopNumberSaveReturn  ‹IAdminShopNumberSaveReturn›
 │   ├── $key: String!
@@ -2180,6 +2303,23 @@ Mutation  ‹IMutation›
 │   ├── error: String
 │   ├── field: String
 │   ├── started: Boolean
+│   └── success: Boolean
+├── adminTextBlockRemove: adminTextBlockRemoveReturn  ‹IAdminTextBlockRemoveReturn›
+│   ├── $key: String!
+│   ├── error: String
+│   ├── field: String
+│   ├── removed: Boolean
+│   └── success: Boolean
+├── adminTextBlockSave: adminTextBlockSaveReturn  ‹IAdminTextBlockSaveReturn›
+│   ├── $key: String!
+│   ├── $locale: String!
+│   ├── $title: String!
+│   ├── $type: String!
+│   ├── $value: String
+│   ├── $visibility: String!
+│   ├── block: JSON
+│   ├── error: String
+│   ├── field: String
 │   └── success: Boolean
 ├── adminUserCreate: adminUserCreateReturn  ‹IAdminUserCreateReturn›
 │   ├── $alias: String!
@@ -3581,6 +3721,9 @@ Inputs
 | `adminCronRunsReturn`                    | Object | `IAdminCronRunsReturn`                    | `objects.ts` |                                                                                  |
 | `adminDbUsageEntitiesReturn`             | Object | `IAdminDbUsageEntitiesReturn`             | `objects.ts` |                                                                                  |
 | `adminDbUsageReportReturn`               | Object | `IAdminDbUsageReportReturn`               | `objects.ts` |                                                                                  |
+| `adminLocaleListReturn`                  | Object | `IAdminLocaleListReturn`                  | `objects.ts` |                                                                                  |
+| `adminLocaleSetActiveReturn`             | Object | `IAdminLocaleSetActiveReturn`             | `objects.ts` |                                                                                  |
+| `adminLocaleSetTimezoneReturn`           | Object | `IAdminLocaleSetTimezoneReturn`           | `objects.ts` |                                                                                  |
 | `adminMinecraftBackupLinkReturn`         | Object | `IAdminMinecraftBackupLinkReturn`         | `objects.ts` |                                                                                  |
 | `adminMinecraftBackupReturn`             | Object | `IAdminMinecraftBackupReturn`             | `objects.ts` |                                                                                  |
 | `adminMinecraftBackupSettingsReturn`     | Object | `IAdminMinecraftBackupSettingsReturn`     | `objects.ts` |                                                                                  |
@@ -3677,10 +3820,18 @@ Inputs
 | `adminShopCheckoutListReturn`            | Object | `IAdminShopCheckoutListReturn`            | `objects.ts` |                                                                                  |
 | `adminShopCheckoutPaymentSaveReturn`     | Object | `IAdminShopCheckoutPaymentSaveReturn`     | `objects.ts` |                                                                                  |
 | `adminShopCheckoutShippingSaveReturn`    | Object | `IAdminShopCheckoutShippingSaveReturn`    | `objects.ts` |                                                                                  |
+| `adminShopCustomerGetReturn`             | Object | `IAdminShopCustomerGetReturn`             | `objects.ts` |                                                                                  |
+| `adminShopCustomerListReturn`            | Object | `IAdminShopCustomerListReturn`            | `objects.ts` |                                                                                  |
+| `adminShopCustomerSaveReturn`            | Object | `IAdminShopCustomerSaveReturn`            | `objects.ts` |                                                                                  |
 | `adminShopDashboardGetReturn`            | Object | `IAdminShopDashboardGetReturn`            | `objects.ts` |                                                                                  |
 | `adminShopFieldDeleteReturn`             | Object | `IAdminShopFieldDeleteReturn`             | `objects.ts` |                                                                                  |
 | `adminShopFieldListReturn`               | Object | `IAdminShopFieldListReturn`               | `objects.ts` |                                                                                  |
 | `adminShopFieldSaveReturn`               | Object | `IAdminShopFieldSaveReturn`               | `objects.ts` |                                                                                  |
+| `adminShopFlowDeleteReturn`              | Object | `IAdminShopFlowDeleteReturn`              | `objects.ts` |                                                                                  |
+| `adminShopFlowGetReturn`                 | Object | `IAdminShopFlowGetReturn`                 | `objects.ts` |                                                                                  |
+| `adminShopFlowListReturn`                | Object | `IAdminShopFlowListReturn`                | `objects.ts` |                                                                                  |
+| `adminShopFlowLogsReturn`                | Object | `IAdminShopFlowLogsReturn`                | `objects.ts` |                                                                                  |
+| `adminShopFlowSaveReturn`                | Object | `IAdminShopFlowSaveReturn`                | `objects.ts` |                                                                                  |
 | `adminShopFolderRemoveReturn`            | Object | `IAdminShopFolderRemoveReturn`            | `objects.ts` |                                                                                  |
 | `adminShopFolderSaveReturn`              | Object | `IAdminShopFolderSaveReturn`              | `objects.ts` |                                                                                  |
 | `adminShopImageDiscardReturn`            | Object | `IAdminShopImageDiscardReturn`            | `objects.ts` |                                                                                  |
@@ -3703,6 +3854,12 @@ Inputs
 | `adminShopLibraryRemoveReturn`           | Object | `IAdminShopLibraryRemoveReturn`           | `objects.ts` |                                                                                  |
 | `adminShopLibrarySaveReturn`             | Object | `IAdminShopLibrarySaveReturn`             | `objects.ts` |                                                                                  |
 | `adminShopLibraryUploadReturn`           | Object | `IAdminShopLibraryUploadReturn`           | `objects.ts` |                                                                                  |
+| `adminShopMailGetReturn`                 | Object | `IAdminShopMailGetReturn`                 | `objects.ts` |                                                                                  |
+| `adminShopMailListReturn`                | Object | `IAdminShopMailListReturn`                | `objects.ts` |                                                                                  |
+| `adminShopMailPreviewReturn`             | Object | `IAdminShopMailPreviewReturn`             | `objects.ts` |                                                                                  |
+| `adminShopMailResetReturn`               | Object | `IAdminShopMailResetReturn`               | `objects.ts` |                                                                                  |
+| `adminShopMailSaveReturn`                | Object | `IAdminShopMailSaveReturn`                | `objects.ts` |                                                                                  |
+| `adminShopMailTestReturn`                | Object | `IAdminShopMailTestReturn`                | `objects.ts` |                                                                                  |
 | `adminShopNumberSaveReturn`              | Object | `IAdminShopNumberSaveReturn`              | `objects.ts` |                                                                                  |
 | `adminShopOfferGetReturn`                | Object | `IAdminShopOfferGetReturn`                | `objects.ts` |                                                                                  |
 | `adminShopOfferOrdersReturn`             | Object | `IAdminShopOfferOrdersReturn`             | `objects.ts` |                                                                                  |
@@ -3747,6 +3904,9 @@ Inputs
 | `adminSystemReleasePlanReturn`           | Object | `IAdminSystemReleasePlanReturn`           | `objects.ts` |                                                                                  |
 | `adminSystemRuntimeDeployReturn`         | Object | `IAdminSystemRuntimeDeployReturn`         | `objects.ts` |                                                                                  |
 | `adminSystemStorageReturn`               | Object | `IAdminSystemStorageReturn`               | `objects.ts` |                                                                                  |
+| `adminTextBlockListReturn`               | Object | `IAdminTextBlockListReturn`               | `objects.ts` |                                                                                  |
+| `adminTextBlockRemoveReturn`             | Object | `IAdminTextBlockRemoveReturn`             | `objects.ts` |                                                                                  |
+| `adminTextBlockSaveReturn`               | Object | `IAdminTextBlockSaveReturn`               | `objects.ts` |                                                                                  |
 | `adminUserCreateReturn`                  | Object | `IAdminUserCreateReturn`                  | `objects.ts` |                                                                                  |
 | `adminUserGetReturn`                     | Object | `IAdminUserGetReturn`                     | `objects.ts` |                                                                                  |
 | `adminUserSearchReturn`                  | Object | `IAdminUserSearchReturn`                  | `objects.ts` |                                                                                  |
@@ -3845,6 +4005,7 @@ Inputs
 | `loadNewsArticlesStreams`                | Object | `ILoadNewsArticlesStreams`                | `objects.ts` |                                                                                  |
 | `loadNewsArticlesTags`                   | Object | `ILoadNewsArticlesTags`                   | `objects.ts` |                                                                                  |
 | `loadNewsArticlesTeaserImage`            | Object | `ILoadNewsArticlesTeaserImage`            | `objects.ts` |                                                                                  |
+| `localeResolverLocalesReturn`            | Object | `ILocaleResolverLocalesReturn`            | `objects.ts` |                                                                                  |
 | `locationReverseReturn`                  | Object | `ILocationReverseReturn`                  | `objects.ts` |                                                                                  |
 | `mailerSendReturn`                       | Object | `IMailerSendReturn`                       | `objects.ts` |                                                                                  |
 | `menuOpenReturn`                         | Object | `IMenuOpenReturn`                         | `objects.ts` |                                                                                  |
@@ -3978,6 +4139,7 @@ Inputs
 | `switch_enum`                            | Enum   | `SwitchEnum`                              | `enums.ts`   |                                                                                  |
 | `systemVersionReturn`                    | Object | `ISystemVersionReturn`                    | `objects.ts` |                                                                                  |
 | `templateRenderReturn`                   | Object | `ITemplateRenderReturn`                   | `objects.ts` |                                                                                  |
+| `textBlockBlockReturn`                   | Object | `ITextBlockBlockReturn`                   | `objects.ts` |                                                                                  |
 | `timelineBestEntriesReturn`              | Object | `ITimelineBestEntriesReturn`              | `objects.ts` |                                                                                  |
 | `timelineCategoryInput`                  | Input  | `ITimelineCategoryInput`                  | `inputs.ts`  |                                                                                  |
 | `timelineComment`                        | Object | `ITimelineComment`                        | `objects.ts` |                                                                                  |

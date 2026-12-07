@@ -1,0 +1,31 @@
+{
+  "title": "Locales",
+  "subtitle": "Languages of the platform and the time zone for dates",
+  "menu": {
+    "label": "Locales",
+    "description": "Languages and time zone"
+  },
+  "languages": "Languages",
+  "loading": "Loading …",
+  "retry": "Try again",
+  "saved": "Saved",
+  "base": "Base",
+  "baseHint": "Base language: source of all text blocks and fallback for missing translations. It stays on.",
+  "active": "Active",
+  "inactive": "Inactive",
+  "timezone": {
+    "title": "Time zone",
+    "hint": "Dates in mails and text blocks use this time zone.",
+    "save": "Save",
+    "now": "Now there: {{time}}"
+  },
+  "error": {
+    "load": "The languages could not be loaded.",
+    "network": "Network error.",
+    "unknown": "Something went wrong.",
+    "notAuthorized": "Not allowed.",
+    "baseInactive": "The base language cannot be turned off.",
+    "notFound": "Language not found.",
+    "timezone": "Unknown time zone."
+  }
+}

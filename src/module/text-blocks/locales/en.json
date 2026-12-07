@@ -1,0 +1,64 @@
+{
+  "title": "Text blocks",
+  "subtitle": "Texts for the shop, mails and other areas – maintained in one place",
+  "menu": {
+    "label": "Text blocks",
+    "description": "Reusable texts"
+  },
+  "loading": "Loading …",
+  "retry": "Try again",
+  "empty": "No text blocks yet.",
+  "search": "Search key or title",
+  "newBlock": "New block",
+  "save": "Save",
+  "saved": "Saved",
+  "delete": "Delete",
+  "deleted": "Deleted",
+  "deleteTitle": "Delete this block in all languages?",
+  "metaHint": "Title, type and visibility are changed in German. Here you only edit the text of this language.",
+  "drawer": {
+    "new": "New block",
+    "edit": "{{key}}"
+  },
+  "field": {
+    "key": "Key",
+    "keyHint": "Lowercase letters and dots, e.g. shop.payment.transfer. The first part is the area.",
+    "title": "Title",
+    "type": "Type",
+    "public": "Also available to frontend and app",
+    "value": "Text"
+  },
+  "type": {
+    "text": "Text (one line)",
+    "longText": "Long text (line breaks)",
+    "html": "HTML (editor)"
+  },
+  "visibility": {
+    "internal": "Backend only",
+    "public": "Public"
+  },
+  "state": {
+    "missing": "missing",
+    "current": "current",
+    "stale": "outdated"
+  },
+  "typeWarning": {
+    "title": "Formatting will be lost",
+    "text": "Changing HTML to text removes all formatting. Preview of the new text:",
+    "empty": "(no text)",
+    "confirm": "I have read the preview and want to remove the formatting"
+  },
+  "error": {
+    "load": "Text blocks could not be loaded.",
+    "key": "Invalid key.",
+    "title": "Title is missing or too long.",
+    "type": "Unknown type.",
+    "visibility": "Unknown visibility.",
+    "too_long": "The text is too long for this type.",
+    "locale": "Unknown language.",
+    "not_found": "The block does not exist (any more).",
+    "unknown": "Unknown error.",
+    "network": "No connection to the server.",
+    "notAuthorized": "Not allowed."
+  }
+}

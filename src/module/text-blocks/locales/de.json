@@ -1,0 +1,64 @@
+{
+  "title": "Textbausteine",
+  "subtitle": "Texte für Shop, Mails und andere Bereiche – an einer Stelle gepflegt",
+  "menu": {
+    "label": "Textbausteine",
+    "description": "Wiederverwendbare Texte"
+  },
+  "loading": "Lade …",
+  "retry": "Erneut versuchen",
+  "empty": "Noch keine Textbausteine.",
+  "search": "Schlüssel oder Titel suchen",
+  "newBlock": "Neuer Baustein",
+  "save": "Speichern",
+  "saved": "Gespeichert",
+  "delete": "Löschen",
+  "deleted": "Gelöscht",
+  "deleteTitle": "Diesen Baustein in allen Sprachen löschen?",
+  "metaHint": "Titel, Typ und Sichtbarkeit werden auf Deutsch geändert. Hier geht es nur um den Text dieser Sprache.",
+  "drawer": {
+    "new": "Neuer Baustein",
+    "edit": "{{key}}"
+  },
+  "field": {
+    "key": "Schlüssel",
+    "keyHint": "Kleinbuchstaben und Punkte, z. B. shop.payment.transfer. Der erste Teil ist der Bereich.",
+    "title": "Titel",
+    "type": "Typ",
+    "public": "Auch für Frontend und App abrufbar",
+    "value": "Text"
+  },
+  "type": {
+    "text": "Text (eine Zeile)",
+    "longText": "Langer Text (Zeilenumbrüche)",
+    "html": "HTML (Editor)"
+  },
+  "visibility": {
+    "internal": "Nur Backend",
+    "public": "Öffentlich"
+  },
+  "state": {
+    "missing": "fehlt",
+    "current": "aktuell",
+    "stale": "veraltet"
+  },
+  "typeWarning": {
+    "title": "Formatierung geht verloren",
+    "text": "Beim Wechsel von HTML zu Text werden alle Formatierungen entfernt. Vorschau des neuen Textes:",
+    "empty": "(kein Text)",
+    "confirm": "Ich habe die Vorschau gelesen und möchte die Formatierung entfernen"
+  },
+  "error": {
+    "load": "Textbausteine konnten nicht geladen werden.",
+    "key": "Schlüssel ungültig.",
+    "title": "Titel fehlt oder ist zu lang.",
+    "type": "Unbekannter Typ.",
+    "visibility": "Unbekannte Sichtbarkeit.",
+    "too_long": "Der Text ist zu lang für diesen Typ.",
+    "locale": "Unbekannte Sprache.",
+    "not_found": "Der Baustein existiert nicht (mehr).",
+    "unknown": "Unbekannter Fehler.",
+    "network": "Keine Verbindung zum Server.",
+    "notAuthorized": "Keine Berechtigung."
+  }
+}
