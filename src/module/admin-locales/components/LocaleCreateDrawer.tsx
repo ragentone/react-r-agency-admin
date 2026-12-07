@@ -17,7 +17,7 @@ interface IProps {
   onCreate: (code: string, name: string, timezone: string) => void;
 }
 
-/** New language: country first, then its language (only asked when the country has several). */
+/** New language: country, then its language (asked when there are several), inheritance, zone. */
 export const LocaleCreateDrawer: React.FC<IProps> = ({
   open,
   busy,
