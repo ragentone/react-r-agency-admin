@@ -1,7 +1,8 @@
-import type { TEXT_BLOCK_LOCALES, TEXT_BLOCK_TYPES } from './const';
+import type { TEXT_BLOCK_TYPES } from './const';
 
 export type TextBlockType = (typeof TEXT_BLOCK_TYPES)[number];
-export type TextBlockLocale = (typeof TEXT_BLOCK_LOCALES)[number];
+/** Language code of an active runtime locale (see admin-locales). */
+export type TextBlockLocale = string;
 export type TextBlockVisibility = 'internal' | 'public';
 export type TextBlockState = 'missing' | 'current' | 'stale';
 

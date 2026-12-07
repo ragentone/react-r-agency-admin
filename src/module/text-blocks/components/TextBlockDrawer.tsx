@@ -6,11 +6,11 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
+import { useLocales } from '../../admin-locales/use.locales';
 import { TextBlockAdminApi } from '../api';
 import {
   TEXT_BLOCK_KEY_MAX,
   TEXT_BLOCK_KEY_PATTERN,
-  TEXT_BLOCK_LOCALES,
   TEXT_BLOCK_SOURCE_LOCALE,
 } from '../const';
 import type { ITextBlockItem, ITextBlockMeta, TextBlockLocale, TextBlockType } from '../types';
@@ -28,6 +28,10 @@ export const TextBlockDrawer: React.FC<{
   onSaved: () => void;
 }> = ({ block, open, onOpenChange, onSaved }) => {
   const { t } = useTranslation('text-blocks');
+  const { locales } = useLocales();
+  const localeCodes = locales.length
+    ? locales.filter(item => item.active).map(item => item.code)
+    : [TEXT_BLOCK_SOURCE_LOCALE];
   const [keyValue, setKeyValue] = useState(block?.key ?? '');
   const [meta, setMeta] = useState<ITextBlockMeta>(
     block ? { title: block.title, type: block.type, visibility: block.visibility } : EMPTY_META
@@ -114,7 +118,7 @@ export const TextBlockDrawer: React.FC<{
       <div className="flex flex-col gap-6 p-4 md:p-6">
         <Tabs value={locale} onValueChange={next => setLocale(next as TextBlockLocale)}>
           <TabsList className="w-full justify-start">
-            {TEXT_BLOCK_LOCALES.map(item => (
+            {localeCodes.map(item => (
               <TabsTrigger
                 key={item}
                 value={item}
