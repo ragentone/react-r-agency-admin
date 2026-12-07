@@ -21,6 +21,8 @@ export interface IShopItemSummary {
   priceMode: ShopPriceMode;
   active: boolean;
   stock: number | null;
+  /** Low-stock mark: at or below it the flow trigger `stock.low` starts. */
+  minStock: number | null;
   /** ISO time or ''. Until then the article is a draft. */
   publishAt: string;
   /** Url of the first image (list only). */
@@ -83,6 +85,7 @@ export type IShopItemForm = Omit<
   IShopItemValues,
   | 'price'
   | 'stock'
+  | 'minStock'
   | 'weight'
   | 'packages'
   | 'fieldSetIds'
@@ -98,6 +101,7 @@ export type IShopItemForm = Omit<
   price: string;
   priceNet: string;
   stock: string;
+  minStock: string;
   weight: string;
   minQuantity: string;
   priceTiers: IShopPriceTierForm[];

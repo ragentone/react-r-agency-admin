@@ -49,6 +49,7 @@ export const newItemForm = (type: ShopItemType, channelIds: string[]): IShopItem
   conditionNote: '',
   itemView: 'route',
   stock: '',
+  minStock: '',
   minQuantity: '1',
   priceTiers: [],
   variantStockByItem: false,
@@ -88,6 +89,7 @@ export const toItemForm = (item: IShopItem): IShopItemForm => {
       price: (tier.priceCents / 100).toFixed(2).replace('.', ','),
     })),
     stock: asText(item.stock),
+    minStock: asText(item.minStock),
     weight: asText(item.weight),
     publishAt: toLocalInput(item.publishAt),
     hideAt: toLocalInput(item.hideAt),
@@ -106,13 +108,14 @@ export const toItemValues = (
   // With packages the server takes the price from them.
   const price = packages?.list.length ? null : parseMoney(form.price);
   const stock = parseCount(form.stock);
+  const minStock = parseCount(form.minStock);
   const weight = parseCount(form.weight);
   if (price === undefined) return { field: 'price' };
   // Net entry: the net price is kept, the gross price is sent along.
   const netEntry = form.priceInput === 'net' && price !== null;
   const priceNet = netEntry ? parseMoney(form.priceNet) : null;
   if (priceNet === undefined || (netEntry && priceNet === null)) return { field: 'price' };
-  if (stock === undefined) return { field: 'stock' };
+  if (stock === undefined || minStock === undefined) return { field: 'stock' };
   if (weight === undefined) return { field: 'weight' };
   const minQuantity = parseCount(form.minQuantity);
   if (!minQuantity) return { field: 'minQuantity' };
@@ -129,6 +132,7 @@ export const toItemValues = (
       price,
       priceNet,
       stock,
+      minStock,
       weight,
       minQuantity,
       priceTiers: priceTiers as { fromQuantity: number; priceCents: number }[],

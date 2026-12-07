@@ -458,7 +458,9 @@
     "files": {
       "hint": "PDFs und Videos aus der Mediathek. Bis {{max}} Dateien.",
       "remove": "Entfernen"
-    }
+    },
+    "minStock": "Mindestbestand",
+    "minStockHint": "Ab diesem Bestand startet der Flow „Lagerbestand niedrig“."
   },
   "images": {
     "add": "Bild hinzufügen",
@@ -1156,7 +1158,8 @@
       "mailCustom": "Mail an eigene Adressen",
       "delay": "Verzögerung",
       "stop": "Flow beenden",
-      "addNote": "Notiz am Vorgang"
+      "addNote": "Notiz am Vorgang",
+      "adjustStock": "Bestand anpassen"
     },
     "events": {
       "request_created": "Neue Anfrage",
@@ -1165,7 +1168,8 @@
       "order_payment": "Zahlungsstatus geändert",
       "checkout_order": "Kunde hat bestellt",
       "customer_created": "Neuer Kunde",
-      "request_cancelled": "Anfrage storniert"
+      "request_cancelled": "Anfrage storniert",
+      "stock_low": "Lagerbestand niedrig"
     },
     "values": {
       "accepted": "Angenommen",
@@ -1186,7 +1190,8 @@
       "text": "Text",
       "recipients": "Empfänger",
       "recipientsHint": "Mehrere Adressen mit Komma trennen, höchstens 10.",
-      "hours": "Stunden warten"
+      "hours": "Stunden warten",
+      "delta": "Änderung (z. B. -1 oder 10)"
     },
     "columns": {
       "name": "Name",

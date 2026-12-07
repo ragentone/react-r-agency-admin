@@ -126,6 +126,18 @@ export const ShopFlowStepCard = ({
           />
         </label>
       ) : null}
+      {step.type === 'adjustStock' ? (
+        <label className="flex flex-col gap-1">
+          <span className="text-muted-foreground">{t('flows.fields.delta')}</span>
+          <Input
+            type="number"
+            step={1}
+            value={step.value}
+            onChange={event => onChange({ value: event.target.value })}
+            className="h-10 rounded-md border-border/50"
+          />
+        </label>
+      ) : null}
       {step.type === 'stop' ? <span className="text-xs text-muted-foreground">{t('flows.stopHint')}</span> : null}
     </div>
   );

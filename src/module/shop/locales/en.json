@@ -458,7 +458,9 @@
     "files": {
       "hint": "PDFs and videos from the media library. Up to {{max}} files.",
       "remove": "Remove"
-    }
+    },
+    "minStock": "Minimum stock",
+    "minStockHint": "At this stock the flow “Low stock” starts."
   },
   "images": {
     "add": "Add image",
@@ -1156,7 +1158,8 @@
       "mailCustom": "Send to custom emails",
       "delay": "Delay",
       "stop": "Stop flow",
-      "addNote": "Note on the case"
+      "addNote": "Note on the case",
+      "adjustStock": "Adjust stock"
     },
     "events": {
       "request_created": "New request",
@@ -1165,7 +1168,8 @@
       "order_payment": "Payment status changed",
       "checkout_order": "Customer placed an order",
       "customer_created": "New customer",
-      "request_cancelled": "Request cancelled"
+      "request_cancelled": "Request cancelled",
+      "stock_low": "Low stock"
     },
     "values": {
       "accepted": "Accepted",
@@ -1185,7 +1189,8 @@
       "text": "Text",
       "recipients": "Recipients",
       "recipientsHint": "Separate several addresses with commas, at most 10.",
-      "hours": "Hours to wait"
+      "hours": "Hours to wait",
+      "delta": "Change (e.g. -1 or 10)"
     },
     "columns": {
       "name": "Name",

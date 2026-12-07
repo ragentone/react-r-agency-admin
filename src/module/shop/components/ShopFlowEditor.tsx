@@ -99,7 +99,7 @@ export const ShopFlowEditor: React.FC<{ flowId: string }> = ({ flowId }) => {
   const firstValue = FLOW_EVENT_VALUES[draft.event]?.[0] ?? '';
 
   return (
-    <div className="flex flex-col gap-4 pb-8">
+    <div className="flex flex-col gap-4 pb-8 pt-6">
       <ShopFlowTrigger draft={draft} onChange={patch} onEvent={changeEvent} />
       <Section title={t('flows.conditions.title')} hint={t('flows.conditions.hint')}>
         {conditions.length === 0 && <p className="text-muted-foreground">{t('flows.conditions.empty')}</p>}
@@ -159,7 +159,7 @@ export const ShopFlowEditor: React.FC<{ flowId: string }> = ({ flowId }) => {
 };
 
 const Section: React.FC<{ title: string; hint: string; children: React.ReactNode }> = ({ title, hint, children }) => (
-  <section className="flex flex-col gap-3 rounded-xl border border-border/50 p-4">
+  <section className="flex flex-col gap-3 rounded-xl border border-border/50 bg-card p-4">
     <div>
       <h3 className="font-bold">{title}</h3>
       <p className="text-sm text-muted-foreground">{hint}</p>

@@ -11,6 +11,7 @@ export const FLOW_EVENTS = [
   'offer.answered',
   'order.status',
   'order.payment',
+  'stock.low',
 ] as const;
 export type ShopFlowEvent = (typeof FLOW_EVENTS)[number];
 
@@ -23,6 +24,7 @@ export const FLOW_ACTIONS = [
   'addNote',
   'delay',
   'stop',
+  'adjustStock',
 ] as const;
 export type ShopFlowActionType = (typeof FLOW_ACTIONS)[number];
 
@@ -31,6 +33,7 @@ export const FLOW_EVENT_VALUES: Record<ShopFlowEvent, readonly string[] | null> 
   'request.created': null,
   'request.cancelled': null,
   'customer.created': null,
+  'stock.low': null,
   'offer.answered': ['accepted', 'declined'],
   'order.status': SHOP_ORDER_STATUSES,
   'order.payment': SHOP_PAYMENT_STATUSES,
@@ -41,6 +44,7 @@ export const FLOW_SET_STATUS: Record<ShopFlowEvent, readonly string[] | null> = 
   'request.created': SHOP_REQUEST_STATUSES,
   'request.cancelled': null,
   'customer.created': null,
+  'stock.low': null,
   'offer.answered': null,
   'order.status': SHOP_ORDER_STATUSES,
   'order.payment': SHOP_PAYMENT_STATUSES,

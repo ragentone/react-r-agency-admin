@@ -24,6 +24,17 @@ export const ShopItemDelivery: React.FC<{ editor: ItemForm }> = ({ editor }) => 
         />
       )}
       {isProduct && (
+        <ShopField
+          id="shop-item-min-stock"
+          label={t('items.minStock')}
+          hint={t('items.minStockHint')}
+          inputMode="numeric"
+          value={form.minStock}
+          error={errorOf('stock')}
+          onChange={value => set('minStock', value)}
+        />
+      )}
+      {isProduct && (
         <label className="flex items-center justify-between gap-3 rounded-xl border border-border/50 px-3 py-2 text-body sm:col-span-2">
           <span>{t('items.stockByItem')}</span>
           <Switch
