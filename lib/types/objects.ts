@@ -2544,6 +2544,7 @@ export interface IMutation {
   shopAccountCartSave: Maybe<IShopAccountCartSaveReturn>;
   shopAccountOrderCancel: Maybe<IShopAccountOrderCancelReturn>;
   shopAccountRequestCancel: Maybe<IShopAccountRequestCancelReturn>;
+  shopAccountWishlistSet: Maybe<IShopAccountWishlistSetReturn>;
   shopCheckoutSend: Maybe<IShopCheckoutSendReturn>;
   shopOfferAccept: Maybe<IShopOfferAcceptReturn>;
   shopOfferDecline: Maybe<IShopOfferDeclineReturn>;
@@ -3038,6 +3039,7 @@ export interface IQuery {
   shopAccountOrders: Maybe<IShopAccountOrdersReturn>;
   shopAccountRequest: Maybe<IShopAccountRequestReturn>;
   shopAccountRequests: Maybe<IShopAccountRequestsReturn>;
+  shopAccountWishlistGet: Maybe<IShopAccountWishlistGetReturn>;
   shopCaptchaChallenge: Maybe<IShopCaptchaChallengeReturn>;
   shopCartCheck: Maybe<IShopCartCheckReturn>;
   shopCatalog: Maybe<IShopCatalogReturn>;
@@ -3306,6 +3308,23 @@ export interface IShopAccountRequestsReturn {
   error: Maybe<string>;
   field: Maybe<string>;
   requests: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `shopAccountWishlistGetReturn` */
+export interface IShopAccountWishlistGetReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  items: Maybe<ScalarJSON>;
+  slugs: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `shopAccountWishlistSetReturn` */
+export interface IShopAccountWishlistSetReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  slugs: Maybe<ScalarJSON>;
   success: Maybe<boolean>;
 }
 

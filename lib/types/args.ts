@@ -1237,6 +1237,12 @@ export interface IMutationShopAccountRequestCancelArgs {
   id: string;
 }
 
+/** Arguments of `Mutation.shopAccountWishlistSet` */
+export interface IMutationShopAccountWishlistSetArgs {
+  on: boolean;
+  slug: string;
+}
+
 /** Arguments of `Mutation.shopCheckoutSend` */
 export interface IMutationShopCheckoutSendArgs {
   lines: ScalarJSON;

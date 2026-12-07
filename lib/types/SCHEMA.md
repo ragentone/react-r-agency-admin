@@ -7,9 +7,9 @@
 
 | Bereich               | Anzahl |
 | --------------------- | -----: |
-| [Query](#query)       |    196 |
-| [Mutation](#mutation) |    301 |
-| Object-Types          |    552 |
+| [Query](#query)       |    197 |
+| [Mutation](#mutation) |    302 |
+| Object-Types          |    554 |
 | Interfaces            |      0 |
 | Unions                |      0 |
 | [Inputs](#inputs)     |     21 |
@@ -851,6 +851,12 @@ Query  ‹IQuery›
 │   ├── error: String
 │   ├── field: String
 │   ├── requests: JSON
+│   └── success: Boolean
+├── shopAccountWishlistGet: shopAccountWishlistGetReturn  ‹IShopAccountWishlistGetReturn›
+│   ├── error: String
+│   ├── field: String
+│   ├── items: JSON
+│   ├── slugs: JSON
 │   └── success: Boolean
 ├── shopCaptchaChallenge: shopCaptchaChallengeReturn  ‹IShopCaptchaChallengeReturn›
 │   ├── challenge: JSON
@@ -2921,6 +2927,13 @@ Mutation  ‹IMutation›
 │   ├── error: String
 │   ├── field: String
 │   └── success: Boolean
+├── shopAccountWishlistSet: shopAccountWishlistSetReturn  ‹IShopAccountWishlistSetReturn›
+│   ├── $on: Boolean!
+│   ├── $slug: String!
+│   ├── error: String
+│   ├── field: String
+│   ├── slugs: JSON
+│   └── success: Boolean
 ├── shopCheckoutSend: shopCheckoutSendReturn  ‹IShopCheckoutSendReturn›
 │   ├── $lines: JSON!
 │   ├── $shippingId: String
@@ -3934,6 +3947,8 @@ Inputs
 | `shopAccountRequestCancelReturn`         | Object | `IShopAccountRequestCancelReturn`         | `objects.ts` |                                                                                  |
 | `shopAccountRequestReturn`               | Object | `IShopAccountRequestReturn`               | `objects.ts` |                                                                                  |
 | `shopAccountRequestsReturn`              | Object | `IShopAccountRequestsReturn`              | `objects.ts` |                                                                                  |
+| `shopAccountWishlistGetReturn`           | Object | `IShopAccountWishlistGetReturn`           | `objects.ts` |                                                                                  |
+| `shopAccountWishlistSetReturn`           | Object | `IShopAccountWishlistSetReturn`           | `objects.ts` |                                                                                  |
 | `shopCaptchaChallengeReturn`             | Object | `IShopCaptchaChallengeReturn`             | `objects.ts` |                                                                                  |
 | `shopCartCheckReturn`                    | Object | `IShopCartCheckReturn`                    | `objects.ts` |                                                                                  |
 | `shopCatalogReturn`                      | Object | `IShopCatalogReturn`                      | `objects.ts` |                                                                                  |
