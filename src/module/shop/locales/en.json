@@ -1201,6 +1201,11 @@
         "failed": "Failed",
         "skipped": "Skipped"
       }
-    }
+    },
+    "placeholderHints": {
+      "number": "Number of the request or order",
+      "name": "Customer name"
+    },
+    "editorPlaceholder": "Type your text, { for placeholders"
   }
 }

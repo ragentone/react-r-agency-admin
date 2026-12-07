@@ -1202,6 +1202,11 @@
         "failed": "Fehler",
         "skipped": "Übersprungen"
       }
-    }
+    },
+    "placeholderHints": {
+      "number": "Nummer der Anfrage bzw. Bestellung",
+      "name": "Name des Kunden"
+    },
+    "editorPlaceholder": "Text eingeben, { tippen für Platzhalter"
   }
 }

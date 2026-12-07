@@ -1,7 +1,6 @@
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Input } from '@ui/shad-cn/components/input.tsx';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@ui/shad-cn/components/select.tsx';
-import { Textarea } from '@ui/shad-cn/components/textarea.tsx';
 import { Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -12,6 +11,7 @@ import {
   type IShopFlowStep,
   type ShopFlowEvent,
 } from '../flow.types';
+import { ShopPlaceholderEditor } from './ShopPlaceholderEditor';
 
 /** One condition or action of a flow. The fields depend on its kind and type. */
 export const ShopFlowStepCard = ({
@@ -100,17 +100,11 @@ export const ShopFlowStepCard = ({
               <span className="text-xs text-muted-foreground">{t('flows.fields.recipientsHint')}</span>
             </label>
           ) : null}
-          <label className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1">
             <span className="text-muted-foreground">{t('flows.fields.text')}</span>
-            <Textarea
-              value={step.value}
-              maxLength={2000}
-              rows={4}
-              onChange={event => onChange({ value: event.target.value })}
-              className="rounded-md border-border/50"
-            />
+            <ShopPlaceholderEditor value={step.value} onChange={value => onChange({ value })} />
             <span className="text-xs text-muted-foreground">{t('flows.placeholders')}</span>
-          </label>
+          </div>
         </>
       ) : null}
     </div>
