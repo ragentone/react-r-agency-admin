@@ -3,8 +3,8 @@ import CodeMirror from '@uiw/react-codemirror';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-/** Placeholders the flow mails replace (`{number}`, `{name}`). */
-const PLACEHOLDERS = ['number', 'name'] as const;
+/** Placeholders the flow mails replace (see runtime utils/flow.helpers.ts). */
+const PLACEHOLDERS = ['number', 'name', 'email', 'status', 'total'] as const;
 
 /** Multi-line text with auto-completion of the placeholders: type `{` to see them. */
 export const ShopPlaceholderEditor: React.FC<{
@@ -38,6 +38,7 @@ export const ShopPlaceholderEditor: React.FC<{
         placeholder={t('flows.editorPlaceholder')}
         minHeight="7rem"
         basicSetup={{
+          closeBrackets: false,
           autocompletion: false,
           lineNumbers: false,
           foldGutter: false,

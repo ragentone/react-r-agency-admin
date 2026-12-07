@@ -1130,7 +1130,7 @@
     "active": "Aktiv",
     "on": "Aktiv",
     "off": "Aus",
-    "placeholders": "Platzhalter: {number} Nummer, {name} Kundenname",
+    "placeholders": "Platzhalter: {number} Nummer, {name} Kundenname, {email} E-Mail, {status} neuer Status, {total} Summe",
     "trigger": {
       "title": "Auslöser"
     },
@@ -1153,14 +1153,19 @@
       "mailAdmin": "Mail an Admins",
       "notifyAdmin": "Benachrichtigung an Admins",
       "setStatus": "Status setzen",
-      "mailCustom": "Mail an eigene Adressen"
+      "mailCustom": "Mail an eigene Adressen",
+      "delay": "Verzögerung",
+      "stop": "Flow beenden",
+      "addNote": "Notiz am Vorgang"
     },
     "events": {
       "request_created": "Neue Anfrage",
       "offer_answered": "Angebot angenommen oder abgelehnt",
       "order_status": "Auftragsstatus geändert",
       "order_payment": "Zahlungsstatus geändert",
-      "checkout_order": "Kunde hat bestellt"
+      "checkout_order": "Kunde hat bestellt",
+      "customer_created": "Neuer Kunde",
+      "request_cancelled": "Anfrage storniert"
     },
     "values": {
       "accepted": "Angenommen",
@@ -1180,7 +1185,8 @@
       "title": "Betreff oder Überschrift",
       "text": "Text",
       "recipients": "Empfänger",
-      "recipientsHint": "Mehrere Adressen mit Komma trennen, höchstens 10."
+      "recipientsHint": "Mehrere Adressen mit Komma trennen, höchstens 10.",
+      "hours": "Stunden warten"
     },
     "columns": {
       "name": "Name",
@@ -1205,8 +1211,12 @@
     },
     "placeholderHints": {
       "number": "Nummer der Anfrage bzw. Bestellung",
-      "name": "Name des Kunden"
+      "name": "Name des Kunden",
+      "email": "E-Mail des Kunden",
+      "status": "Neuer Status (z. B. in_progress)",
+      "total": "Bestellsumme in Euro"
     },
-    "editorPlaceholder": "Text eingeben, { tippen für Platzhalter"
+    "editorPlaceholder": "Text eingeben, { tippen für Platzhalter",
+    "stopHint": "Die übrigen Aktionen dieses Flows werden nicht ausgeführt."
   }
 }

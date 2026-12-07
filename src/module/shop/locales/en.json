@@ -1130,7 +1130,7 @@
     "active": "Active",
     "on": "On",
     "off": "Off",
-    "placeholders": "Placeholders: {number} number, {name} customer name",
+    "placeholders": "Placeholders: {number} number, {name} customer name, {email} email, {status} new status, {total} total",
     "trigger": {
       "title": "Trigger"
     },
@@ -1153,14 +1153,19 @@
       "mailAdmin": "Mail to admins",
       "notifyAdmin": "Notice to admins",
       "setStatus": "Set status",
-      "mailCustom": "Send to custom emails"
+      "mailCustom": "Send to custom emails",
+      "delay": "Delay",
+      "stop": "Stop flow",
+      "addNote": "Note on the case"
     },
     "events": {
       "request_created": "New request",
       "offer_answered": "Offer accepted or declined",
       "order_status": "Order status changed",
       "order_payment": "Payment status changed",
-      "checkout_order": "Customer placed an order"
+      "checkout_order": "Customer placed an order",
+      "customer_created": "New customer",
+      "request_cancelled": "Request cancelled"
     },
     "values": {
       "accepted": "Accepted",
@@ -1179,7 +1184,8 @@
       "title": "Subject or heading",
       "text": "Text",
       "recipients": "Recipients",
-      "recipientsHint": "Separate several addresses with commas, at most 10."
+      "recipientsHint": "Separate several addresses with commas, at most 10.",
+      "hours": "Hours to wait"
     },
     "columns": {
       "name": "Name",
@@ -1204,8 +1210,12 @@
     },
     "placeholderHints": {
       "number": "Number of the request or order",
-      "name": "Customer name"
+      "name": "Customer name",
+      "email": "Customer email",
+      "status": "New status (e.g. in_progress)",
+      "total": "Order total in EUR"
     },
-    "editorPlaceholder": "Type your text, { for placeholders"
+    "editorPlaceholder": "Type your text, { for placeholders",
+    "stopHint": "The remaining actions of this flow are not run."
   }
 }

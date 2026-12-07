@@ -6,12 +6,16 @@ import { useTranslation } from 'react-i18next';
 
 import {
   FLOW_ACTIONS,
+  FLOW_DELAY_MAX_HOURS,
   FLOW_EVENT_VALUES,
   FLOW_SET_STATUS,
   type IShopFlowStep,
   type ShopFlowEvent,
 } from '../flow.types';
 import { ShopPlaceholderEditor } from './ShopPlaceholderEditor';
+
+/** Actions that send a mail or a notification: they have a title and a text. */
+const MAIL_ACTIONS = ['mailCustomer', 'mailAdmin', 'notifyAdmin', 'mailCustom'];
 
 /** One condition or action of a flow. The fields depend on its kind and type. */
 export const ShopFlowStepCard = ({
@@ -33,6 +37,8 @@ export const ShopFlowStepCard = ({
       ? FLOW_SET_STATUS[event]
       : null;
   const actions = FLOW_ACTIONS.filter(action => action !== 'setStatus' || FLOW_SET_STATUS[event] !== null);
+  const hasTitle = MAIL_ACTIONS.includes(step.type);
+  const hasText = hasTitle || step.type === 'addNote';
 
   return (
     <div className="flex flex-col gap-3 rounded-lg border border-border/50 p-3">
@@ -76,37 +82,51 @@ export const ShopFlowStepCard = ({
           </SelectContent>
         </Select>
       ) : null}
-      {!isCondition && step.type !== 'setStatus' ? (
-        <>
-          <label className="flex flex-col gap-1">
-            <span className="text-muted-foreground">{t('flows.fields.title')}</span>
-            <Input
-              value={step.title}
-              maxLength={200}
-              onChange={event => onChange({ title: event.target.value })}
-              className="h-10 rounded-md border-border/50"
-            />
-          </label>
-          {step.type === 'mailCustom' ? (
-            <label className="flex flex-col gap-1">
-              <span className="text-muted-foreground">{t('flows.fields.recipients')}</span>
-              <Input
-                value={step.recipients ?? ''}
-                maxLength={500}
-                placeholder="name@example.de, team@example.de"
-                onChange={event => onChange({ recipients: event.target.value })}
-                className="h-10 rounded-md border-border/50"
-              />
-              <span className="text-xs text-muted-foreground">{t('flows.fields.recipientsHint')}</span>
-            </label>
-          ) : null}
-          <div className="flex flex-col gap-1">
-            <span className="text-muted-foreground">{t('flows.fields.text')}</span>
-            <ShopPlaceholderEditor value={step.value} onChange={value => onChange({ value })} />
-            <span className="text-xs text-muted-foreground">{t('flows.placeholders')}</span>
-          </div>
-        </>
+      {hasTitle ? (
+        <label className="flex flex-col gap-1">
+          <span className="text-muted-foreground">{t('flows.fields.title')}</span>
+          <Input
+            value={step.title}
+            maxLength={200}
+            onChange={event => onChange({ title: event.target.value })}
+            className="h-10 rounded-md border-border/50"
+          />
+        </label>
       ) : null}
+      {step.type === 'mailCustom' ? (
+        <label className="flex flex-col gap-1">
+          <span className="text-muted-foreground">{t('flows.fields.recipients')}</span>
+          <Input
+            value={step.recipients ?? ''}
+            maxLength={500}
+            placeholder="name@example.de, team@example.de"
+            onChange={event => onChange({ recipients: event.target.value })}
+            className="h-10 rounded-md border-border/50"
+          />
+          <span className="text-xs text-muted-foreground">{t('flows.fields.recipientsHint')}</span>
+        </label>
+      ) : null}
+      {hasText ? (
+        <div className="flex flex-col gap-1">
+          <span className="text-muted-foreground">{t('flows.fields.text')}</span>
+          <ShopPlaceholderEditor value={step.value} onChange={value => onChange({ value })} />
+          <span className="text-xs text-muted-foreground">{t('flows.placeholders')}</span>
+        </div>
+      ) : null}
+      {step.type === 'delay' ? (
+        <label className="flex flex-col gap-1">
+          <span className="text-muted-foreground">{t('flows.fields.hours')}</span>
+          <Input
+            type="number"
+            min={1}
+            max={FLOW_DELAY_MAX_HOURS}
+            value={step.value}
+            onChange={event => onChange({ value: event.target.value })}
+            className="h-10 rounded-md border-border/50"
+          />
+        </label>
+      ) : null}
+      {step.type === 'stop' ? <span className="text-xs text-muted-foreground">{t('flows.stopHint')}</span> : null}
     </div>
   );
 };

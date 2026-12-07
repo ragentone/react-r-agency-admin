@@ -6,18 +6,31 @@ import { SHOP_REQUEST_STATUSES } from './request.types';
 export const FLOW_EVENTS = [
   'checkout.order',
   'request.created',
+  'request.cancelled',
+  'customer.created',
   'offer.answered',
   'order.status',
   'order.payment',
 ] as const;
 export type ShopFlowEvent = (typeof FLOW_EVENTS)[number];
 
-export const FLOW_ACTIONS = ['mailCustomer', 'mailAdmin', 'notifyAdmin', 'mailCustom', 'setStatus'] as const;
+export const FLOW_ACTIONS = [
+  'mailCustomer',
+  'mailAdmin',
+  'notifyAdmin',
+  'mailCustom',
+  'setStatus',
+  'addNote',
+  'delay',
+  'stop',
+] as const;
 export type ShopFlowActionType = (typeof FLOW_ACTIONS)[number];
 
 export const FLOW_EVENT_VALUES: Record<ShopFlowEvent, readonly string[] | null> = {
   'checkout.order': null,
   'request.created': null,
+  'request.cancelled': null,
+  'customer.created': null,
   'offer.answered': ['accepted', 'declined'],
   'order.status': SHOP_ORDER_STATUSES,
   'order.payment': SHOP_PAYMENT_STATUSES,
@@ -26,10 +39,15 @@ export const FLOW_EVENT_VALUES: Record<ShopFlowEvent, readonly string[] | null> 
 export const FLOW_SET_STATUS: Record<ShopFlowEvent, readonly string[] | null> = {
   'checkout.order': null,
   'request.created': SHOP_REQUEST_STATUSES,
+  'request.cancelled': null,
+  'customer.created': null,
   'offer.answered': null,
   'order.status': SHOP_ORDER_STATUSES,
   'order.payment': SHOP_PAYMENT_STATUSES,
 };
+
+/** Longest wait of a delay step, in hours (30 days). */
+export const FLOW_DELAY_MAX_HOURS = 720;
 
 export interface IShopFlowStep {
   kind: 'condition' | 'action';
