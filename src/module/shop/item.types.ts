@@ -67,6 +67,12 @@ export interface IShopItem extends IShopItemSummary {
   heightMm: number | null;
   /** Cents; the old price, struck through in the shop. null = none. */
   compareAtPrice: number | null;
+  manufacturerName: string;
+  manufacturerAddress: string;
+  safetyNotice: string;
+  warrantyMonths: number | null;
+  contentAmount: number | null;
+  contentUnit: string;
   mainCategoryId: string | null;
   categoryIds: string[];
   channelIds: string[];
@@ -95,6 +101,8 @@ export type IShopItemForm = Omit<
   | 'minStock'
   | 'weight'
   | 'compareAtPrice'
+  | 'warrantyMonths'
+  | 'contentAmount'
   | 'lengthMm'
   | 'widthMm'
   | 'heightMm'
@@ -115,6 +123,8 @@ export type IShopItemForm = Omit<
   minStock: string;
   weight: string;
   compareAtPrice: string;
+  warrantyMonths: string;
+  contentAmount: string;
   lengthMm: string;
   widthMm: string;
   heightMm: string;

@@ -10,6 +10,7 @@ import { ShopImageField } from './ShopImageField';
 import { ShopItemAssign } from './ShopItemAssign';
 import { ShopItemDelivery } from './ShopItemDelivery';
 import { ShopItemFields } from './ShopItemFields';
+import { ShopItemLegal } from './ShopItemLegal';
 import { ShopItemFiles } from './ShopItemFiles';
 import { ShopItemGeneral } from './ShopItemGeneral';
 import { ShopItemPrice } from './ShopItemPrice';
@@ -28,6 +29,7 @@ type CardId =
   | 'specs'
   | 'stock'
   | 'delivery'
+  | 'legal'
   | 'fields'
   | 'assign';
 
@@ -36,7 +38,7 @@ const LAYOUT: Record<ShopItemTab, CardId[]> = {
   general: ['basic', 'price'],
   media: ['media', 'files'],
   variants: ['variants'],
-  specs: ['specs', 'stock', 'delivery'],
+  specs: ['specs', 'stock', 'delivery', 'legal'],
   fields: ['fields'],
   assign: ['assign'],
   seo: [],
@@ -75,6 +77,7 @@ export const ShopItemCards: React.FC<{
     specs: <ShopItemSpecs editor={editor} />,
     stock: <ShopItemStock editor={editor} />,
     delivery: <ShopItemDelivery editor={editor} />,
+    legal: <ShopItemLegal editor={editor} />,
     fields: <ShopItemFields editor={editor} meta={meta} />,
     assign: <ShopItemAssign editor={editor} meta={meta} />,
   };
@@ -83,7 +86,7 @@ export const ShopItemCards: React.FC<{
   const ids: CardId[] =
     tab === 'general' && isService
       ? [...LAYOUT.general, 'packages']
-      : LAYOUT[tab].filter(id => (id !== 'specs' && id !== 'stock') || isProduct);
+      : LAYOUT[tab].filter(id => !['specs', 'stock', 'legal'].includes(id) || isProduct);
 
   return (
     <>

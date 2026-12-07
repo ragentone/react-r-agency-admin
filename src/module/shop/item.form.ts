@@ -57,6 +57,12 @@ export const newItemForm = (type: ShopItemType, channelIds: string[]): IShopItem
   weight: '',
   ean: '',
   compareAtPrice: '',
+  manufacturerName: '',
+  manufacturerAddress: '',
+  safetyNotice: '',
+  warrantyMonths: '',
+  contentAmount: '',
+  contentUnit: '',
   lengthMm: '',
   widthMm: '',
   heightMm: '',
@@ -100,6 +106,12 @@ export const toItemForm = (item: IShopItem): IShopItemForm => {
     compareAtPrice:
       item.compareAtPrice === null ? '' : (item.compareAtPrice / 100).toFixed(2).replace('.', ','),
     lengthMm: asText(item.lengthMm),
+    manufacturerName: item.manufacturerName ?? '',
+    manufacturerAddress: item.manufacturerAddress ?? '',
+    safetyNotice: item.safetyNotice ?? '',
+    warrantyMonths: asText(item.warrantyMonths),
+    contentAmount: asText(item.contentAmount),
+    contentUnit: item.contentUnit ?? '',
     widthMm: asText(item.widthMm),
     heightMm: asText(item.heightMm),
     publishAt: toLocalInput(item.publishAt),
@@ -122,7 +134,9 @@ export const toItemValues = (
         | 'compareAtPrice'
         | 'lengthMm'
         | 'widthMm'
-        | 'heightMm';
+        | 'heightMm'
+        | 'warrantyMonths'
+        | 'contentAmount';
     }
   | { values: IShopItemValues } => {
   const isService = form.type === 'service';
@@ -157,6 +171,10 @@ export const toItemValues = (
   if (priceTiers.some(tier => !tier.fromQuantity || !tier.priceCents)) {
     return { field: 'priceTiers' };
   }
+  const warrantyMonths = parseCount(form.warrantyMonths);
+  if (warrantyMonths === undefined) return { field: 'warrantyMonths' };
+  const contentAmount = parseCount(form.contentAmount);
+  if (contentAmount === undefined) return { field: 'contentAmount' };
   return {
     values: {
       ...form,
@@ -170,6 +188,8 @@ export const toItemValues = (
       lengthMm,
       widthMm,
       heightMm,
+      warrantyMonths,
+      contentAmount,
       minQuantity,
       priceTiers: priceTiers as { fromQuantity: number; priceCents: number }[],
       packages,
