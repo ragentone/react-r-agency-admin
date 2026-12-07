@@ -5,9 +5,10 @@ import { useParams } from '@tanstack/react-router';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ADMIN_SCROLL, ADMIN_WIDTH } from '../../admin/ui/AdminPage';
+import { ADMIN_SCROLL, ADMIN_WIDTH, AdminPage } from '../../admin/ui/AdminPage';
+import { ShopBackLink } from '../components/ShopBackLink';
 import { ShopChannelEditor } from '../components/ShopChannelEditor';
-import { SHOP_ADMIN_ROLES } from '../const';
+import { ADMIN_SHOP_CHANNELS_ROUTE, SHOP_ADMIN_ROLES } from '../const';
 
 /** `/admin/shop/channels/<channelId>`: one sales channel with its sections. */
 export const PageAdminShopChannelPage: React.FC = () => {
@@ -18,10 +19,17 @@ export const PageAdminShopChannelPage: React.FC = () => {
       width={ADMIN_WIDTH.base}
       scrollable={true}
       classes={{ scroll: ADMIN_SCROLL }}
-      header={{ title: t('channels.edit') }}
+      header={{
+        fullWidth: true,
+        className: 'bg-white',
+        title: t('channels.edit'),
+        leading: <ShopBackLink to={ADMIN_SHOP_CHANNELS_ROUTE} />,
+      }}
     >
       <RoleGate roles={SHOP_ADMIN_ROLES} fallback={<AdminNoAccess />}>
-        {channelId && <ShopChannelEditor key={channelId} channelId={channelId} />}
+        <AdminPage slot="admin-shop-channel">
+          {channelId && <ShopChannelEditor key={channelId} channelId={channelId} />}
+        </AdminPage>
       </RoleGate>
     </RoutePage>
   );

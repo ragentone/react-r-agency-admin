@@ -42,29 +42,47 @@ export const ShopFlowEditor: React.FC<{ flowId: string }> = ({ flowId }) => {
       if (cancelled) return;
       setError(result.ok ? null : (result.error ?? 'error.unknown'));
       const flow = result.data;
-      if (flow) setDraft({ name: flow.name, event: flow.event as ShopFlowEvent, active: flow.active, steps: flow.steps });
+      if (flow)
+        setDraft({
+          name: flow.name,
+          event: flow.event as ShopFlowEvent,
+          active: flow.active,
+          steps: flow.steps,
+        });
     });
     return () => {
       cancelled = true;
     };
   }, [flowId, isNew, tick]);
 
-  const patch = (next: Partial<IShopFlowDraft>) => setDraft(current => (current ? { ...current, ...next } : current));
+  const patch = (next: Partial<IShopFlowDraft>) =>
+    setDraft(current => (current ? { ...current, ...next } : current));
 
   const changeEvent = (event: ShopFlowEvent) =>
     setDraft(current =>
-      current ? { ...current, event, steps: current.steps.filter(step => stepFits(event, step)) } : current
+      current
+        ? { ...current, event, steps: current.steps.filter(step => stepFits(event, step)) }
+        : current
     );
 
   const setStep = (index: number, next: Partial<IShopFlowStep>) =>
     setDraft(current =>
       current
-        ? { ...current, steps: current.steps.map((step, position) => (position === index ? { ...step, ...next } : step)) }
+        ? {
+            ...current,
+            steps: current.steps.map((step, position) =>
+              position === index ? { ...step, ...next } : step
+            ),
+          }
         : current
     );
 
   const removeStep = (index: number) =>
-    setDraft(current => (current ? { ...current, steps: current.steps.filter((_, position) => position !== index) } : current));
+    setDraft(current =>
+      current
+        ? { ...current, steps: current.steps.filter((_, position) => position !== index) }
+        : current
+    );
 
   /** Conditions stay above the actions. */
   const addStep = (step: IShopFlowStep) =>
@@ -74,7 +92,10 @@ export const ShopFlowEditor: React.FC<{ flowId: string }> = ({ flowId }) => {
       const actions = current.steps.filter(item => item.kind === 'action');
       return {
         ...current,
-        steps: step.kind === 'condition' ? [...conditions, step, ...actions] : [...conditions, ...actions, step],
+        steps:
+          step.kind === 'condition'
+            ? [...conditions, step, ...actions]
+            : [...conditions, ...actions, step],
       };
     });
 
@@ -88,7 +109,8 @@ export const ShopFlowEditor: React.FC<{ flowId: string }> = ({ flowId }) => {
       return;
     }
     toast.success(t('flows.saved'));
-    if (isNew && result.data?.id) void navigate({ to: adminShopFlowPath(result.data.id), replace: true });
+    if (isNew && result.data?.id)
+      void navigate({ to: adminShopFlowPath(result.data.id), replace: true });
   };
 
   if (!draft) return <ShopLoadState error={error} onRetry={() => setTick(value => value + 1)} />;
@@ -99,10 +121,12 @@ export const ShopFlowEditor: React.FC<{ flowId: string }> = ({ flowId }) => {
   const firstValue = FLOW_EVENT_VALUES[draft.event]?.[0] ?? '';
 
   return (
-    <div className="flex flex-col gap-4 pb-8 pt-6">
+    <div className="flex flex-col gap-4">
       <ShopFlowTrigger draft={draft} onChange={patch} onEvent={changeEvent} />
       <Section title={t('flows.conditions.title')} hint={t('flows.conditions.hint')}>
-        {conditions.length === 0 && <p className="text-muted-foreground">{t('flows.conditions.empty')}</p>}
+        {conditions.length === 0 && (
+          <p className="text-muted-foreground">{t('flows.conditions.empty')}</p>
+        )}
         {conditions.map(({ step, index }) => (
           <ShopFlowStepCard
             key={index}
@@ -116,7 +140,9 @@ export const ShopFlowEditor: React.FC<{ flowId: string }> = ({ flowId }) => {
           <Button
             variant="outline"
             className="self-start border-border/50"
-            onClick={() => addStep({ kind: 'condition', type: 'equals', title: '', value: firstValue })}
+            onClick={() =>
+              addStep({ kind: 'condition', type: 'equals', title: '', value: firstValue })
+            }
           >
             {t('flows.addCondition')}
           </Button>
@@ -158,7 +184,11 @@ export const ShopFlowEditor: React.FC<{ flowId: string }> = ({ flowId }) => {
   );
 };
 
-const Section: React.FC<{ title: string; hint: string; children: React.ReactNode }> = ({ title, hint, children }) => (
+const Section: React.FC<{ title: string; hint: string; children: React.ReactNode }> = ({
+  title,
+  hint,
+  children,
+}) => (
   <section className="flex flex-col gap-3 rounded-xl border border-border/50 bg-card p-4">
     <div>
       <h3 className="font-bold">{title}</h3>

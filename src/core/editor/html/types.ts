@@ -1,5 +1,5 @@
 import type { Editor, Extensions } from '@tiptap/react';
-import type { Ref } from 'react';
+import type { ReactNode, Ref } from 'react';
 
 import type { ColorPickerProps } from '../color';
 import type { DateTimeHourCycle, DateTimeMode, WeekDay } from '../datetime';
@@ -98,6 +98,8 @@ export interface HtmlEditorProps extends UseHtmlEditorOptions {
   emojiPicker?: HtmlEditorEmojiOptions;
   colorPicker?: HtmlEditorColorOptions;
   dateTimePicker?: HtmlEditorDateTimeOptions;
+  /** Extra toolbar buttons at the end of the toolbar, e.g. a placeholder menu. */
+  toolbarExtras?: (editor: Editor) => ReactNode;
   /** Marks the editor as invalid (e.g. for form validation). */
   invalid?: boolean;
   id?: string;

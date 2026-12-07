@@ -16,7 +16,12 @@ export const PageAdminShopReferences: React.FC = () => {
       width={ADMIN_WIDTH.narrow}
       scrollable={true}
       classes={{ scroll: ADMIN_SCROLL }}
-      header={{ title: t('references.title'), description: t('references.subtitle') }}
+      header={{
+        fullWidth: true,
+        className: 'bg-white',
+        title: t('references.title'),
+        description: t('references.subtitle'),
+      }}
     >
       <RoleGate roles={SHOP_ADMIN_ROLES} fallback={<AdminNoAccess />}>
         <ShopReferenceArea />

@@ -4,8 +4,24 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
+import { DATE_PLACEHOLDER_KEYS } from '../const';
 import type { ShopPagesAdmin } from '../hooks/use.shop.pages';
 import type { ShopPageKey } from '../page.api';
+import { ShopPlaceholderDropdown } from './ShopPlaceholderDropdown';
+
+/** Shop settings that legal pages can fill in (names as in the shop settings). */
+export const SHOP_PAGE_PLACEHOLDERS = [
+  'shopName',
+  'companyName',
+  'ownerName',
+  'street',
+  'zip',
+  'city',
+  'email',
+  'phone',
+  'taxNumber',
+  'vatId',
+] as const;
 
 /** Text of one mandatory page. Remount (`key`) for a fresh form. */
 export const ShopPageDrawer: React.FC<{
@@ -34,6 +50,7 @@ export const ShopPageDrawer: React.FC<{
       onOpenChange={onOpenChange}
       title={t(`pages.keys.${pageKey}`)}
       size="full"
+      wide
       busy={admin.saving}
       submitLabel={t('save')}
       onSubmit={() => void submit()}
@@ -44,9 +61,18 @@ export const ShopPageDrawer: React.FC<{
         onChange={setHtml}
         headingLevels={[2, 3, 4]}
         features={{ preset: 'basic', emoji: false }}
-        minHeight={320}
+        toolbarExtras={editor => (
+          <ShopPlaceholderDropdown
+            editor={editor}
+            keys={[...DATE_PLACEHOLDER_KEYS, ...SHOP_PAGE_PLACEHOLDERS]}
+            hintPrefix="pageEditor.placeholderHints"
+          />
+        )}
+        minHeight={240}
+        maxHeight="100%"
         stickyToolbar
-        className="rounded-xl"
+        className="h-full min-h-0 rounded-xl border-border/50"
+        contentClassName="[&_.ProseMirror]:min-h-full"
       />
     </AppFormDrawer>
   );

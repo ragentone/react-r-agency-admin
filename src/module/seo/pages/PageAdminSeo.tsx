@@ -16,7 +16,12 @@ export const PageAdminSeo: React.FC = () => {
       width={ADMIN_WIDTH.base}
       scrollable={true}
       classes={{ scroll: ADMIN_SCROLL }}
-      header={{ title: t('title'), description: t('subtitle') }}
+      header={{
+        fullWidth: true,
+        className: 'bg-white',
+        title: t('title'),
+        description: t('subtitle'),
+      }}
     >
       <RoleGate roles={SEO_ADMIN_ROLES} fallback={<AdminNoAccess />}>
         <SeoArea />

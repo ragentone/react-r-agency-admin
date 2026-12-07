@@ -35,6 +35,7 @@ export function HtmlEditor({
   emojiPicker,
   colorPicker,
   dateTimePicker,
+  toolbarExtras,
   ...options
 }: HtmlEditorProps) {
   const { t } = useTranslation('editor');
@@ -134,6 +135,7 @@ export function HtmlEditor({
           emojiPicker={emojiPicker}
           colorPicker={colorPicker}
           dateTimePicker={dateTimePicker}
+          extras={toolbarExtras?.(editor)}
           className={cn(stickyToolbar && 'sticky top-(--html-editor-sticky-top) z-20')}
         />
       )}

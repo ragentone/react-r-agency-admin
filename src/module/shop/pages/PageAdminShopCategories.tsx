@@ -16,7 +16,12 @@ export const PageAdminShopCategories: React.FC = () => {
       width={ADMIN_WIDTH.narrow}
       scrollable={true}
       classes={{ scroll: ADMIN_SCROLL }}
-      header={{ title: t('categories.title'), description: t('categories.subtitle') }}
+      header={{
+        fullWidth: true,
+        className: 'bg-white',
+        title: t('categories.title'),
+        description: t('categories.subtitle'),
+      }}
     >
       <RoleGate roles={SHOP_ADMIN_ROLES} fallback={<AdminNoAccess />}>
         <ShopCategoryArea />

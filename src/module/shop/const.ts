@@ -24,6 +24,30 @@ export const SHOP_SETTING_LIMITS = {
   bic: 11,
   taxNote: 300,
 } as const;
+/** Date and time placeholders; the runtime fills them at send time in Berlin time (types/placeholders.ts). */
+export const DATE_PLACEHOLDER_KEYS = [
+  'date',
+  'date_long',
+  'date_short',
+  'date_iso',
+  'weekday',
+  'month',
+  'year',
+  'time',
+  'datetime',
+  'datetime_long',
+] as const;
+
+/** Placeholders the flow and mail editors offer in their menu (runtime fills them). */
+export const PLACEHOLDER_KEYS = [
+  'number',
+  'name',
+  'email',
+  'status',
+  'total',
+  ...DATE_PLACEHOLDER_KEYS,
+] as const;
+
 export const SHOP_TAX_NAME_MAX = 40;
 export const SHOP_NUMBER_DIGITS = [3, 4, 5, 6, 7, 8] as const;
 
@@ -77,5 +101,7 @@ export const SHOP_DETAIL_DRAWER = {
 
 export const ADMIN_SHOP_FLOWS_ROUTE = `${ADMIN_SHOP_ROUTE}/flows`;
 export const ADMIN_SHOP_FLOW_PAGE_ROUTE = `${ADMIN_SHOP_ROUTE}/flows/$flowId`;
+
+export const ADMIN_SHOP_MAILS_ROUTE = `${ADMIN_SHOP_ROUTE}/mails`;
 export const adminShopFlowPath = (flowId: string) =>
   ADMIN_SHOP_FLOW_PAGE_ROUTE.replace('$flowId', encodeURIComponent(flowId));

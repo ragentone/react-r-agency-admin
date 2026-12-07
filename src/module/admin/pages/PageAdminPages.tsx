@@ -16,7 +16,12 @@ export const PageAdminPages: React.FC = () => {
       width={ADMIN_WIDTH.base}
       scrollable={true}
       classes={{ scroll: ADMIN_SCROLL }}
-      header={{ title: t('pagesArea.title'), description: t('pagesArea.subtitle') }}
+      header={{
+        fullWidth: true,
+        className: 'bg-white',
+        title: t('pagesArea.title'),
+        description: t('pagesArea.subtitle'),
+      }}
     >
       <RoleGate roles={ADMIN_ROLES} fallback={<AdminNoAccess />}>
         <AdminPagesArea />

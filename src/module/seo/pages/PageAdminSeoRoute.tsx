@@ -21,6 +21,8 @@ export const PageAdminSeoRoute: React.FC = () => {
       scrollable={true}
       classes={{ scroll: ADMIN_SCROLL }}
       header={{
+        fullWidth: true,
+        className: 'bg-white',
         title: routeId ? t('form.editTitle') : t('form.createTitle'),
         leading: (
           <Link

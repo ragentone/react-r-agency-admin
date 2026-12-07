@@ -16,7 +16,12 @@ export const PageAdminShopFields: React.FC = () => {
       width={ADMIN_WIDTH.narrow}
       scrollable={true}
       classes={{ scroll: ADMIN_SCROLL }}
-      header={{ title: t('fields.title'), description: t('fields.subtitle') }}
+      header={{
+        fullWidth: true,
+        className: 'bg-white',
+        title: t('fields.title'),
+        description: t('fields.subtitle'),
+      }}
     >
       <RoleGate roles={SHOP_ADMIN_ROLES} fallback={<AdminNoAccess />}>
         <ShopFieldArea />

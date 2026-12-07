@@ -1,4 +1,5 @@
 {
+  "back": "Zurück",
   "title": "Shop",
   "subtitle": "Grundeinstellungen deines Shops",
   "tabsLabel": "Shop-Bereiche",
@@ -67,6 +68,10 @@
     "flows": {
       "label": "Automatisierung",
       "description": "Flows: Mails, Benachrichtigungen, Status"
+    },
+    "mails": {
+      "label": "Mailvorlagen",
+      "description": "Texte der Kundenmails"
     }
   },
   "tabs": {
@@ -245,7 +250,12 @@
     "folder_not_empty": "Der Ordner ist nicht leer.",
     "folder_invalid": "Der Ordner kann nicht hierher verschoben werden.",
     "customer_name": "Name fehlt oder ist zu lang",
-    "customer_phone": "Telefon ist zu lang"
+    "customer_phone": "Telefon ist zu lang",
+    "mail_subject": "Betreff fehlt oder ist zu lang",
+    "mail_preheader": "Vorschautext ist zu lang",
+    "mail_text": "Text fehlt oder ist zu lang",
+    "mail_email": "E-Mail-Adresse ist ungültig",
+    "mail_send": "Probemail konnte nicht gesendet werden"
   },
   "categories": {
     "title": "Kategorien",
@@ -1266,9 +1276,103 @@
       "name": "Name des Kunden",
       "email": "E-Mail des Kunden",
       "status": "Neuer Status (z. B. in_progress)",
-      "total": "Bestellsumme in Euro"
+      "total": "Bestellsumme in Euro",
+      "items": "Positionen als Tabelle",
+      "totals": "Summen und MwSt.",
+      "payment": "Zahlungshinweis",
+      "date": "Heutiges Datum, z. B. 07.12.2026",
+      "time": "Aktuelle Uhrzeit, z. B. 18:52",
+      "datetime": "Datum und Uhrzeit, z. B. 07.12.2026 18:52",
+      "date_long": "Datum ausgeschrieben, z. B. 7. Dezember 2026",
+      "date_short": "Kurzes Datum, z. B. 07.12.26",
+      "date_iso": "Datum ISO, z. B. 2026-12-07",
+      "weekday": "Wochentag, z. B. Montag",
+      "month": "Monat, z. B. Dezember",
+      "year": "Jahr, z. B. 2026",
+      "datetime_long": "Datum ausgeschrieben mit Uhrzeit, z. B. 7. Dezember 2026, 18:52"
     },
-    "editorPlaceholder": "Text eingeben, { tippen für Platzhalter",
-    "stopHint": "Die übrigen Aktionen dieses Flows werden nicht ausgeführt."
+    "editorPlaceholder": "Text eingeben",
+    "stopHint": "Die übrigen Aktionen dieses Flows werden nicht ausgeführt.",
+    "placeholderSearch": "Platzhalter suchen",
+    "placeholderEmpty": "Kein Platzhalter gefunden"
+  },
+  "mails": {
+    "title": "Mailvorlagen",
+    "subtitle": "Texte der Mails, die der Shop an Kunden schickt.",
+    "keys": {
+      "request": {
+        "received": "Anfrage eingegangen",
+        "status": "Anfrage: Status geändert"
+      },
+      "sale": {
+        "confirmed": "Bestellbestätigung",
+        "paid": "Zahlung eingegangen",
+        "shipped": "Bestellung versendet",
+        "pickedUp": "Bestellung abgeholt",
+        "reminder": "Zahlungserinnerung",
+        "cancelled": "Bestellung storniert"
+      }
+    },
+    "columns": {
+      "name": "Mail",
+      "state": "Text"
+    },
+    "state": {
+      "default": "Standard",
+      "custom": "angepasst"
+    },
+    "fields": {
+      "subject": "Betreff",
+      "preheader": "Vorschautext",
+      "body": "Text",
+      "email": "Probemail an"
+    },
+    "placeholders": {
+      "number": "Nummer",
+      "name": "Name",
+      "total": "Summe",
+      "status": "Status",
+      "payment": "Zahlungshinweis",
+      "items": "Positionen (Tabelle)",
+      "totals": "Summenblock",
+      "date": "Datum",
+      "time": "Uhrzeit",
+      "datetime": "Datum und Uhrzeit"
+    },
+    "actions": {
+      "preview": "Vorschau",
+      "test": "Probemail senden",
+      "save": "Speichern",
+      "reset": "Auf Standard zurücksetzen",
+      "resetConfirm": "Wirklich zurücksetzen?"
+    },
+    "previewTitle": "Vorschau mit Beispieldaten",
+    "saved": "Mailtext gespeichert",
+    "resetDone": "Standardtext wiederhergestellt",
+    "testSent": "Probemail gesendet"
+  },
+  "pageEditor": {
+    "placeholderHints": {
+      "shopName": "Name des Shops",
+      "companyName": "Firma",
+      "ownerName": "Inhaber",
+      "street": "Straße und Hausnummer",
+      "zip": "PLZ",
+      "city": "Ort",
+      "email": "E-Mail des Shops",
+      "phone": "Telefon des Shops",
+      "taxNumber": "Steuernummer",
+      "vatId": "USt-IdNr.",
+      "date": "Heutiges Datum, z. B. 07.12.2026",
+      "time": "Aktuelle Uhrzeit, z. B. 18:52",
+      "datetime": "Datum und Uhrzeit, z. B. 07.12.2026 18:52",
+      "date_long": "Datum ausgeschrieben, z. B. 7. Dezember 2026",
+      "date_short": "Kurzes Datum, z. B. 07.12.26",
+      "date_iso": "Datum ISO, z. B. 2026-12-07",
+      "weekday": "Wochentag, z. B. Montag",
+      "month": "Monat, z. B. Dezember",
+      "year": "Jahr, z. B. 2026",
+      "datetime_long": "Datum ausgeschrieben mit Uhrzeit, z. B. 7. Dezember 2026, 18:52"
+    }
   }
 }

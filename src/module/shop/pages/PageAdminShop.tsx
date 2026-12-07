@@ -17,7 +17,12 @@ export const PageAdminShop: React.FC = () => {
       width={ADMIN_WIDTH.narrow}
       scrollable={true}
       classes={{ scroll: ADMIN_SCROLL }}
-      header={{ title: t('title'), description: t('subtitle') }}
+      header={{
+        fullWidth: true,
+        className: 'bg-white',
+        title: t('title'),
+        description: t('subtitle'),
+      }}
     >
       <RoleGate roles={SHOP_ADMIN_ROLES} fallback={<AdminNoAccess />}>
         {/* Same canvas padding as below; the settings bring the gap between both. */}

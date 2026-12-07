@@ -31,6 +31,8 @@ export const PluginDetailFrame: React.FC<IPluginDetailFrameProps> = ({
       scrollable={true}
       classes={{ scroll: ADMIN_SCROLL }}
       header={{
+        fullWidth: true,
+        className: 'bg-white',
         title: name ?? '',
         description: pluginId,
         leading: (

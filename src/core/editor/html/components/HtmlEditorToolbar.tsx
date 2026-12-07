@@ -68,6 +68,8 @@ export interface HtmlEditorToolbarProps {
   emojiPicker?: HtmlEditorEmojiOptions;
   colorPicker?: HtmlEditorColorOptions;
   dateTimePicker?: HtmlEditorDateTimeOptions;
+  /** Extra buttons at the end of the insert group (see `toolbarExtras`). */
+  extras?: ReactNode;
   className?: string;
   inert?: boolean;
 }
@@ -103,6 +105,7 @@ export function HtmlEditorToolbar({
   emojiPicker,
   colorPicker,
   dateTimePicker,
+  extras,
   className,
   inert,
 }: HtmlEditorToolbarProps) {
@@ -337,6 +340,7 @@ export function HtmlEditorToolbar({
         run: () => chain().unsetAllMarks().clearNodes().run(),
       },
     ]),
+    extras,
   ].filter(Boolean);
 
   const groups: ReactNode[][] = [

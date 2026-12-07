@@ -16,7 +16,12 @@ export const PageAdminDebug: React.FC = () => {
       width={ADMIN_WIDTH.base}
       scrollable={true}
       classes={{ scroll: ADMIN_SCROLL }}
-      header={{ title: t('title'), description: t('subtitle') }}
+      header={{
+        fullWidth: true,
+        className: 'bg-white',
+        title: t('title'),
+        description: t('subtitle'),
+      }}
     >
       <RoleGate roles={ADMIN_DEBUG_ROLES} fallback={<AdminNoAccess />}>
         <DebugReportsArea />

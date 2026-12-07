@@ -16,7 +16,12 @@ export const PageAdminShopMedia: React.FC = () => {
       width={'100%'}
       scrollable={true}
       classes={{ scroll: ADMIN_SCROLL }}
-      header={{ title: t('library.title'), description: t('library.subtitle') }}
+      header={{
+        fullWidth: true,
+        className: 'bg-white',
+        title: t('library.title'),
+        description: t('library.subtitle'),
+      }}
     >
       <RoleGate roles={SHOP_ADMIN_ROLES} fallback={<AdminNoAccess />}>
         <ShopLibraryArea />
