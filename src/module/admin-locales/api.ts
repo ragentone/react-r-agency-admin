@@ -1,11 +1,11 @@
 import { parse } from 'graphql';
 import { getMeshClient } from 'r-agency-mesh-client-v1/release';
 
-import type { ILocaleItem, ILocaleList, LocaleResult } from './types';
+import type { ILocaleItem, LocaleResult } from './types';
 
 const ListQuery = parse(`
   query AdminLocaleList {
-    adminLocaleList { success error locales timezone }
+    adminLocaleList { success error locales }
   }
 `);
 const SetActiveMutation = parse(`
@@ -14,8 +14,8 @@ const SetActiveMutation = parse(`
   }
 `);
 const SetTimezoneMutation = parse(`
-  mutation AdminLocaleSetTimezone($timezone: String!) {
-    adminLocaleSetTimezone(timezone: $timezone) { success error field timezone }
+  mutation AdminLocaleSetTimezone($code: String!, $timezone: String!) {
+    adminLocaleSetTimezone(code: $code, timezone: $timezone) { success error field locale }
   }
 `);
 
@@ -65,10 +65,12 @@ const run = async <T>(
 /** Admin only (`admin:user`, checked in the runtime `shared/i18n`). */
 export const LocaleAdminApi = {
   list: () =>
-    run<ILocaleList>('query', ListQuery, 'adminLocaleList', raw => ({
-      locales: (raw.locales as ILocaleItem[]) ?? [],
-      timezone: (raw.timezone as string) ?? '',
-    })),
+    run<ILocaleItem[]>(
+      'query',
+      ListQuery,
+      'adminLocaleList',
+      raw => (raw.locales as ILocaleItem[]) ?? []
+    ),
   setActive: (code: string, active: boolean) =>
     run<ILocaleItem>(
       'mutate',
@@ -77,12 +79,12 @@ export const LocaleAdminApi = {
       raw => raw.locale as ILocaleItem,
       { code, active }
     ),
-  setTimezone: (timezone: string) =>
-    run<string>(
+  setTimezone: (code: string, timezone: string) =>
+    run<ILocaleItem>(
       'mutate',
       SetTimezoneMutation,
       'adminLocaleSetTimezone',
-      raw => raw.timezone as string,
-      { timezone }
+      raw => raw.locale as ILocaleItem,
+      { code, timezone }
     ),
 };

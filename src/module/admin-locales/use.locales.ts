@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 
 import { LocaleAdminApi } from './api';
-import type { ILocaleList } from './types';
+import type { ILocaleItem } from './types';
 
-/** Languages and time zone for the admin page; `reload` after every change. */
+/** All languages for the admin page; `reload` after every change. */
 export const useLocales = () => {
-  const [data, setData] = useState<ILocaleList>({ locales: [], timezone: '' });
+  const [locales, setLocales] = useState<ILocaleItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   // Counter: a retry or a reload starts a new load, the effect re-runs and owns the result.
@@ -17,7 +17,7 @@ export const useLocales = () => {
       if (cancelled) return;
       setLoading(false);
       setError(!result.ok);
-      if (result.ok) setData(result.data);
+      if (result.ok) setLocales(result.data);
     });
     return () => {
       cancelled = true;
@@ -31,5 +31,5 @@ export const useLocales = () => {
     setTick(value => value + 1);
   }, []);
 
-  return { ...data, loading, error, reload, retry };
+  return { locales, loading, error, reload, retry };
 };

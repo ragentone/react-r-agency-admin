@@ -7,26 +7,30 @@ import { AdminPage } from '../../admin/ui/AdminPage';
 import { AdminPanel } from '../../admin/ui/AdminPanel';
 import { LocaleAdminApi } from '../api';
 import { useLocales } from '../use.locales';
-import { LocaleRow } from './LocaleRow';
-import { LocaleTimezone } from './LocaleTimezone';
+import { LocaleConfigDrawer } from './LocaleConfigDrawer';
+import { LocaleTable } from './LocaleTable';
 
-/** Languages with their switches, and the time zone of the platform. */
+/** Languages as a table; a row opens the config drawer with the switch and the time zone. */
 export const LocaleArea: React.FC = () => {
   const { t } = useTranslation('admin-locales');
   const admin = useLocales();
   const [busy, setBusy] = useState<string | null>(null);
+  const [editing, setEditing] = useState<string | null>(null);
 
-  const toggle = async (code: string, active: boolean) => {
+  // Runs one change for one language; errors are translated, success reloads the list.
+  const change = async (code: string, run: () => Promise<{ ok: boolean; error?: string }>) => {
     setBusy(code);
-    const result = await LocaleAdminApi.setActive(code, active);
+    const result = await run();
     setBusy(null);
     if (!result.ok) {
-      toast.error(t(result.error));
+      toast.error(t(result.error ?? 'error.unknown'));
       return;
     }
     toast.success(t('saved'));
     admin.reload();
   };
+
+  const editingLocale = admin.locales.find(locale => locale.code === editing) ?? null;
 
   let content: React.ReactNode;
   if (admin.loading) content = <p className="text-body text-muted-foreground">{t('loading')}</p>;
@@ -40,28 +44,25 @@ export const LocaleArea: React.FC = () => {
       </div>
     );
   } else {
-    content = (
-      <div className="flex flex-col gap-3">
-        {admin.locales.map(locale => (
-          <LocaleRow
-            key={locale.code}
-            locale={locale}
-            busy={busy === locale.code}
-            onToggle={active => void toggle(locale.code, active)}
-          />
-        ))}
-      </div>
-    );
+    content = <LocaleTable locales={admin.locales} onOpen={setEditing} />;
   }
 
   return (
     <AdminPage slot="admin-locales">
       <AdminPanel title={t('languages')}>{content}</AdminPanel>
-      <AdminPanel title={t('timezone.title')}>
-        {!admin.loading && !admin.error && (
-          <LocaleTimezone value={admin.timezone} onSaved={admin.reload} />
-        )}
-      </AdminPanel>
+      <LocaleConfigDrawer
+        locale={editingLocale}
+        busy={busy === editing}
+        onOpenChange={open => {
+          if (!open) setEditing(null);
+        }}
+        onToggle={active =>
+          editing && void change(editing, () => LocaleAdminApi.setActive(editing, active))
+        }
+        onTimezone={zone =>
+          editing && void change(editing, () => LocaleAdminApi.setTimezone(editing, zone))
+        }
+      />
     </AdminPage>
   );
 };

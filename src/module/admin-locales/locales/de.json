@@ -1,9 +1,9 @@
 {
   "title": "Sprachen",
-  "subtitle": "Sprachen der Plattform und Zeitzone für Datumsangaben",
+  "subtitle": "Sprachen der Plattform, je mit eigener Zeitzone für Datumsangaben",
   "menu": {
     "label": "Sprachen",
-    "description": "Sprachen und Zeitzone"
+    "description": "Sprachen und Zeitzonen"
   },
   "languages": "Sprachen",
   "loading": "Lädt …",
@@ -13,12 +13,7 @@
   "baseHint": "Basissprache: Quelle aller Textbausteine und Ersatz für fehlende Übersetzungen. Sie bleibt aktiv.",
   "active": "Aktiv",
   "inactive": "Inaktiv",
-  "timezone": {
-    "title": "Zeitzone",
-    "hint": "Datumsangaben in Mails und Textbausteinen nutzen diese Zeitzone.",
-    "save": "Speichern",
-    "now": "Jetzt dort: {{time}}"
-  },
+  "zone": "Zeitzone",
   "error": {
     "load": "Die Sprachen konnten nicht geladen werden.",
     "network": "Netzwerkfehler.",
@@ -27,5 +22,15 @@
     "baseInactive": "Die Basissprache kann nicht deaktiviert werden.",
     "notFound": "Sprache nicht gefunden.",
     "timezone": "Unbekannte Zeitzone."
-  }
+  },
+  "column": {
+    "language": "Sprache",
+    "zone": "Zeitzone",
+    "base": "Basis",
+    "status": "Status",
+    "code": "Code"
+  },
+  "activeHint": "Aus: die Sprache wird im Frontend und im Admin nicht angeboten.",
+  "zoneSearch": "Zeitzone suchen …",
+  "zoneEmpty": "Keine Zeitzone gefunden."
 }
