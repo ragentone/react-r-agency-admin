@@ -13,6 +13,16 @@ const SetActiveMutation = parse(`
     adminLocaleSetActive(code: $code, active: $active) { success error field locale }
   }
 `);
+const CreateMutation = parse(`
+  mutation AdminLocaleCreate($code: String!, $name: String!, $timezone: String!) {
+    adminLocaleCreate(code: $code, name: $name, timezone: $timezone) { success error field locale }
+  }
+`);
+const RemoveMutation = parse(`
+  mutation AdminLocaleRemove($code: String!) {
+    adminLocaleRemove(code: $code) { success error field }
+  }
+`);
 const SetTimezoneMutation = parse(`
   mutation AdminLocaleSetTimezone($code: String!, $timezone: String!) {
     adminLocaleSetTimezone(code: $code, timezone: $timezone) { success error field locale }
@@ -36,6 +46,11 @@ const errorKey = (code?: string | null) => {
     locale_base_inactive: 'error.baseInactive',
     locale_not_found: 'error.notFound',
     locale_timezone: 'error.timezone',
+    locale_code_invalid: 'error.codeInvalid',
+    locale_exists: 'error.exists',
+    locale_name_invalid: 'error.nameInvalid',
+    locale_base_delete: 'error.baseDelete',
+    locale_default_delete: 'error.defaultDelete',
   };
   return map[code] ?? 'error.unknown';
 };
@@ -79,6 +94,16 @@ export const LocaleAdminApi = {
       raw => raw.locale as ILocaleItem,
       { code, active }
     ),
+  create: (code: string, name: string, timezone: string) =>
+    run<ILocaleItem>(
+      'mutate',
+      CreateMutation,
+      'adminLocaleCreate',
+      raw => raw.locale as ILocaleItem,
+      { code, name, timezone }
+    ),
+  remove: (code: string) =>
+    run<null>('mutate', RemoveMutation, 'adminLocaleRemove', () => null, { code }),
   setTimezone: (code: string, timezone: string) =>
     run<ILocaleItem>(
       'mutate',

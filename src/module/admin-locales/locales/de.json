@@ -21,7 +21,12 @@
     "notAuthorized": "Keine Berechtigung.",
     "baseInactive": "Die Basissprache kann nicht deaktiviert werden.",
     "notFound": "Sprache nicht gefunden.",
-    "timezone": "Unbekannte Zeitzone."
+    "timezone": "Unbekannte Zeitzone.",
+    "codeInvalid": "Der Code muss aus zwei Kleinbuchstaben bestehen.",
+    "exists": "Diese Sprache gibt es schon.",
+    "nameInvalid": "Bitte einen Namen eingeben (max. 60 Zeichen).",
+    "baseDelete": "Die Basissprache kann nicht gelöscht werden.",
+    "defaultDelete": "Standardsprachen (de, en, ru) können nicht gelöscht werden."
   },
   "column": {
     "language": "Sprache",
@@ -33,5 +38,20 @@
   "activeHint": "Aus: die Sprache wird im Frontend und im Admin nicht angeboten.",
   "zoneSearch": "Zeitzone suchen …",
   "zoneEmpty": "Keine Zeitzone gefunden.",
-  "save": "Speichern"
+  "save": "Speichern",
+  "newLanguage": "Neue Sprache",
+  "create": "Anlegen",
+  "createHint": "Die neue Sprache ist aus. Schalte sie nach dem Anlegen ein.",
+  "languageLabel": "Sprache",
+  "pickLanguage": "Sprache wählen",
+  "languageSearch": "Sprache suchen …",
+  "languageEmpty": "Keine Sprache gefunden.",
+  "countryLabel": "Land",
+  "pickCountry": "Land wählen",
+  "countrySearch": "Land suchen …",
+  "countryEmpty": "Kein Land gefunden.",
+  "deleteLanguage": "Sprache löschen",
+  "deleteConfirm": "Sprache wirklich löschen?",
+  "deleteHint": "Die Sprache verschwindet aus Frontend und Admin. Die Übersetzungen der Textbausteine bleiben erhalten.",
+  "deleted": "Sprache gelöscht"
 }

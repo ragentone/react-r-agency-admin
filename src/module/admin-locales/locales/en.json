@@ -21,7 +21,12 @@
     "notAuthorized": "Not allowed.",
     "baseInactive": "The base language cannot be turned off.",
     "notFound": "Language not found.",
-    "timezone": "Unknown time zone."
+    "timezone": "Unknown time zone.",
+    "codeInvalid": "The code must be two lowercase letters.",
+    "exists": "This language already exists.",
+    "nameInvalid": "Please enter a name (max. 60 characters).",
+    "baseDelete": "The base language cannot be deleted.",
+    "defaultDelete": "The default languages (de, en, ru) cannot be deleted."
   },
   "column": {
     "language": "Language",
@@ -33,5 +38,20 @@
   "activeHint": "Off: the language is not offered in the frontend or the admin.",
   "zoneSearch": "Search time zone …",
   "zoneEmpty": "No time zone found.",
-  "save": "Save"
+  "save": "Save",
+  "newLanguage": "New language",
+  "create": "Create",
+  "createHint": "The new language is off. Switch it on after creating it.",
+  "languageLabel": "Language",
+  "pickLanguage": "Pick a language",
+  "languageSearch": "Search language …",
+  "languageEmpty": "No language found.",
+  "countryLabel": "Country",
+  "pickCountry": "Pick a country",
+  "countrySearch": "Search country …",
+  "countryEmpty": "No country found.",
+  "deleteLanguage": "Delete language",
+  "deleteConfirm": "Really delete this language?",
+  "deleteHint": "The language disappears from the frontend and the admin. Text block translations are kept.",
+  "deleted": "Language deleted"
 }

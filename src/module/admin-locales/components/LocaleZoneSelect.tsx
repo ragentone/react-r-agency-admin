@@ -34,7 +34,7 @@ export const LocaleZoneSelect: React.FC<{
           aria-expanded={open}
           aria-label={label}
           disabled={disabled}
-          className="h-10 w-full justify-between rounded-xl border-border/50 font-normal sm:w-72"
+          className="h-12 w-full justify-between rounded-xl border-border/50 font-normal"
         >
           <span className="truncate">{value}</span>
           <ChevronsUpDownIcon className="size-4 opacity-50" />

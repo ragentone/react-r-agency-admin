@@ -1,3 +1,4 @@
+import { ConfirmPopoverButton } from '@ui/components/ConfirmPopoverButton.tsx';
 import { AppDrawer } from '@ui/patterns/drawer';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Field, FieldLabel } from '@ui/shad-cn/components/field.tsx';
@@ -5,6 +6,7 @@ import { Switch } from '@ui/shad-cn/components/switch.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { DEFAULT_LOCALE_CODES } from '../const';
 import type { ILocaleItem } from '../types';
 import { LocaleZoneSelect } from './LocaleZoneSelect';
 
@@ -21,6 +23,7 @@ interface IProps {
   dirty: boolean;
   onDraft: (draft: ILocaleDraft) => void;
   onSave: () => void;
+  onDelete: () => void;
   onOpenChange: (open: boolean) => void;
 }
 
@@ -32,6 +35,7 @@ export const LocaleConfigDrawer: React.FC<IProps> = ({
   dirty,
   onDraft,
   onSave,
+  onDelete,
   onOpenChange,
 }) => {
   const { t } = useTranslation('admin-locales');
@@ -46,7 +50,7 @@ export const LocaleConfigDrawer: React.FC<IProps> = ({
       size="auto"
       locked={busy}
       footer={
-        <Button className="w-full font-bold" disabled={!dirty || busy} onClick={onSave}>
+        <Button size="xl" fullWidth isLoading={busy} disabled={!dirty || busy} onClick={onSave}>
           {t('save')}
         </Button>
       }
@@ -67,6 +71,22 @@ export const LocaleConfigDrawer: React.FC<IProps> = ({
               onCheckedChange={value => onDraft({ ...draft, active: value })}
             />
           </div>
+          {!locale.isBase && !DEFAULT_LOCALE_CODES.includes(locale.code) && (
+            <ConfirmPopoverButton
+              type="button"
+              variant="destructive-outline"
+              size="xl"
+              fullWidth
+              side="top"
+              confirmVariant="destructive"
+              title={t('deleteConfirm')}
+              description={t('deleteHint')}
+              confirmLabel={t('deleteLanguage')}
+              onConfirm={onDelete}
+            >
+              {t('deleteLanguage')}
+            </ConfirmPopoverButton>
+          )}
           <Field>
             <FieldLabel>{t('column.zone')}</FieldLabel>
             <LocaleZoneSelect
