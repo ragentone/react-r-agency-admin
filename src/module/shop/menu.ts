@@ -10,8 +10,10 @@ import {
   Scale,
   Settings,
   SlidersHorizontal,
+  Store,
   Truck,
   Users,
+  Workflow,
 } from 'lucide-react';
 
 import {
@@ -20,6 +22,7 @@ import {
   ADMIN_SHOP_CHECKOUT_ROUTE,
   ADMIN_SHOP_CUSTOMERS_ROUTE,
   ADMIN_SHOP_FIELDS_ROUTE,
+  ADMIN_SHOP_FLOWS_ROUTE,
   ADMIN_SHOP_HOME_ROUTE,
   ADMIN_SHOP_ITEMS_ROUTE,
   ADMIN_SHOP_MEDIA_ROUTE,
@@ -31,12 +34,12 @@ import {
   SHOP_ADMIN_ROLES,
 } from './const';
 
-/* Shop menu: groups on the top level (sub entries go one level deep, as Shopware groups them). */
+/* Shop menu: one entry, the pages are its sub entries. */
 Core.menu.register({
-  id: 'admin-shop-catalog',
-  label: 'shop:menu.groups.catalog',
-  description: 'shop:menu.groups.catalogDescription',
-  icon: Package,
+  id: 'admin-shop',
+  label: 'shop:menu.label',
+  description: 'shop:menu.description',
+  icon: Store,
   section: 'admin',
   roles: SHOP_ADMIN_ROLES,
   sortOrder: 24,
@@ -95,18 +98,6 @@ Core.menu.register({
       roles: SHOP_ADMIN_ROLES,
       sortOrder: 3,
     },
-  ],
-});
-
-Core.menu.register({
-  id: 'admin-shop-sales',
-  label: 'shop:menu.groups.sales',
-  description: 'shop:menu.groups.salesDescription',
-  icon: Receipt,
-  section: 'admin',
-  roles: SHOP_ADMIN_ROLES,
-  sortOrder: 24.1,
-  children: [
     {
       id: 'admin-shop-orders',
       label: 'shop:menu.orders.label',
@@ -125,18 +116,6 @@ Core.menu.register({
       roles: SHOP_ADMIN_ROLES,
       sortOrder: 0.55,
     },
-  ],
-});
-
-Core.menu.register({
-  id: 'admin-shop-content',
-  label: 'shop:menu.groups.content',
-  description: 'shop:menu.groups.contentDescription',
-  icon: LayoutTemplate,
-  section: 'admin',
-  roles: SHOP_ADMIN_ROLES,
-  sortOrder: 24.2,
-  children: [
     {
       id: 'admin-shop-home',
       label: 'shop:menu.home.label',
@@ -164,18 +143,6 @@ Core.menu.register({
       roles: SHOP_ADMIN_ROLES,
       sortOrder: 5,
     },
-  ],
-});
-
-Core.menu.register({
-  id: 'admin-shop-setup',
-  label: 'shop:menu.groups.setup',
-  description: 'shop:menu.groups.setupDescription',
-  icon: Settings,
-  section: 'admin',
-  roles: SHOP_ADMIN_ROLES,
-  sortOrder: 24.3,
-  children: [
     {
       id: 'admin-shop-settings',
       label: 'shop:menu.settings.label',
@@ -195,6 +162,15 @@ Core.menu.register({
       to: ADMIN_SHOP_CHECKOUT_ROUTE,
       roles: SHOP_ADMIN_ROLES,
       sortOrder: 0.6,
+    },
+    {
+      id: 'admin-shop-flows',
+      label: 'shop:menu.flows.label',
+      description: 'shop:menu.flows.description',
+      icon: Workflow,
+      to: ADMIN_SHOP_FLOWS_ROUTE,
+      roles: SHOP_ADMIN_ROLES,
+      sortOrder: 0.7,
     },
   ],
 });

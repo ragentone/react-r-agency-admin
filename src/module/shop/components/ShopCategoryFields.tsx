@@ -1,5 +1,4 @@
 import { LazyHtmlEditor } from '@core/editor/html/lazy.html-editor.tsx';
-import { AdminSearchSelect } from '../../admin/ui/AdminSearchSelect';
 import { Checkbox } from '@ui/shad-cn/components/checkbox.tsx';
 import { Field, FieldLabel } from '@ui/shad-cn/components/field.tsx';
 import { Label } from '@ui/shad-cn/components/label.tsx';
@@ -7,6 +6,7 @@ import { Switch } from '@ui/shad-cn/components/switch.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { AdminSearchSelect } from '../../admin/ui/AdminSearchSelect';
 import { parentOptions } from '../category.tree';
 import type { IShopCategory, ShopListView } from '../category.types';
 import { SHOP_CATEGORY_LIMITS } from '../const';

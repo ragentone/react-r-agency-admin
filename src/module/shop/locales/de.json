@@ -64,15 +64,9 @@
       "label": "Kunden",
       "description": "Kundenstamm und Anfragen"
     },
-    "groups": {
-      "catalog": "Kataloge",
-      "catalogDescription": "Artikel, Kategorien und Eigenschaften",
-      "sales": "Bestellungen & Kunden",
-      "salesDescription": "Aufträge und Kundenstamm",
-      "content": "Inhalte",
-      "contentDescription": "Startseite, Seiten und Referenzen",
-      "setup": "Einstellungen",
-      "setupDescription": "Shop, Versand und Zahlung"
+    "flows": {
+      "label": "Automatisierung",
+      "description": "Flows: Mails, Benachrichtigungen, Status"
     }
   },
   "tabs": {
@@ -1120,6 +1114,79 @@
     "cancel": "Abbrechen",
     "tabs": {
       "profile": "Profil"
+    }
+  },
+  "flows": {
+    "title": "Automatisierung",
+    "subtitle": "Abläufe bei Anfragen, Angeboten, Aufträgen und Zahlungen",
+    "new": "Neuer Flow",
+    "edit": "Flow bearbeiten",
+    "saved": "Flow gespeichert",
+    "save": "Speichern",
+    "remove": "Entfernen",
+    "choose": "Bitte wählen",
+    "name": "Name",
+    "event": "Auslöser",
+    "active": "Aktiv",
+    "on": "Aktiv",
+    "off": "Aus",
+    "placeholders": "Platzhalter: {number} Nummer, {name} Kundenname",
+    "trigger": {
+      "title": "Auslöser"
+    },
+    "conditions": {
+      "title": "Bedingungen",
+      "hint": "Alle Bedingungen müssen zutreffen.",
+      "empty": "Keine Bedingung: der Flow läuft bei jedem Auslöser."
+    },
+    "actions": {
+      "title": "Aktionen",
+      "hint": "Laufen der Reihe nach."
+    },
+    "addCondition": "Bedingung hinzufügen",
+    "addAction": "Aktion hinzufügen",
+    "condition": {
+      "equals": "Wert ist"
+    },
+    "actionType": {
+      "mailCustomer": "Mail an Kunden",
+      "mailAdmin": "Mail an Admins",
+      "notifyAdmin": "Benachrichtigung an Admins",
+      "setStatus": "Status setzen"
+    },
+    "events": {
+      "request_created": "Neue Anfrage",
+      "offer_answered": "Angebot angenommen oder abgelehnt",
+      "order_status": "Auftragsstatus geändert",
+      "order_payment": "Zahlungsstatus geändert"
+    },
+    "values": {
+      "accepted": "Angenommen",
+      "declined": "Abgelehnt",
+      "new": "Neu",
+      "in_progress": "In Arbeit",
+      "done": "Fertig",
+      "cancelled": "Storniert",
+      "closed": "Abgeschlossen",
+      "none": "Keine",
+      "waiting_deposit": "Wartet auf Anzahlung",
+      "deposit_paid": "Anzahlung bezahlt",
+      "paid": "Bezahlt",
+      "accepted_order": "Angenommen"
+    },
+    "fields": {
+      "title": "Betreff oder Überschrift",
+      "text": "Text"
+    },
+    "columns": {
+      "name": "Name",
+      "event": "Auslöser",
+      "steps": "Schritte",
+      "active": "Status"
+    },
+    "empty": {
+      "title": "Noch keine Flows",
+      "text": "Ein Flow reagiert auf ein Ereignis und führt Schritte aus."
     }
   }
 }

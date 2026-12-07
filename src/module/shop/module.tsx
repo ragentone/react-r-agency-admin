@@ -11,6 +11,8 @@ import {
   ADMIN_SHOP_CHECKOUT_ROUTE,
   ADMIN_SHOP_CUSTOMERS_ROUTE,
   ADMIN_SHOP_FIELDS_ROUTE,
+  ADMIN_SHOP_FLOW_PAGE_ROUTE,
+  ADMIN_SHOP_FLOWS_ROUTE,
   ADMIN_SHOP_HOME_ROUTE,
   ADMIN_SHOP_ITEMS_ROUTE,
   ADMIN_SHOP_MEDIA_ROUTE,
@@ -208,4 +210,28 @@ Core.roles.register({
   label: 'shop:roles.admin.label',
   description: 'shop:roles.admin.description',
   group: 'shop',
+});
+
+const PageAdminShopFlows = lazyPage(
+  () => import('./pages/PageAdminShopFlows.tsx').then(m => m.PageAdminShopFlows),
+  'PageAdminShopFlows'
+);
+
+const PageAdminShopFlow = lazyPage(
+  () => import('./pages/PageAdminShopFlow.tsx').then(m => m.PageAdminShopFlow),
+  'PageAdminShopFlow'
+);
+
+Core.router.register({
+  path: ADMIN_SHOP_FLOWS_ROUTE,
+  target: 'admin',
+  page: PageAdminShopFlows,
+  meta: { title: 'Shop' },
+});
+
+Core.router.register({
+  path: ADMIN_SHOP_FLOW_PAGE_ROUTE,
+  target: 'admin',
+  page: PageAdminShopFlow,
+  meta: { title: 'Shop' },
 });

@@ -64,15 +64,9 @@
       "label": "Customers",
       "description": "Customer records and requests"
     },
-    "groups": {
-      "catalog": "Catalogs",
-      "catalogDescription": "Items, categories and properties",
-      "sales": "Orders & customers",
-      "salesDescription": "Orders and customer records",
-      "content": "Content",
-      "contentDescription": "Home page, pages and references",
-      "setup": "Settings",
-      "setupDescription": "Shop, shipping and payment"
+    "flows": {
+      "label": "Automation",
+      "description": "Flows: mails, notices, status"
     }
   },
   "tabs": {
@@ -1120,6 +1114,78 @@
     "cancel": "Cancel",
     "tabs": {
       "profile": "Profile"
+    }
+  },
+  "flows": {
+    "title": "Automation",
+    "subtitle": "Steps for requests, offers, orders and payments",
+    "new": "New flow",
+    "edit": "Edit flow",
+    "saved": "Flow saved",
+    "save": "Save",
+    "remove": "Remove",
+    "choose": "Please choose",
+    "name": "Name",
+    "event": "Trigger",
+    "active": "Active",
+    "on": "On",
+    "off": "Off",
+    "placeholders": "Placeholders: {number} number, {name} customer name",
+    "trigger": {
+      "title": "Trigger"
+    },
+    "conditions": {
+      "title": "Conditions",
+      "hint": "All conditions must match.",
+      "empty": "No condition: the flow runs on every trigger."
+    },
+    "actions": {
+      "title": "Actions",
+      "hint": "They run in this order."
+    },
+    "addCondition": "Add condition",
+    "addAction": "Add action",
+    "condition": {
+      "equals": "Value is"
+    },
+    "actionType": {
+      "mailCustomer": "Mail to customer",
+      "mailAdmin": "Mail to admins",
+      "notifyAdmin": "Notice to admins",
+      "setStatus": "Set status"
+    },
+    "events": {
+      "request_created": "New request",
+      "offer_answered": "Offer accepted or declined",
+      "order_status": "Order status changed",
+      "order_payment": "Payment status changed"
+    },
+    "values": {
+      "accepted": "Accepted",
+      "declined": "Declined",
+      "new": "New",
+      "in_progress": "In progress",
+      "done": "Done",
+      "cancelled": "Cancelled",
+      "closed": "Closed",
+      "none": "None",
+      "waiting_deposit": "Waiting for deposit",
+      "deposit_paid": "Deposit paid",
+      "paid": "Paid"
+    },
+    "fields": {
+      "title": "Subject or heading",
+      "text": "Text"
+    },
+    "columns": {
+      "name": "Name",
+      "event": "Trigger",
+      "steps": "Steps",
+      "active": "Status"
+    },
+    "empty": {
+      "title": "No flows yet",
+      "text": "A flow reacts to an event and runs its steps."
     }
   }
 }

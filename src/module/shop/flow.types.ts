@@ -1,0 +1,64 @@
+import { SHOP_PAYMENT_STATUSES } from './offer.types';
+import { SHOP_ORDER_STATUSES } from './order.types';
+import { SHOP_REQUEST_STATUSES } from './request.types';
+
+/** Mirrors the runtime `types/flow.ts`: events, actions and the values they allow. */
+export const FLOW_EVENTS = ['request.created', 'offer.answered', 'order.status', 'order.payment'] as const;
+export type ShopFlowEvent = (typeof FLOW_EVENTS)[number];
+
+export const FLOW_ACTIONS = ['mailCustomer', 'mailAdmin', 'notifyAdmin', 'setStatus'] as const;
+export type ShopFlowActionType = (typeof FLOW_ACTIONS)[number];
+
+export const FLOW_EVENT_VALUES: Record<ShopFlowEvent, readonly string[] | null> = {
+  'request.created': null,
+  'offer.answered': ['accepted', 'declined'],
+  'order.status': SHOP_ORDER_STATUSES,
+  'order.payment': SHOP_PAYMENT_STATUSES,
+};
+
+export const FLOW_SET_STATUS: Record<ShopFlowEvent, readonly string[] | null> = {
+  'request.created': SHOP_REQUEST_STATUSES,
+  'offer.answered': null,
+  'order.status': SHOP_ORDER_STATUSES,
+  'order.payment': SHOP_PAYMENT_STATUSES,
+};
+
+export interface IShopFlowStep {
+  kind: 'condition' | 'action';
+  type: string;
+  title: string;
+  value: string;
+}
+
+export interface IShopFlowDraft {
+  name: string;
+  event: ShopFlowEvent;
+  active: boolean;
+  steps: IShopFlowStep[];
+}
+
+export interface IShopFlowRow {
+  id: string;
+  name: string;
+  event: string;
+  active: boolean;
+  stepCount: number;
+}
+
+export interface IShopFlowDetail {
+  id: string;
+  name: string;
+  event: string;
+  active: boolean;
+  steps: IShopFlowStep[];
+}
+
+/** i18n key part of an event: `request.created` becomes `request_created` (dots are key separators). */
+export const flowEventKey = (event: string) => event.replace('.', '_');
+
+/** Whether a step still fits the event, used when the event changes. */
+export const stepFits = (event: ShopFlowEvent, step: IShopFlowStep): boolean => {
+  if (step.kind === 'condition') return Boolean(FLOW_EVENT_VALUES[event]?.includes(step.value));
+  if (step.type === 'setStatus') return Boolean(FLOW_SET_STATUS[event]?.includes(step.value));
+  return true;
+};

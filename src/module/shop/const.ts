@@ -74,3 +74,8 @@ export const SHOP_ITEM_LIMITS = {
 export const SHOP_DETAIL_DRAWER = {
   style: { '--drawer-content-width': 'min(94dvw, 56rem)' } as CSSProperties,
 };
+
+export const ADMIN_SHOP_FLOWS_ROUTE = `${ADMIN_SHOP_ROUTE}/flows`;
+export const ADMIN_SHOP_FLOW_PAGE_ROUTE = `${ADMIN_SHOP_ROUTE}/flows/$flowId`;
+export const adminShopFlowPath = (flowId: string) =>
+  ADMIN_SHOP_FLOW_PAGE_ROUTE.replace('$flowId', encodeURIComponent(flowId));
