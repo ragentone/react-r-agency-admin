@@ -48,6 +48,7 @@ export const ADMIN_SHOP_VARIANTS_ROUTE = `${ADMIN_SHOP_ROUTE}/variants`;
 
 export const ADMIN_SHOP_REFERENCES_ROUTE = `${ADMIN_SHOP_ROUTE}/references`;
 export const ADMIN_SHOP_ORDERS_ROUTE = `${ADMIN_SHOP_ROUTE}/orders`;
+export const ADMIN_SHOP_CUSTOMERS_ROUTE = `${ADMIN_SHOP_ROUTE}/customers`;
 export const ADMIN_SHOP_CHECKOUT_ROUTE = `${ADMIN_SHOP_ROUTE}/checkout`;
 
 export const ADMIN_SHOP_HOME_ROUTE = `${ADMIN_SHOP_ROUTE}/home`;

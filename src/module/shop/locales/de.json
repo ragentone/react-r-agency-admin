@@ -59,6 +59,20 @@
     "media": {
       "label": "Mediathek",
       "description": "Bilder, PDFs und Videos"
+    },
+    "customers": {
+      "label": "Kunden",
+      "description": "Kundenstamm und Anfragen"
+    },
+    "groups": {
+      "catalog": "Kataloge",
+      "catalogDescription": "Artikel, Kategorien und Eigenschaften",
+      "sales": "Bestellungen & Kunden",
+      "salesDescription": "Aufträge und Kundenstamm",
+      "content": "Inhalte",
+      "contentDescription": "Startseite, Seiten und Referenzen",
+      "setup": "Einstellungen",
+      "setupDescription": "Shop, Versand und Zahlung"
     }
   },
   "tabs": {
@@ -224,7 +238,9 @@
     "priceTiers_invalid": "Staffeln: Menge ab 2, Preis ab 0 €, jede Menge nur einmal.",
     "tier_limit": "Mehr als 10 Staffeln sind nicht möglich.",
     "folder_not_empty": "Der Ordner ist nicht leer.",
-    "folder_invalid": "Der Ordner kann nicht hierher verschoben werden."
+    "folder_invalid": "Der Ordner kann nicht hierher verschoben werden.",
+    "customer_name": "Name fehlt oder ist zu lang",
+    "customer_phone": "Telefon ist zu lang"
   },
   "categories": {
     "title": "Kategorien",
@@ -1067,5 +1083,43 @@
     "grid3": "3 Spalten",
     "list": "Liste",
     "carousel": "Karussell (horizontal wischen)"
+  },
+  "customers": {
+    "title": "Kunden",
+    "subtitle": "Kundenstamm und ihre Anfragen",
+    "count": "{{count}} Kunden",
+    "account": "Konto",
+    "guest": "Gast",
+    "empty": {
+      "title": "Noch keine Kunden",
+      "text": "Kunden entstehen mit der ersten Anfrage."
+    },
+    "columns": {
+      "customer": "Kunde",
+      "phone": "Telefon",
+      "requests": "Anfragen",
+      "last": "Letzte Anfrage"
+    },
+    "fields": {
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "account": "Konto",
+      "name": "Name",
+      "emailFixed": "Die E-Mail bleibt unverändert, daran hängen Anfragen und Bestellungen."
+    },
+    "requests": {
+      "title": "Anfragen ({{count}})",
+      "empty": "Keine Anfragen"
+    },
+    "orders": {
+      "title": "Bestellungen ({{count}})",
+      "empty": "Keine Bestellungen (Gast oder noch kein Konto)"
+    },
+    "edit": "Bearbeiten",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "tabs": {
+      "profile": "Profil"
+    }
   }
 }

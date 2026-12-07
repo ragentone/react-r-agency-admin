@@ -59,6 +59,20 @@
     "media": {
       "label": "Media library",
       "description": "Images, PDFs and videos"
+    },
+    "customers": {
+      "label": "Customers",
+      "description": "Customer records and requests"
+    },
+    "groups": {
+      "catalog": "Catalogs",
+      "catalogDescription": "Items, categories and properties",
+      "sales": "Orders & customers",
+      "salesDescription": "Orders and customer records",
+      "content": "Content",
+      "contentDescription": "Home page, pages and references",
+      "setup": "Settings",
+      "setupDescription": "Shop, shipping and payment"
     }
   },
   "tabs": {
@@ -224,7 +238,9 @@
     "priceTiers_invalid": "Tiers: quantity from 2, price from 0 €, each quantity once.",
     "tier_limit": "No more than 10 tiers are possible.",
     "folder_not_empty": "The folder is not empty.",
-    "folder_invalid": "The folder cannot be moved there."
+    "folder_invalid": "The folder cannot be moved there.",
+    "customer_name": "Name is missing or too long",
+    "customer_phone": "Phone is too long"
   },
   "categories": {
     "title": "Categories",
@@ -1067,5 +1083,43 @@
     "grid3": "3 columns",
     "list": "List",
     "carousel": "Carousel (swipe sideways)"
+  },
+  "customers": {
+    "title": "Customers",
+    "subtitle": "Customer records and their requests",
+    "count": "{{count}} customers",
+    "account": "Account",
+    "guest": "Guest",
+    "empty": {
+      "title": "No customers yet",
+      "text": "Customers appear with their first request."
+    },
+    "columns": {
+      "customer": "Customer",
+      "phone": "Phone",
+      "requests": "Requests",
+      "last": "Last request"
+    },
+    "fields": {
+      "email": "E-mail",
+      "phone": "Phone",
+      "account": "Account",
+      "name": "Name",
+      "emailFixed": "The e-mail stays unchanged; requests and orders depend on it."
+    },
+    "requests": {
+      "title": "Requests ({{count}})",
+      "empty": "No requests"
+    },
+    "orders": {
+      "title": "Orders ({{count}})",
+      "empty": "No orders (guest or no account yet)"
+    },
+    "edit": "Edit",
+    "save": "Save",
+    "cancel": "Cancel",
+    "tabs": {
+      "profile": "Profile"
+    }
   }
 }
