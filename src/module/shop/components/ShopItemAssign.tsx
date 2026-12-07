@@ -46,7 +46,6 @@ export const ShopItemAssign: React.FC<{ editor: ItemForm; meta: IShopItemMeta }>
         )}
       </section>
       <section>
-        <h3 className="text-body font-bold">{t('items.categories')}</h3>
         {meta.categories.length === 0 && (
           <p className="pt-2 text-caption text-muted-foreground">{t('items.noCategories')}</p>
         )}
@@ -58,6 +57,7 @@ export const ShopItemAssign: React.FC<{ editor: ItemForm; meta: IShopItemMeta }>
           }))}
           checked={form.categoryIds}
           onToggle={(id, on) => set('categoryIds', toggle(form.categoryIds, id, on))}
+          placeholder={t('categories.search')}
         />
         {errorOf('categoryIds') && (
           <p role="alert" className="pt-2 text-caption text-destructive">

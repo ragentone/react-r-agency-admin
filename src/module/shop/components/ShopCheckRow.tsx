@@ -8,8 +8,8 @@ export const ShopCheckRow: React.FC<{
   onChange: (checked: boolean) => void;
 }> = ({ label, checked, indent = 0, onChange }) => (
   <label
-    className="flex min-h-12 cursor-pointer items-center gap-3 border-b border-border/50"
-    style={{ paddingLeft: `${indent * 1.5}rem` }}
+    className="flex min-h-12 cursor-pointer items-center gap-3 border-b border-border/50 pr-3"
+    style={{ paddingLeft: `${0.75 + indent * 1.5}rem` }}
   >
     <Checkbox
       checked={checked}

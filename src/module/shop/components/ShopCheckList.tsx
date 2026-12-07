@@ -11,7 +11,9 @@ export const ShopCheckList: React.FC<{
   items: Entry[];
   checked: string[];
   onToggle: (id: string, on: boolean) => void;
-}> = ({ items, checked, onToggle }) => {
+  /** Search hint, e.g. "Kategorie suchen". Defaults to the item search. */
+  placeholder?: string;
+}> = ({ items, checked, onToggle, placeholder }) => {
   const { t } = useTranslation('shop');
   const [search, setSearch] = useState('');
   const needle = search.trim().toLowerCase();
@@ -24,8 +26,8 @@ export const ShopCheckList: React.FC<{
         type="search"
         value={search}
         onChange={event => setSearch(event.target.value)}
-        placeholder={t('items.search')}
-        aria-label={t('items.search')}
+        placeholder={placeholder ?? t('items.search')}
+        aria-label={placeholder ?? t('items.search')}
         className="h-12 rounded-full border-border/50 px-4 text-base"
       />
       <div className="max-h-80 overflow-y-auto rounded-md border border-border/50">
