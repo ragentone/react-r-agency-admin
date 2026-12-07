@@ -3,13 +3,20 @@ import { SHOP_ORDER_STATUSES } from './order.types';
 import { SHOP_REQUEST_STATUSES } from './request.types';
 
 /** Mirrors the runtime `types/flow.ts`: events, actions and the values they allow. */
-export const FLOW_EVENTS = ['request.created', 'offer.answered', 'order.status', 'order.payment'] as const;
+export const FLOW_EVENTS = [
+  'checkout.order',
+  'request.created',
+  'offer.answered',
+  'order.status',
+  'order.payment',
+] as const;
 export type ShopFlowEvent = (typeof FLOW_EVENTS)[number];
 
-export const FLOW_ACTIONS = ['mailCustomer', 'mailAdmin', 'notifyAdmin', 'setStatus'] as const;
+export const FLOW_ACTIONS = ['mailCustomer', 'mailAdmin', 'notifyAdmin', 'mailCustom', 'setStatus'] as const;
 export type ShopFlowActionType = (typeof FLOW_ACTIONS)[number];
 
 export const FLOW_EVENT_VALUES: Record<ShopFlowEvent, readonly string[] | null> = {
+  'checkout.order': null,
   'request.created': null,
   'offer.answered': ['accepted', 'declined'],
   'order.status': SHOP_ORDER_STATUSES,
@@ -17,6 +24,7 @@ export const FLOW_EVENT_VALUES: Record<ShopFlowEvent, readonly string[] | null> 
 };
 
 export const FLOW_SET_STATUS: Record<ShopFlowEvent, readonly string[] | null> = {
+  'checkout.order': null,
   'request.created': SHOP_REQUEST_STATUSES,
   'offer.answered': null,
   'order.status': SHOP_ORDER_STATUSES,
@@ -28,6 +36,8 @@ export interface IShopFlowStep {
   type: string;
   title: string;
   value: string;
+  /** mailCustom: comma separated addresses. */
+  recipients?: string;
 }
 
 export interface IShopFlowDraft {
@@ -62,3 +72,12 @@ export const stepFits = (event: ShopFlowEvent, step: IShopFlowStep): boolean => 
   if (step.type === 'setStatus') return Boolean(FLOW_SET_STATUS[event]?.includes(step.value));
   return true;
 };
+
+export interface IShopFlowLog {
+  id: string;
+  number: string;
+  action: string;
+  result: 'done' | 'failed' | 'skipped';
+  message: string;
+  createdAt: string;
+}

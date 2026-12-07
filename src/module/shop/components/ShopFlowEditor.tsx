@@ -13,6 +13,7 @@ import {
   type ShopFlowEvent,
   stepFits,
 } from '../flow.types';
+import { ShopFlowLogs } from './ShopFlowLogs';
 import { ShopFlowStepCard } from './ShopFlowStepCard';
 import { ShopFlowTrigger } from './ShopFlowTrigger';
 import { ShopLoadState } from './ShopLoadState';
@@ -139,6 +140,11 @@ export const ShopFlowEditor: React.FC<{ flowId: string }> = ({ flowId }) => {
           {t('flows.addAction')}
         </Button>
       </Section>
+      {!isNew && (
+        <Section title={t('flows.logs.title')} hint={t('flows.logs.hint')}>
+          <ShopFlowLogs flowId={flowId} />
+        </Section>
+      )}
       <div className="flex">
         <Button
           onClick={save}

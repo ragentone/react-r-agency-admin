@@ -1152,13 +1152,15 @@
       "mailCustomer": "Mail an Kunden",
       "mailAdmin": "Mail an Admins",
       "notifyAdmin": "Benachrichtigung an Admins",
-      "setStatus": "Status setzen"
+      "setStatus": "Status setzen",
+      "mailCustom": "Mail an eigene Adressen"
     },
     "events": {
       "request_created": "Neue Anfrage",
       "offer_answered": "Angebot angenommen oder abgelehnt",
       "order_status": "Auftragsstatus geändert",
-      "order_payment": "Zahlungsstatus geändert"
+      "order_payment": "Zahlungsstatus geändert",
+      "checkout_order": "Kunde hat bestellt"
     },
     "values": {
       "accepted": "Angenommen",
@@ -1176,7 +1178,9 @@
     },
     "fields": {
       "title": "Betreff oder Überschrift",
-      "text": "Text"
+      "text": "Text",
+      "recipients": "Empfänger",
+      "recipientsHint": "Mehrere Adressen mit Komma trennen, höchstens 10."
     },
     "columns": {
       "name": "Name",
@@ -1187,6 +1191,17 @@
     "empty": {
       "title": "Noch keine Flows",
       "text": "Ein Flow reagiert auf ein Ereignis und führt Schritte aus."
+    },
+    "logs": {
+      "title": "Letzte Ausführungen",
+      "hint": "Die neuesten Schritte dieses Flows.",
+      "empty": "Noch nichts ausgeführt.",
+      "condition": "Bedingung",
+      "result": {
+        "done": "Ausgeführt",
+        "failed": "Fehler",
+        "skipped": "Übersprungen"
+      }
     }
   }
 }

@@ -1152,13 +1152,15 @@
       "mailCustomer": "Mail to customer",
       "mailAdmin": "Mail to admins",
       "notifyAdmin": "Notice to admins",
-      "setStatus": "Set status"
+      "setStatus": "Set status",
+      "mailCustom": "Send to custom emails"
     },
     "events": {
       "request_created": "New request",
       "offer_answered": "Offer accepted or declined",
       "order_status": "Order status changed",
-      "order_payment": "Payment status changed"
+      "order_payment": "Payment status changed",
+      "checkout_order": "Customer placed an order"
     },
     "values": {
       "accepted": "Accepted",
@@ -1175,7 +1177,9 @@
     },
     "fields": {
       "title": "Subject or heading",
-      "text": "Text"
+      "text": "Text",
+      "recipients": "Recipients",
+      "recipientsHint": "Separate several addresses with commas, at most 10."
     },
     "columns": {
       "name": "Name",
@@ -1186,6 +1190,17 @@
     "empty": {
       "title": "No flows yet",
       "text": "A flow reacts to an event and runs its steps."
+    },
+    "logs": {
+      "title": "Recent runs",
+      "hint": "The latest steps of this flow.",
+      "empty": "Nothing has run yet.",
+      "condition": "Condition",
+      "result": {
+        "done": "Done",
+        "failed": "Failed",
+        "skipped": "Skipped"
+      }
     }
   }
 }

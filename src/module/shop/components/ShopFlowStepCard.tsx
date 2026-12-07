@@ -87,6 +87,19 @@ export const ShopFlowStepCard = ({
               className="h-10 rounded-md border-border/50"
             />
           </label>
+          {step.type === 'mailCustom' ? (
+            <label className="flex flex-col gap-1">
+              <span className="text-muted-foreground">{t('flows.fields.recipients')}</span>
+              <Input
+                value={step.recipients ?? ''}
+                maxLength={500}
+                placeholder="name@example.de, team@example.de"
+                onChange={event => onChange({ recipients: event.target.value })}
+                className="h-10 rounded-md border-border/50"
+              />
+              <span className="text-xs text-muted-foreground">{t('flows.fields.recipientsHint')}</span>
+            </label>
+          ) : null}
           <label className="flex flex-col gap-1">
             <span className="text-muted-foreground">{t('flows.fields.text')}</span>
             <Textarea

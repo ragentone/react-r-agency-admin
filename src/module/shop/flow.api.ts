@@ -1,7 +1,7 @@
 import { parse } from 'graphql';
 
 import { run } from './api.run';
-import type { IShopFlowDetail, IShopFlowDraft, IShopFlowRow } from './flow.types';
+import type { IShopFlowDetail, IShopFlowDraft, IShopFlowLog, IShopFlowRow } from './flow.types';
 
 const RESULT = 'success error field';
 
@@ -13,6 +13,11 @@ const ListQuery = parse(`
 const GetQuery = parse(`
   query AdminShopFlowGet($id: ID!) {
     adminShopFlowGet(id: $id) { ${RESULT} flow }
+  }
+`);
+const LogsQuery = parse(`
+  query AdminShopFlowLogs($id: ID!) {
+    adminShopFlowLogs(id: $id) { ${RESULT} logs }
   }
 `);
 const SaveMutation = parse(`
@@ -38,5 +43,7 @@ export const ShopFlowApi = {
   get: (id: string) => run(GetQuery, 'adminShopFlowGet', raw => raw.flow as IShopFlowDetail, { id }),
   save: (id: string | null, values: IShopFlowDraft) =>
     run(SaveMutation, 'adminShopFlowSave', raw => ({ id: String(raw.id ?? '') }), { id, values }),
+  logs: (id: string) =>
+    run(LogsQuery, 'adminShopFlowLogs', raw => (raw.logs ?? []) as IShopFlowLog[], { id }),
   remove: (id: string) => run(DeleteMutation, 'adminShopFlowDelete', () => ({}), { id }),
 };
