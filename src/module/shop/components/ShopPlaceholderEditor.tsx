@@ -1,52 +1,51 @@
-import { autocompletion, type CompletionContext, type CompletionResult } from '@codemirror/autocomplete';
-import CodeMirror from '@uiw/react-codemirror';
-import React, { useMemo } from 'react';
+import { LazyHtmlEditor } from '@core/editor/html/lazy.html-editor.tsx';
+import type { HtmlEditorHandle } from '@core/editor/html/types.ts';
+import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-/** Placeholders the flow mails replace (see runtime utils/flow.helpers.ts). */
-const PLACEHOLDERS = ['number', 'name', 'email', 'status', 'total'] as const;
+import { insertPlaceholder, type IPlaceholderMenu, ShopPlaceholder } from './flow.placeholder';
+import { ShopPlaceholderMenu } from './ShopPlaceholderMenu';
 
-/** Multi-line text with auto-completion of the placeholders: type `{` to see them. */
-export const ShopPlaceholderEditor: React.FC<{
+const isHtml = (value: string) => /<\/?[a-z][^>]*>/i.test(value);
+
+/** Plain text saved before the editor existed: one paragraph per line. */
+const toHtml = (value: string) =>
+  value
+    .split(/\r?\n/)
+    .map(line => `<p>${line.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>`)
+    .join('');
+
+/** HTML editor for mail texts. Type `{` to insert a placeholder. Stores HTML. */
+export const ShopPlaceholderEditor = ({
+  value,
+  onChange,
+}: {
   value: string;
-  onChange: (value: string) => void;
-}> = ({ value, onChange }) => {
+  onChange: (html: string) => void;
+}) => {
   const { t } = useTranslation('shop');
+  const handle = useRef<HtmlEditorHandle>(null);
+  const [menu, setMenu] = useState<IPlaceholderMenu | null>(null);
+  const extensions = useMemo(() => [ShopPlaceholder.configure({ onMenu: setMenu })], []);
 
-  const extensions = useMemo(() => {
-    const source = (context: CompletionContext): CompletionResult | null => {
-      const word = context.matchBefore(/\{\w*/);
-      if (!word || (word.from === word.to && !context.explicit)) return null;
-      return {
-        from: word.from,
-        options: PLACEHOLDERS.map(key => ({
-          label: `{${key}}`,
-          detail: t(`flows.placeholderHints.${key}`),
-          type: 'variable',
-        })),
-      };
-    };
-    return [autocompletion({ override: [source], activateOnTyping: true })];
-  }, [t]);
+  const pick = (name: string) => {
+    const view = handle.current?.editor?.view;
+    if (view && menu) insertPlaceholder(view, menu, name);
+  };
 
   return (
-    <div className="overflow-hidden rounded-md border border-border/50">
-      <CodeMirror
-        value={value}
+    <>
+      <LazyHtmlEditor
+        ref={handle}
+        value={!value || isHtml(value) ? value : toHtml(value)}
         onChange={onChange}
         extensions={extensions}
         placeholder={t('flows.editorPlaceholder')}
-        minHeight="7rem"
-        basicSetup={{
-          closeBrackets: false,
-          autocompletion: false,
-          lineNumbers: false,
-          foldGutter: false,
-          highlightActiveLine: false,
-          highlightActiveLineGutter: false,
-        }}
-        className="text-sm"
+        features={{ preset: 'basic', emoji: false }}
+        minHeight={160}
+        className="rounded-md"
       />
-    </div>
+      <ShopPlaceholderMenu menu={menu} onPick={pick} />
+    </>
   );
 };

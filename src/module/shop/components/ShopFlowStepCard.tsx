@@ -1,6 +1,7 @@
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Input } from '@ui/shad-cn/components/input.tsx';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@ui/shad-cn/components/select.tsx';
+import { Textarea } from '@ui/shad-cn/components/textarea.tsx';
 import { Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -16,6 +17,8 @@ import { ShopPlaceholderEditor } from './ShopPlaceholderEditor';
 
 /** Actions that send a mail or a notification: they have a title and a text. */
 const MAIL_ACTIONS = ['mailCustomer', 'mailAdmin', 'notifyAdmin', 'mailCustom'];
+/** Mail texts are HTML; notifications and notes stay plain text. */
+const HTML_ACTIONS = ['mailCustomer', 'mailAdmin', 'mailCustom'];
 
 /** One condition or action of a flow. The fields depend on its kind and type. */
 export const ShopFlowStepCard = ({
@@ -39,6 +42,7 @@ export const ShopFlowStepCard = ({
   const actions = FLOW_ACTIONS.filter(action => action !== 'setStatus' || FLOW_SET_STATUS[event] !== null);
   const hasTitle = MAIL_ACTIONS.includes(step.type);
   const hasText = hasTitle || step.type === 'addNote';
+  const isHtmlText = HTML_ACTIONS.includes(step.type);
 
   return (
     <div className="flex flex-col gap-3 rounded-lg border border-border/50 p-3">
@@ -109,7 +113,17 @@ export const ShopFlowStepCard = ({
       {hasText ? (
         <div className="flex flex-col gap-1">
           <span className="text-muted-foreground">{t('flows.fields.text')}</span>
-          <ShopPlaceholderEditor value={step.value} onChange={value => onChange({ value })} />
+          {isHtmlText ? (
+            <ShopPlaceholderEditor value={step.value} onChange={value => onChange({ value })} />
+          ) : (
+            <Textarea
+              value={step.value}
+              maxLength={2000}
+              rows={3}
+              onChange={event => onChange({ value: event.target.value })}
+              className="rounded-md border-border/50 text-sm"
+            />
+          )}
           <span className="text-xs text-muted-foreground">{t('flows.placeholders')}</span>
         </div>
       ) : null}
