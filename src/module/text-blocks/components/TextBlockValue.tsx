@@ -4,15 +4,19 @@ import { Textarea } from '@ui/shad-cn/components/textarea.tsx';
 import React from 'react';
 
 import { TEXT_BLOCK_LIMITS } from '../const';
-import type { TextBlockType } from '../types';
+import type { ITextBlockItem, TextBlockType } from '../types';
+import { TextBlockPicker } from './TextBlockPicker';
 
-/** Editor of a value, by its type: one line, several lines, or HTML. */
+/** Editor of a value, by its type: one line, several lines, or HTML. Every type can embed other blocks. */
 export const TextBlockValue: React.FC<{
   id: string;
   type: TextBlockType;
   value: string;
+  blocks: ITextBlockItem[];
+  /** Key of the block being edited (not offered as an embed). */
+  exclude: string | null;
   onChange: (value: string) => void;
-}> = ({ id, type, value, onChange }) => {
+}> = ({ id, type, value, blocks, exclude, onChange }) => {
   if (type === 'html') {
     return (
       <LazyHtmlEditor
@@ -24,27 +28,44 @@ export const TextBlockValue: React.FC<{
         minHeight={220}
         stickyToolbar
         className="rounded-xl"
+        toolbarExtras={editor => (
+          <TextBlockPicker
+            blocks={blocks}
+            exclude={exclude}
+            onPick={token => editor.chain().focus().insertContent(token).run()}
+          />
+        )}
       />
     );
   }
+  const append = (token: string) => onChange(value + token);
+  const picker = (
+    <TextBlockPicker blocks={blocks} exclude={exclude} onPick={append} />
+  );
   if (type === 'longText') {
     return (
-      <Textarea
-        id={id}
-        value={value}
-        maxLength={TEXT_BLOCK_LIMITS.longText}
-        onChange={event => onChange(event.target.value)}
-        className="min-h-40 rounded-xl border-border/50 text-base"
-      />
+      <div className="flex items-start gap-2">
+        <Textarea
+          id={id}
+          value={value}
+          maxLength={TEXT_BLOCK_LIMITS.longText}
+          onChange={event => onChange(event.target.value)}
+          className="min-h-40 flex-1 rounded-xl border-border/50 text-base"
+        />
+        {picker}
+      </div>
     );
   }
   return (
-    <Input
-      id={id}
-      value={value}
-      maxLength={TEXT_BLOCK_LIMITS.text}
-      onChange={event => onChange(event.target.value)}
-      className="h-12 rounded-xl border-border/50 text-base"
-    />
+    <div className="flex items-center gap-2">
+      <Input
+        id={id}
+        value={value}
+        maxLength={TEXT_BLOCK_LIMITS.text}
+        onChange={event => onChange(event.target.value)}
+        className="h-12 flex-1 rounded-xl border-border/50 text-base"
+      />
+      {picker}
+    </div>
   );
 };

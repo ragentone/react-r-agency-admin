@@ -15,7 +15,10 @@
   "delete": "Löschen",
   "deleted": "Gelöscht",
   "deleteTitle": "Diesen Baustein in allen Sprachen löschen?",
-  "metaHint": "Titel, Typ und Sichtbarkeit werden in der Basissprache Englisch geändert. Hier bearbeitest du nur den Text dieser Sprache.",
+  "metaHint": "Titel, Typ und Sichtbarkeit stehen im Reiter Meta und gelten für alle Sprachen. Hier bearbeitest du nur den Text dieser Sprache.",
+  "tab": {
+    "meta": "Meta"
+  },
   "drawer": {
     "new": "Neuer Baustein",
     "edit": "{{key}}"
@@ -59,6 +62,34 @@
     "not_found": "Der Baustein existiert nicht (mehr).",
     "unknown": "Unbekannter Fehler.",
     "network": "Keine Verbindung zum Server.",
-    "notAuthorized": "Keine Berechtigung."
+    "notAuthorized": "Keine Berechtigung.",
+    "config": "Die Einstellung konnte nicht gespeichert werden."
+  },
+  "column": {
+    "key": "Schlüssel",
+    "title": "Titel",
+    "type": "Typ",
+    "visibility": "Sichtbarkeit"
+  },
+  "pagination": {
+    "label": "Seitennavigation",
+    "rowsPerPage": "Zeilen pro Seite",
+    "previous": "Vorherige Seite",
+    "next": "Nächste Seite",
+    "page": "Seite {{page}} von {{count}}"
+  },
+  "cache": {
+    "label": "Cache",
+    "hint": "Hält die Textbausteine im Speicher der Runtime, damit sie nicht bei jedem Aufruf aus der Datenbank gelesen werden. Änderungen gelten sofort.",
+    "warm": "Cache aufwärmen",
+    "warmed": "{{count}} Bausteine in den Cache geladen"
+  },
+  "config": {
+    "title": "Konfiguration"
+  },
+  "picker": {
+    "label": "Textbaustein einfügen",
+    "search": "Baustein suchen",
+    "empty": "Kein Baustein gefunden."
   }
 }

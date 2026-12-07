@@ -25,6 +25,22 @@ const RemoveMutation = parse(`
   }
 `);
 
+const CacheGetQuery = parse(`
+  query AdminTextBlockCacheGet {
+    adminTextBlockCacheGet { success enabled }
+  }
+`);
+const CacheWarmMutation = parse(`
+  mutation AdminTextBlockCacheWarm {
+    adminTextBlockCacheWarm { success error count }
+  }
+`);
+const CacheSetMutation = parse(`
+  mutation AdminTextBlockCacheSet($enabled: Boolean!) {
+    adminTextBlockCacheSet(enabled: $enabled) { success error enabled }
+  }
+`);
+
 interface IRaw {
   success?: boolean;
   error?: string | null;
@@ -88,4 +104,14 @@ export const TextBlockAdminApi = {
     ),
   remove: (key: string) =>
     run<true>('mutate', RemoveMutation, 'adminTextBlockRemove', () => true, { key }),
+  cache: {
+    get: () =>
+      run<boolean>('query', CacheGetQuery, 'adminTextBlockCacheGet', raw => Boolean(raw.enabled)),
+    warm: () =>
+      run<number>('mutate', CacheWarmMutation, 'adminTextBlockCacheWarm', raw => Number(raw.count) || 0),
+    set: (enabled: boolean) =>
+      run<boolean>('mutate', CacheSetMutation, 'adminTextBlockCacheSet', raw => Boolean(raw.enabled), {
+        enabled,
+      }),
+  },
 };

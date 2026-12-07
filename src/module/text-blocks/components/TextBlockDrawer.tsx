@@ -19,6 +19,8 @@ import { TextBlockTypeWarning } from './TextBlockTypeWarning';
 import { TextBlockValue } from './TextBlockValue';
 
 const EMPTY_META: ITextBlockMeta = { title: '', type: 'text', visibility: 'internal' };
+/** First tab: key, title, type and visibility (the same for all languages). */
+const META_TAB = 'meta';
 
 /** Create (`block` = null) or change a block. Other languages are translations of the English base text. */
 export const TextBlockDrawer: React.FC<{
@@ -26,7 +28,8 @@ export const TextBlockDrawer: React.FC<{
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSaved: () => void;
-}> = ({ block, open, onOpenChange, onSaved }) => {
+  blocks: ITextBlockItem[];
+}> = ({ block, open, onOpenChange, onSaved, blocks }) => {
   const { t } = useTranslation('text-blocks');
   const { locales } = useLocales();
   const localeCodes = locales.length
@@ -37,12 +40,15 @@ export const TextBlockDrawer: React.FC<{
     block ? { title: block.title, type: block.type, visibility: block.visibility } : EMPTY_META
   );
   const [drafts, setDrafts] = useState<Record<string, string>>(block?.values ?? {});
-  const [locale, setLocale] = useState<TextBlockLocale>(TEXT_BLOCK_SOURCE_LOCALE);
+  const [locale, setLocale] = useState<string>(!block ? META_TAB : TEXT_BLOCK_SOURCE_LOCALE);
   const [confirmed, setConfirmed] = useState(false);
   const [busy, setBusy] = useState(false);
 
   const isNew = !block;
-  const translating = locale !== TEXT_BLOCK_SOURCE_LOCALE;
+  const onMeta = locale === META_TAB;
+  const translating = locale !== META_TAB && locale !== TEXT_BLOCK_SOURCE_LOCALE;
+  // The text is always edited in the active language; the meta tab saves the base text.
+  const textLocale: TextBlockLocale = onMeta ? TEXT_BLOCK_SOURCE_LOCALE : locale;
   const keyOk =
     keyValue.trim().length > 0 &&
     keyValue.trim().length <= TEXT_BLOCK_KEY_MAX &&
@@ -58,8 +64,8 @@ export const TextBlockDrawer: React.FC<{
     const result = await TextBlockAdminApi.save(
       key,
       { ...meta, title: meta.title.trim() },
-      locale,
-      drafts[locale] ?? ''
+      textLocale,
+      drafts[textLocale] ?? ''
     );
     setBusy(false);
     if (!result.ok) {
@@ -116,8 +122,9 @@ export const TextBlockDrawer: React.FC<{
       onSubmit={() => void save()}
     >
       <div className="flex flex-col gap-6 p-4 md:p-6">
-        <Tabs value={locale} onValueChange={next => setLocale(next as TextBlockLocale)}>
+        <Tabs value={locale} onValueChange={setLocale}>
           <TabsList className="w-full justify-start">
+            <TabsTrigger value={META_TAB}>{t('tab.meta')}</TabsTrigger>
             {localeCodes.map(item => (
               <TabsTrigger
                 key={item}
@@ -130,35 +137,40 @@ export const TextBlockDrawer: React.FC<{
           </TabsList>
         </Tabs>
 
-        {translating && <p className="text-caption text-muted-foreground">{t('metaHint')}</p>}
-
-        <TextBlockMetaFields
-          isNew={isNew}
-          translating={translating}
-          keyValue={keyValue}
-          onKeyChange={setKeyValue}
-          meta={meta}
-          onMetaChange={setMeta}
-        />
-
-        {losesFormat && !translating && (
-          <TextBlockTypeWarning
-            html={drafts[TEXT_BLOCK_SOURCE_LOCALE] ?? ''}
-            confirmed={confirmed}
-            onConfirm={setConfirmed}
-          />
+        {onMeta ? (
+          <>
+            <TextBlockMetaFields
+              isNew={isNew}
+              keyValue={keyValue}
+              onKeyChange={setKeyValue}
+              meta={meta}
+              onMetaChange={setMeta}
+            />
+            {losesFormat && (
+              <TextBlockTypeWarning
+                html={drafts[TEXT_BLOCK_SOURCE_LOCALE] ?? ''}
+                confirmed={confirmed}
+                onConfirm={setConfirmed}
+              />
+            )}
+          </>
+        ) : (
+          <>
+            {translating && <p className="text-caption text-muted-foreground">{t('metaHint')}</p>}
+            <Field className="gap-1.5">
+              <FieldLabel htmlFor={`text-block-value-${locale}`}>{t('field.value')}</FieldLabel>
+              <TextBlockValue
+                key={locale}
+                id={`text-block-value-${locale}`}
+                type={valueType}
+                value={drafts[locale] ?? ''}
+                blocks={blocks}
+                exclude={keyValue.trim() || null}
+                onChange={value => setDrafts({ ...drafts, [locale]: value })}
+              />
+            </Field>
+          </>
         )}
-
-        <Field className="gap-1.5">
-          <FieldLabel htmlFor={`text-block-value-${locale}`}>{t('field.value')}</FieldLabel>
-          <TextBlockValue
-            key={locale}
-            id={`text-block-value-${locale}`}
-            type={valueType}
-            value={drafts[locale] ?? ''}
-            onChange={value => setDrafts({ ...drafts, [locale]: value })}
-          />
-        </Field>
       </div>
     </AppFormDrawer>
   );

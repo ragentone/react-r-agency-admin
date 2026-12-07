@@ -953,7 +953,7 @@
     "shippingAdd": "Add shipping method",
     "shippingEdit": "Edit shipping method",
     "name": "Name",
-    "description": "Description",
+    "description": "Note (base text in English, translations under Text blocks)",
     "paymentHint": "Shown to the customer at checkout.",
     "price": "Price (€)",
     "freeFrom": "Free shipping from (€)",

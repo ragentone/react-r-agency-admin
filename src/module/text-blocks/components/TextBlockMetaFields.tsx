@@ -17,12 +17,11 @@ import type { ITextBlockMeta, TextBlockType } from '../types';
 /** Key, title, type and visibility of a block. The key is fixed once saved; translations edit none of them. */
 export const TextBlockMetaFields: React.FC<{
   isNew: boolean;
-  translating: boolean;
   keyValue: string;
   onKeyChange: (key: string) => void;
   meta: ITextBlockMeta;
   onMetaChange: (meta: ITextBlockMeta) => void;
-}> = ({ isNew, translating, keyValue, onKeyChange, meta, onMetaChange }) => {
+}> = ({ isNew, keyValue, onKeyChange, meta, onMetaChange }) => {
   const { t } = useTranslation('text-blocks');
   return (
     <div className="flex flex-col gap-6">
@@ -45,18 +44,16 @@ export const TextBlockMetaFields: React.FC<{
           id="text-block-title"
           value={meta.title}
           maxLength={TEXT_BLOCK_TITLE_MAX}
-          disabled={translating}
           onChange={event => onMetaChange({ ...meta, title: event.target.value })}
           className="h-12 rounded-xl border-border/50 text-base"
         />
       </Field>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="flex flex-col gap-6">
         <Field className="gap-1.5">
           <FieldLabel>{t('field.type')}</FieldLabel>
           <Select
             value={meta.type}
-            disabled={translating}
             onValueChange={next => onMetaChange({ ...meta, type: next as TextBlockType })}
           >
             <SelectTrigger className="h-12 w-full rounded-xl border-border/50 text-base">
@@ -71,13 +68,15 @@ export const TextBlockMetaFields: React.FC<{
             </SelectContent>
           </Select>
         </Field>
-        <Field orientation="horizontal" className="items-center justify-between gap-3">
+        <Field
+          orientation="horizontal"
+          className="items-center justify-between gap-3 rounded-xl border border-border/50 p-4"
+        >
           <FieldLabel htmlFor="text-block-public">{t('field.public')}</FieldLabel>
           <Switch
             id="text-block-public"
             checked={meta.visibility === 'public'}
-            disabled={translating}
-            onCheckedChange={checked =>
+              onCheckedChange={checked =>
               onMetaChange({ ...meta, visibility: checked ? 'public' : 'internal' })
             }
           />

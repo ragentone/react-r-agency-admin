@@ -15,7 +15,10 @@
   "delete": "Delete",
   "deleted": "Deleted",
   "deleteTitle": "Delete this block in all languages?",
-  "metaHint": "Title, type and visibility are changed in the base language (English). Here you only edit the text of this language.",
+  "metaHint": "Title, type and visibility are set in the Meta tab and apply to all languages. Here you only edit the text of this language.",
+  "tab": {
+    "meta": "Meta"
+  },
   "drawer": {
     "new": "New block",
     "edit": "{{key}}"
@@ -59,6 +62,34 @@
     "not_found": "The block does not exist (any more).",
     "unknown": "Unknown error.",
     "network": "No connection to the server.",
-    "notAuthorized": "Not allowed."
+    "notAuthorized": "Not allowed.",
+    "config": "The setting could not be saved."
+  },
+  "column": {
+    "key": "Key",
+    "title": "Title",
+    "type": "Type",
+    "visibility": "Visibility"
+  },
+  "pagination": {
+    "label": "Pagination",
+    "rowsPerPage": "Rows per page",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page {{page}} of {{count}}"
+  },
+  "cache": {
+    "label": "Cache",
+    "hint": "Keeps the blocks in memory in the runtime, so they are not read from the database on every call. Changes are applied at once.",
+    "warm": "Warm up cache",
+    "warmed": "{{count}} blocks loaded into the cache"
+  },
+  "config": {
+    "title": "Config"
+  },
+  "picker": {
+    "label": "Insert text block",
+    "search": "Search block",
+    "empty": "No block found."
   }
 }

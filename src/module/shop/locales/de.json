@@ -953,7 +953,7 @@
     "shippingAdd": "Versandart hinzufügen",
     "shippingEdit": "Versandart bearbeiten",
     "name": "Name",
-    "description": "Beschreibung",
+    "description": "Hinweis (Basistext Englisch, Übersetzungen unter Textbausteine)",
     "paymentHint": "Wird dem Kunden im Checkout gezeigt.",
     "price": "Preis (€)",
     "freeFrom": "Versandkostenfrei ab (€)",
