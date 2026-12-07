@@ -1060,10 +1060,12 @@
     "drawerHint": "On: the article opens over the list. Direct links and Google still use the own page."
   },
   "categoryView": {
-    "label": "Default view",
-    "hint": "The view customers see first when they open the category. They can switch it in the shop.",
+    "label": "Allowed views",
+    "hint": "None selected: tiles in 4 columns, no switch. From two views on, choose the default below; the shop then shows a view menu.",
+    "default": "Default view",
     "grid4": "4 columns (default)",
     "grid3": "3 columns",
-    "list": "List"
+    "list": "List",
+    "carousel": "Carousel (swipe sideways)"
   }
 }

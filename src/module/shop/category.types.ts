@@ -1,6 +1,6 @@
 import type { IShopImage } from './image.types';
 
-export type ShopListView = 'grid4' | 'grid3' | 'list';
+export type ShopListView = 'grid4' | 'grid3' | 'list' | 'carousel';
 
 export interface IShopCategory {
   id: string;
@@ -11,8 +11,10 @@ export interface IShopCategory {
   description: string;
   active: boolean;
   position: number;
-  /** Default view of the article list on the shop. */
-  listView: ShopListView;
+  /** Allowed views of the article list on the shop; none = tiles without switch. */
+  listViews: ShopListView[];
+  /** Standard view, one of listViews. */
+  listDefault: ShopListView;
   images: IShopImage[];
   seoTitle: string;
   seoDescription: string;

@@ -1060,10 +1060,12 @@
     "drawerHint": "An: Der Artikel öffnet über der Liste. Direkte Links und Google nutzen weiter die eigene Seite."
   },
   "categoryView": {
-    "label": "Standardansicht",
-    "hint": "Ansicht, die Kunden beim Öffnen der Kategorie zuerst sehen. Im Shop kann sie umgeschaltet werden.",
+    "label": "Erlaubte Ansichten",
+    "hint": "Keine Auswahl: Kacheln mit 4 Spalten, ohne Umschalter. Ab zwei Ansichten wählst du unten die Standardansicht; der Shop zeigt dann ein Auswahl-Menü.",
+    "default": "Standardansicht",
     "grid4": "4 Spalten (Standard)",
     "grid3": "3 Spalten",
-    "list": "Liste"
+    "list": "Liste",
+    "carousel": "Karussell (horizontal wischen)"
   }
 }
