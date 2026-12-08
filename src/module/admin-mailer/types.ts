@@ -12,6 +12,8 @@ export interface IMailTemplateItem {
 export interface IMailTemplateDetail extends IMailTemplateItem {
   /** Path of the JSX file, relative to src. */
   path: string;
+  /** Body as JSX (null = the JSX file is used). */
+  jsx: string | null;
   source: string;
   placeholders: IMailPlaceholder[];
   /** Subject: a text or a translation key. */
@@ -32,4 +34,19 @@ export interface IMailPlaceholder {
   label: string;
   description: string;
   required: boolean;
+}
+
+/** One problem of a JSX body, with its position in the text. */
+export interface IJsxError {
+  message: string;
+  line: number;
+  column: number;
+}
+
+/** Result of a JSX operation: problems come back as `errors`. */
+export interface IJsxResult {
+  success: boolean;
+  error?: string | null;
+  field?: string | null;
+  errors?: IJsxError[];
 }

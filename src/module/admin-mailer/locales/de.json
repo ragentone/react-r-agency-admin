@@ -39,7 +39,16 @@
     }
   },
   "code": {
-    "error": "Der Code konnte nicht übersetzt werden: {{message}}"
+    "placeholders": "Platzhalter",
+    "searchPlaceholders": "Platzhalter suchen …",
+    "noPlaceholder": "Kein Platzhalter gefunden.",
+    "required": "Pflicht",
+    "saved": "Gespeichert. Die Mail nutzt das neue Template.",
+    "resetDone": "Zurückgesetzt. Es gilt wieder die Datei.",
+    "error": "Der Code konnte nicht übersetzt werden: {{message}}",
+    "position": "Zeile {{line}}, Spalte {{column}}",
+    "empty": "Noch kein JSX: es gilt die Datei. Hier schreiben, um die Mail zu überschreiben.",
+    "invalid": "Das JSX enthält Fehler. Bitte korrigieren."
   },
   "form": {
     "save": "Speichern",

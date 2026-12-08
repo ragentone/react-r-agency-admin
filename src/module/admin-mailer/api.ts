@@ -1,18 +1,23 @@
 import { parse } from 'graphql';
 import { getMeshClient } from 'r-agency-mesh-client-v1/release';
 
-import type { IMailTemplateDetail, IMailTemplateItem } from './types';
+import type { IJsxResult, IMailTemplateDetail, IMailTemplateItem } from './types';
 
 const RESULT = 'success error field';
+const ERRORS = `${RESULT} errors`;
 const doc = {
   list: parse(`query AdminMailTemplateList { adminMailTemplateList { ${RESULT} mails } }`),
   get: parse(`
     query AdminMailTemplateGet($key: String!) {
       adminMailTemplateGet(key: $key) { ${RESULT} mail }
     }`),
-  save: parse(`
-    mutation AdminMailTemplateSave($key: String!, $source: String!) {
-      adminMailTemplateSave(key: $key, source: $source) { ${RESULT} }
+  checkJsx: parse(`
+    query AdminMailTemplateCheckJsx($key: String!, $jsx: String!) {
+      adminMailTemplateCheckJsx(key: $key, jsx: $jsx) { ${ERRORS} }
+    }`),
+  saveJsx: parse(`
+    mutation AdminMailTemplateSaveJsx($key: String!, $jsx: String!) {
+      adminMailTemplateSaveJsx(key: $key, jsx: $jsx) { ${ERRORS} }
     }`),
   subject: parse(`
     mutation AdminMailTemplateSubject($key: String!, $subject: String!) {
@@ -22,30 +27,20 @@ const doc = {
     mutation AdminMailTemplateReset($key: String!) {
       adminMailTemplateReset(key: $key) { ${RESULT} }
     }`),
-  preview: parse(`
-    query AdminMailTemplatePreview($key: String!, $locale: String, $source: String!) {
-      adminMailTemplatePreview(key: $key, locale: $locale, source: $source) { ${RESULT} preview }
+  previewJsx: parse(`
+    query AdminMailTemplatePreviewJsx($key: String!, $locale: String, $jsx: String!) {
+      adminMailTemplatePreviewJsx(key: $key, locale: $locale, jsx: $jsx) { ${ERRORS} preview }
     }`),
-  test: parse(`
-    mutation AdminMailTemplateTest($key: String!, $locale: String, $source: String!, $email: String!) {
-      adminMailTemplateTest(key: $key, locale: $locale, source: $source, email: $email) { ${RESULT} }
+  testJsx: parse(`
+    mutation AdminMailTemplateTestJsx($key: String!, $locale: String, $jsx: String!, $email: String!) {
+      adminMailTemplateTestJsx(key: $key, locale: $locale, jsx: $jsx, email: $email) { ${ERRORS} }
     }`),
 };
-
-export interface IMailTemplateResult {
-  success: boolean;
-  error?: string | null;
-  /** On `template_error`: the compile message. */
-  field?: string | null;
-}
 
 const client = () => getMeshClient().graphql();
 
 /** Runs one operation and returns the named field, or a generic failure. */
-const run = async <T extends IMailTemplateResult>(
-  call: () => Promise<unknown>,
-  field: string
-): Promise<T> => {
+const run = async <T extends IJsxResult>(call: () => Promise<unknown>, field: string): Promise<T> => {
   try {
     const response = (await call()) as { data?: Record<string, T | null> };
     return response.data?.[field] ?? ({ success: false, error: 'unknown' } as T);
@@ -55,47 +50,52 @@ const run = async <T extends IMailTemplateResult>(
   }
 };
 
-/** System mail templates (`adminMailTemplate<Name>`). */
+/** System mail templates (`adminMailTemplate<Name>`). Bodies are JSX; problems come back as `errors`. */
 export const MailTemplateApi = {
   list: () =>
-    run<IMailTemplateResult & { mails?: IMailTemplateItem[] }>(
+    run<IJsxResult & { mails?: IMailTemplateItem[] }>(
       () => client().query({ query: doc.list as never, fetchPolicy: 'no-cache' }),
       'adminMailTemplateList'
     ),
   get: (key: string) =>
-    run<IMailTemplateResult & { mail?: IMailTemplateDetail | null }>(
+    run<IJsxResult & { mail?: IMailTemplateDetail | null }>(
       () => client().query({ query: doc.get as never, variables: { key }, fetchPolicy: 'no-cache' }),
       'adminMailTemplateGet'
     ),
-  save: (key: string, source: string) =>
-    run<IMailTemplateResult>(
-      () => client().mutate({ mutation: doc.save as never, variables: { key, source } }),
-      'adminMailTemplateSave'
+  checkJsx: (key: string, jsx: string) =>
+    run<IJsxResult>(
+      () =>
+        client().query({ query: doc.checkJsx as never, variables: { key, jsx }, fetchPolicy: 'no-cache' }),
+      'adminMailTemplateCheckJsx'
+    ),
+  saveJsx: (key: string, jsx: string) =>
+    run<IJsxResult>(
+      () => client().mutate({ mutation: doc.saveJsx as never, variables: { key, jsx } }),
+      'adminMailTemplateSaveJsx'
     ),
   subject: (key: string, subject: string) =>
-    run<IMailTemplateResult>(
+    run<IJsxResult>(
       () => client().mutate({ mutation: doc.subject as never, variables: { key, subject } }),
       'adminMailTemplateSubject'
     ),
   reset: (key: string) =>
-    run<IMailTemplateResult>(
+    run<IJsxResult>(
       () => client().mutate({ mutation: doc.reset as never, variables: { key } }),
       'adminMailTemplateReset'
     ),
-  preview: (key: string, source: string, locale: string) =>
-    run<IMailTemplateResult & { preview?: { html: string } | null }>(
+  previewJsx: (key: string, jsx: string, locale: string) =>
+    run<IJsxResult & { preview?: { html: string } | null }>(
       () =>
         client().query({
-          query: doc.preview as never,
-          variables: { key, source, locale },
+          query: doc.previewJsx as never,
+          variables: { key, jsx, locale },
           fetchPolicy: 'no-cache',
         }),
-      'adminMailTemplatePreview'
+      'adminMailTemplatePreviewJsx'
     ),
-  test: (key: string, source: string, email: string) =>
-    run<IMailTemplateResult>(
-      () =>
-        client().mutate({ mutation: doc.test as never, variables: { key, source, email } }),
-      'adminMailTemplateTest'
+  testJsx: (key: string, jsx: string, email: string) =>
+    run<IJsxResult>(
+      () => client().mutate({ mutation: doc.testJsx as never, variables: { key, jsx, email } }),
+      'adminMailTemplateTestJsx'
     ),
 };

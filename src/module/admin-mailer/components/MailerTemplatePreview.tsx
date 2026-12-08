@@ -11,6 +11,8 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { MailTemplateApi } from '../api';
+import type { IJsxError } from '../types';
+import { MailerJsxErrors } from './MailerJsxErrors';
 
 /** Languages of the preview; the names are shown in their own language. */
 const LOCALES = [
@@ -19,21 +21,21 @@ const LOCALES = [
   { value: 'ru', label: 'Русский' },
 ];
 
-/** Preview of the source in the editor with sample values and a language, full height. Nothing is saved or sent. */
-export const MailerTemplatePreview: React.FC<{ mailKey: string; source: string }> = ({
-  mailKey,
-  source,
-}) => {
+/** Preview of the JSX body in the editor with sample values and a language. Nothing is saved or sent. */
+export const MailerTemplatePreview: React.FC<{ mailKey: string; jsx: string }> = ({ mailKey, jsx }) => {
   const { t } = useTranslation('admin-mailer');
   const [locale, setLocale] = useState('de');
   const [html, setHtml] = useState<string | null>(null);
+  const [errors, setErrors] = useState<IJsxError[]>([]);
   const [status, setStatus] = useState<string | null>(null);
 
   const load = async (next: string) => {
-    const result = await MailTemplateApi.preview(mailKey, source, next);
+    const result = await MailTemplateApi.previewJsx(mailKey, jsx, next);
     if (!result.success || !result.preview) {
-      return setStatus(t('code.error', { message: result.field ?? '' }));
+      setErrors(result.errors ?? []);
+      return setStatus(result.errors?.length ? null : t('templates.error'));
     }
+    setErrors([]);
     setStatus(null);
     setHtml(result.preview.html);
   };
@@ -44,7 +46,7 @@ export const MailerTemplatePreview: React.FC<{ mailKey: string; source: string }
   };
 
   return (
-    <div className="flex h-[calc(100dvh-14rem)] min-h-96 flex-col gap-2">
+    <div className="flex h-[calc(100dvh-16rem)] min-h-96 flex-col gap-2">
       <div className="flex items-center gap-2">
         <Button
           variant="outline"
@@ -68,6 +70,7 @@ export const MailerTemplatePreview: React.FC<{ mailKey: string; source: string }
           </SelectContent>
         </Select>
       </div>
+      <MailerJsxErrors errors={errors} />
       <div className="relative min-h-0 flex-1">
         {html !== null ? (
           <iframe

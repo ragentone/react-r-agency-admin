@@ -39,7 +39,16 @@
     }
   },
   "code": {
-    "error": "The code could not be compiled: {{message}}"
+    "placeholders": "Placeholders",
+    "searchPlaceholders": "Search placeholders …",
+    "noPlaceholder": "No placeholder found.",
+    "required": "Required",
+    "saved": "Saved. The mail now uses the new template.",
+    "resetDone": "Reset. The file applies again.",
+    "error": "The code could not be compiled: {{message}}",
+    "position": "Line {{line}}, column {{column}}",
+    "empty": "No JSX yet: the file is used. Write here to override the mail.",
+    "invalid": "The JSX contains errors. Please fix them."
   },
   "form": {
     "save": "Save",

@@ -1,11 +1,14 @@
 import { AppDrawer } from '@ui/patterns/drawer';
+import { Alert, AlertDescription } from '@ui/shad-cn/components/alert.tsx';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Tabs, TabsContent } from '@ui/shad-cn/components/tabs.tsx';
 import React, { type CSSProperties, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AdminTabsBar } from '../../admin/ui/AdminTabsBar';
-import { type IMailTemplateDetail, MailTemplateApi } from '../api';
+import { MailTemplateApi } from '../api';
+import type { IJsxError, IJsxResult, IMailTemplateDetail } from '../types';
+import { MailerJsxErrors } from './MailerJsxErrors';
 import { MailerTemplateCode } from './MailerTemplateCode';
 import { MailerTemplatePlaceholders } from './MailerTemplatePlaceholders';
 import { MailerTemplatePreview } from './MailerTemplatePreview';
@@ -19,7 +22,7 @@ const DRAWER = {
   style: { '--drawer-content-width': 'min(92dvw, 48rem)' } as CSSProperties,
 };
 
-/** Editor drawer of one system mail: General, Code (CodeMirror) and Preview; save and reset in the footer. */
+/** Editor drawer of one system mail: General, Code (JSX in CodeMirror), Preview and Test; save and reset in the footer. */
 export const MailerTemplateDrawer: React.FC<{
   mailKey: string | null;
   onOpenChange: (open: boolean) => void;
@@ -28,16 +31,19 @@ export const MailerTemplateDrawer: React.FC<{
   const { t } = useTranslation('admin-mailer');
   const [tab, setTab] = useState<DrawerTab>('general');
   const [detail, setDetail] = useState<IMailTemplateDetail | null>(null);
-  const [source, setSource] = useState('');
+  const [jsx, setJsx] = useState('');
+  const [errors, setErrors] = useState<IJsxError[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
-  /** Shows a loaded file (current version), or the error. */
+  /** Shows a loaded mail (current version), or the error. */
   const apply = (result: Awaited<ReturnType<typeof MailTemplateApi.get>>) => {
     if (!result.success || !result.mail) return setError(t('templates.error'));
     setError(null);
+    setErrors([]);
     setDetail(result.mail);
-    setSource(result.mail.source);
+    setJsx(result.mail.jsx ?? '');
   };
 
   useEffect(() => {
@@ -53,32 +59,51 @@ export const MailerTemplateDrawer: React.FC<{
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mailKey]);
 
-  /** Runs save or reset; on success the file is reloaded from the server. */
-  const run = async (action: () => Promise<{ success: boolean; error?: string | null; field?: string | null }>) => {
+  /** Live check while typing: the problems of the JSX, half a second after the last change. Nothing is saved. */
+  useEffect(() => {
+    if (!mailKey || !jsx.trim()) return;
+    let cancelled = false;
+    const timer = window.setTimeout(() => {
+      void MailTemplateApi.checkJsx(mailKey, jsx).then(result => {
+        if (!cancelled) setErrors(result.errors ?? []);
+      });
+    }, 500);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [mailKey, jsx]);
+
+  /** Runs save or reset; problems of the JSX stay in the editor, success shows `message` and reloads the mail. */
+  const run = async (action: () => Promise<IJsxResult>, message: string) => {
     if (!mailKey) return;
+    setNotice(null);
     setBusy(true);
     const result = await action();
     setBusy(false);
-    if (!result.success) {
-      return setError(
-        result.error === 'template_error'
-          ? t('code.error', { message: result.field ?? '' })
-          : t('templates.error')
-      );
+    if (result.errors?.length) {
+      setErrors(result.errors);
+      return setError(t('code.invalid'));
     }
+    if (!result.success) return setError(t('templates.error'));
     setError(null);
+    setErrors([]);
+    setNotice(message);
     onChanged();
     apply(await MailTemplateApi.get(mailKey));
   };
 
   const footer = detail ? (
     <div className="flex flex-wrap gap-2">
-      <Button onClick={() => void run(() => MailTemplateApi.save(detail.key, source))} disabled={busy}>
+      <Button
+        onClick={() => void run(() => MailTemplateApi.saveJsx(detail.key, jsx), t('code.saved'))}
+        disabled={busy}
+      >
         {t('form.save')}
       </Button>
       <Button
         variant="outline"
-        onClick={() => void run(() => MailTemplateApi.reset(detail.key))}
+        onClick={() => void run(() => MailTemplateApi.reset(detail.key), t('code.resetDone'))}
         disabled={busy}
       >
         {t('form.reset')}
@@ -131,19 +156,27 @@ export const MailerTemplateDrawer: React.FC<{
             <p className="mt-6 text-muted-foreground">{t('info.hint')}</p>
             <MailerTemplatePlaceholders items={detail.placeholders} />
           </TabsContent>
-          <TabsContent value="code" className="mt-4">
+          <TabsContent value="code" className="mt-4 flex flex-col gap-3">
             <MailerTemplateCode
-              value={source}
+              value={jsx}
               placeholders={detail.placeholders}
-              translations={detail.translations}
-              onChange={setSource}
+              onChange={value => {
+                setNotice(null);
+                setJsx(value);
+              }}
             />
+            <MailerJsxErrors errors={jsx.trim() ? errors : []} />
+            {notice && (
+              <Alert className="border-border/50">
+                <AlertDescription>{notice}</AlertDescription>
+              </Alert>
+            )}
           </TabsContent>
           <TabsContent value="preview" className="mt-4">
-            <MailerTemplatePreview mailKey={detail.key} source={source} />
+            <MailerTemplatePreview mailKey={detail.key} jsx={jsx} />
           </TabsContent>
           <TabsContent value="test" className="mt-4">
-            <MailerTemplateTest mailKey={detail.key} source={source} />
+            <MailerTemplateTest mailKey={detail.key} jsx={jsx} />
           </TabsContent>
         </Tabs>
       )}
