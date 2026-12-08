@@ -13,7 +13,7 @@ import {
   TEXT_BLOCK_KEY_PATTERN,
   TEXT_BLOCK_SOURCE_LOCALE,
 } from '../const';
-import type { ITextBlockItem, ITextBlockMeta, TextBlockLocale, TextBlockType } from '../types';
+import type { ITextBlockItem, ITextBlockMeta, TextBlockType } from '../types';
 import { TextBlockMetaFields } from './TextBlockMetaFields';
 import { TextBlockTypeWarning } from './TextBlockTypeWarning';
 import { TextBlockValue } from './TextBlockValue';
@@ -29,15 +29,35 @@ export const TextBlockDrawer: React.FC<{
   onOpenChange: (open: boolean) => void;
   onSaved: () => void;
   blocks: ITextBlockItem[];
-}> = ({ block, open, onOpenChange, onSaved, blocks }) => {
+  /** New block only: key fixed (e.g. the legal pages). */
+  presetKey?: string;
+  /** New block only: title, type and visibility to start with. */
+  presetMeta?: ITextBlockMeta;
+  /** Keys removed by the delete button (default: this block). */
+  removeKeys?: string[];
+  /** Shows the delete button (default true). */
+  canDelete?: boolean;
+}> = ({
+  block,
+  open,
+  onOpenChange,
+  onSaved,
+  blocks,
+  presetKey,
+  presetMeta,
+  removeKeys,
+  canDelete = true,
+}) => {
   const { t } = useTranslation('text-blocks');
   const { locales } = useLocales();
   const localeCodes = locales.length
     ? locales.filter(item => item.active).map(item => item.code)
     : [TEXT_BLOCK_SOURCE_LOCALE];
-  const [keyValue, setKeyValue] = useState(block?.key ?? '');
+  const [keyValue, setKeyValue] = useState(block?.key ?? presetKey ?? '');
   const [meta, setMeta] = useState<ITextBlockMeta>(
-    block ? { title: block.title, type: block.type, visibility: block.visibility } : EMPTY_META
+    block
+      ? { title: block.title, type: block.type, visibility: block.visibility }
+      : (presetMeta ?? EMPTY_META)
   );
   const [drafts, setDrafts] = useState<Record<string, string>>(block?.values ?? {});
   const [locale, setLocale] = useState<string>(!block ? META_TAB : TEXT_BLOCK_SOURCE_LOCALE);
@@ -47,8 +67,6 @@ export const TextBlockDrawer: React.FC<{
   const isNew = !block;
   const onMeta = locale === META_TAB;
   const translating = locale !== META_TAB && locale !== TEXT_BLOCK_SOURCE_LOCALE;
-  // The text is always edited in the active language; the meta tab saves the base text.
-  const textLocale: TextBlockLocale = onMeta ? TEXT_BLOCK_SOURCE_LOCALE : locale;
   const keyOk =
     keyValue.trim().length > 0 &&
     keyValue.trim().length <= TEXT_BLOCK_KEY_MAX &&
@@ -58,15 +76,20 @@ export const TextBlockDrawer: React.FC<{
   const submitDisabled =
     !meta.title.trim() || (isNew && !keyOk) || (losesFormat && !confirmed && !translating);
 
+  // Saves the base text first, then every translation whose text changed (all languages, not only the open tab).
   const save = async () => {
     const key = isNew ? keyValue.trim() : (block?.key ?? '');
-    setBusy(true);
-    const result = await TextBlockAdminApi.save(
-      key,
-      { ...meta, title: meta.title.trim() },
-      textLocale,
-      drafts[textLocale] ?? ''
+    const settings = { ...meta, title: meta.title.trim() };
+    const base = TEXT_BLOCK_SOURCE_LOCALE;
+    const changed = localeCodes.filter(
+      code => code !== base && (drafts[code] ?? '') !== (block?.values?.[code] ?? '')
     );
+    setBusy(true);
+    let result = await TextBlockAdminApi.save(key, settings, base, drafts[base] ?? '');
+    for (const code of changed) {
+      if (!result.ok) break;
+      result = await TextBlockAdminApi.save(key, settings, code, drafts[code] ?? '');
+    }
     setBusy(false);
     if (!result.ok) {
       toast.error(t(result.error));
@@ -80,10 +103,17 @@ export const TextBlockDrawer: React.FC<{
   const remove = async () => {
     if (!block) return;
     setBusy(true);
-    const result = await TextBlockAdminApi.remove(block.key);
+    let failed: string | null = null;
+    for (const key of removeKeys ?? [block.key]) {
+      const result = await TextBlockAdminApi.remove(key);
+      if (!result.ok) {
+        failed = result.error;
+        break;
+      }
+    }
     setBusy(false);
-    if (!result.ok) {
-      toast.error(t(result.error));
+    if (failed) {
+      toast.error(t(failed));
       return;
     }
     toast.success(t('deleted'));
@@ -91,7 +121,7 @@ export const TextBlockDrawer: React.FC<{
     onOpenChange(false);
   };
 
-  const remover = block && !translating && (
+  const remover = block && !translating && canDelete && (
     <ConfirmPopoverButton
       type="button"
       variant="outline"
@@ -141,7 +171,7 @@ export const TextBlockDrawer: React.FC<{
         {onMeta ? (
           <>
             <TextBlockMetaFields
-              isNew={isNew}
+              isNew={isNew && !presetKey}
               keyValue={keyValue}
               onKeyChange={setKeyValue}
               meta={meta}

@@ -7,9 +7,9 @@
 
 | Bereich               | Anzahl |
 | --------------------- | -----: |
-| [Query](#query)       |    209 |
-| [Mutation](#mutation) |    312 |
-| Object-Types          |    576 |
+| [Query](#query)       |    211 |
+| [Mutation](#mutation) |    316 |
+| Object-Types          |    582 |
 | Interfaces            |      0 |
 | Unions                |      0 |
 | [Inputs](#inputs)     |     21 |
@@ -487,6 +487,9 @@ Query  ‹IQuery›
 │   ├── field: String
 │   ├── storage: JSON
 │   └── success: Boolean
+├── adminTextBlockCacheGet: adminTextBlockCacheGetReturn  ‹IAdminTextBlockCacheGetReturn›
+│   ├── enabled: Boolean
+│   └── success: Boolean
 ├── adminTextBlockList: adminTextBlockListReturn  ‹IAdminTextBlockListReturn›
 │   ├── blocks: JSON
 │   ├── error: String
@@ -679,6 +682,11 @@ Query  ‹IQuery›
 │   │   └── type: String
 │   ├── nextPage: String
 │   └── type: String
+├── localePackResolverPack: localePackResolverPackReturn  ‹ILocalePackResolverPackReturn›
+│   ├── $lang: String!
+│   ├── code: String
+│   ├── ns: JSON
+│   └── version: String
 ├── localeResolverLocales: localeResolverLocalesReturn  ‹ILocaleResolverLocalesReturn›
 │   ├── base: String
 │   └── locales: JSON
@@ -1587,6 +1595,19 @@ Mutation  ‹IMutation›
 │   ├── error: String
 │   ├── run: JSON
 │   └── success: Boolean
+├── adminLocaleCreate: adminLocaleCreateReturn  ‹IAdminLocaleCreateReturn›
+│   ├── $code: String!
+│   ├── $name: String!
+│   ├── $timezone: String!
+│   ├── error: String
+│   ├── field: String
+│   ├── locale: JSON
+│   └── success: Boolean
+├── adminLocaleRemove: adminLocaleRemoveReturn  ‹IAdminLocaleRemoveReturn›
+│   ├── $code: String!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
 ├── adminLocaleSetActive: adminLocaleSetActiveReturn  ‹IAdminLocaleSetActiveReturn›
 │   ├── $active: Boolean!
 │   ├── $code: String!
@@ -2302,6 +2323,17 @@ Mutation  ‹IMutation›
 │   ├── error: String
 │   ├── field: String
 │   ├── started: Boolean
+│   └── success: Boolean
+├── adminTextBlockCacheSet: adminTextBlockCacheSetReturn  ‹IAdminTextBlockCacheSetReturn›
+│   ├── $enabled: Boolean!
+│   ├── enabled: Boolean
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── adminTextBlockCacheWarm: adminTextBlockCacheWarmReturn  ‹IAdminTextBlockCacheWarmReturn›
+│   ├── count: Int
+│   ├── error: String
+│   ├── field: String
 │   └── success: Boolean
 ├── adminTextBlockRemove: adminTextBlockRemoveReturn  ‹IAdminTextBlockRemoveReturn›
 │   ├── $key: String!
@@ -3720,7 +3752,9 @@ Inputs
 | `adminCronRunsReturn`                    | Object | `IAdminCronRunsReturn`                    | `objects.ts` |                                                                                  |
 | `adminDbUsageEntitiesReturn`             | Object | `IAdminDbUsageEntitiesReturn`             | `objects.ts` |                                                                                  |
 | `adminDbUsageReportReturn`               | Object | `IAdminDbUsageReportReturn`               | `objects.ts` |                                                                                  |
+| `adminLocaleCreateReturn`                | Object | `IAdminLocaleCreateReturn`                | `objects.ts` |                                                                                  |
 | `adminLocaleListReturn`                  | Object | `IAdminLocaleListReturn`                  | `objects.ts` |                                                                                  |
+| `adminLocaleRemoveReturn`                | Object | `IAdminLocaleRemoveReturn`                | `objects.ts` |                                                                                  |
 | `adminLocaleSetActiveReturn`             | Object | `IAdminLocaleSetActiveReturn`             | `objects.ts` |                                                                                  |
 | `adminLocaleSetTimezoneReturn`           | Object | `IAdminLocaleSetTimezoneReturn`           | `objects.ts` |                                                                                  |
 | `adminMinecraftBackupLinkReturn`         | Object | `IAdminMinecraftBackupLinkReturn`         | `objects.ts` |                                                                                  |
@@ -3903,6 +3937,9 @@ Inputs
 | `adminSystemReleasePlanReturn`           | Object | `IAdminSystemReleasePlanReturn`           | `objects.ts` |                                                                                  |
 | `adminSystemRuntimeDeployReturn`         | Object | `IAdminSystemRuntimeDeployReturn`         | `objects.ts` |                                                                                  |
 | `adminSystemStorageReturn`               | Object | `IAdminSystemStorageReturn`               | `objects.ts` |                                                                                  |
+| `adminTextBlockCacheGetReturn`           | Object | `IAdminTextBlockCacheGetReturn`           | `objects.ts` |                                                                                  |
+| `adminTextBlockCacheSetReturn`           | Object | `IAdminTextBlockCacheSetReturn`           | `objects.ts` |                                                                                  |
+| `adminTextBlockCacheWarmReturn`          | Object | `IAdminTextBlockCacheWarmReturn`          | `objects.ts` |                                                                                  |
 | `adminTextBlockListReturn`               | Object | `IAdminTextBlockListReturn`               | `objects.ts` |                                                                                  |
 | `adminTextBlockRemoveReturn`             | Object | `IAdminTextBlockRemoveReturn`             | `objects.ts` |                                                                                  |
 | `adminTextBlockSaveReturn`               | Object | `IAdminTextBlockSaveReturn`               | `objects.ts` |                                                                                  |
@@ -4004,6 +4041,7 @@ Inputs
 | `loadNewsArticlesStreams`                | Object | `ILoadNewsArticlesStreams`                | `objects.ts` |                                                                                  |
 | `loadNewsArticlesTags`                   | Object | `ILoadNewsArticlesTags`                   | `objects.ts` |                                                                                  |
 | `loadNewsArticlesTeaserImage`            | Object | `ILoadNewsArticlesTeaserImage`            | `objects.ts` |                                                                                  |
+| `localePackResolverPackReturn`           | Object | `ILocalePackResolverPackReturn`           | `objects.ts` |                                                                                  |
 | `localeResolverLocalesReturn`            | Object | `ILocaleResolverLocalesReturn`            | `objects.ts` |                                                                                  |
 | `locationReverseReturn`                  | Object | `ILocationReverseReturn`                  | `objects.ts` |                                                                                  |
 | `mailerSendReturn`                       | Object | `IMailerSendReturn`                       | `objects.ts` |                                                                                  |

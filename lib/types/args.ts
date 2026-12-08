@@ -79,6 +79,18 @@ export interface IMutationAdminCronRunArgs {
   name: string;
 }
 
+/** Arguments of `Mutation.adminLocaleCreate` */
+export interface IMutationAdminLocaleCreateArgs {
+  code: string;
+  name: string;
+  timezone: string;
+}
+
+/** Arguments of `Mutation.adminLocaleRemove` */
+export interface IMutationAdminLocaleRemoveArgs {
+  code: string;
+}
+
 /** Arguments of `Mutation.adminLocaleSetActive` */
 export interface IMutationAdminLocaleSetActiveArgs {
   active: boolean;
@@ -727,6 +739,11 @@ export interface IMutationAdminSystemReleasePlanArgs {
   bump?: InputMaybe<string>;
   notes?: InputMaybe<string>;
   required?: InputMaybe<boolean>;
+}
+
+/** Arguments of `Mutation.adminTextBlockCacheSet` */
+export interface IMutationAdminTextBlockCacheSetArgs {
+  enabled: boolean;
 }
 
 /** Arguments of `Mutation.adminTextBlockRemove` */
@@ -2112,6 +2129,11 @@ export interface IQueryGetLocationByIpArgs {
 export interface IQueryHolidaysArgs {
   country: string;
   year: number;
+}
+
+/** Arguments of `Query.localePackResolverPack` */
+export interface IQueryLocalePackResolverPackArgs {
+  lang: string;
 }
 
 /** Arguments of `Query.locationReverse` */

@@ -83,11 +83,26 @@ export interface IAdminDbUsageReportReturn {
   success: Maybe<boolean>;
 }
 
+/** GraphQL: `adminLocaleCreateReturn` */
+export interface IAdminLocaleCreateReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  locale: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
 /** GraphQL: `adminLocaleListReturn` */
 export interface IAdminLocaleListReturn {
   error: Maybe<string>;
   field: Maybe<string>;
   locales: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminLocaleRemoveReturn` */
+export interface IAdminLocaleRemoveReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
   success: Maybe<boolean>;
 }
 
@@ -1492,6 +1507,28 @@ export interface IAdminSystemStorageReturn {
   success: Maybe<boolean>;
 }
 
+/** GraphQL: `adminTextBlockCacheGetReturn` */
+export interface IAdminTextBlockCacheGetReturn {
+  enabled: Maybe<boolean>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminTextBlockCacheSetReturn` */
+export interface IAdminTextBlockCacheSetReturn {
+  enabled: Maybe<boolean>;
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminTextBlockCacheWarmReturn` */
+export interface IAdminTextBlockCacheWarmReturn {
+  count: Maybe<number>;
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
 /** GraphQL: `adminTextBlockListReturn` */
 export interface IAdminTextBlockListReturn {
   blocks: Maybe<ScalarJSON>;
@@ -2220,6 +2257,13 @@ export interface ILoadNewsArticlesTeaserImage {
   imageVariants: Maybe<ScalarJSON>;
 }
 
+/** GraphQL: `localePackResolverPackReturn` */
+export interface ILocalePackResolverPackReturn {
+  code: Maybe<string>;
+  ns: Maybe<ScalarJSON>;
+  version: Maybe<string>;
+}
+
 /** GraphQL: `localeResolverLocalesReturn` */
 export interface ILocaleResolverLocalesReturn {
   base: Maybe<string>;
@@ -2495,6 +2539,8 @@ export interface IMutation {
   adminAddUserRole: Maybe<IAdminAddUserRoleReturn>;
   adminAdminDelete: Maybe<IAdminAdminDeleteReturn>;
   adminCronRun: Maybe<IAdminCronRunReturn>;
+  adminLocaleCreate: Maybe<IAdminLocaleCreateReturn>;
+  adminLocaleRemove: Maybe<IAdminLocaleRemoveReturn>;
   adminLocaleSetActive: Maybe<IAdminLocaleSetActiveReturn>;
   adminLocaleSetTimezone: Maybe<IAdminLocaleSetTimezoneReturn>;
   adminMinecraftBackup: Maybe<IAdminMinecraftBackupReturn>;
@@ -2610,6 +2656,8 @@ export interface IMutation {
   adminSystemBuildDeploy: Maybe<IAdminSystemBuildDeployReturn>;
   adminSystemReleasePlan: Maybe<IAdminSystemReleasePlanReturn>;
   adminSystemRuntimeDeploy: Maybe<IAdminSystemRuntimeDeployReturn>;
+  adminTextBlockCacheSet: Maybe<IAdminTextBlockCacheSetReturn>;
+  adminTextBlockCacheWarm: Maybe<IAdminTextBlockCacheWarmReturn>;
   adminTextBlockRemove: Maybe<IAdminTextBlockRemoveReturn>;
   adminTextBlockSave: Maybe<IAdminTextBlockSaveReturn>;
   adminUserCreate: Maybe<IAdminUserCreateReturn>;
@@ -3163,6 +3211,7 @@ export interface IQuery {
   adminSystemDeploys: Maybe<IAdminSystemDeploysReturn>;
   adminSystemDocsList: Maybe<IAdminSystemDocsListReturn>;
   adminSystemStorage: Maybe<IAdminSystemStorageReturn>;
+  adminTextBlockCacheGet: Maybe<IAdminTextBlockCacheGetReturn>;
   adminTextBlockList: Maybe<IAdminTextBlockListReturn>;
   adminUserGet: Maybe<IAdminUserGetReturn>;
   adminUserSearch: Maybe<IAdminUserSearchReturn>;
@@ -3188,6 +3237,7 @@ export interface IQuery {
   getLocationByIp: Maybe<IGetLocationByIp>;
   holidays: Maybe<IHolidays>;
   loadNews: Maybe<ILoadNews>;
+  localePackResolverPack: Maybe<ILocalePackResolverPackReturn>;
   localeResolverLocales: Maybe<ILocaleResolverLocalesReturn>;
   locationReverse: Maybe<ILocationReverseReturn>;
   mailerSend: Maybe<IMailerSendReturn>;

@@ -1,0 +1,69 @@
+{
+  "title": "Rechtstexte",
+  "subtitle": "Impressum, AGB, Datenschutz und weitere. Neue Seiten lassen sich anlegen und löschen.",
+  "menu": {
+    "label": "Rechtstexte",
+    "description": "Impressum, AGB, Datenschutz"
+  },
+  "loading": "Lädt …",
+  "error": "Die Rechtstexte konnten nicht geladen werden.",
+  "retry": "Erneut versuchen",
+  "hint": "Der Titel erscheint im Links-Menü.",
+  "pages": {
+    "title": "Seiten",
+    "imprint": "Impressum",
+    "terms": "AGB",
+    "privacy": "Datenschutz"
+  },
+  "status": {
+    "empty": "Leer",
+    "complete": "Vollständig",
+    "inactive": "Aus"
+  },
+  "empty": {
+    "title": "Noch keine Rechtstexte",
+    "text": "Lege Impressum, AGB oder Datenschutz an. Den Text schreibst du danach im Editor."
+  },
+  "created": "Rechtstext angelegt",
+  "newPage": {
+    "button": "Neue Seite",
+    "title": "Neuer Rechtstext",
+    "submit": "Anlegen",
+    "name": "Name",
+    "nameHint": "Nur Buchstaben, Ziffern und Bindestriche. Der Name wird Teil der Link-Adresse.",
+    "problem": {
+      "noLetters": "Der Name braucht mindestens einen Buchstaben oder eine Zahl.",
+      "tooLong": "Die Link-Adresse ist zu lang (max. {{max}} Zeichen).",
+      "reserved": "Dieser Name ist für die App reserviert. Bitte einen anderen wählen.",
+      "taken": "Eine Seite mit diesem Namen existiert schon."
+    },
+    "preview": "Link-Adresse: /link/{{slug}}"
+  },
+  "saved": "Gespeichert",
+  "deleted": "Gelöscht",
+  "save": "Speichern",
+  "editor": {
+    "title": "Titel",
+    "content": "Inhalt",
+    "active": "Sichtbar",
+    "activeHint": "Aus blendet die Seite im Links-Menü aus.",
+    "protected": "Diese Seite wurde vom System angelegt. Sie kann ausgeschaltet, aber nicht gelöscht werden."
+  },
+  "delete": {
+    "button": "Seite löschen",
+    "title": "Diese Seite löschen?",
+    "confirm": "Löschen"
+  },
+  "errors": {
+    "slug": "Die Link-Adresse ist ungültig.",
+    "name": "Bitte einen Namen eingeben.",
+    "title": "Bitte einen Titel eingeben.",
+    "content": "Der Inhalt ist zu lang.",
+    "exists": "Eine Seite mit diesem Namen existiert schon.",
+    "notFound": "Die Seite existiert nicht mehr.",
+    "network": "Keine Verbindung zum Server.",
+    "unknown": "Etwas ist schiefgelaufen.",
+    "protected": "Diese Seite ist geschützt und kann nicht gelöscht werden.",
+    "slug_reserved": "Dieser Name ist für die App reserviert."
+  }
+}

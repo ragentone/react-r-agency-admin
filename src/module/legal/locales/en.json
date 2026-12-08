@@ -1,0 +1,69 @@
+{
+  "title": "Legal pages",
+  "subtitle": "Imprint, terms, privacy and more. New pages can be added and deleted.",
+  "menu": {
+    "label": "Legal pages",
+    "description": "Imprint, terms, privacy"
+  },
+  "loading": "Loading …",
+  "error": "The legal pages could not be loaded.",
+  "retry": "Try again",
+  "hint": "The title is shown in the links menu.",
+  "pages": {
+    "title": "Pages",
+    "imprint": "Imprint",
+    "terms": "Terms",
+    "privacy": "Privacy policy"
+  },
+  "status": {
+    "empty": "Empty",
+    "complete": "Complete",
+    "inactive": "Off"
+  },
+  "empty": {
+    "title": "No legal pages yet",
+    "text": "Create imprint, terms or privacy. You write the text in the editor afterwards."
+  },
+  "created": "Legal page created",
+  "newPage": {
+    "button": "New page",
+    "title": "New legal page",
+    "submit": "Create",
+    "name": "Name",
+    "nameHint": "Only letters, digits and dashes. It becomes part of the link address.",
+    "problem": {
+      "noLetters": "The name needs at least one letter or digit.",
+      "tooLong": "The link address is too long (max. {{max}} characters).",
+      "reserved": "This name is reserved for the app. Please choose another one.",
+      "taken": "A page with this name exists already."
+    },
+    "preview": "Link address: /link/{{slug}}"
+  },
+  "saved": "Saved",
+  "deleted": "Deleted",
+  "save": "Save",
+  "editor": {
+    "title": "Title",
+    "content": "Content",
+    "active": "Visible",
+    "activeHint": "Off hides the page from the links menu.",
+    "protected": "This page was created by the system. It can be switched off, but not deleted."
+  },
+  "delete": {
+    "button": "Delete page",
+    "title": "Delete this page?",
+    "confirm": "Delete"
+  },
+  "errors": {
+    "slug": "The link address is not valid.",
+    "name": "Please enter a name.",
+    "title": "Please enter a title.",
+    "content": "The content is too long.",
+    "exists": "A page with this name exists already.",
+    "notFound": "The page does not exist any more.",
+    "network": "No connection to the server.",
+    "unknown": "Something went wrong.",
+    "protected": "This page is protected and cannot be deleted.",
+    "slug_reserved": "This name is reserved for the app."
+  }
+}
