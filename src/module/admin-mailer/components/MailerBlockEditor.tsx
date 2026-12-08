@@ -1,3 +1,11 @@
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from '@ui/shad-cn/components/empty.tsx';
+import { Plus } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -23,7 +31,17 @@ export const MailerBlockEditor: React.FC<{
 
   return (
     <div className="flex flex-col gap-3">
-      {blocks.length === 0 && <p className="text-muted-foreground">{t('builder.empty')}</p>}
+      {blocks.length === 0 && (
+        <Empty className="border-border/50">
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <Plus />
+            </EmptyMedia>
+            <EmptyTitle>{t('builder.emptyTitle')}</EmptyTitle>
+            <EmptyDescription>{t('builder.empty')}</EmptyDescription>
+          </EmptyHeader>
+        </Empty>
+      )}
       {blocks.map((block, index) => (
         <MailerBlockCard
           key={block.id}

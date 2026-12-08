@@ -1,29 +1,36 @@
 import { AppDrawer } from '@ui/patterns/drawer';
+import { Button } from '@ui/shad-cn/components/button.tsx';
+import { Tabs, TabsContent } from '@ui/shad-cn/components/tabs.tsx';
 import React, { type CSSProperties, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { AdminTabsBar } from '../../admin/ui/AdminTabsBar';
 import { type IMailTemplateDetail, MailTemplateApi } from '../api';
 import type { IMailTemplateDraft } from '../types';
 import { MailerTemplateForm } from './MailerTemplateForm';
+import { MailerTemplateGeneral } from './MailerTemplateGeneral';
 import { MailerTemplatePreview } from './MailerTemplatePreview';
-
-/** Wide enough for the block editor and the preview side by side on desktop (mobile stays full width). */
-const DRAWER = {
-  style: { '--drawer-content-width': 'min(96dvw, 72rem)' } as CSSProperties,
-};
 
 export interface IMailerTarget {
   key: string;
   locale: string;
 }
 
-/** Editor drawer of one system mail in one language (opened by a row of the templates table). */
+type DrawerTab = 'general' | 'content' | 'preview';
+
+/** Narrower column on desktop (48 rem max); on a phone it fills almost the whole width. */
+const DRAWER = {
+  style: { '--drawer-content-width': 'min(92dvw, 48rem)' } as CSSProperties,
+};
+
+/** Editor drawer of one system mail in one language: tabs General, Content and Preview; save and reset in the footer. */
 export const MailerTemplateDrawer: React.FC<{
   target: IMailerTarget | null;
   onOpenChange: (open: boolean) => void;
   onChanged: () => void;
 }> = ({ target, onOpenChange, onChanged }) => {
   const { t } = useTranslation('admin-mailer');
+  const [tab, setTab] = useState<DrawerTab>('general');
   const [detail, setDetail] = useState<IMailTemplateDetail | null>(null);
   const [draft, setDraft] = useState<IMailTemplateDraft | null>(null);
   const [busy, setBusy] = useState(false);
@@ -53,6 +60,7 @@ export const MailerTemplateDrawer: React.FC<{
       cancelled = true;
     };
     // `apply` only uses the setters; the target is the trigger.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, locale]);
 
   const run = async (
@@ -73,6 +81,25 @@ export const MailerTemplateDrawer: React.FC<{
     if (key && locale) apply(await MailTemplateApi.get(key, locale));
   };
 
+  const footer =
+    draft && key && locale ? (
+      <div className="flex flex-wrap gap-2">
+        <Button
+          onClick={() => void run(() => MailTemplateApi.save(key, locale, draft))}
+          disabled={busy}
+        >
+          {t('form.save')}
+        </Button>
+        <Button
+          variant="outline"
+          onClick={() => void run(() => MailTemplateApi.reset(key, locale))}
+          disabled={busy}
+        >
+          {t('form.reset')}
+        </Button>
+      </div>
+    ) : null;
+
   return (
     <AppDrawer
       open={target !== null}
@@ -81,28 +108,30 @@ export const MailerTemplateDrawer: React.FC<{
       description={target?.locale.toUpperCase() ?? ''}
       direction="right"
       contentProps={DRAWER}
-      hideFooter
+      footer={footer}
     >
       {error && <p className="mb-4 text-destructive">{error}</p>}
       {!detail || !draft ? null : (
-        <div className="flex flex-col gap-4">
-          <p className="text-muted-foreground">
-            {detail.customized ? t('templates.state.custom') : t('templates.state.default')}
-          </p>
-          {detail.required.length > 0 && (
-            <p className="text-muted-foreground">
-              {t('form.required', { list: detail.required.map(name => `{${name}}`).join(', ') })}
-            </p>
-          )}
-          <MailerTemplateForm
-            draft={draft}
-            busy={busy}
-            onChange={setDraft}
-            onSave={() => key && locale && void run(() => MailTemplateApi.save(key, locale, draft))}
-            onReset={() => key && locale && void run(() => MailTemplateApi.reset(key, locale))}
+        <Tabs value={tab} onValueChange={value => setTab(value as DrawerTab)}>
+          <AdminTabsBar
+            label={t('drawer.label')}
+            fill
+            tabs={[
+              { value: 'general', label: t('drawer.general') },
+              { value: 'content', label: t('drawer.content') },
+              { value: 'preview', label: t('drawer.preview') },
+            ]}
           />
-          {key && <MailerTemplatePreview mailKey={key} draft={draft} />}
-        </div>
+          <TabsContent value="general" className="mt-4">
+            <MailerTemplateGeneral draft={draft} required={detail.required} onChange={setDraft} />
+          </TabsContent>
+          <TabsContent value="content" className="mt-4">
+            <MailerTemplateForm draft={draft} onChange={setDraft} />
+          </TabsContent>
+          <TabsContent value="preview" className="mt-4">
+            {key && <MailerTemplatePreview mailKey={key} draft={draft} />}
+          </TabsContent>
+        </Tabs>
       )}
     </AppDrawer>
   );

@@ -56,7 +56,7 @@
     "down": "Move down",
     "remove": "Remove block",
     "placeholder": "Insert placeholder",
-    "empty": "No blocks yet. Add a block.",
+    "empty": "Add a block to build the content of the mail.",
     "types": {
       "heading": "Heading",
       "text": "Text",
@@ -71,7 +71,8 @@
       "label": "Label",
       "url": "Link",
       "html": "HTML"
-    }
+    },
+    "emptyTitle": "No blocks yet"
   },
   "preview": {
     "title": "Preview and test",
@@ -80,5 +81,11 @@
     "send": "Send test mail",
     "sent": "Test mail was sent.",
     "failed": "That did not work."
+  },
+  "drawer": {
+    "label": "Editor sections",
+    "general": "General",
+    "content": "Content",
+    "preview": "Preview"
   }
 }
