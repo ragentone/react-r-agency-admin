@@ -5,7 +5,6 @@ import { DOCK_ORDER_FIRST, DOCK_ORDER_LAST } from '@core/dock/types.ts';
 import { LinkProvider } from '@core/links/components';
 import { LINK_ROUTE } from '@core/links/const.ts';
 import { openLinksMenu } from '@core/links/store.ts';
-import { htmlFromUrl } from '@core/links/utils.ts';
 import {
   MenuDockButton,
   MenuLocaleSwitch,
@@ -255,30 +254,3 @@ Core.provider.add({
   config: { provider: LinkProvider },
 });
 
-// Legal texts as HTML files in `public/legal/<id>.<lang>.html` → editable without a build.
-Core.links.register({
-  id: 'imprint',
-  kind: 'imprint',
-  label: 'links:items.imprint',
-  description: 'links:items.imprintDescription',
-  content: { type: 'html', html: htmlFromUrl('/legal/imprint.{lang}.html') },
-  sortOrder: 0,
-});
-
-Core.links.register({
-  id: 'terms',
-  kind: 'terms',
-  label: 'links:items.terms',
-  description: 'links:items.termsDescription',
-  content: { type: 'html', html: htmlFromUrl('/legal/terms.{lang}.html') },
-  sortOrder: 10,
-});
-
-Core.links.register({
-  id: 'privacy',
-  kind: 'privacy',
-  label: 'links:items.privacy',
-  description: 'links:items.privacyDescription',
-  content: { type: 'html', html: htmlFromUrl('/legal/privacy.{lang}.html') },
-  sortOrder: 20,
-});
