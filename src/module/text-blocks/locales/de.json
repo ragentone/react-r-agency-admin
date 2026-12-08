@@ -91,5 +91,9 @@
     "label": "Textbaustein einfügen",
     "search": "Baustein suchen",
     "empty": "Kein Baustein gefunden."
+  },
+  "emptyState": {
+    "title": "Noch keine Textbausteine",
+    "text": "Textbausteine sind Texte, die du an mehreren Stellen einsetzen kannst – in jeder Sprache."
   }
 }

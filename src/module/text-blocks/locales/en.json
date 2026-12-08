@@ -91,5 +91,9 @@
     "label": "Insert text block",
     "search": "Search block",
     "empty": "No block found."
+  },
+  "emptyState": {
+    "title": "No text blocks yet",
+    "text": "Text blocks are texts you can reuse in many places – in every language."
   }
 }

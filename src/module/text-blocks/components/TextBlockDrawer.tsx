@@ -1,9 +1,11 @@
 import { ConfirmPopoverButton } from '@ui/components/ConfirmPopoverButton.tsx';
 import { AppFormDrawer } from '@ui/patterns/drawer';
+import { Alert, AlertDescription } from '@ui/shad-cn/components/alert.tsx';
 import { Field, FieldLabel } from '@ui/shad-cn/components/field.tsx';
 import { Tabs, TabsList, TabsTrigger } from '@ui/shad-cn/components/tabs.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Info } from 'lucide-react';
 import { toast } from 'sonner';
 
 import { useLocales } from '../../admin-locales/use.locales';
@@ -187,7 +189,12 @@ export const TextBlockDrawer: React.FC<{
           </>
         ) : (
           <>
-            {translating && <p className="text-caption text-muted-foreground">{t('metaHint')}</p>}
+            {translating && (
+              <Alert className="border-border/50">
+                <Info aria-hidden="true" />
+                <AlertDescription>{t('metaHint')}</AlertDescription>
+              </Alert>
+            )}
             <Field className="gap-1.5">
               <FieldLabel htmlFor={`text-block-value-${locale}`}>{t('field.value')}</FieldLabel>
               <TextBlockValue

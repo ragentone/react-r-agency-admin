@@ -1,7 +1,15 @@
 import { AppDrawer } from '@ui/patterns/drawer';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Input } from '@ui/shad-cn/components/input.tsx';
-import { Plus, Settings } from 'lucide-react';
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from '@ui/shad-cn/components/empty.tsx';
+import { Plus, Settings, Type } from 'lucide-react';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -53,6 +61,24 @@ export const TextBlockArea: React.FC = () => {
           {t('retry')}
         </Button>
       </div>
+    );
+  } else if (!admin.blocks.length) {
+    content = (
+      <Empty className="px-8 py-14">
+        <EmptyHeader>
+          <EmptyMedia variant="icon">
+            <Type />
+          </EmptyMedia>
+          <EmptyTitle>{t('emptyState.title')}</EmptyTitle>
+          <EmptyDescription>{t('emptyState.text')}</EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent>
+          <Button className="rounded-xl font-bold" onClick={() => openEditor(null)}>
+            <Plus className="size-4" aria-hidden />
+            {t('newBlock')}
+          </Button>
+        </EmptyContent>
+      </Empty>
     );
   } else if (!shown.length)
     content = <p className="text-body text-muted-foreground">{t('empty')}</p>;

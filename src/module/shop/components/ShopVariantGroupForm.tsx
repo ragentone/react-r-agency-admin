@@ -4,6 +4,8 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AdminPanel } from '../../admin/ui/AdminPanel';
+import { TextBlockPicker } from '../../text-blocks/components/TextBlockPicker';
+import { useTextBlocks } from '../../text-blocks/use.text.blocks';
 import type { VariantGroupForm } from '../hooks/use.variant.group.form';
 import { SHOP_VARIANT_LIMITS } from '../variant.types';
 import { ShopColorField } from './ShopColorField';
@@ -12,6 +14,7 @@ import { ShopField } from './ShopField';
 /** Name of the group and its options (label and optional colour). */
 export const ShopVariantGroupForm: React.FC<{ form: VariantGroupForm }> = ({ form }) => {
   const { t } = useTranslation('shop');
+  const textBlocks = useTextBlocks();
   return (
     <div className="space-y-4 p-3 sm:p-4">
       <AdminPanel title={t('items.cards.basic')}>
@@ -22,6 +25,12 @@ export const ShopVariantGroupForm: React.FC<{ form: VariantGroupForm }> = ({ for
           maxLength={SHOP_VARIANT_LIMITS.name}
           error={form.error}
           onChange={form.setName}
+          action={
+            <TextBlockPicker
+              blocks={textBlocks.blocks}
+              onPick={token => form.setName(form.name + token)}
+            />
+          }
         />
       </AdminPanel>
       <AdminPanel title={t('variants.options')}>
@@ -35,6 +44,12 @@ export const ShopVariantGroupForm: React.FC<{ form: VariantGroupForm }> = ({ for
                   value={option.label}
                   maxLength={SHOP_VARIANT_LIMITS.name}
                   onChange={label => form.changeOption(option.key, { label })}
+                  action={
+                    <TextBlockPicker
+                      blocks={textBlocks.blocks}
+                      onPick={token => form.changeOption(option.key, { label: option.label + token })}
+                    />
+                  }
                 />
                 <ShopColorField
                   id={`shop-variant-color-${option.key}`}
