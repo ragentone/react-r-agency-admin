@@ -13,4 +13,21 @@ export interface IMailTemplateDetail extends IMailTemplateItem {
   /** Path of the JSX file, relative to src. */
   path: string;
   source: string;
+  placeholders: IMailPlaceholder[];
+  /** Text keys of the mail's namespace with their German text. */
+  translations: ITranslationEntry[];
+}
+
+/** One text key of a namespace, for `t('…')` completion. */
+export interface ITranslationEntry {
+  key: string;
+  text: string;
+}
+
+/** A value the mail reads from its context, from the `placeholders` of its mails.json entry. */
+export interface IMailPlaceholder {
+  name: string;
+  label: string;
+  description: string;
+  required: boolean;
 }

@@ -50,7 +50,10 @@
     "group": "Bereich",
     "from": "Herkunft",
     "path": "Datei",
-    "hint": "Zurücksetzen stellt die Originaldatei aus dem Repo wieder her."
+    "hint": "Zurücksetzen stellt die Originaldatei aus dem Repo wieder her.",
+    "placeholders": "Platzhalter",
+    "required": "Pflicht",
+    "optional": "Optional"
   },
   "preview": {
     "title": "Vorschau und Test",

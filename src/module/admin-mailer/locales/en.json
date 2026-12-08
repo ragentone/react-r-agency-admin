@@ -50,7 +50,10 @@
     "group": "Section",
     "from": "Origin",
     "path": "File",
-    "hint": "Reset restores the original file from the repository."
+    "hint": "Reset restores the original file from the repository.",
+    "placeholders": "Placeholders",
+    "required": "Required",
+    "optional": "Optional"
   },
   "preview": {
     "title": "Preview and test",

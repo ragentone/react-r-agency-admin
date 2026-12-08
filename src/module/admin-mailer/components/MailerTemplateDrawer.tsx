@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { AdminTabsBar } from '../../admin/ui/AdminTabsBar';
 import { type IMailTemplateDetail, MailTemplateApi } from '../api';
 import { MailerTemplateCode } from './MailerTemplateCode';
+import { MailerTemplatePlaceholders } from './MailerTemplatePlaceholders';
 import { MailerTemplatePreview } from './MailerTemplatePreview';
 import { MailerTemplateTest } from './MailerTemplateTest';
 
@@ -121,9 +122,15 @@ export const MailerTemplateDrawer: React.FC<{
               <dd>{detail.customized ? t('templates.state.custom') : t('templates.state.default')}</dd>
             </dl>
             <p className="mt-6 text-muted-foreground">{t('info.hint')}</p>
+            <MailerTemplatePlaceholders items={detail.placeholders} />
           </TabsContent>
           <TabsContent value="code" className="mt-4">
-            <MailerTemplateCode value={source} onChange={setSource} />
+            <MailerTemplateCode
+              value={source}
+              placeholders={detail.placeholders}
+              translations={detail.translations}
+              onChange={setSource}
+            />
           </TabsContent>
           <TabsContent value="preview" className="mt-4">
             <MailerTemplatePreview mailKey={detail.key} source={source} />
