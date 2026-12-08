@@ -7,7 +7,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AdminNoAccess } from '../../admin/components/AdminNoAccess';
-import { ADMIN_SCROLL, ADMIN_WIDTH, AdminPage } from '../../admin/ui/AdminPage';
+import { ADMIN_WIDTH, AdminPage } from '../../admin/ui/AdminPage';
 import { MailerTemplateEditor } from '../components/MailerTemplateEditor';
 import { ADMIN_MAILER_ROLES, ADMIN_MAILER_ROUTE } from '../const';
 
@@ -19,7 +19,7 @@ export const PageAdminMailerTemplate: React.FC = () => {
     <RoutePage
       width={ADMIN_WIDTH.base}
       scrollable={true}
-      classes={{ scroll: ADMIN_SCROLL }}
+      classes={{ scroll: 'p-0 bg-background' }}
       header={{
         fullWidth: true,
         className: 'bg-white',

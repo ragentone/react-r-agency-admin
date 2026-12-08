@@ -35,7 +35,8 @@
     "testEmail": "Empfänger",
     "testSend": "Testmail senden",
     "testSent": "Testmail ist unterwegs.",
-    "testFailed": "Testmail konnte nicht gesendet werden."
+    "testFailed": "Testmail konnte nicht gesendet werden.",
+    "smtpNoAnswer": "Keine Antwort vom Mailserver (Zeitüberschreitung)."
   },
   "templates": {
     "empty": {

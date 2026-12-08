@@ -15,7 +15,8 @@ export const MailerSmtpCard: React.FC = () => {
 
   const runCheck = async () => {
     const result = await MailSettingsApi.smtpCheck();
-    setCheck(result.success ? t('config.smtpOk') : `${t('config.smtpFailed')} ${result.error ?? ''}`);
+    const reason = !result.error || result.error === 'unknown' ? t('config.smtpNoAnswer') : result.error;
+    setCheck(result.success ? t('config.smtpOk') : `${t('config.smtpFailed')} ${reason}`);
   };
 
   const sendTest = async () => {

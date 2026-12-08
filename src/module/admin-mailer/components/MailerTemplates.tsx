@@ -14,8 +14,9 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AdminPanel } from '../../admin/ui/AdminPanel';
-import { adminMailerTemplatePath } from '../const';
+import { ADMIN_MAILER_SCROLL_KEY, adminMailerTemplatePath } from '../const';
 import { useMailTemplates } from '../hooks/use-mail-templates';
+import { useScrollRestore } from '../hooks/use-scroll-restore';
 import type { IMailTemplateItem } from '../types';
 
 /** Vorlagen tab: every system mail with its origin and state; a row opens the mail's page. */
@@ -23,6 +24,8 @@ export const MailerTemplates: React.FC = () => {
   const { t } = useTranslation('admin-mailer');
   const navigate = useNavigate();
   const { data, loading, reload } = useMailTemplates();
+  const scrollRef = React.useRef<HTMLDivElement>(null);
+  useScrollRestore(scrollRef, ADMIN_MAILER_SCROLL_KEY, !!data);
 
   if (!data && loading) return <Skeleton className="h-40 w-full" />;
   if (!data) {
@@ -37,6 +40,7 @@ export const MailerTemplates: React.FC = () => {
   }
 
   return (
+    <div ref={scrollRef}>
     <AdminPanel>
       <Table>
         <TableHeader>
@@ -71,5 +75,6 @@ export const MailerTemplates: React.FC = () => {
         </TableBody>
       </Table>
     </AdminPanel>
+    </div>
   );
 };

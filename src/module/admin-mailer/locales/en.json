@@ -35,7 +35,8 @@
     "testEmail": "Recipient",
     "testSend": "Send test mail",
     "testSent": "Test mail is on its way.",
-    "testFailed": "Test mail could not be sent."
+    "testFailed": "Test mail could not be sent.",
+    "smtpNoAnswer": "No answer from the mail server (timed out)."
   },
   "templates": {
     "empty": {

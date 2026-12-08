@@ -68,7 +68,7 @@ export const MailerTemplateEditor: React.FC<{ mailKey: string }> = ({ mailKey })
           <MailerTemplateTest mailKey={detail.key} jsx={jsx} />
         </TabsContent>
       </Tabs>
-      <div className="flex flex-wrap gap-2 border-t border-border/50 pt-4">
+      <div className="sticky bottom-0 z-10 -mx-4 flex w-full flex-wrap gap-2 border-t border-border/50 bg-background px-4 py-3">
         <Button onClick={() => void editor.save()} disabled={busy}>
           {t('form.save')}
         </Button>

@@ -6,3 +6,9 @@ export const ADMIN_MAILER_ROLES = 'admin:user';
 export const ADMIN_MAILER_TEMPLATE_ROUTE = `${ADMIN_MAILER_ROUTE}/templates/$mailKey`;
 export const adminMailerTemplatePath = (mailKey: string) =>
   ADMIN_MAILER_TEMPLATE_ROUTE.replace('$mailKey', encodeURIComponent(mailKey));
+
+/** localStorage key of the last tab of the mailer page (config or templates). */
+export const ADMIN_MAILER_TAB_KEY = 'admin-mailer:tab';
+
+/** sessionStorage key of the template list's scroll position. */
+export const ADMIN_MAILER_SCROLL_KEY = 'admin-mailer:templates-scroll';
