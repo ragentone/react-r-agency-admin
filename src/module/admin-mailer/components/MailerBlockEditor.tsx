@@ -9,7 +9,7 @@ import { Plus } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import type { IMailBlock, MailBlockType } from '../types';
+import type { IMailBlock, IMailPlaceholder, MailBlockType } from '../types';
 import { newBlock } from './mailer-blocks';
 import { MailerBlockAdd } from './MailerBlockAdd';
 import { MailerBlockCard } from './MailerBlockCard';
@@ -17,8 +17,9 @@ import { MailerBlockCard } from './MailerBlockCard';
 /** The body of a mail as an ordered list of blocks: add, edit, move, remove. */
 export const MailerBlockEditor: React.FC<{
   blocks: IMailBlock[];
+  placeholders: IMailPlaceholder[];
   onChange: (blocks: IMailBlock[]) => void;
-}> = ({ blocks, onChange }) => {
+}> = ({ blocks, placeholders, onChange }) => {
   const { t } = useTranslation('admin-mailer');
 
   const move = (index: number, direction: -1 | 1) => {
@@ -48,6 +49,7 @@ export const MailerBlockEditor: React.FC<{
           block={block}
           index={index}
           total={blocks.length}
+          placeholders={placeholders}
           onChange={next => onChange(blocks.map(item => (item.id === block.id ? next : item)))}
           onMove={direction => move(index, direction)}
           onRemove={() => onChange(blocks.filter(item => item.id !== block.id))}

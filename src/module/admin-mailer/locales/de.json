@@ -56,6 +56,7 @@
     "down": "Nach unten",
     "remove": "Block entfernen",
     "placeholder": "Platzhalter einfügen",
+    "placeholderEmpty": "Keine Platzhalter in der mails.json definiert",
     "empty": "Füge einen Block hinzu, um den Inhalt der Mail aufzubauen.",
     "types": {
       "heading": "Überschrift",

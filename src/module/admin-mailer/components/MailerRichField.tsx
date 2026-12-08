@@ -11,7 +11,7 @@ import {
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { MAIL_PLACEHOLDERS } from './mailer-blocks';
+import type { IMailPlaceholder } from '../types';
 
 /** Short texts: bold, italic, underline and links only. */
 const TEXT_FEATURES: HtmlEditorFeatures = {
@@ -42,42 +42,54 @@ const HTML_FEATURES: HtmlEditorFeatures = {
   source: true,
 };
 
-const PlaceholderMenu: React.FC<{ editor: Editor; label: string }> = ({ editor, label }) => (
-  <DropdownMenu>
-    <DropdownMenuTrigger asChild>
-      <Button type="button" variant="outline" size="sm">
-        {label}
-      </Button>
-    </DropdownMenuTrigger>
-    <DropdownMenuContent align="start">
-      {MAIL_PLACEHOLDERS.map(name => (
-        <DropdownMenuItem
-          key={name}
-          onSelect={() => editor.chain().focus().insertContent(`{${name}}`).run()}
-        >
-          {`{${name}}`}
-        </DropdownMenuItem>
-      ))}
-    </DropdownMenuContent>
-  </DropdownMenu>
-);
+const PlaceholderMenu: React.FC<{
+  editor: Editor;
+  placeholders: IMailPlaceholder[];
+}> = ({ editor, placeholders }) => {
+  const { t } = useTranslation('admin-mailer');
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button type="button" variant="outline" size="sm">
+          {t('builder.placeholder')}
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start">
+        {placeholders.length === 0 && (
+          <DropdownMenuItem disabled>{t('builder.placeholderEmpty')}</DropdownMenuItem>
+        )}
+        {placeholders.map(item => (
+          <DropdownMenuItem
+            key={item.name}
+            className="flex flex-col items-start gap-0.5"
+            onSelect={() => editor.chain().focus().insertContent(`{${item.name}}`).run()}
+          >
+            <span className="font-mono">{`{${item.name}}`}</span>
+            {item.label && <span className="text-xs text-muted-foreground">{item.label}</span>}
+            {item.description && (
+              <span className="text-xs text-muted-foreground">{item.description}</span>
+            )}
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+};
 
-/** Rich text field for a block. Value is HTML; `{name}` placeholders are inserted from the menu. */
+/** Rich text field for a block. Value is HTML; `{name}` placeholders come from the mail file. */
 export const MailerRichField: React.FC<{
   id: string;
   mode: 'text' | 'html';
+  placeholders: IMailPlaceholder[];
   value: string;
   onChange: (html: string) => void;
-}> = ({ id, mode, value, onChange }) => {
-  const { t } = useTranslation('admin-mailer');
-  return (
-    <LazyHtmlEditor
-      id={id}
-      defaultValue={value}
-      onChange={onChange}
-      features={mode === 'html' ? HTML_FEATURES : TEXT_FEATURES}
-      minHeight={mode === 'html' ? 180 : 96}
-      toolbarExtras={editor => <PlaceholderMenu editor={editor} label={t('builder.placeholder')} />}
-    />
-  );
-};
+}> = ({ id, mode, placeholders, value, onChange }) => (
+  <LazyHtmlEditor
+    id={id}
+    defaultValue={value}
+    onChange={onChange}
+    features={mode === 'html' ? HTML_FEATURES : TEXT_FEATURES}
+    minHeight={mode === 'html' ? 180 : 96}
+    toolbarExtras={editor => <PlaceholderMenu editor={editor} placeholders={placeholders} />}
+  />
+);

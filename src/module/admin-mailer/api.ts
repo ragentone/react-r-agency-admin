@@ -1,7 +1,7 @@
 import { parse } from 'graphql';
 import { getMeshClient } from 'r-agency-mesh-client-v1/release';
 
-import type { IMailTemplateDraft, IMailTemplateItem } from './types';
+import type { IMailPlaceholder, IMailTemplateDraft, IMailTemplateItem } from './types';
 
 const RESULT = 'success error field';
 const doc = {
@@ -42,6 +42,8 @@ export interface IMailTemplateDetail extends IMailTemplateDraft {
   customized: boolean;
   /** Placeholders the mail must contain (`{name}`). */
   required: string[];
+  /** Placeholders of the mail file, offered in the editor. */
+  placeholders: IMailPlaceholder[];
 }
 
 const client = () => getMeshClient().graphql();

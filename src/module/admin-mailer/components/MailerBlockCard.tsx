@@ -5,7 +5,7 @@ import { ArrowDown, ArrowUp, Trash2 } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import type { IMailBlock } from '../types';
+import type { IMailBlock, IMailPlaceholder } from '../types';
 import { MailerRichField } from './MailerRichField';
 
 const TEXT_TYPES = ['heading', 'text', 'muted', 'callout'];
@@ -15,10 +15,11 @@ export const MailerBlockCard: React.FC<{
   block: IMailBlock;
   index: number;
   total: number;
+  placeholders: IMailPlaceholder[];
   onChange: (block: IMailBlock) => void;
   onMove: (direction: -1 | 1) => void;
   onRemove: () => void;
-}> = ({ block, index, total, onChange, onMove, onRemove }) => {
+}> = ({ block, index, total, placeholders, onChange, onMove, onRemove }) => {
   const { t } = useTranslation('admin-mailer');
   const set = (field: keyof IMailBlock) => (value: string) =>
     onChange({ ...block, [field]: value });
@@ -63,6 +64,7 @@ export const MailerBlockCard: React.FC<{
           <MailerRichField
             id={`b-${block.id}`}
             mode="text"
+            placeholders={placeholders}
             value={block.text ?? ''}
             onChange={set('text')}
           />
@@ -100,6 +102,7 @@ export const MailerBlockCard: React.FC<{
           <MailerRichField
             id={`h-${block.id}`}
             mode="html"
+            placeholders={placeholders}
             value={block.html ?? ''}
             onChange={set('html')}
           />

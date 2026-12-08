@@ -126,7 +126,11 @@ export const MailerTemplateDrawer: React.FC<{
             <MailerTemplateGeneral draft={draft} required={detail.required} onChange={setDraft} />
           </TabsContent>
           <TabsContent value="content" className="mt-4">
-            <MailerTemplateForm draft={draft} onChange={setDraft} />
+            <MailerTemplateForm
+              draft={draft}
+              placeholders={detail.placeholders}
+              onChange={setDraft}
+            />
           </TabsContent>
           <TabsContent value="preview" className="mt-4">
             {key && <MailerTemplatePreview mailKey={key} draft={draft} />}

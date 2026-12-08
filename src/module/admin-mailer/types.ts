@@ -11,6 +11,13 @@ export interface IMailTemplateItem {
   customized: boolean;
 }
 
+/** A placeholder from the mail file (`config.placeholder`). */
+export interface IMailPlaceholder {
+  name: string;
+  label: string;
+  description: string;
+}
+
 /** Building blocks of a mail, same list as the backend. */
 export const BLOCK_TYPES = [
   'heading',
