@@ -1,19 +1,14 @@
 import { Button } from '@ui/shad-cn/components/button.tsx';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@ui/shad-cn/components/dropdown-menu.tsx';
 import { Input } from '@ui/shad-cn/components/input.tsx';
 import { Label } from '@ui/shad-cn/components/label.tsx';
-import { Textarea } from '@ui/shad-cn/components/textarea.tsx';
 import { ArrowDown, ArrowUp, Trash2 } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { IMailBlock } from '../types';
-import { MAIL_PLACEHOLDERS } from './mailer-blocks';
+import { MailerRichField } from './MailerRichField';
+
+const TEXT_TYPES = ['heading', 'text', 'muted', 'callout'];
 
 /** One block with its fields, move up/down and delete. Fields depend on the block type. */
 export const MailerBlockCard: React.FC<{
@@ -27,8 +22,6 @@ export const MailerBlockCard: React.FC<{
   const { t } = useTranslation('admin-mailer');
   const set = (field: keyof IMailBlock) => (value: string) =>
     onChange({ ...block, [field]: value });
-  const insert = (name: string) => set('text')(`${block.text ?? ''}{${name}}`);
-  const hasText = ['heading', 'text', 'muted', 'callout'].includes(block.type);
 
   return (
     <div className="flex flex-col gap-3 rounded-xl border border-border/50 p-3">
@@ -64,29 +57,15 @@ export const MailerBlockCard: React.FC<{
         </div>
       </div>
 
-      {hasText && (
+      {TEXT_TYPES.includes(block.type) && (
         <div className="flex flex-col gap-2">
           <Label htmlFor={`b-${block.id}`}>{t('builder.fields.text')}</Label>
-          <Textarea
+          <MailerRichField
             id={`b-${block.id}`}
-            rows={2}
+            mode="text"
             value={block.text ?? ''}
-            onChange={e => set('text')(e.target.value)}
+            onChange={set('text')}
           />
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm" className="self-start">
-                {t('builder.placeholder')}
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start">
-              {MAIL_PLACEHOLDERS.map(name => (
-                <DropdownMenuItem key={name} onSelect={() => insert(name)}>
-                  {`{${name}}`}
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
         </div>
       )}
 
@@ -118,12 +97,11 @@ export const MailerBlockCard: React.FC<{
       {block.type === 'html' && (
         <div className="flex flex-col gap-2">
           <Label htmlFor={`h-${block.id}`}>{t('builder.fields.html')}</Label>
-          <Textarea
+          <MailerRichField
             id={`h-${block.id}`}
-            rows={6}
-            className="font-mono"
+            mode="html"
             value={block.html ?? ''}
-            onChange={e => set('html')(e.target.value)}
+            onChange={set('html')}
           />
         </div>
       )}
