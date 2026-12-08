@@ -16,6 +16,15 @@ export const KIT_COMPONENTS: { name: string; props: string[]; void?: boolean }[]
   { name: 'MailDivider', props: [], void: true },
   { name: 'MailGreeting', props: ['name'] },
   { name: 'MailSignature', props: ['company'] },
+  { name: 'MailAddress', props: ['lines'], void: true },
+  { name: 'MailInfo', props: ['title', 'rows'], void: true },
+  { name: 'MailImage', props: ['src', 'alt', 'width'], void: true },
+  { name: 'MailList', props: ['items'], void: true },
+  { name: 'MailSpacer', props: ['height'], void: true },
+  { name: 'MailHtml', props: ['html'], void: true },
+  { name: 'MailLineItems', props: ['lines'], void: true },
+  { name: 'MailLinkFallback', props: ['href'], void: true },
+  { name: 'MailTotals', props: ['rows'], void: true },
 ];
 
 /** Filters callable in templates (mirrors the filters in jsx.kit.ts). */
