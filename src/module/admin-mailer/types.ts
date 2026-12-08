@@ -1,47 +1,16 @@
-/** One system mail in one language (`adminMailTemplateList`). */
+/** One system mail (`adminMailTemplateList`). */
 export interface IMailTemplateItem {
   key: string;
   group: string;
   /** Origin: `system` (src/shared) or `apps`. */
   from: 'system' | 'apps';
-  locale: string;
-  /** A row exists in the table. */
-  stored: boolean;
-  /** The admin changed the text. */
+  /** The JSX file differs from the original in the repo. */
   customized: boolean;
 }
 
-/** A placeholder from the mail file (`config.placeholder`). */
-export interface IMailPlaceholder {
-  name: string;
-  label: string;
-  description: string;
-}
-
-/** Building blocks of a mail, same list as the backend. */
-export const BLOCK_TYPES = [
-  'heading',
-  'text',
-  'muted',
-  'callout',
-  'button',
-  'divider',
-  'html',
-] as const;
-export type MailBlockType = (typeof BLOCK_TYPES)[number];
-
-export interface IMailBlock {
-  id: string;
-  type: MailBlockType;
-  text?: string;
-  label?: string;
-  url?: string;
-  html?: string;
-}
-
-/** What the editor changes: subject, preheader and the blocks of the body. */
-export interface IMailTemplateDraft {
-  subject: string;
-  preheader: string;
-  blocks: IMailBlock[];
+/** One mail with the source of its JSX file (`adminMailTemplateGet`). */
+export interface IMailTemplateDetail extends IMailTemplateItem {
+  /** Path of the JSX file, relative to src. */
+  path: string;
+  source: string;
 }

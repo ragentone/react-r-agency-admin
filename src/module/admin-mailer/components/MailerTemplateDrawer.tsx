@@ -6,134 +6,130 @@ import { useTranslation } from 'react-i18next';
 
 import { AdminTabsBar } from '../../admin/ui/AdminTabsBar';
 import { type IMailTemplateDetail, MailTemplateApi } from '../api';
-import type { IMailTemplateDraft } from '../types';
-import { MailerTemplateForm } from './MailerTemplateForm';
-import { MailerTemplateGeneral } from './MailerTemplateGeneral';
+import { MailerTemplateCode } from './MailerTemplateCode';
 import { MailerTemplatePreview } from './MailerTemplatePreview';
+import { MailerTemplateTest } from './MailerTemplateTest';
 
-export interface IMailerTarget {
-  key: string;
-  locale: string;
-}
-
-type DrawerTab = 'general' | 'content' | 'preview';
+type DrawerTab = 'general' | 'code' | 'preview' | 'test';
 
 /** Narrower column on desktop (48 rem max); on a phone it fills almost the whole width. */
 const DRAWER = {
   style: { '--drawer-content-width': 'min(92dvw, 48rem)' } as CSSProperties,
 };
 
-/** Editor drawer of one system mail in one language: tabs General, Content and Preview; save and reset in the footer. */
+/** Editor drawer of one system mail: General, Code (CodeMirror) and Preview; save and reset in the footer. */
 export const MailerTemplateDrawer: React.FC<{
-  target: IMailerTarget | null;
+  mailKey: string | null;
   onOpenChange: (open: boolean) => void;
   onChanged: () => void;
-}> = ({ target, onOpenChange, onChanged }) => {
+}> = ({ mailKey, onOpenChange, onChanged }) => {
   const { t } = useTranslation('admin-mailer');
   const [tab, setTab] = useState<DrawerTab>('general');
   const [detail, setDetail] = useState<IMailTemplateDetail | null>(null);
-  const [draft, setDraft] = useState<IMailTemplateDraft | null>(null);
+  const [source, setSource] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const key = target?.key ?? null;
-  const locale = target?.locale ?? null;
 
-  /** Shows a loaded text (stored or default), or the error. */
+  /** Shows a loaded file (current version), or the error. */
   const apply = (result: Awaited<ReturnType<typeof MailTemplateApi.get>>) => {
     if (!result.success || !result.mail) return setError(t('templates.error'));
     setError(null);
     setDetail(result.mail);
-    setDraft({
-      subject: result.mail.subject,
-      preheader: result.mail.preheader,
-      blocks: result.mail.blocks,
-    });
+    setSource(result.mail.source);
   };
 
   useEffect(() => {
-    if (!key || !locale) return;
+    if (!mailKey) return;
     let cancelled = false;
-    void MailTemplateApi.get(key, locale).then(result => {
+    void MailTemplateApi.get(mailKey).then(result => {
       if (!cancelled) apply(result);
     });
     return () => {
       cancelled = true;
     };
-    // `apply` only uses the setters; the target is the trigger.
+    // `apply` only uses the setters; the key is the trigger.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key, locale]);
+  }, [mailKey]);
 
-  const run = async (
-    action: () => Promise<{ success: boolean; error?: string | null; field?: string | null }>
-  ) => {
+  /** Runs save or reset; on success the file is reloaded from the server. */
+  const run = async (action: () => Promise<{ success: boolean; error?: string | null; field?: string | null }>) => {
+    if (!mailKey) return;
     setBusy(true);
     const result = await action();
     setBusy(false);
     if (!result.success) {
       return setError(
-        result.error === 'missing_placeholder'
-          ? t('form.missing', { field: result.field ?? '' })
+        result.error === 'template_error'
+          ? t('code.error', { message: result.field ?? '' })
           : t('templates.error')
       );
     }
     setError(null);
     onChanged();
-    if (key && locale) apply(await MailTemplateApi.get(key, locale));
+    apply(await MailTemplateApi.get(mailKey));
   };
 
-  const footer =
-    draft && key && locale ? (
-      <div className="flex flex-wrap gap-2">
-        <Button
-          onClick={() => void run(() => MailTemplateApi.save(key, locale, draft))}
-          disabled={busy}
-        >
-          {t('form.save')}
-        </Button>
-        <Button
-          variant="outline"
-          onClick={() => void run(() => MailTemplateApi.reset(key, locale))}
-          disabled={busy}
-        >
-          {t('form.reset')}
-        </Button>
-      </div>
-    ) : null;
+  const footer = detail ? (
+    <div className="flex flex-wrap gap-2">
+      <Button onClick={() => void run(() => MailTemplateApi.save(detail.key, source))} disabled={busy}>
+        {t('form.save')}
+      </Button>
+      <Button
+        variant="outline"
+        onClick={() => void run(() => MailTemplateApi.reset(detail.key))}
+        disabled={busy}
+      >
+        {t('form.reset')}
+      </Button>
+    </div>
+  ) : null;
 
   return (
     <AppDrawer
-      open={target !== null}
+      open={mailKey !== null}
       onOpenChange={onOpenChange}
-      title={target?.key ?? ''}
-      description={target?.locale.toUpperCase() ?? ''}
+      title={mailKey ?? ''}
+      description={detail?.group ?? ''}
       direction="right"
       contentProps={DRAWER}
       footer={footer}
     >
-      {error && <p className="mb-4 text-destructive">{error}</p>}
-      {!detail || !draft ? null : (
+      {error && <p className="mb-4 whitespace-pre-wrap text-destructive">{error}</p>}
+      {!detail ? null : (
         <Tabs value={tab} onValueChange={value => setTab(value as DrawerTab)}>
           <AdminTabsBar
             label={t('drawer.label')}
             fill
             tabs={[
               { value: 'general', label: t('drawer.general') },
-              { value: 'content', label: t('drawer.content') },
+              { value: 'code', label: t('drawer.code') },
               { value: 'preview', label: t('drawer.preview') },
+              { value: 'test', label: t('drawer.test') },
             ]}
           />
           <TabsContent value="general" className="mt-4">
-            <MailerTemplateGeneral draft={draft} required={detail.required} onChange={setDraft} />
+            <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3">
+              <dt className="text-muted-foreground">{t('info.key')}</dt>
+              <dd className="font-bold">{detail.key}</dd>
+              <dt className="text-muted-foreground">{t('info.group')}</dt>
+              <dd>{detail.group}</dd>
+              <dt className="text-muted-foreground">{t('info.from')}</dt>
+              <dd>{t(`templates.from.${detail.from}`)}</dd>
+              <dt className="text-muted-foreground">{t('info.path')}</dt>
+              <dd className="break-all font-mono text-sm">{detail.path}</dd>
+              <dt className="text-muted-foreground">{t('templates.columns.state')}</dt>
+              <dd>{detail.customized ? t('templates.state.custom') : t('templates.state.default')}</dd>
+            </dl>
+            <p className="mt-6 text-muted-foreground">{t('info.hint')}</p>
           </TabsContent>
-          <TabsContent value="content" className="mt-4">
-            <MailerTemplateForm
-              draft={draft}
-              placeholders={detail.placeholders}
-              onChange={setDraft}
-            />
+          <TabsContent value="code" className="mt-4">
+            <MailerTemplateCode value={source} onChange={setSource} />
           </TabsContent>
           <TabsContent value="preview" className="mt-4">
-            {key && <MailerTemplatePreview mailKey={key} draft={draft} />}
+            <MailerTemplatePreview mailKey={detail.key} source={source} />
+          </TabsContent>
+          <TabsContent value="test" className="mt-4">
+            <MailerTemplateTest mailKey={detail.key} source={source} />
           </TabsContent>
         </Tabs>
       )}

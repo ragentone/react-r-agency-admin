@@ -26,54 +26,31 @@
     "columns": {
       "key": "Mail",
       "group": "Bereich",
-      "locale": "Sprache",
       "state": "Stand",
       "from": "Herkunft"
     },
     "state": {
       "custom": "Angepasst",
-      "default": "Standard",
-      "code": "Im Code"
+      "default": "Standard"
     },
     "from": {
       "apps": "Apps",
       "system": "System"
     }
   },
-  "form": {
-    "subject": "Betreff",
-    "preheader": "Vorschau-Text",
-    "html": "Inhalt (HTML)",
-    "save": "Speichern",
-    "reset": "Auf Standard zurücksetzen",
-    "body": "Inhalt",
-    "required": "Pflicht-Platzhalter: {{list}}",
-    "missing": "Pflicht-Platzhalter fehlt: {{field}}"
+  "code": {
+    "error": "Der Code konnte nicht übersetzt werden: {{message}}"
   },
-  "builder": {
-    "add": "Block hinzufügen",
-    "up": "Nach oben",
-    "down": "Nach unten",
-    "remove": "Block entfernen",
-    "placeholder": "Platzhalter einfügen",
-    "placeholderEmpty": "Keine Platzhalter in der mails.json definiert",
-    "empty": "Füge einen Block hinzu, um den Inhalt der Mail aufzubauen.",
-    "types": {
-      "heading": "Überschrift",
-      "text": "Text",
-      "muted": "Kleiner Hinweis",
-      "callout": "Hinweis-Box",
-      "button": "Button",
-      "divider": "Trennlinie",
-      "html": "HTML (Altbestand)"
-    },
-    "fields": {
-      "text": "Text",
-      "label": "Beschriftung",
-      "url": "Link",
-      "html": "HTML"
-    },
-    "emptyTitle": "Noch keine Blöcke"
+  "form": {
+    "save": "Speichern",
+    "reset": "Auf Standard zurücksetzen"
+  },
+  "info": {
+    "key": "Mail-Key",
+    "group": "Bereich",
+    "from": "Herkunft",
+    "path": "Datei",
+    "hint": "Zurücksetzen stellt die Originaldatei aus dem Repo wieder her."
   },
   "preview": {
     "title": "Vorschau und Test",
@@ -81,12 +58,14 @@
     "email": "Testmail an",
     "send": "Testmail senden",
     "sent": "Testmail wurde gesendet.",
-    "failed": "Das hat nicht geklappt."
+    "failed": "Das hat nicht geklappt.",
+    "empty": "Noch keine Vorschau geladen. Oben rechts laden."
   },
   "drawer": {
     "label": "Bereiche des Editors",
     "general": "Allgemein",
-    "content": "Inhalt",
-    "preview": "Vorschau"
+    "code": "Code",
+    "preview": "Vorschau",
+    "test": "Testmail"
   }
 }

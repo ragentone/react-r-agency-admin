@@ -13,67 +13,44 @@
   "config": {
     "empty": {
       "title": "No configuration yet",
-      "text": "Sender and sending settings will appear here."
+      "text": "Sender and delivery settings will appear here."
     }
   },
   "templates": {
     "empty": {
       "title": "No templates yet",
-      "text": "The mail templates of all areas will appear here."
+      "text": "The mail templates of all sections appear here."
     },
     "error": "Templates could not be loaded.",
     "retry": "Try again",
     "columns": {
       "key": "Mail",
-      "group": "Area",
-      "locale": "Language",
-      "state": "State",
+      "group": "Section",
+      "state": "Status",
       "from": "Origin"
     },
     "state": {
       "custom": "Customized",
-      "default": "Default",
-      "code": "In code"
+      "default": "Default"
     },
     "from": {
       "apps": "Apps",
       "system": "System"
     }
   },
-  "form": {
-    "subject": "Subject",
-    "preheader": "Preheader",
-    "html": "Content (HTML)",
-    "save": "Save",
-    "reset": "Reset to default",
-    "body": "Content",
-    "required": "Required placeholders: {{list}}",
-    "missing": "Required placeholder missing: {{field}}"
+  "code": {
+    "error": "The code could not be compiled: {{message}}"
   },
-  "builder": {
-    "add": "Add block",
-    "up": "Move up",
-    "down": "Move down",
-    "remove": "Remove block",
-    "placeholder": "Insert placeholder",
-    "placeholderEmpty": "No placeholders defined in mails.json",
-    "empty": "Add a block to build the content of the mail.",
-    "types": {
-      "heading": "Heading",
-      "text": "Text",
-      "muted": "Small note",
-      "callout": "Callout box",
-      "button": "Button",
-      "divider": "Divider",
-      "html": "HTML (legacy)"
-    },
-    "fields": {
-      "text": "Text",
-      "label": "Label",
-      "url": "Link",
-      "html": "HTML"
-    },
-    "emptyTitle": "No blocks yet"
+  "form": {
+    "save": "Save",
+    "reset": "Reset to default"
+  },
+  "info": {
+    "key": "Mail key",
+    "group": "Section",
+    "from": "Origin",
+    "path": "File",
+    "hint": "Reset restores the original file from the repository."
   },
   "preview": {
     "title": "Preview and test",
@@ -81,12 +58,14 @@
     "email": "Test mail to",
     "send": "Send test mail",
     "sent": "Test mail was sent.",
-    "failed": "That did not work."
+    "failed": "That did not work.",
+    "empty": "No preview loaded yet. Load it with the button at the top right."
   },
   "drawer": {
     "label": "Editor sections",
     "general": "General",
-    "content": "Content",
-    "preview": "Preview"
+    "code": "Code",
+    "preview": "Preview",
+    "test": "Test mail"
   }
 }

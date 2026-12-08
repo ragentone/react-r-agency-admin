@@ -15,13 +15,13 @@ import { useTranslation } from 'react-i18next';
 import { AdminPanel } from '../../admin/ui/AdminPanel';
 import { useMailTemplates } from '../hooks/use-mail-templates';
 import type { IMailTemplateItem } from '../types';
-import { type IMailerTarget, MailerTemplateDrawer } from './MailerTemplateDrawer';
+import { MailerTemplateDrawer } from './MailerTemplateDrawer';
 
-/** Vorlagen tab: every system mail in every language, with its state. */
+/** Vorlagen tab: every system mail with its origin and state. */
 export const MailerTemplates: React.FC = () => {
   const { t } = useTranslation('admin-mailer');
   const { data, loading, reload } = useMailTemplates();
-  const [target, setTarget] = useState<IMailerTarget | null>(null);
+  const [mailKey, setMailKey] = useState<string | null>(null);
 
   if (!data && loading) return <Skeleton className="h-40 w-full" />;
   if (!data) {
@@ -44,16 +44,15 @@ export const MailerTemplates: React.FC = () => {
               <TableHead>{t('templates.columns.key')}</TableHead>
               <TableHead>{t('templates.columns.from')}</TableHead>
               <TableHead>{t('templates.columns.group')}</TableHead>
-              <TableHead>{t('templates.columns.locale')}</TableHead>
               <TableHead>{t('templates.columns.state')}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {data.map((row: IMailTemplateItem) => (
               <TableRow
-                key={`${row.key}|${row.locale}`}
+                key={row.key}
                 className="cursor-pointer"
-                onClick={() => setTarget({ key: row.key, locale: row.locale })}
+                onClick={() => setMailKey(row.key)}
               >
                 <TableCell className="font-bold">{row.key}</TableCell>
                 <TableCell>
@@ -63,17 +62,8 @@ export const MailerTemplates: React.FC = () => {
                 </TableCell>
                 <TableCell>{row.group}</TableCell>
                 <TableCell>
-                  <Badge variant="outline" className="border-border/50 uppercase">
-                    {row.locale}
-                  </Badge>
-                </TableCell>
-                <TableCell>
                   <Badge variant="outline" className="border-border/50">
-                    {row.customized
-                      ? t('templates.state.custom')
-                      : row.stored
-                        ? t('templates.state.default')
-                        : t('templates.state.code')}
+                    {row.customized ? t('templates.state.custom') : t('templates.state.default')}
                   </Badge>
                 </TableCell>
               </TableRow>
@@ -82,8 +72,8 @@ export const MailerTemplates: React.FC = () => {
         </Table>
       </AdminPanel>
       <MailerTemplateDrawer
-        target={target}
-        onOpenChange={open => !open && setTarget(null)}
+        mailKey={mailKey}
+        onOpenChange={open => !open && setMailKey(null)}
         onChanged={reload}
       />
     </>

@@ -1,49 +1,38 @@
 import { parse } from 'graphql';
 import { getMeshClient } from 'r-agency-mesh-client-v1/release';
 
-import type { IMailPlaceholder, IMailTemplateDraft, IMailTemplateItem } from './types';
+import type { IMailTemplateDetail, IMailTemplateItem } from './types';
 
 const RESULT = 'success error field';
 const doc = {
-  list: parse(`query AdminMailTemplateList { adminMailTemplateList { success error mails } }`),
+  list: parse(`query AdminMailTemplateList { adminMailTemplateList { ${RESULT} mails } }`),
   get: parse(`
-    query AdminMailTemplateGet($key: String!, $locale: String) {
-      adminMailTemplateGet(key: $key, locale: $locale) { ${RESULT} mail }
+    query AdminMailTemplateGet($key: String!) {
+      adminMailTemplateGet(key: $key) { ${RESULT} mail }
     }`),
   save: parse(`
-    mutation AdminMailTemplateSave($key: String!, $locale: String, $values: JSON!) {
-      adminMailTemplateSave(key: $key, locale: $locale, values: $values) { ${RESULT} }
-    }`),
-  preview: parse(`
-    query AdminMailTemplatePreview($key: String!, $values: JSON!) {
-      adminMailTemplatePreview(key: $key, values: $values) { ${RESULT} preview }
-    }`),
-  test: parse(`
-    mutation AdminMailTemplateTest($key: String!, $values: JSON!, $email: String!) {
-      adminMailTemplateTest(key: $key, values: $values, email: $email) { ${RESULT} }
+    mutation AdminMailTemplateSave($key: String!, $source: String!) {
+      adminMailTemplateSave(key: $key, source: $source) { ${RESULT} }
     }`),
   reset: parse(`
-    mutation AdminMailTemplateReset($key: String!, $locale: String) {
-      adminMailTemplateReset(key: $key, locale: $locale) { ${RESULT} }
+    mutation AdminMailTemplateReset($key: String!) {
+      adminMailTemplateReset(key: $key) { ${RESULT} }
+    }`),
+  preview: parse(`
+    query AdminMailTemplatePreview($key: String!, $locale: String, $source: String!) {
+      adminMailTemplatePreview(key: $key, locale: $locale, source: $source) { ${RESULT} preview }
+    }`),
+  test: parse(`
+    mutation AdminMailTemplateTest($key: String!, $locale: String, $source: String!, $email: String!) {
+      adminMailTemplateTest(key: $key, locale: $locale, source: $source, email: $email) { ${RESULT} }
     }`),
 };
 
 export interface IMailTemplateResult {
   success: boolean;
   error?: string | null;
-}
-
-export interface IMailTemplateDetail extends IMailTemplateDraft {
-  key: string;
-  group: string;
-  from: 'system' | 'apps';
-  locale: string;
-  stored: boolean;
-  customized: boolean;
-  /** Placeholders the mail must contain (`{name}`). */
-  required: string[];
-  /** Placeholders of the mail file, offered in the editor. */
-  placeholders: IMailPlaceholder[];
+  /** On `template_error`: the compile message. */
+  field?: string | null;
 }
 
 const client = () => getMeshClient().graphql();
@@ -62,46 +51,42 @@ const run = async <T extends IMailTemplateResult>(
   }
 };
 
-/** System mail texts (`adminMailTemplate<Name>`). */
+/** System mail templates (`adminMailTemplate<Name>`). */
 export const MailTemplateApi = {
   list: () =>
     run<IMailTemplateResult & { mails?: IMailTemplateItem[] }>(
       () => client().query({ query: doc.list as never, fetchPolicy: 'no-cache' }),
       'adminMailTemplateList'
     ),
-  get: (key: string, locale: string) =>
+  get: (key: string) =>
     run<IMailTemplateResult & { mail?: IMailTemplateDetail | null }>(
-      () =>
-        client().query({
-          query: doc.get as never,
-          variables: { key, locale },
-          fetchPolicy: 'no-cache',
-        }),
+      () => client().query({ query: doc.get as never, variables: { key }, fetchPolicy: 'no-cache' }),
       'adminMailTemplateGet'
     ),
-  save: (key: string, locale: string, values: IMailTemplateDraft) =>
+  save: (key: string, source: string) =>
     run<IMailTemplateResult>(
-      () => client().mutate({ mutation: doc.save as never, variables: { key, locale, values } }),
+      () => client().mutate({ mutation: doc.save as never, variables: { key, source } }),
       'adminMailTemplateSave'
     ),
-  preview: (key: string, values: IMailTemplateDraft) =>
-    run<IMailTemplateResult & { preview?: { subject: string; html: string } | null }>(
+  reset: (key: string) =>
+    run<IMailTemplateResult>(
+      () => client().mutate({ mutation: doc.reset as never, variables: { key } }),
+      'adminMailTemplateReset'
+    ),
+  preview: (key: string, source: string) =>
+    run<IMailTemplateResult & { preview?: { html: string } | null }>(
       () =>
         client().query({
           query: doc.preview as never,
-          variables: { key, values },
+          variables: { key, source },
           fetchPolicy: 'no-cache',
         }),
       'adminMailTemplatePreview'
     ),
-  test: (key: string, values: IMailTemplateDraft, email: string) =>
+  test: (key: string, source: string, email: string) =>
     run<IMailTemplateResult>(
-      () => client().mutate({ mutation: doc.test as never, variables: { key, values, email } }),
+      () =>
+        client().mutate({ mutation: doc.test as never, variables: { key, source, email } }),
       'adminMailTemplateTest'
-    ),
-  reset: (key: string, locale: string) =>
-    run<IMailTemplateResult>(
-      () => client().mutate({ mutation: doc.reset as never, variables: { key, locale } }),
-      'adminMailTemplateReset'
     ),
 };

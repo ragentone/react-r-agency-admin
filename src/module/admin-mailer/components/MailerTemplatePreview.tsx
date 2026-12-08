@@ -1,65 +1,53 @@
 import { Button } from '@ui/shad-cn/components/button.tsx';
-import { Input } from '@ui/shad-cn/components/input.tsx';
-import { Label } from '@ui/shad-cn/components/label.tsx';
+import { RefreshCw } from 'lucide-react';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { MailTemplateApi } from '../api';
-import type { IMailTemplateDraft } from '../types';
 
-/** Preview of the unsaved draft with sample values, and a test mail to one address. */
-export const MailerTemplatePreview: React.FC<{ mailKey: string; draft: IMailTemplateDraft }> = ({
+/** Preview of the source in the editor with sample values, full height. Nothing is saved or sent. */
+export const MailerTemplatePreview: React.FC<{ mailKey: string; source: string }> = ({
   mailKey,
-  draft,
+  source,
 }) => {
   const { t } = useTranslation('admin-mailer');
   const [html, setHtml] = useState<string | null>(null);
-  const [email, setEmail] = useState('');
   const [status, setStatus] = useState<string | null>(null);
 
-  const preview = async () => {
-    const result = await MailTemplateApi.preview(mailKey, draft);
-    if (!result.success || !result.preview) return setStatus(t('preview.failed'));
+  const load = async () => {
+    const result = await MailTemplateApi.preview(mailKey, source);
+    if (!result.success || !result.preview) {
+      return setStatus(t('code.error', { message: result.field ?? '' }));
+    }
     setStatus(null);
     setHtml(result.preview.html);
   };
 
-  const test = async () => {
-    const result = await MailTemplateApi.test(mailKey, draft, email);
-    setStatus(result.success ? t('preview.sent') : t('preview.failed'));
-  };
-
   return (
-    <div className="flex flex-col gap-4 border-t border-border/50 pt-5">
-      <span className="font-bold">{t('preview.title')}</span>
-      <Button variant="outline" className="self-start" onClick={preview}>
-        {t('preview.show')}
+    <div className="relative flex h-[calc(100dvh-14rem)] min-h-96 flex-col">
+      <Button
+        variant="outline"
+        size="icon"
+        className="absolute right-2 top-2 z-10 border-border/50 bg-background"
+        onClick={load}
+        aria-label={t('preview.show')}
+        title={t('preview.show')}
+      >
+        <RefreshCw />
       </Button>
-      {html !== null && (
+      {html !== null ? (
         <iframe
           title={t('preview.title')}
           sandbox=""
           srcDoc={html}
-          className="h-96 w-full rounded-xl border border-border/50 bg-white"
+          className="h-full w-full rounded-xl border border-border/50 bg-white"
         />
-      )}
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="mail-test-email">{t('preview.email')}</Label>
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-          <Input
-            size="lg"
-            className="w-full min-w-0"
-            id="mail-test-email"
-            type="email"
-            value={email}
-            onChange={e => setEmail(e.target.value)}
-          />
-          <Button variant="outline" disabled={!email.includes('@')} onClick={test}>
-            {t('preview.send')}
-          </Button>
+      ) : (
+        <div className="flex h-full w-full items-center justify-center rounded-xl border border-border/50 text-muted-foreground">
+          {status ?? t('preview.empty')}
         </div>
-      </div>
-      {status && <p className="text-muted-foreground">{status}</p>}
+      )}
+      {status && html !== null && <p className="mt-2 text-muted-foreground">{status}</p>}
     </div>
   );
 };
