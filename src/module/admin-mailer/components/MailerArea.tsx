@@ -1,20 +1,33 @@
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@ui/shad-cn/components/empty.tsx';
-import { Mail } from 'lucide-react';
-import React from 'react';
+import { Tabs, TabsContent } from '@ui/shad-cn/components/tabs.tsx';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-/** Platzhalter des zentralen Mailers. Inhalte (Vorlagen je Bereich) folgen. */
+import { AdminTabsBar } from '../../admin/ui/AdminTabsBar';
+import { MailerConfig } from './MailerConfig';
+import { MailerTemplates } from './MailerTemplates';
+
+type MailerTab = 'config' | 'templates';
+
+/** Zentraler Mailer: Tabs „Konfiguration“ und „Vorlagen“. */
 export const MailerArea: React.FC = () => {
   const { t } = useTranslation('admin-mailer');
+  const [tab, setTab] = useState<MailerTab>('config');
   return (
-    <Empty className="border-border/50">
-      <EmptyHeader>
-        <EmptyMedia variant="icon">
-          <Mail />
-        </EmptyMedia>
-        <EmptyTitle>{t('empty.title')}</EmptyTitle>
-        <EmptyDescription>{t('empty.text')}</EmptyDescription>
-      </EmptyHeader>
-    </Empty>
+    <Tabs value={tab} onValueChange={value => setTab(value as MailerTab)}>
+      <AdminTabsBar
+        label={t('tabs.label')}
+        fill
+        tabs={[
+          { value: 'config', label: t('tabs.config') },
+          { value: 'templates', label: t('tabs.templates') },
+        ]}
+      />
+      <TabsContent value="config" className="mt-4">
+        <MailerConfig />
+      </TabsContent>
+      <TabsContent value="templates" className="mt-4">
+        <MailerTemplates />
+      </TabsContent>
+    </Tabs>
   );
 };

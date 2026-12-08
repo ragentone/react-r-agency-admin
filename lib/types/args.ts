@@ -79,6 +79,26 @@ export interface IMutationAdminCronRunArgs {
   name: string;
 }
 
+/** Arguments of `Mutation.adminLegalPageRemove` */
+export interface IMutationAdminLegalPageRemoveArgs {
+  slug: string;
+}
+
+/** Arguments of `Mutation.adminLegalPageSave` */
+export interface IMutationAdminLegalPageSaveArgs {
+  content?: InputMaybe<string>;
+  isNew?: InputMaybe<boolean>;
+  name?: InputMaybe<string>;
+  slug: string;
+  title: string;
+}
+
+/** Arguments of `Mutation.adminLegalPageSetActive` */
+export interface IMutationAdminLegalPageSetActiveArgs {
+  active: boolean;
+  slug: string;
+}
+
 /** Arguments of `Mutation.adminLocaleCreate` */
 export interface IMutationAdminLocaleCreateArgs {
   code: string;
@@ -600,11 +620,13 @@ export interface IMutationAdminShopLibraryUploadArgs {
 /** Arguments of `Mutation.adminShopMailReset` */
 export interface IMutationAdminShopMailResetArgs {
   key: string;
+  locale?: InputMaybe<string>;
 }
 
 /** Arguments of `Mutation.adminShopMailSave` */
 export interface IMutationAdminShopMailSaveArgs {
   key: string;
+  locale?: InputMaybe<string>;
   values: ScalarJSON;
 }
 
@@ -612,6 +634,7 @@ export interface IMutationAdminShopMailSaveArgs {
 export interface IMutationAdminShopMailTestArgs {
   email: string;
   key: string;
+  locale?: InputMaybe<string>;
   values: ScalarJSON;
 }
 
@@ -744,6 +767,12 @@ export interface IMutationAdminSystemReleasePlanArgs {
 /** Arguments of `Mutation.adminTextBlockCacheSet` */
 export interface IMutationAdminTextBlockCacheSetArgs {
   enabled: boolean;
+}
+
+/** Arguments of `Mutation.adminTextBlockImportJson` */
+export interface IMutationAdminTextBlockImportJsonArgs {
+  apply?: InputMaybe<boolean>;
+  json: string;
 }
 
 /** Arguments of `Mutation.adminTextBlockRemove` */
@@ -1951,11 +1980,13 @@ export interface IQueryAdminShopLibraryListArgs {
 /** Arguments of `Query.adminShopMailGet` */
 export interface IQueryAdminShopMailGetArgs {
   key: string;
+  locale?: InputMaybe<string>;
 }
 
 /** Arguments of `Query.adminShopMailPreview` */
 export interface IQueryAdminShopMailPreviewArgs {
   key: string;
+  locale?: InputMaybe<string>;
   values: ScalarJSON;
 }
 
@@ -2129,6 +2160,11 @@ export interface IQueryGetLocationByIpArgs {
 export interface IQueryHolidaysArgs {
   country: string;
   year: number;
+}
+
+/** Arguments of `Query.legalPageGet` */
+export interface IQueryLegalPageGetArgs {
+  slug: string;
 }
 
 /** Arguments of `Query.localePackResolverPack` */

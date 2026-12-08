@@ -5,8 +5,39 @@
     "label": "Mailer",
     "description": "Mailvorlagen zentral bearbeiten"
   },
-  "empty": {
-    "title": "Noch keine Mailvorlagen",
-    "text": "Hier erscheinen bald alle Mailvorlagen des Systems."
+  "tabs": {
+    "label": "Mailer-Bereiche",
+    "config": "Konfiguration",
+    "templates": "Vorlagen"
+  },
+  "config": {
+    "empty": {
+      "title": "Noch keine Konfiguration",
+      "text": "Absender und Versandeinstellungen folgen hier."
+    }
+  },
+  "templates": {
+    "empty": {
+      "title": "Noch keine Vorlagen",
+      "text": "Die Mailvorlagen aller Bereiche erscheinen hier."
+    },
+    "error": "Vorlagen konnten nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "columns": {
+      "key": "Mail",
+      "group": "Bereich",
+      "locale": "Sprache",
+      "state": "Stand",
+      "from": "Herkunft"
+    },
+    "state": {
+      "custom": "Angepasst",
+      "default": "Standard",
+      "code": "Im Code"
+    },
+    "from": {
+      "apps": "Apps",
+      "system": "System"
+    }
   }
 }

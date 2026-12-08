@@ -7,9 +7,9 @@
 
 | Bereich               | Anzahl |
 | --------------------- | -----: |
-| [Query](#query)       |    211 |
-| [Mutation](#mutation) |    316 |
-| Object-Types          |    582 |
+| [Query](#query)       |    214 |
+| [Mutation](#mutation) |    320 |
+| Object-Types          |    589 |
 | Interfaces            |      0 |
 | Unions                |      0 |
 | [Inputs](#inputs)     |     21 |
@@ -68,6 +68,11 @@ Query  ‹IQuery›
 ├── adminDbUsageReport: adminDbUsageReportReturn  ‹IAdminDbUsageReportReturn›
 │   ├── error: String
 │   ├── report: JSON
+│   └── success: Boolean
+├── adminLegalPageList: adminLegalPageListReturn  ‹IAdminLegalPageListReturn›
+│   ├── error: String
+│   ├── field: String
+│   ├── pages: JSON
 │   └── success: Boolean
 ├── adminLocaleList: adminLocaleListReturn  ‹IAdminLocaleListReturn›
 │   ├── error: String
@@ -324,6 +329,7 @@ Query  ‹IQuery›
 │   └── success: Boolean
 ├── adminShopMailGet: adminShopMailGetReturn  ‹IAdminShopMailGetReturn›
 │   ├── $key: String!
+│   ├── $locale: String
 │   ├── error: String
 │   ├── field: String
 │   ├── mail: JSON
@@ -335,6 +341,7 @@ Query  ‹IQuery›
 │   └── success: Boolean
 ├── adminShopMailPreview: adminShopMailPreviewReturn  ‹IAdminShopMailPreviewReturn›
 │   ├── $key: String!
+│   ├── $locale: String
 │   ├── $values: JSON!
 │   ├── error: String
 │   ├── field: String
@@ -665,6 +672,13 @@ Query  ‹IQuery›
 │       ├── localName: String
 │       ├── name: String
 │       └── types: JSON
+├── legalPageGet: legalPageGetReturn  ‹ILegalPageGetReturn›
+│   ├── $slug: String!
+│   ├── page: JSON
+│   └── success: Boolean
+├── legalPageList: legalPageListReturn  ‹ILegalPageListReturn›
+│   ├── pages: JSON
+│   └── success: Boolean
 ├── loadNews: loadNews  ‹ILoadNews›
 │   ├── articles: [loadNewsArticles]  ‹ILoadNewsArticles›
 │   │   ├── breakingNews: Boolean
@@ -1595,6 +1609,28 @@ Mutation  ‹IMutation›
 │   ├── error: String
 │   ├── run: JSON
 │   └── success: Boolean
+├── adminLegalPageRemove: adminLegalPageRemoveReturn  ‹IAdminLegalPageRemoveReturn›
+│   ├── $slug: String!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── adminLegalPageSave: adminLegalPageSaveReturn  ‹IAdminLegalPageSaveReturn›
+│   ├── $content: String
+│   ├── $isNew: Boolean
+│   ├── $name: String
+│   ├── $slug: String!
+│   ├── $title: String!
+│   ├── error: String
+│   ├── field: String
+│   ├── page: JSON
+│   └── success: Boolean
+├── adminLegalPageSetActive: adminLegalPageSetActiveReturn  ‹IAdminLegalPageSetActiveReturn›
+│   ├── $active: Boolean!
+│   ├── $slug: String!
+│   ├── error: String
+│   ├── field: String
+│   ├── page: JSON
+│   └── success: Boolean
 ├── adminLocaleCreate: adminLocaleCreateReturn  ‹IAdminLocaleCreateReturn›
 │   ├── $code: String!
 │   ├── $name: String!
@@ -2162,11 +2198,13 @@ Mutation  ‹IMutation›
 │   └── success: Boolean
 ├── adminShopMailReset: adminShopMailResetReturn  ‹IAdminShopMailResetReturn›
 │   ├── $key: String!
+│   ├── $locale: String
 │   ├── error: String
 │   ├── field: String
 │   └── success: Boolean
 ├── adminShopMailSave: adminShopMailSaveReturn  ‹IAdminShopMailSaveReturn›
 │   ├── $key: String!
+│   ├── $locale: String
 │   ├── $values: JSON!
 │   ├── error: String
 │   ├── field: String
@@ -2174,6 +2212,7 @@ Mutation  ‹IMutation›
 ├── adminShopMailTest: adminShopMailTestReturn  ‹IAdminShopMailTestReturn›
 │   ├── $email: String!
 │   ├── $key: String!
+│   ├── $locale: String
 │   ├── $values: JSON!
 │   ├── error: String
 │   ├── field: String
@@ -2334,6 +2373,13 @@ Mutation  ‹IMutation›
 │   ├── count: Int
 │   ├── error: String
 │   ├── field: String
+│   └── success: Boolean
+├── adminTextBlockImportJson: adminTextBlockImportJsonReturn  ‹IAdminTextBlockImportJsonReturn›
+│   ├── $apply: Boolean
+│   ├── $json: String!
+│   ├── error: String
+│   ├── field: String
+│   ├── report: JSON
 │   └── success: Boolean
 ├── adminTextBlockRemove: adminTextBlockRemoveReturn  ‹IAdminTextBlockRemoveReturn›
 │   ├── $key: String!
@@ -3752,6 +3798,10 @@ Inputs
 | `adminCronRunsReturn`                    | Object | `IAdminCronRunsReturn`                    | `objects.ts` |                                                                                  |
 | `adminDbUsageEntitiesReturn`             | Object | `IAdminDbUsageEntitiesReturn`             | `objects.ts` |                                                                                  |
 | `adminDbUsageReportReturn`               | Object | `IAdminDbUsageReportReturn`               | `objects.ts` |                                                                                  |
+| `adminLegalPageListReturn`               | Object | `IAdminLegalPageListReturn`               | `objects.ts` |                                                                                  |
+| `adminLegalPageRemoveReturn`             | Object | `IAdminLegalPageRemoveReturn`             | `objects.ts` |                                                                                  |
+| `adminLegalPageSaveReturn`               | Object | `IAdminLegalPageSaveReturn`               | `objects.ts` |                                                                                  |
+| `adminLegalPageSetActiveReturn`          | Object | `IAdminLegalPageSetActiveReturn`          | `objects.ts` |                                                                                  |
 | `adminLocaleCreateReturn`                | Object | `IAdminLocaleCreateReturn`                | `objects.ts` |                                                                                  |
 | `adminLocaleListReturn`                  | Object | `IAdminLocaleListReturn`                  | `objects.ts` |                                                                                  |
 | `adminLocaleRemoveReturn`                | Object | `IAdminLocaleRemoveReturn`                | `objects.ts` |                                                                                  |
@@ -3940,6 +3990,7 @@ Inputs
 | `adminTextBlockCacheGetReturn`           | Object | `IAdminTextBlockCacheGetReturn`           | `objects.ts` |                                                                                  |
 | `adminTextBlockCacheSetReturn`           | Object | `IAdminTextBlockCacheSetReturn`           | `objects.ts` |                                                                                  |
 | `adminTextBlockCacheWarmReturn`          | Object | `IAdminTextBlockCacheWarmReturn`          | `objects.ts` |                                                                                  |
+| `adminTextBlockImportJsonReturn`         | Object | `IAdminTextBlockImportJsonReturn`         | `objects.ts` |                                                                                  |
 | `adminTextBlockListReturn`               | Object | `IAdminTextBlockListReturn`               | `objects.ts` |                                                                                  |
 | `adminTextBlockRemoveReturn`             | Object | `IAdminTextBlockRemoveReturn`             | `objects.ts` |                                                                                  |
 | `adminTextBlockSaveReturn`               | Object | `IAdminTextBlockSaveReturn`               | `objects.ts` |                                                                                  |
@@ -4034,6 +4085,8 @@ Inputs
 | `ID`                                     | Scalar | `ScalarID`                                | `scalars.ts` | The `ID` scalar type represents a unique identifier, often used to refetch an o… |
 | `Int`                                    | Scalar | –                                         | built-in     | The `Int` scalar type represents non-fractional signed whole numeric values.     |
 | `JSON`                                   | Scalar | `ScalarJSON`                              | `scalars.ts` |                                                                                  |
+| `legalPageGetReturn`                     | Object | `ILegalPageGetReturn`                     | `objects.ts` |                                                                                  |
+| `legalPageListReturn`                    | Object | `ILegalPageListReturn`                    | `objects.ts` |                                                                                  |
 | `linkCreateReturn`                       | Object | `ILinkCreateReturn`                       | `objects.ts` |                                                                                  |
 | `linkParseReturn`                        | Object | `ILinkParseReturn`                        | `objects.ts` |                                                                                  |
 | `loadNews`                               | Object | `ILoadNews`                               | `objects.ts` |                                                                                  |
