@@ -62,11 +62,27 @@ const propsOfTag: CompletionSource = (context: CompletionContext) => {
   };
 };
 
+/** `bankDetails.` → the fields of that object placeholder. */
+const fieldsOfObject =
+  (placeholders: IMailPlaceholder[]): CompletionSource =>
+  (context: CompletionContext) => {
+    const access = context.matchBefore(/\b\w+\.\w*$/);
+    if (!access) return null;
+    const name = access.text.slice(0, access.text.indexOf('.'));
+    const object = placeholders.find(p => p.name === name);
+    if (!object?.fields?.length) return null;
+    return {
+      from: access.from + name.length + 1,
+      options: object.fields.map(field => ({ label: field, type: 'property', detail: name, info: `${object.label}: ${object.description}` })),
+    };
+  };
+
 /** A typed word → placeholders, filters and components. After `<` only components. */
 const byWord =
   (placeholders: IMailPlaceholder[]): CompletionSource =>
   (context: CompletionContext) => {
     if (context.matchBefore(/<[A-Z]\w*\s+[^<>]*$/)) return null;
+    if (context.matchBefore(/\w\.\w*$/)) return null;
     const open = context.matchBefore(/<\w*/);
     if (open) {
       return {
@@ -95,5 +111,6 @@ const byWord =
 /** All completion sources of a JSX mail body. */
 export const mailJsxCompletions = (placeholders: IMailPlaceholder[]): CompletionSource[] => [
   propsOfTag,
+  fieldsOfObject(placeholders),
   byWord(placeholders),
 ];

@@ -34,6 +34,8 @@ export interface IMailPlaceholder {
   label: string;
   description: string;
   required: boolean;
+  /** Sub-fields of an object placeholder (e.g. `bankDetails.iban`). */
+  fields?: string[];
 }
 
 /** One problem of a JSX body, with its position in the text. */
@@ -49,4 +51,13 @@ export interface IJsxResult {
   error?: string | null;
   field?: string | null;
   errors?: IJsxError[];
+}
+
+/** Mail settings (`adminMailSettingsGet`): sender, company and imprint. */
+export interface IMailSettings {
+  senderName: string;
+  replyTo: string;
+  companyName: string;
+  addressLines: string[];
+  vatId: string;
 }

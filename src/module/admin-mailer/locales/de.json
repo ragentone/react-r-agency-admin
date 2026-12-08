@@ -14,7 +14,28 @@
     "empty": {
       "title": "Noch keine Konfiguration",
       "text": "Absender und Versandeinstellungen folgen hier."
-    }
+    },
+    "senderTitle": "Absender",
+    "senderName": "Absendername",
+    "senderNameHint": "Leer = Name aus den Umgebungsvariablen oder „r-agency“. Die Adresse ist immer das SMTP-Konto.",
+    "replyTo": "Antwort-Adresse (Reply-To)",
+    "companyTitle": "Firma und Impressum",
+    "companyName": "Firmenname",
+    "addressLines": "Anschrift",
+    "addressHint": "Eine Zeile pro Feld, z. B. Straße, PLZ Ort. Erscheint im Fuß der Bestellbestätigung.",
+    "vatId": "USt-IdNr.",
+    "save": "Speichern",
+    "saved": "Gespeichert.",
+    "saveFailed": "Speichern fehlgeschlagen.",
+    "smtpTitle": "Versand prüfen",
+    "smtpCheck": "Verbindung prüfen",
+    "smtpOk": "SMTP-Verbindung und Anmeldung sind in Ordnung.",
+    "smtpFailed": "Verbindung fehlgeschlagen.",
+    "testTitle": "Testmail",
+    "testEmail": "Empfänger",
+    "testSend": "Testmail senden",
+    "testSent": "Testmail ist unterwegs.",
+    "testFailed": "Testmail konnte nicht gesendet werden."
   },
   "templates": {
     "empty": {
@@ -86,5 +107,6 @@
     "label": "Betreff",
     "hint": "Text oder Übersetzungs-Key, z. B. sale.subject. Platzhalter wie {{number}} kommen aus dem Kontext der Mail.",
     "save": "Betreff speichern"
-  }
+  },
+  "back": "Zurück"
 }

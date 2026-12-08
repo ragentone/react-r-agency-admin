@@ -14,7 +14,28 @@
     "empty": {
       "title": "No configuration yet",
       "text": "Sender and delivery settings will appear here."
-    }
+    },
+    "senderTitle": "Sender",
+    "senderName": "Sender name",
+    "senderNameHint": "Empty = name from the environment or “r-agency”. The address is always the SMTP account.",
+    "replyTo": "Reply-To address",
+    "companyTitle": "Company and imprint",
+    "companyName": "Company name",
+    "addressLines": "Address",
+    "addressHint": "One line per field, e.g. street, postcode city. Shown in the footer of the order confirmation.",
+    "vatId": "VAT ID",
+    "save": "Save",
+    "saved": "Saved.",
+    "saveFailed": "Saving failed.",
+    "smtpTitle": "Check sending",
+    "smtpCheck": "Check connection",
+    "smtpOk": "SMTP connection and login are fine.",
+    "smtpFailed": "Connection failed.",
+    "testTitle": "Test mail",
+    "testEmail": "Recipient",
+    "testSend": "Send test mail",
+    "testSent": "Test mail is on its way.",
+    "testFailed": "Test mail could not be sent."
   },
   "templates": {
     "empty": {
@@ -86,5 +107,6 @@
     "label": "Subject",
     "hint": "Text or translation key, for example sale.subject. Placeholders like {{number}} come from the mail context.",
     "save": "Save subject"
-  }
+  },
+  "back": "Back"
 }

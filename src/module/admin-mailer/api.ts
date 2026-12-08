@@ -40,7 +40,7 @@ const doc = {
 const client = () => getMeshClient().graphql();
 
 /** Runs one operation and returns the named field, or a generic failure. */
-const run = async <T extends IJsxResult>(call: () => Promise<unknown>, field: string): Promise<T> => {
+export const run = async <T extends IJsxResult>(call: () => Promise<unknown>, field: string): Promise<T> => {
   try {
     const response = (await call()) as { data?: Record<string, T | null> };
     return response.data?.[field] ?? ({ success: false, error: 'unknown' } as T);
