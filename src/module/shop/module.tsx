@@ -15,7 +15,6 @@ import {
   ADMIN_SHOP_FLOWS_ROUTE,
   ADMIN_SHOP_HOME_ROUTE,
   ADMIN_SHOP_ITEMS_ROUTE,
-  ADMIN_SHOP_MAILS_ROUTE,
   ADMIN_SHOP_MEDIA_ROUTE,
   ADMIN_SHOP_ORDERS_ROUTE,
   ADMIN_SHOP_PAGES_ROUTE,
@@ -237,14 +236,3 @@ Core.router.register({
   meta: { title: 'Shop' },
 });
 
-const PageAdminShopMails = lazyPage(
-  () => import('./pages/PageAdminShopMails.tsx').then(m => m.PageAdminShopMails),
-  'PageAdminShopMails'
-);
-
-Core.router.register({
-  path: ADMIN_SHOP_MAILS_ROUTE,
-  target: 'admin',
-  page: PageAdminShopMails,
-  meta: { title: 'Shop' },
-});

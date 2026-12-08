@@ -68,10 +68,6 @@
     "flows": {
       "label": "Automatisierung",
       "description": "Flows: Mails, Benachrichtigungen, Status"
-    },
-    "mails": {
-      "label": "Mailvorlagen",
-      "description": "Texte der Kundenmails"
     }
   },
   "tabs": {

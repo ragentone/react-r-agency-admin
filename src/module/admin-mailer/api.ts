@@ -14,6 +14,10 @@ const doc = {
     mutation AdminMailTemplateSave($key: String!, $source: String!) {
       adminMailTemplateSave(key: $key, source: $source) { ${RESULT} }
     }`),
+  subject: parse(`
+    mutation AdminMailTemplateSubject($key: String!, $subject: String!) {
+      adminMailTemplateSubject(key: $key, subject: $subject) { ${RESULT} }
+    }`),
   reset: parse(`
     mutation AdminMailTemplateReset($key: String!) {
       adminMailTemplateReset(key: $key) { ${RESULT} }
@@ -68,17 +72,22 @@ export const MailTemplateApi = {
       () => client().mutate({ mutation: doc.save as never, variables: { key, source } }),
       'adminMailTemplateSave'
     ),
+  subject: (key: string, subject: string) =>
+    run<IMailTemplateResult>(
+      () => client().mutate({ mutation: doc.subject as never, variables: { key, subject } }),
+      'adminMailTemplateSubject'
+    ),
   reset: (key: string) =>
     run<IMailTemplateResult>(
       () => client().mutate({ mutation: doc.reset as never, variables: { key } }),
       'adminMailTemplateReset'
     ),
-  preview: (key: string, source: string) =>
+  preview: (key: string, source: string, locale: string) =>
     run<IMailTemplateResult & { preview?: { html: string } | null }>(
       () =>
         client().query({
           query: doc.preview as never,
-          variables: { key, source },
+          variables: { key, source, locale },
           fetchPolicy: 'no-cache',
         }),
       'adminMailTemplatePreview'

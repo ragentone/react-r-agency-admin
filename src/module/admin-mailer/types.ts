@@ -14,6 +14,8 @@ export interface IMailTemplateDetail extends IMailTemplateItem {
   path: string;
   source: string;
   placeholders: IMailPlaceholder[];
+  /** Subject: a text or a translation key. */
+  subject: string | null;
   /** Text keys of the mail's namespace with their German text. */
   translations: ITranslationEntry[];
 }

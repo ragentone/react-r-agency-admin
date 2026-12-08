@@ -68,10 +68,6 @@
     "flows": {
       "label": "Automation",
       "description": "Flows: mails, notices, status"
-    },
-    "mails": {
-      "label": "Mail templates",
-      "description": "Texts of customer mails"
     }
   },
   "tabs": {

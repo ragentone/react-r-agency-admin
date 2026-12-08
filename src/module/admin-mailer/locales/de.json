@@ -62,7 +62,8 @@
     "send": "Testmail senden",
     "sent": "Testmail wurde gesendet.",
     "failed": "Das hat nicht geklappt.",
-    "empty": "Noch keine Vorschau geladen. Oben rechts laden."
+    "empty": "Noch keine Vorschau geladen. Oben rechts laden.",
+    "language": "Sprache"
   },
   "drawer": {
     "label": "Bereiche des Editors",
@@ -70,5 +71,10 @@
     "code": "Code",
     "preview": "Vorschau",
     "test": "Testmail"
+  },
+  "subject": {
+    "label": "Betreff",
+    "hint": "Text oder Übersetzungs-Key, z. B. sale.subject. Platzhalter wie {{number}} kommen aus dem Kontext der Mail.",
+    "save": "Betreff speichern"
   }
 }

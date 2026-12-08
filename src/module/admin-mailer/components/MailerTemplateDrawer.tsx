@@ -9,6 +9,7 @@ import { type IMailTemplateDetail, MailTemplateApi } from '../api';
 import { MailerTemplateCode } from './MailerTemplateCode';
 import { MailerTemplatePlaceholders } from './MailerTemplatePlaceholders';
 import { MailerTemplatePreview } from './MailerTemplatePreview';
+import { MailerTemplateSubject } from './MailerTemplateSubject';
 import { MailerTemplateTest } from './MailerTemplateTest';
 
 type DrawerTab = 'general' | 'code' | 'preview' | 'test';
@@ -109,6 +110,12 @@ export const MailerTemplateDrawer: React.FC<{
             ]}
           />
           <TabsContent value="general" className="mt-4">
+            <MailerTemplateSubject
+              key={detail.subject ?? ''}
+              mailKey={detail.key}
+              subject={detail.subject}
+              onSaved={() => void MailTemplateApi.get(detail.key).then(apply)}
+            />
             <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3">
               <dt className="text-muted-foreground">{t('info.key')}</dt>
               <dd className="font-bold">{detail.key}</dd>

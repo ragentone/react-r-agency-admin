@@ -62,7 +62,8 @@
     "send": "Send test mail",
     "sent": "Test mail was sent.",
     "failed": "That did not work.",
-    "empty": "No preview loaded yet. Load it with the button at the top right."
+    "empty": "No preview loaded yet. Load it with the button at the top right.",
+    "language": "Language"
   },
   "drawer": {
     "label": "Editor sections",
@@ -70,5 +71,10 @@
     "code": "Code",
     "preview": "Preview",
     "test": "Test mail"
+  },
+  "subject": {
+    "label": "Subject",
+    "hint": "Text or translation key, for example sale.subject. Placeholders like {{number}} come from the mail context.",
+    "save": "Save subject"
   }
 }
