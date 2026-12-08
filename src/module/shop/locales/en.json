@@ -1315,7 +1315,13 @@
     },
     "columns": {
       "name": "Mail",
+      "language": "Language",
       "state": "Text"
+    },
+    "languages": {
+      "de": "Deutsch",
+      "en": "English",
+      "ru": "Русский"
     },
     "state": {
       "default": "Default",

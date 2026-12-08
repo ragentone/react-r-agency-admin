@@ -9,17 +9,21 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '@ui/shad-cn/components/empty.tsx';
-import { Plus, Settings, Type } from 'lucide-react';
+import { Plus, Settings, Trash2, Type, Upload } from 'lucide-react';
+import { toast } from 'sonner';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AdminPage } from '../../admin/ui/AdminPage';
+import { ConfirmPopoverButton } from '@ui/components/ConfirmPopoverButton.tsx';
 import { AdminPanel } from '../../admin/ui/AdminPanel';
+import { TextBlockAdminApi } from '../api';
 import { TEXT_BLOCK_PAGE_SIZE_DEFAULT } from '../const';
 import type { ITextBlockItem } from '../types';
 import { useTextBlocks } from '../use.text.blocks';
 import { TextBlockCacheSwitch } from './TextBlockCacheSwitch';
 import { TextBlockDrawer } from './TextBlockDrawer';
+import { TextBlockImportDrawer } from './TextBlockImportDrawer';
 import { TextBlockPagination } from './TextBlockPagination';
 import { TextBlockTable } from './TextBlockTable';
 
@@ -32,6 +36,9 @@ export const TextBlockArea: React.FC = () => {
   const [pageSize, setPageSize] = useState<number>(TEXT_BLOCK_PAGE_SIZE_DEFAULT);
   const [open, setOpen] = useState(false);
   const [configOpen, setConfigOpen] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [deleting, setDeleting] = useState(false);
   const [editing, setEditing] = useState<ITextBlockItem | null>(null);
   // Counts the openings: every opening starts with a fresh drawer state.
   const [session, setSession] = useState(0);
@@ -44,6 +51,36 @@ export const TextBlockArea: React.FC = () => {
   const pageCount = Math.max(1, Math.ceil(shown.length / pageSize));
   const current = Math.min(page, pageCount);
   const pageBlocks = shown.slice((current - 1) * pageSize, current * pageSize);
+
+  const toggle = (key: string) =>
+    setSelected(current => {
+      const next = new Set(current);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  const toggleAll = (keys: string[], checked: boolean) =>
+    setSelected(current => {
+      const next = new Set(current);
+      keys.forEach(key => (checked ? next.add(key) : next.delete(key)));
+      return next;
+    });
+
+  // One request per text block; the ones that failed stay selected.
+  const removeSelected = async () => {
+    setDeleting(true);
+    const keys = [...selected];
+    const failed = new Set<string>();
+    for (const key of keys) {
+      const result = await TextBlockAdminApi.remove(key);
+      if (!result.ok) failed.add(key);
+    }
+    setDeleting(false);
+    setSelected(failed);
+    admin.reload();
+    if (failed.size) toast.error(t('selection.failed', { count: failed.size }));
+    else toast.success(t('selection.done', { count: keys.length }));
+  };
 
   const openEditor = (block: ITextBlockItem | null) => {
     setEditing(block);
@@ -85,7 +122,13 @@ export const TextBlockArea: React.FC = () => {
   else {
     content = (
       <div className="flex flex-col gap-4">
-        <TextBlockTable blocks={pageBlocks} onOpen={openEditor} />
+        <TextBlockTable
+          blocks={pageBlocks}
+          selected={selected}
+          onToggle={toggle}
+          onToggleAll={toggleAll}
+          onOpen={openEditor}
+        />
         <TextBlockPagination
           page={current}
           pageCount={pageCount}
@@ -117,6 +160,16 @@ export const TextBlockArea: React.FC = () => {
             variant="outline"
             size="icon-md"
             className="ml-auto rounded-xl border-border/50"
+            onClick={() => setImportOpen(true)}
+            aria-label={t('import.open')}
+            title={t('import.open')}
+          >
+            <Upload className="size-4" />
+          </Button>
+          <Button
+            variant="outline"
+            size="icon-md"
+            className="rounded-xl border-border/50"
             onClick={() => setConfigOpen(true)}
             aria-label={t('config.title')}
             title={t('config.title')}
@@ -134,6 +187,27 @@ export const TextBlockArea: React.FC = () => {
           </Button>
         </div>
       </AdminPanel>
+      {selected.size > 0 && (
+        <AdminPanel>
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-body font-bold">{t('selection.count', { count: selected.size })}</span>
+            <ConfirmPopoverButton
+              type="button"
+              variant="destructive"
+              size="icon-md"
+              side="top"
+              confirmVariant="destructive"
+              title={t('selection.confirm', { count: selected.size })}
+              confirmLabel={t('delete')}
+              disabled={deleting}
+              aria-label={t('selection.delete')}
+              onConfirm={() => void removeSelected()}
+            >
+              <Trash2 className="size-4" aria-hidden />
+            </ConfirmPopoverButton>
+          </div>
+        </AdminPanel>
+      )}
       <AdminPanel>{content}</AdminPanel>
       <AppDrawer
         open={configOpen}
@@ -143,6 +217,11 @@ export const TextBlockArea: React.FC = () => {
       >
         <TextBlockCacheSwitch />
       </AppDrawer>
+      <TextBlockImportDrawer
+        open={importOpen}
+        onOpenChange={setImportOpen}
+        onImported={admin.reload}
+      />
       <TextBlockDrawer
         key={session}
         block={editing}

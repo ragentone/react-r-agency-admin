@@ -63,7 +63,13 @@
     "unknown": "Unbekannter Fehler.",
     "network": "Keine Verbindung zum Server.",
     "notAuthorized": "Keine Berechtigung.",
-    "config": "Die Einstellung konnte nicht gespeichert werden."
+    "config": "Die Einstellung konnte nicht gespeichert werden.",
+    "import_format": "Die Datei ist kein gültiges JSON mit Sprachen als oberster Ebene.",
+    "import_size": "Die Datei ist zu groß.",
+    "import_depth": "Die Verschachtelung ist zu tief.",
+    "import_value": "Nur Texte sind erlaubt, keine Zahlen oder Listen.",
+    "import_failed": "Import fehlgeschlagen. Details stehen im Server-Log.",
+    "import_meta": "Im Abschnitt „meta“ sind nur type und visibility erlaubt."
   },
   "column": {
     "key": "Schlüssel",
@@ -95,5 +101,24 @@
   "emptyState": {
     "title": "Noch keine Textbausteine",
     "text": "Textbausteine sind Texte, die du an mehreren Stellen einsetzen kannst – in jeder Sprache."
+  },
+  "import": {
+    "open": "JSON importieren",
+    "title": "Textbausteine importieren",
+    "hint": "Oben je Sprache mit den Texten. Der Abschnitt „meta“ gilt für alle Texte der Datei: Typ (text, longText, html) und Sichtbarkeit (internal, public).",
+    "file": "JSON-Datei",
+    "counts": "Neu: {{created}} · Geändert: {{changed}} · Unverändert: {{same}} · Fehler: {{failed}}",
+    "submit": "Importieren",
+    "done": "{{count}} Textbausteine importiert",
+    "fileHint": "Eine .json-Datei auswählen oder hierher ziehen."
+  },
+  "selection": {
+    "all": "Alle auf dieser Seite auswählen",
+    "one": "Textbaustein auswählen",
+    "count": "{{count}} ausgewählt",
+    "delete": "Ausgewählte löschen",
+    "confirm": "{{count}} Textbausteine in allen Sprachen löschen?",
+    "done": "{{count}} Textbausteine gelöscht",
+    "failed": "{{count}} konnten nicht gelöscht werden"
   }
 }

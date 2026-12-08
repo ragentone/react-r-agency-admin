@@ -1,0 +1,12 @@
+{
+  "title": "Mailer",
+  "subtitle": "Manage all mail templates in one place",
+  "menu": {
+    "label": "Mailer",
+    "description": "Edit mail templates centrally"
+  },
+  "empty": {
+    "title": "No mail templates yet",
+    "text": "All system mail templates will appear here soon."
+  }
+}

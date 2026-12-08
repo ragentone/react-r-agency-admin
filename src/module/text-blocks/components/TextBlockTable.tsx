@@ -1,3 +1,4 @@
+import { Checkbox } from '@ui/shad-cn/components/checkbox.tsx';
 import {
   Table,
   TableBody,
@@ -11,16 +12,28 @@ import { useTranslation } from 'react-i18next';
 
 import type { ITextBlockItem } from '../types';
 
-/** One page of blocks as a table: key, title, type and visibility. */
+/** One page of blocks as a table: selection, key, title, type and visibility. */
 export const TextBlockTable: React.FC<{
   blocks: ITextBlockItem[];
+  selected: Set<string>;
+  onToggle: (key: string) => void;
+  onToggleAll: (keys: string[], checked: boolean) => void;
   onOpen: (block: ITextBlockItem) => void;
-}> = ({ blocks, onOpen }) => {
+}> = ({ blocks, selected, onToggle, onToggleAll, onOpen }) => {
   const { t } = useTranslation('text-blocks');
+  const keys = blocks.map(block => block.key);
+  const allSelected = keys.length > 0 && keys.every(key => selected.has(key));
   return (
     <Table>
       <TableHeader>
         <TableRow>
+          <TableHead className="w-10">
+            <Checkbox
+              checked={allSelected}
+              onCheckedChange={checked => onToggleAll(keys, checked === true)}
+              aria-label={t('selection.all')}
+            />
+          </TableHead>
           <TableHead>{t('column.key')}</TableHead>
           <TableHead>{t('column.title')}</TableHead>
           <TableHead className="hidden md:table-cell">{t('column.type')}</TableHead>
@@ -30,6 +43,13 @@ export const TextBlockTable: React.FC<{
       <TableBody>
         {blocks.map(block => (
           <TableRow key={block.key} className="cursor-pointer" onClick={() => onOpen(block)}>
+            <TableCell onClick={event => event.stopPropagation()}>
+              <Checkbox
+                checked={selected.has(block.key)}
+                onCheckedChange={() => onToggle(block.key)}
+                aria-label={t('selection.one')}
+              />
+            </TableCell>
             <TableCell>
               <button
                 type="button"

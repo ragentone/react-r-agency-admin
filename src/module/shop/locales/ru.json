@@ -1331,7 +1331,13 @@
     },
     "columns": {
       "name": "Письмо",
+      "language": "Язык",
       "state": "Текст"
+    },
+    "languages": {
+      "de": "Deutsch",
+      "en": "English",
+      "ru": "Русский"
     },
     "state": {
       "default": "Стандарт",

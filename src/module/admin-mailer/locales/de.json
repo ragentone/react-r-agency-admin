@@ -1,0 +1,12 @@
+{
+  "title": "Mailer",
+  "subtitle": "Alle Mailvorlagen zentral verwalten",
+  "menu": {
+    "label": "Mailer",
+    "description": "Mailvorlagen zentral bearbeiten"
+  },
+  "empty": {
+    "title": "Noch keine Mailvorlagen",
+    "text": "Hier erscheinen bald alle Mailvorlagen des Systems."
+  }
+}

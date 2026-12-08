@@ -13,10 +13,11 @@ type Busy = 'preview' | 'test' | 'save' | 'reset' | null;
 /** Preview, test mail, save and reset. */
 export const ShopMailActions: React.FC<{
   mailKey: string;
+  locale: string;
   draft: IShopMailDraft;
   customized: boolean;
   onChanged: () => void;
-}> = ({ mailKey, draft, customized, onChanged }) => {
+}> = ({ mailKey, locale, draft, customized, onChanged }) => {
   const { t } = useTranslation('shop');
   /** The preview remembers the draft it was made from; a changed draft hides it. */
   const [preview, setPreview] = useState<{ draft: IShopMailDraft; data: IShopMailPreview } | null>(
@@ -45,14 +46,16 @@ export const ShopMailActions: React.FC<{
 
   const showPreview = async () => {
     setBusy('preview');
-    const result = await ShopMailApi.preview(mailKey, draft);
+    const result = await ShopMailApi.preview(mailKey, locale, draft);
     setBusy(null);
     if (result.ok && result.data) setPreview({ draft, data: result.data });
     else toast.error(t(result.error ?? 'error.unknown'));
   };
 
   const save = async () => {
-    if (await act('save', () => ShopMailApi.save(mailKey, draft), 'mails.saved')) onChanged();
+    if (await act('save', () => ShopMailApi.save(mailKey, locale, draft), 'mails.saved')) {
+      onChanged();
+    }
   };
 
   /** First tap asks for confirmation, second tap resets. */
@@ -62,11 +65,13 @@ export const ShopMailActions: React.FC<{
       return;
     }
     setConfirmReset(false);
-    if (await act('reset', () => ShopMailApi.reset(mailKey), 'mails.resetDone')) onChanged();
+    if (await act('reset', () => ShopMailApi.reset(mailKey, locale), 'mails.resetDone')) {
+      onChanged();
+    }
   };
 
   const sendTest = () =>
-    act('test', () => ShopMailApi.test(mailKey, draft, email.trim()), 'mails.testSent');
+    act('test', () => ShopMailApi.test(mailKey, locale, draft, email.trim()), 'mails.testSent');
 
   return (
     <div className="flex flex-col gap-4 border-t border-border/50 pt-4">

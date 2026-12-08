@@ -24,3 +24,20 @@ export interface ITextBlockItem extends ITextBlockMeta {
 
 export type ITextBlockResult<T> =
   { ok: true; data: T } | { ok: false; error: string; field?: string | null };
+
+export type TextBlockImportStatus = 'new' | 'changed' | 'unchanged' | 'error';
+
+/** One text of an import file (`adminTextBlockImport`). */
+export interface ITextBlockImportItem {
+  key: string;
+  locale: string;
+  status: TextBlockImportStatus;
+  /** Runtime error code (`text_block_*`) when `status` is `error`. */
+  error?: string;
+}
+
+/** Preview (`applied` false) or result of an import. */
+export interface ITextBlockImportReport {
+  applied: boolean;
+  items: ITextBlockImportItem[];
+}

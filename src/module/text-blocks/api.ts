@@ -1,7 +1,13 @@
 import { parse } from 'graphql';
 import { getMeshClient } from 'r-agency-mesh-client-v1/release';
 
-import type { ITextBlockItem, ITextBlockMeta, ITextBlockResult, TextBlockLocale } from './types';
+import type {
+  ITextBlockImportReport,
+  ITextBlockItem,
+  ITextBlockMeta,
+  ITextBlockResult,
+  TextBlockLocale,
+} from './types';
 
 const ListQuery = parse(`
   query AdminTextBlockList {
@@ -22,6 +28,12 @@ const SaveMutation = parse(`
 const RemoveMutation = parse(`
   mutation AdminTextBlockRemove($key: String!) {
     adminTextBlockRemove(key: $key) { success error field removed }
+  }
+`);
+
+const ImportMutation = parse(`
+  mutation AdminTextBlockImport($json: String!, $apply: Boolean) {
+    adminTextBlockImportJson(json: $json, apply: $apply) { success error field report }
   }
 `);
 
@@ -104,6 +116,15 @@ export const TextBlockAdminApi = {
     ),
   remove: (key: string) =>
     run<true>('mutate', RemoveMutation, 'adminTextBlockRemove', () => true, { key }),
+  /** Nested JSON file → preview (`apply` false) or import of the new and changed texts. */
+  importJson: (json: string, apply: boolean) =>
+    run<ITextBlockImportReport>(
+      'mutate',
+      ImportMutation,
+      'adminTextBlockImportJson',
+      raw => raw.report as ITextBlockImportReport,
+      { json, apply }
+    ),
   cache: {
     get: () =>
       run<boolean>('query', CacheGetQuery, 'adminTextBlockCacheGet', raw => Boolean(raw.enabled)),

@@ -63,7 +63,13 @@
     "unknown": "Unknown error.",
     "network": "No connection to the server.",
     "notAuthorized": "Not allowed.",
-    "config": "The setting could not be saved."
+    "config": "The setting could not be saved.",
+    "import_format": "The file is not valid JSON with languages at the top level.",
+    "import_size": "The file is too large.",
+    "import_depth": "The nesting is too deep.",
+    "import_value": "Only texts are allowed, no numbers or lists.",
+    "import_failed": "Import failed. Details are in the server log.",
+    "import_meta": "Only type and visibility are allowed in „meta“."
   },
   "column": {
     "key": "Key",
@@ -95,5 +101,24 @@
   "emptyState": {
     "title": "No text blocks yet",
     "text": "Text blocks are texts you can reuse in many places – in every language."
+  },
+  "import": {
+    "open": "Import JSON",
+    "title": "Import text blocks",
+    "hint": "Top level per language with the texts. The „meta“ section applies to all texts of the file: type (text, longText, html) and visibility (internal, public).",
+    "file": "JSON file",
+    "counts": "New: {{created}} · Changed: {{changed}} · Unchanged: {{same}} · Errors: {{failed}}",
+    "submit": "Import",
+    "done": "{{count}} text blocks imported",
+    "fileHint": "Choose a .json file or drop it here."
+  },
+  "selection": {
+    "all": "Select all on this page",
+    "one": "Select text block",
+    "count": "{{count}} selected",
+    "delete": "Delete selected",
+    "confirm": "Delete {{count}} text blocks in all languages?",
+    "done": "{{count}} text blocks deleted",
+    "failed": "{{count}} could not be deleted"
   }
 }

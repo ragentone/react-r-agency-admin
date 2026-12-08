@@ -12,14 +12,15 @@ import { useTranslation } from 'react-i18next';
 
 import { AdminPanel } from '../../admin/ui/AdminPanel';
 import { useShopMails } from '../hooks/use.shop.mails';
+import type { IShopMailTarget } from '../mail.types';
 import { ShopLoadState } from './ShopLoadState';
 import { ShopMailDrawer } from './ShopMailDrawer';
 
-/** Customer mails as a table. A tap on a row opens the editor drawer. */
+/** All customer mails in all languages as one table. A tap on a row opens the editor drawer. */
 export const ShopMailArea: React.FC = () => {
   const { t } = useTranslation('shop');
   const { rows, error, reload } = useShopMails();
-  const [openKey, setOpenKey] = useState<string | null>(null);
+  const [target, setTarget] = useState<IShopMailTarget | null>(null);
 
   if (!rows) return <ShopLoadState error={error} onRetry={reload} />;
 
@@ -29,18 +30,30 @@ export const ShopMailArea: React.FC = () => {
         <Table>
           <TableHeader>
             <TableRow>
+              <TableHead>Key</TableHead>
               <TableHead>{t('mails.columns.name')}</TableHead>
+              <TableHead>{t('mails.columns.language')}</TableHead>
               <TableHead>{t('mails.columns.state')}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {rows.map(row => (
               <TableRow
-                key={row.key}
+                key={`${row.key}|${row.locale}`}
                 className="cursor-pointer"
-                onClick={() => setOpenKey(row.key)}
+                onClick={() => setTarget({ key: row.key, locale: row.locale })}
               >
+                <TableCell>
+                  <Badge variant="outline" className="border-border/50 uppercase">
+                    {row.key}
+                  </Badge>
+                </TableCell>
                 <TableCell className="font-bold">{t(`mails.keys.${row.key}`)}</TableCell>
+                <TableCell>
+                  <Badge variant="outline" className="border-border/50 uppercase">
+                    {row.locale}
+                  </Badge>
+                </TableCell>
                 <TableCell>
                   <Badge variant="outline" className="border-border/50">
                     {row.customized ? t('mails.state.custom') : t('mails.state.default')}
@@ -52,9 +65,9 @@ export const ShopMailArea: React.FC = () => {
         </Table>
       </AdminPanel>
       <ShopMailDrawer
-        mailKey={openKey}
+        target={target}
         onOpenChange={open => {
-          if (!open) setOpenKey(null);
+          if (!open) setTarget(null);
         }}
         onChanged={reload}
       />

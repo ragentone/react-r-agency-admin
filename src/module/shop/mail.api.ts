@@ -11,44 +11,46 @@ const ListQuery = parse(`
   }
 `);
 const GetQuery = parse(`
-  query AdminShopMailGet($key: String!) {
-    adminShopMailGet(key: $key) { ${RESULT} mail }
+  query AdminShopMailGet($key: String!, $locale: String) {
+    adminShopMailGet(key: $key, locale: $locale) { ${RESULT} mail }
   }
 `);
 const PreviewQuery = parse(`
-  query AdminShopMailPreview($key: String!, $values: JSON!) {
-    adminShopMailPreview(key: $key, values: $values) { ${RESULT} preview }
+  query AdminShopMailPreview($key: String!, $locale: String, $values: JSON!) {
+    adminShopMailPreview(key: $key, locale: $locale, values: $values) { ${RESULT} preview }
   }
 `);
 const SaveMutation = parse(`
-  mutation AdminShopMailSave($key: String!, $values: JSON!) {
-    adminShopMailSave(key: $key, values: $values) { ${RESULT} }
+  mutation AdminShopMailSave($key: String!, $locale: String, $values: JSON!) {
+    adminShopMailSave(key: $key, locale: $locale, values: $values) { ${RESULT} }
   }
 `);
 const ResetMutation = parse(`
-  mutation AdminShopMailReset($key: String!) {
-    adminShopMailReset(key: $key) { ${RESULT} }
+  mutation AdminShopMailReset($key: String!, $locale: String) {
+    adminShopMailReset(key: $key, locale: $locale) { ${RESULT} }
   }
 `);
 const TestMutation = parse(`
-  mutation AdminShopMailTest($key: String!, $values: JSON!, $email: String!) {
-    adminShopMailTest(key: $key, values: $values, email: $email) { ${RESULT} }
+  mutation AdminShopMailTest($key: String!, $locale: String, $values: JSON!, $email: String!) {
+    adminShopMailTest(key: $key, locale: $locale, values: $values, email: $email) { ${RESULT} }
   }
 `);
 
-/** Customer mail texts (`adminShopMail<Name>`). */
+/** Customer mail texts (`adminShopMail<Name>`), every key in every language. */
 export const ShopMailApi = {
   list: () => run(ListQuery, 'adminShopMailList', raw => (raw.mails ?? []) as IShopMailRow[]),
-  get: (key: string) =>
-    run(GetQuery, 'adminShopMailGet', raw => raw.mail as IShopMailDetail, { key }),
-  preview: (key: string, values: IShopMailDraft) =>
+  get: (key: string, locale: string) =>
+    run(GetQuery, 'adminShopMailGet', raw => raw.mail as IShopMailDetail, { key, locale }),
+  preview: (key: string, locale: string, values: IShopMailDraft) =>
     run(PreviewQuery, 'adminShopMailPreview', raw => raw.preview as IShopMailPreview, {
       key,
+      locale,
       values,
     }),
-  save: (key: string, values: IShopMailDraft) =>
-    run(SaveMutation, 'adminShopMailSave', () => ({}), { key, values }),
-  reset: (key: string) => run(ResetMutation, 'adminShopMailReset', () => ({}), { key }),
-  test: (key: string, values: IShopMailDraft, email: string) =>
-    run(TestMutation, 'adminShopMailTest', () => ({}), { key, values, email }),
+  save: (key: string, locale: string, values: IShopMailDraft) =>
+    run(SaveMutation, 'adminShopMailSave', () => ({}), { key, locale, values }),
+  reset: (key: string, locale: string) =>
+    run(ResetMutation, 'adminShopMailReset', () => ({}), { key, locale }),
+  test: (key: string, locale: string, values: IShopMailDraft, email: string) =>
+    run(TestMutation, 'adminShopMailTest', () => ({}), { key, locale, values, email }),
 };
