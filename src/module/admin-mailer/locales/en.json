@@ -63,7 +63,8 @@
     "sent": "Test mail was sent.",
     "failed": "That did not work.",
     "empty": "No preview loaded yet. Load it with the button at the top right.",
-    "language": "Language"
+    "language": "Language",
+    "load": "Load"
   },
   "drawer": {
     "label": "Editor sections",

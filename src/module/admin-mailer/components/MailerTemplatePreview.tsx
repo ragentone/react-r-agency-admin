@@ -45,7 +45,16 @@ export const MailerTemplatePreview: React.FC<{ mailKey: string; source: string }
 
   return (
     <div className="flex h-[calc(100dvh-14rem)] min-h-96 flex-col gap-2">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex items-center gap-2">
+        <Button
+          variant="outline"
+          className="gap-2 border-border/50"
+          onClick={() => void load(locale)}
+          aria-label={t('preview.load')}
+        >
+          <RefreshCw />
+          {t('preview.load')}
+        </Button>
         <Select value={locale} onValueChange={change}>
           <SelectTrigger className="w-40 border-border/50" aria-label={t('preview.language')}>
             <SelectValue />
@@ -58,16 +67,6 @@ export const MailerTemplatePreview: React.FC<{ mailKey: string; source: string }
             ))}
           </SelectContent>
         </Select>
-        <Button
-          variant="outline"
-          size="icon"
-          className="border-border/50"
-          onClick={() => void load(locale)}
-          aria-label={t('preview.show')}
-          title={t('preview.show')}
-        >
-          <RefreshCw />
-        </Button>
       </div>
       <div className="relative min-h-0 flex-1">
         {html !== null ? (
