@@ -39,5 +39,46 @@
       "apps": "Apps",
       "system": "System"
     }
+  },
+  "form": {
+    "subject": "Subject",
+    "preheader": "Preheader",
+    "html": "Content (HTML)",
+    "save": "Save",
+    "reset": "Reset to default",
+    "body": "Content",
+    "required": "Required placeholders: {{list}}",
+    "missing": "Required placeholder missing: {{field}}"
+  },
+  "builder": {
+    "add": "Add block",
+    "up": "Move up",
+    "down": "Move down",
+    "remove": "Remove block",
+    "placeholder": "Insert placeholder",
+    "empty": "No blocks yet. Add a block.",
+    "types": {
+      "heading": "Heading",
+      "text": "Text",
+      "muted": "Small note",
+      "callout": "Callout box",
+      "button": "Button",
+      "divider": "Divider",
+      "html": "HTML (legacy)"
+    },
+    "fields": {
+      "text": "Text",
+      "label": "Label",
+      "url": "Link",
+      "html": "HTML"
+    }
+  },
+  "preview": {
+    "title": "Preview and test",
+    "show": "Show preview",
+    "email": "Test mail to",
+    "send": "Send test mail",
+    "sent": "Test mail was sent.",
+    "failed": "That did not work."
   }
 }
