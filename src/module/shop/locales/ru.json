@@ -1309,7 +1309,8 @@
     "editorPlaceholder": "Введите текст",
     "stopHint": "Остальные действия этого потока не выполняются.",
     "placeholderSearch": "Поиск плейсхолдеров",
-    "placeholderEmpty": "Плейсхолдер не найден"
+    "placeholderEmpty": "Плейсхолдер не найден",
+    "placeholderTitle": "Плейсхолдеры"
   },
   "mails": {
     "title": "Шаблоны писем",

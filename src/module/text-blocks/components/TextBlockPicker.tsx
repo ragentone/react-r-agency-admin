@@ -1,23 +1,22 @@
 import { HtmlEditorToolbarButton } from '@core/editor/html/components/HtmlEditorToolbarButton';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@ui/shad-cn/components/dropdown-menu.tsx';
+import { AppDialog } from '@ui/components/AppDialog.tsx';
+import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Input } from '@ui/shad-cn/components/input.tsx';
-import { Braces } from 'lucide-react';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ui/shad-cn/components/table.tsx';
+import { Braces, ChevronLeft, ChevronRight } from 'lucide-react';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { ITextBlockItem } from '../types';
 
+const PAGE_SIZE = 25;
+
 /** The token that puts the text of a block into another block. */
 export const textBlockToken = (key: string): string => `{{i18n:${key}}}`;
 
 /**
- * Searchable menu of text blocks. A pick hands its token to `onPick`. Used as a toolbar button in
- * the HTML editor and next to the plain text fields. `exclude` hides the block being edited.
+ * Searchable dialog of text blocks, 25 per page. A pick hands its token to `onPick`. Opened from a
+ * toolbar button in the HTML editor and next to the plain text fields. `exclude` hides the block being edited.
  */
 export const TextBlockPicker: React.FC<{
   blocks: ITextBlockItem[];
@@ -27,6 +26,7 @@ export const TextBlockPicker: React.FC<{
   const { t } = useTranslation('text-blocks');
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [page, setPage] = useState(1);
 
   const q = query.trim().toLowerCase();
   const shown = blocks.filter(
@@ -34,65 +34,101 @@ export const TextBlockPicker: React.FC<{
       block.key !== exclude &&
       (!q || block.key.includes(q) || block.title.toLowerCase().includes(q))
   );
+  const pageCount = Math.max(1, Math.ceil(shown.length / PAGE_SIZE));
+  const current = Math.min(page, pageCount);
+  const pageItems = shown.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
 
   const pick = (key: string) => {
     onPick(textBlockToken(key));
     setOpen(false);
   };
 
+  const changeOpen = (next: boolean) => {
+    setOpen(next);
+    if (!next) {
+      setQuery('');
+      setPage(1);
+    }
+  };
+
   return (
-    <DropdownMenu
-      open={open}
-      onOpenChange={next => {
-        setOpen(next);
-        if (!next) setQuery('');
-      }}
-    >
-      <DropdownMenuTrigger asChild>
-        <HtmlEditorToolbarButton label={t('picker.label')}>
-          <Braces className="size-4" />
-        </HtmlEditorToolbarButton>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent
-        align="end"
-        className="w-72 border-border/50 p-0"
-        onOpenAutoFocus={event => {
-          event.preventDefault();
-          event.currentTarget.querySelector('input')?.focus();
-        }}
+    <>
+      <HtmlEditorToolbarButton label={t('picker.label')} onClick={() => setOpen(true)}>
+        <Braces className="size-4" />
+      </HtmlEditorToolbarButton>
+      <AppDialog
+        open={open}
+        onOpenChange={changeOpen}
+        title={t('picker.label')}
+        size="lg"
+        bodyClassName="flex min-h-0 flex-col gap-3 overflow-hidden p-4"
+        footer={
+            <div className="flex items-center justify-between gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="icon-md"
+                className="rounded-xl border-border/50"
+                aria-label={t('pagination.previous')}
+                title={t('pagination.previous')}
+                disabled={current <= 1}
+                onClick={() => setPage(current - 1)}
+              >
+                <ChevronLeft className="size-4" />
+              </Button>
+              <span className="text-caption text-muted-foreground">
+                {t('pagination.page', { page: current, count: pageCount })}
+              </span>
+              <Button
+                type="button"
+                variant="outline"
+                size="icon-md"
+                className="rounded-xl border-border/50"
+                aria-label={t('pagination.next')}
+                title={t('pagination.next')}
+                disabled={current >= pageCount}
+                onClick={() => setPage(current + 1)}
+              >
+                <ChevronRight className="size-4" />
+              </Button>
+            </div>
+        }
       >
-        <div className="border-b border-border/50 p-2">
+        <div className="flex flex-col gap-3">
           <Input
             type="search"
             value={query}
             placeholder={t('picker.search')}
             aria-label={t('picker.search')}
-            onChange={event => setQuery(event.target.value)}
-            onKeyDown={event => {
-              if (event.key !== 'Escape') event.stopPropagation();
-              if (event.key === 'Enter' && shown[0]) {
-                event.preventDefault();
-                pick(shown[0].key);
-              }
+            onChange={event => {
+              setQuery(event.target.value);
+              setPage(1);
             }}
+            className="h-9 rounded-xl border-border/50 text-sm"
           />
+          <div className="h-[340px] overflow-x-hidden overflow-y-auto">
+            {pageItems.length === 0 && (
+              <p className="px-2 py-3 text-caption text-muted-foreground">{t('picker.empty')}</p>
+            )}
+            <Table className="table-fixed">
+              <TableHeader>
+                <TableRow>
+                  <TableHead>{t('column.key')}</TableHead>
+                  <TableHead>{t('column.title')}</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {pageItems.map(block => (
+                  <TableRow key={block.key} className="cursor-pointer" onClick={() => pick(block.key)}>
+                    <TableCell className="truncate font-mono text-caption">{block.key}</TableCell>
+                    <TableCell className="truncate text-muted-foreground">{block.title}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
         </div>
-        <div className="max-h-80 overflow-y-auto p-1">
-          {shown.length === 0 && (
-            <p className="px-2 py-3 text-caption text-muted-foreground">{t('picker.empty')}</p>
-          )}
-          {shown.map(block => (
-            <DropdownMenuItem
-              key={block.key}
-              onSelect={() => pick(block.key)}
-              className="flex-col items-start gap-0"
-            >
-              <span className="font-mono text-caption">{block.key}</span>
-              <span className="truncate text-muted-foreground">{block.title}</span>
-            </DropdownMenuItem>
-          ))}
-        </div>
-      </DropdownMenuContent>
-    </DropdownMenu>
+      </AppDialog>
+    </>
   );
 };

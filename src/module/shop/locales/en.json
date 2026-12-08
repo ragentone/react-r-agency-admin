@@ -1293,7 +1293,8 @@
     "editorPlaceholder": "Type your text",
     "stopHint": "The remaining actions of this flow are not run.",
     "placeholderSearch": "Search placeholders",
-    "placeholderEmpty": "No placeholder found"
+    "placeholderEmpty": "No placeholder found",
+    "placeholderTitle": "Placeholders"
   },
   "mails": {
     "title": "Mail templates",

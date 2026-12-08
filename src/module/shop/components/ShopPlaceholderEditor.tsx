@@ -1,4 +1,6 @@
 import { LazyHtmlEditor } from '@core/editor/html/lazy.html-editor.tsx';
+import { TextBlockPicker } from '@module/text-blocks/components/TextBlockPicker';
+import { useTextBlocks } from '@module/text-blocks/use.text.blocks';
 import { useTranslation } from 'react-i18next';
 
 import { PLACEHOLDER_KEYS } from '../const';
@@ -16,7 +18,7 @@ const toHtml = (value: string) =>
     )
     .join('');
 
-/** HTML editor for mail and flow texts. Placeholders come from the toolbar menu. Stores HTML. */
+/** HTML editor for mail and flow texts. Placeholders and text blocks come from the toolbar. Stores HTML. */
 export const ShopPlaceholderEditor = ({
   value,
   onChange,
@@ -28,11 +30,20 @@ export const ShopPlaceholderEditor = ({
   keys?: readonly string[];
 }) => {
   const { t } = useTranslation('shop');
+  const { blocks } = useTextBlocks();
   return (
     <LazyHtmlEditor
       value={!value || isHtml(value) ? value : toHtml(value)}
       onChange={onChange}
-      toolbarExtras={editor => <ShopPlaceholderDropdown editor={editor} keys={keys} />}
+      toolbarExtras={editor => (
+        <>
+          <ShopPlaceholderDropdown editor={editor} keys={keys} />
+          <TextBlockPicker
+            blocks={blocks}
+            onPick={token => editor.chain().focus().insertContent(token).run()}
+          />
+        </>
+      )}
       placeholder={t('flows.editorPlaceholder')}
       features={{ preset: 'basic', emoji: false }}
       minHeight={160}

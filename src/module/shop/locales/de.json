@@ -1294,7 +1294,8 @@
     "editorPlaceholder": "Text eingeben",
     "stopHint": "Die übrigen Aktionen dieses Flows werden nicht ausgeführt.",
     "placeholderSearch": "Platzhalter suchen",
-    "placeholderEmpty": "Kein Platzhalter gefunden"
+    "placeholderEmpty": "Kein Platzhalter gefunden",
+    "placeholderTitle": "Platzhalter"
   },
   "mails": {
     "title": "Mailvorlagen",

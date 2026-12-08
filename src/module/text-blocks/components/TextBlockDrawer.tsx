@@ -114,6 +114,7 @@ export const TextBlockDrawer: React.FC<{
       onOpenChange={onOpenChange}
       title={isNew ? t('drawer.new') : t('drawer.edit', { key: block?.key })}
       size="full"
+      wide
       bodyClassName="px-0 pt-0"
       busy={busy}
       submitLabel={t('save')}
