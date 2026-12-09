@@ -59,7 +59,7 @@ export const createFlowSchema = (t: TFn, triggers: IFlowTrigger[] = []) => {
       else if (body.length > limit) fail('body', max(limit));
     }
 
-    if (v.type === 'mail' || v.type === 'forward') {
+    if (v.type === 'mail') {
       const list = splitList(v.recipients ?? '');
       if (list.length === 0) fail('recipients', required);
       else if (list.some(address => !EMAIL.test(address)))

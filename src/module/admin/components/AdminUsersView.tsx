@@ -22,7 +22,7 @@ export interface IAdminUsersViewProps {
 /** Search users (alias / e-mail / id) → tap → role drawer. Nothing is loaded before a search. */
 export const AdminUsersView: React.FC<IAdminUsersViewProps> = ({ saving, onUpdate }) => {
   const { t } = useTranslation('admin');
-  const { users, total, loading, loaded, error, hasMore, search, loadMore, replace } =
+  const { users, total, loading, loaded, error, hasMore, search, loadMore, replace, removeUser } =
     useAdminUsers();
   const [query, setQuery] = useState('');
   const debounced = useDebounce(query, ADMIN_SEARCH_DEBOUNCE);
@@ -43,6 +43,11 @@ export const AdminUsersView: React.FC<IAdminUsersViewProps> = ({ saving, onUpdat
     setOpenedId(user.id);
     setSnapshot(user);
     setDrawerOpen(true);
+  };
+
+  const forceDeleted = (user: IAdminUser) => {
+    removeUser(user.id);
+    setDrawerOpen(false);
   };
 
   const changed = (user: IAdminUser) => {
@@ -174,6 +179,7 @@ export const AdminUsersView: React.FC<IAdminUsersViewProps> = ({ saving, onUpdat
         saving={saving}
         onUpdate={onUpdate}
         onChanged={changed}
+        onForceDeleted={forceDeleted}
       />
     </>
   );

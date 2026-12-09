@@ -7,6 +7,7 @@ export * from './use.admin.roles';
 export * from './use.admin.taken';
 export * from './use.admin.user';
 export * from './use.admin.user.create';
+export * from './use.admin.user.force.delete';
 export * from './use.admin.users';
 export * from './use.backend.roles';
 export * from './use.registration.roles';

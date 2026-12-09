@@ -79,6 +79,17 @@ export interface IMutationAdminCronRunArgs {
   name: string;
 }
 
+/** Arguments of `Mutation.adminFlowDelete` */
+export interface IMutationAdminFlowDeleteArgs {
+  id: ScalarID;
+}
+
+/** Arguments of `Mutation.adminFlowSave` */
+export interface IMutationAdminFlowSaveArgs {
+  id?: InputMaybe<ScalarID>;
+  values: ScalarJSON;
+}
+
 /** Arguments of `Mutation.adminLegalPageRemove` */
 export interface IMutationAdminLegalPageRemoveArgs {
   slug: string;
@@ -121,6 +132,41 @@ export interface IMutationAdminLocaleSetActiveArgs {
 export interface IMutationAdminLocaleSetTimezoneArgs {
   code: string;
   timezone: string;
+}
+
+/** Arguments of `Mutation.adminMailSettingsSave` */
+export interface IMutationAdminMailSettingsSaveArgs {
+  settings: string;
+}
+
+/** Arguments of `Mutation.adminMailSettingsTest` */
+export interface IMutationAdminMailSettingsTestArgs {
+  email: string;
+}
+
+/** Arguments of `Mutation.adminMailTemplateReset` */
+export interface IMutationAdminMailTemplateResetArgs {
+  key: string;
+}
+
+/** Arguments of `Mutation.adminMailTemplateSaveJsx` */
+export interface IMutationAdminMailTemplateSaveJsxArgs {
+  jsx: string;
+  key: string;
+}
+
+/** Arguments of `Mutation.adminMailTemplateSubject` */
+export interface IMutationAdminMailTemplateSubjectArgs {
+  key: string;
+  subject: string;
+}
+
+/** Arguments of `Mutation.adminMailTemplateTestJsx` */
+export interface IMutationAdminMailTemplateTestJsxArgs {
+  email: string;
+  jsx: string;
+  key: string;
+  locale?: InputMaybe<string>;
 }
 
 /** Arguments of `Mutation.adminMinecraftBackup` */
@@ -617,27 +663,6 @@ export interface IMutationAdminShopLibraryUploadArgs {
   folderId?: InputMaybe<ScalarID>;
 }
 
-/** Arguments of `Mutation.adminShopMailReset` */
-export interface IMutationAdminShopMailResetArgs {
-  key: string;
-  locale?: InputMaybe<string>;
-}
-
-/** Arguments of `Mutation.adminShopMailSave` */
-export interface IMutationAdminShopMailSaveArgs {
-  key: string;
-  locale?: InputMaybe<string>;
-  values: ScalarJSON;
-}
-
-/** Arguments of `Mutation.adminShopMailTest` */
-export interface IMutationAdminShopMailTestArgs {
-  email: string;
-  key: string;
-  locale?: InputMaybe<string>;
-  values: ScalarJSON;
-}
-
 /** Arguments of `Mutation.adminShopNumberSave` */
 export interface IMutationAdminShopNumberSaveArgs {
   key: string;
@@ -796,6 +821,11 @@ export interface IMutationAdminUserCreateArgs {
   confirmed?: InputMaybe<boolean>;
   email: string;
   password: string;
+}
+
+/** Arguments of `Mutation.adminUserForceDelete` */
+export interface IMutationAdminUserForceDeleteArgs {
+  userId: ScalarID;
 }
 
 /** Arguments of `Mutation.authAdminBan` */
@@ -1828,6 +1858,48 @@ export interface IQueryAdminCronRunsArgs {
   name?: InputMaybe<string>;
 }
 
+/** Arguments of `Query.adminFlowAdmins` */
+export interface IQueryAdminFlowAdminsArgs {
+  ids?: InputMaybe<string>;
+  page?: InputMaybe<number>;
+  pageSize?: InputMaybe<number>;
+  search?: InputMaybe<string>;
+}
+
+/** Arguments of `Query.adminFlowGet` */
+export interface IQueryAdminFlowGetArgs {
+  id: ScalarID;
+}
+
+/** Arguments of `Query.adminFlowList` */
+export interface IQueryAdminFlowListArgs {
+  page?: InputMaybe<number>;
+  pageSize?: InputMaybe<number>;
+}
+
+/** Arguments of `Query.adminFlowLogs` */
+export interface IQueryAdminFlowLogsArgs {
+  id: ScalarID;
+}
+
+/** Arguments of `Query.adminMailTemplateCheckJsx` */
+export interface IQueryAdminMailTemplateCheckJsxArgs {
+  jsx: string;
+  key: string;
+}
+
+/** Arguments of `Query.adminMailTemplateGet` */
+export interface IQueryAdminMailTemplateGetArgs {
+  key: string;
+}
+
+/** Arguments of `Query.adminMailTemplatePreviewJsx` */
+export interface IQueryAdminMailTemplatePreviewJsxArgs {
+  jsx: string;
+  key: string;
+  locale?: InputMaybe<string>;
+}
+
 /** Arguments of `Query.adminMinecraftBackups` */
 export interface IQueryAdminMinecraftBackupsArgs {
   serverId: string;
@@ -1975,19 +2047,6 @@ export interface IQueryAdminShopLibraryListArgs {
   folderId?: InputMaybe<ScalarID>;
   kind?: InputMaybe<string>;
   search?: InputMaybe<string>;
-}
-
-/** Arguments of `Query.adminShopMailGet` */
-export interface IQueryAdminShopMailGetArgs {
-  key: string;
-  locale?: InputMaybe<string>;
-}
-
-/** Arguments of `Query.adminShopMailPreview` */
-export interface IQueryAdminShopMailPreviewArgs {
-  key: string;
-  locale?: InputMaybe<string>;
-  values: ScalarJSON;
 }
 
 /** Arguments of `Query.adminShopOfferGet` */

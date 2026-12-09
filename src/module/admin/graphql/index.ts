@@ -209,6 +209,15 @@ export const AdminAdminDeleteMutation = parse(`
   }
 `);
 
+/** `super:admin:user` only – force delete any user (not a super user, not yourself). */
+export const AdminUserForceDeleteMutation = parse(`
+  mutation AdminUserForceDelete($userId: ID!) {
+    adminUserForceDelete(userId: $userId) {
+      success
+    }
+  }
+`);
+
 /** `admin:user` only – roles a new account gets (`registrationRoles`). */
 export const RegistrationRolesQuery = parse(`
   query RegistrationRoles {

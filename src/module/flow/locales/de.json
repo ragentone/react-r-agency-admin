@@ -36,8 +36,7 @@
       "mail": "E-Mail hinzufügen",
       "notify": "Benachrichtigung hinzufügen",
       "delay": "Verzögerung hinzufügen",
-      "stop": "Ablauf beenden hinzufügen",
-      "forward": "Weiterleitung hinzufügen"
+      "stop": "Ablauf beenden hinzufügen"
     },
     "triggerSource": "Herkunft",
     "triggerName": "Auslöser",
@@ -66,8 +65,7 @@
     "adminSearch": "Admin suchen",
     "adminEmpty": "Kein Admin gefunden",
     "removeConfirm": "Schritt entfernen?",
-    "removeText": "Der Schritt wird aus dem Ablauf entfernt. Die Änderung wird mit Speichern übernommen.",
-    "forward": "Original-E-Mail weiterleiten"
+    "removeText": "Der Schritt wird aus dem Ablauf entfernt. Die Änderung wird mit Speichern übernommen."
   },
   "logs": {
     "title": "Protokoll",

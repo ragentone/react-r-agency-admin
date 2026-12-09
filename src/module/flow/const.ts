@@ -14,4 +14,4 @@ export const FLOW_ADMIN_PAGE_SIZE = 25;
 export const FLOW_MAX_ADMINS = 10;
 
 /** All step types, in the order the editor offers them. */
-export const FLOW_STEP_TYPES: FlowStepType[] = ['mail', 'notify', 'delay', 'stop', 'forward'];
+export const FLOW_STEP_TYPES: FlowStepType[] = ['mail', 'notify', 'delay', 'stop'];

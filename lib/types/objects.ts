@@ -83,6 +83,63 @@ export interface IAdminDbUsageReportReturn {
   success: Maybe<boolean>;
 }
 
+/** GraphQL: `adminFlowAdminsReturn` */
+export interface IAdminFlowAdminsReturn {
+  admins: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+  total: Maybe<number>;
+}
+
+/** GraphQL: `adminFlowDeleteReturn` */
+export interface IAdminFlowDeleteReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminFlowGetReturn` */
+export interface IAdminFlowGetReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  flow: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminFlowListReturn` */
+export interface IAdminFlowListReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  flows: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+  total: Maybe<number>;
+}
+
+/** GraphQL: `adminFlowLogsReturn` */
+export interface IAdminFlowLogsReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  logs: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminFlowSaveReturn` */
+export interface IAdminFlowSaveReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  id: Maybe<ScalarID>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminFlowTriggersReturn` */
+export interface IAdminFlowTriggersReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+  triggers: Maybe<ScalarJSON>;
+}
+
 /** GraphQL: `adminLegalPageListReturn` */
 export interface IAdminLegalPageListReturn {
   error: Maybe<string>;
@@ -150,6 +207,99 @@ export interface IAdminLocaleSetTimezoneReturn {
   error: Maybe<string>;
   field: Maybe<string>;
   locale: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminMailSettingsGetReturn` */
+export interface IAdminMailSettingsGetReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  settings: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminMailSettingsSaveReturn` */
+export interface IAdminMailSettingsSaveReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  settings: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminMailSettingsSmtpCheckReturn` */
+export interface IAdminMailSettingsSmtpCheckReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminMailSettingsTestReturn` */
+export interface IAdminMailSettingsTestReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminMailTemplateCheckJsxReturn` */
+export interface IAdminMailTemplateCheckJsxReturn {
+  error: Maybe<string>;
+  errors: Maybe<ScalarJSON>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminMailTemplateGetReturn` */
+export interface IAdminMailTemplateGetReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  mail: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminMailTemplateListReturn` */
+export interface IAdminMailTemplateListReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  mails: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminMailTemplatePreviewJsxReturn` */
+export interface IAdminMailTemplatePreviewJsxReturn {
+  error: Maybe<string>;
+  errors: Maybe<ScalarJSON>;
+  field: Maybe<string>;
+  preview: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminMailTemplateResetReturn` */
+export interface IAdminMailTemplateResetReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminMailTemplateSaveJsxReturn` */
+export interface IAdminMailTemplateSaveJsxReturn {
+  error: Maybe<string>;
+  errors: Maybe<ScalarJSON>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminMailTemplateSubjectReturn` */
+export interface IAdminMailTemplateSubjectReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminMailTemplateTestJsxReturn` */
+export interface IAdminMailTemplateTestJsxReturn {
+  error: Maybe<string>;
+  errors: Maybe<ScalarJSON>;
+  field: Maybe<string>;
   success: Maybe<boolean>;
 }
 
@@ -1138,51 +1288,6 @@ export interface IAdminShopLibraryUploadReturn {
   success: Maybe<boolean>;
 }
 
-/** GraphQL: `adminShopMailGetReturn` */
-export interface IAdminShopMailGetReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  mail: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopMailListReturn` */
-export interface IAdminShopMailListReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  mails: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopMailPreviewReturn` */
-export interface IAdminShopMailPreviewReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  preview: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopMailResetReturn` */
-export interface IAdminShopMailResetReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopMailSaveReturn` */
-export interface IAdminShopMailSaveReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopMailTestReturn` */
-export interface IAdminShopMailTestReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
 /** GraphQL: `adminShopNumberSaveReturn` */
 export interface IAdminShopNumberSaveReturn {
   error: Maybe<string>;
@@ -1596,6 +1701,11 @@ export interface IAdminTextBlockSaveReturn {
 export interface IAdminUserCreateReturn {
   success: Maybe<boolean>;
   user: Maybe<ScalarJSON>;
+}
+
+/** GraphQL: `adminUserForceDeleteReturn` */
+export interface IAdminUserForceDeleteReturn {
+  success: Maybe<boolean>;
 }
 
 /** GraphQL: `adminUserGetReturn` */
@@ -2590,6 +2700,8 @@ export interface IMutation {
   adminAddUserRole: Maybe<IAdminAddUserRoleReturn>;
   adminAdminDelete: Maybe<IAdminAdminDeleteReturn>;
   adminCronRun: Maybe<IAdminCronRunReturn>;
+  adminFlowDelete: Maybe<IAdminFlowDeleteReturn>;
+  adminFlowSave: Maybe<IAdminFlowSaveReturn>;
   adminLegalPageRemove: Maybe<IAdminLegalPageRemoveReturn>;
   adminLegalPageSave: Maybe<IAdminLegalPageSaveReturn>;
   adminLegalPageSetActive: Maybe<IAdminLegalPageSetActiveReturn>;
@@ -2597,6 +2709,12 @@ export interface IMutation {
   adminLocaleRemove: Maybe<IAdminLocaleRemoveReturn>;
   adminLocaleSetActive: Maybe<IAdminLocaleSetActiveReturn>;
   adminLocaleSetTimezone: Maybe<IAdminLocaleSetTimezoneReturn>;
+  adminMailSettingsSave: Maybe<IAdminMailSettingsSaveReturn>;
+  adminMailSettingsTest: Maybe<IAdminMailSettingsTestReturn>;
+  adminMailTemplateReset: Maybe<IAdminMailTemplateResetReturn>;
+  adminMailTemplateSaveJsx: Maybe<IAdminMailTemplateSaveJsxReturn>;
+  adminMailTemplateSubject: Maybe<IAdminMailTemplateSubjectReturn>;
+  adminMailTemplateTestJsx: Maybe<IAdminMailTemplateTestJsxReturn>;
   adminMinecraftBackup: Maybe<IAdminMinecraftBackupReturn>;
   adminMinecraftBackupLink: Maybe<IAdminMinecraftBackupLinkReturn>;
   adminMinecraftBackupSettingsSave: Maybe<IAdminMinecraftBackupSettingsSaveReturn>;
@@ -2684,9 +2802,6 @@ export interface IMutation {
   adminShopLibraryRemove: Maybe<IAdminShopLibraryRemoveReturn>;
   adminShopLibrarySave: Maybe<IAdminShopLibrarySaveReturn>;
   adminShopLibraryUpload: Maybe<IAdminShopLibraryUploadReturn>;
-  adminShopMailReset: Maybe<IAdminShopMailResetReturn>;
-  adminShopMailSave: Maybe<IAdminShopMailSaveReturn>;
-  adminShopMailTest: Maybe<IAdminShopMailTestReturn>;
   adminShopNumberSave: Maybe<IAdminShopNumberSaveReturn>;
   adminShopOfferOrderStatus: Maybe<IAdminShopOfferOrderStatusReturn>;
   adminShopOfferPayment: Maybe<IAdminShopOfferPaymentReturn>;
@@ -2716,6 +2831,7 @@ export interface IMutation {
   adminTextBlockRemove: Maybe<IAdminTextBlockRemoveReturn>;
   adminTextBlockSave: Maybe<IAdminTextBlockSaveReturn>;
   adminUserCreate: Maybe<IAdminUserCreateReturn>;
+  adminUserForceDelete: Maybe<IAdminUserForceDeleteReturn>;
   authAdminBan: Maybe<IAuthAdminBanReturn>;
   authAdminUnban: Maybe<IAuthAdminUnbanReturn>;
   authCodeSend: Maybe<IAuthCodeSendReturn>;
@@ -3198,8 +3314,19 @@ export interface IQuery {
   adminCronRuns: Maybe<IAdminCronRunsReturn>;
   adminDbUsageEntities: Maybe<IAdminDbUsageEntitiesReturn>;
   adminDbUsageReport: Maybe<IAdminDbUsageReportReturn>;
+  adminFlowAdmins: Maybe<IAdminFlowAdminsReturn>;
+  adminFlowGet: Maybe<IAdminFlowGetReturn>;
+  adminFlowList: Maybe<IAdminFlowListReturn>;
+  adminFlowLogs: Maybe<IAdminFlowLogsReturn>;
+  adminFlowTriggers: Maybe<IAdminFlowTriggersReturn>;
   adminLegalPageList: Maybe<IAdminLegalPageListReturn>;
   adminLocaleList: Maybe<IAdminLocaleListReturn>;
+  adminMailSettingsGet: Maybe<IAdminMailSettingsGetReturn>;
+  adminMailSettingsSmtpCheck: Maybe<IAdminMailSettingsSmtpCheckReturn>;
+  adminMailTemplateCheckJsx: Maybe<IAdminMailTemplateCheckJsxReturn>;
+  adminMailTemplateGet: Maybe<IAdminMailTemplateGetReturn>;
+  adminMailTemplateList: Maybe<IAdminMailTemplateListReturn>;
+  adminMailTemplatePreviewJsx: Maybe<IAdminMailTemplatePreviewJsxReturn>;
   adminMinecraftBackupSettings: Maybe<IAdminMinecraftBackupSettingsReturn>;
   adminMinecraftBackups: Maybe<IAdminMinecraftBackupsReturn>;
   adminMinecraftBdsStatus: Maybe<IAdminMinecraftBdsStatusReturn>;
@@ -3243,9 +3370,6 @@ export interface IQuery {
   adminShopItemVariantList: Maybe<IAdminShopItemVariantListReturn>;
   adminShopLayoutGet: Maybe<IAdminShopLayoutGetReturn>;
   adminShopLibraryList: Maybe<IAdminShopLibraryListReturn>;
-  adminShopMailGet: Maybe<IAdminShopMailGetReturn>;
-  adminShopMailList: Maybe<IAdminShopMailListReturn>;
-  adminShopMailPreview: Maybe<IAdminShopMailPreviewReturn>;
   adminShopOfferGet: Maybe<IAdminShopOfferGetReturn>;
   adminShopOfferOrders: Maybe<IAdminShopOfferOrdersReturn>;
   adminShopOverview: Maybe<IAdminShopOverviewReturn>;

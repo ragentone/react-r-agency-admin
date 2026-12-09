@@ -41,6 +41,15 @@
     "open": "Edit roles of {{user}}",
     "idleTitle": "Search users",
     "idle": "Type at least {{count}} characters – name, e-mail or ID.",
+    "forceDelete": {
+      "hint": "Permanently deletes the account and its data. The user is signed out everywhere.",
+      "action": "Force delete user",
+      "title": "Permanently delete @{{alias}}?",
+      "description": "The account, sessions, uploads and data will be removed. The user is signed out immediately. This cannot be undone.",
+      "confirm": "Delete permanently",
+      "cancel": "Cancel",
+      "toast": "@{{alias}} deleted"
+    },
     "col": {
       "user": "User",
       "roles": "Roles",
@@ -160,6 +169,8 @@
     "deleteSelf": "You can't delete your own account.",
     "deleteSuper": "A super admin can't be deleted.",
     "deleteNotAdmin": "This account is not an admin.",
+    "forceDeleteSelf": "You cannot delete your own account.",
+    "forceDeleteSuper": "A super admin cannot be deleted.",
     "fileType": "Only PDF, Word, Excel, PowerPoint, TXT, CSV or ZIP.",
     "fileTooLarge": "The file is larger than 20 MB.",
     "fileUpload": "File upload failed.",

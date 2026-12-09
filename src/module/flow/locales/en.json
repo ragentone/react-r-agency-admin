@@ -36,8 +36,7 @@
       "mail": "Add email",
       "notify": "Add notification",
       "delay": "Add delay",
-      "stop": "Add stop",
-      "forward": "Add forward"
+      "stop": "Add stop"
     },
     "triggerSource": "Source",
     "triggerName": "Trigger",
@@ -66,8 +65,7 @@
     "adminSearch": "Search admin",
     "adminEmpty": "No admin found",
     "removeConfirm": "Remove step?",
-    "removeText": "The step is removed from the flow. The change is saved with Save.",
-    "forward": "Forward original mail"
+    "removeText": "The step is removed from the flow. The change is saved with Save."
   },
   "logs": {
     "title": "Protocol",

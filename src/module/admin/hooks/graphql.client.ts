@@ -24,6 +24,8 @@ const ERROR_KEYS: [needle: string, key: string][] = [
   ['admin_delete_self', 'error.deleteSelf'],
   ['admin_delete_super', 'error.deleteSuper'],
   ['admin_delete_not_admin', 'error.deleteNotAdmin'],
+  ['admin_force_delete_self', 'error.forceDeleteSelf'],
+  ['admin_force_delete_super', 'error.forceDeleteSuper'],
   // New admin account
   ['alias_invalid', 'error.aliasInvalid'],
   ['email_invalid', 'error.emailInvalid'],

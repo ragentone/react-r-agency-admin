@@ -1,5 +1,5 @@
 /** Mirrors runtime `shared/flow/types.ts`. */
-export type FlowStepType = 'mail' | 'notify' | 'delay' | 'stop' | 'forward';
+export type FlowStepType = 'mail' | 'notify' | 'delay' | 'stop';
 
 export interface IFlowStep {
   type: FlowStepType;

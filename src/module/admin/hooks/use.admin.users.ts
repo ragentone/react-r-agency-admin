@@ -77,6 +77,12 @@ export const useAdminUsers = () => {
     [fetchPage, term, users.length]
   );
 
+  /** After a force delete: the user leaves the list. */
+  const removeUser = useCallback((userId: string) => {
+    setUsers(prev => prev.filter(item => item.id !== userId));
+    setTotal(prev => Math.max(0, prev - 1));
+  }, []);
+
   /** After a role change: replace the user in the list. */
   const replace = useCallback((user: IAdminUser) => {
     setUsers(prev => prev.map(item => (item.id === user.id ? user : item)));
@@ -93,5 +99,6 @@ export const useAdminUsers = () => {
     search,
     loadMore,
     replace,
+    removeUser,
   };
 };

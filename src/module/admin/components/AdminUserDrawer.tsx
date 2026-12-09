@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import type { AdminRoleUpdate, IAdminRoleResult, IAdminUser } from '../types';
 import { AdminRoleEditor } from './AdminRoleEditor';
 import { AdminUserDeletePanel } from './AdminUserDeletePanel';
+import { AdminUserForceDeletePanel } from './AdminUserForceDeletePanel';
 import { AdminUserHeader } from './AdminUserHeader';
 
 export interface IAdminUserDrawerProps {
@@ -18,6 +19,8 @@ export interface IAdminUserDrawerProps {
   onChanged: (user: IAdminUser) => void;
   /** Admin list only: shows "delete admin" (super administrator, not for super admins / yourself). */
   onDeleted?: (user: IAdminUser) => void;
+  /** User management only: shows "force delete" (`super:admin:user`, not for super users / yourself). */
+  onForceDeleted?: (user: IAdminUser) => void;
 }
 
 /** Bottom drawer: one user – roles and ban. */
@@ -29,11 +32,18 @@ export const AdminUserDrawer: React.FC<IAdminUserDrawerProps> = ({
   onUpdate,
   onChanged,
   onDeleted,
+  onForceDeleted,
 }) => {
   const { t } = useTranslation('admin');
   const { can } = useRoles();
   const canDelete =
     Boolean(onDeleted) &&
+    can('super:admin:user') &&
+    Boolean(user) &&
+    !user?.superUser &&
+    !user?.self;
+  const canForceDelete =
+    Boolean(onForceDeleted) &&
     can('super:admin:user') &&
     Boolean(user) &&
     !user?.superUser &&
@@ -58,6 +68,9 @@ export const AdminUserDrawer: React.FC<IAdminUserDrawerProps> = ({
           <AdminUserHeader user={user} />
           <AdminRoleEditor user={user} saving={saving} onUpdate={onUpdate} onChanged={onChanged} />
           {canDelete && onDeleted && <AdminUserDeletePanel user={user} onDeleted={onDeleted} />}
+          {canForceDelete && onForceDeleted && (
+            <AdminUserForceDeletePanel user={user} onDeleted={onForceDeleted} />
+          )}
           {!user.superUser && <AdminBanPanel key={user.id} userId={user.id} disabled={saving} />}
         </>
       )}

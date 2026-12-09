@@ -41,6 +41,15 @@
     "open": "Rollen von {{user}} bearbeiten",
     "idleTitle": "Benutzer suchen",
     "idle": "Gib mindestens {{count}} Zeichen ein – Name, E-Mail oder ID.",
+    "forceDelete": {
+      "hint": "Löscht das Konto samt Daten endgültig. Der Benutzer wird überall abgemeldet.",
+      "action": "Benutzer endgültig löschen",
+      "title": "@{{alias}} endgültig löschen?",
+      "description": "Konto, Sitzungen, Uploads und Daten werden entfernt. Der Benutzer wird sofort abgemeldet. Das kann nicht rückgängig gemacht werden.",
+      "confirm": "Endgültig löschen",
+      "cancel": "Abbrechen",
+      "toast": "@{{alias}} gelöscht"
+    },
     "col": {
       "user": "Benutzer",
       "roles": "Rollen",
@@ -160,6 +169,8 @@
     "deleteSelf": "Du kannst dein eigenes Konto nicht löschen.",
     "deleteSuper": "Ein Super-Admin kann nicht gelöscht werden.",
     "deleteNotAdmin": "Dieses Konto ist kein Admin.",
+    "forceDeleteSelf": "Du kannst dein eigenes Konto nicht löschen.",
+    "forceDeleteSuper": "Ein Super-Admin kann nicht gelöscht werden.",
     "fileType": "Nur PDF, Word, Excel, PowerPoint, TXT, CSV oder ZIP.",
     "fileTooLarge": "Die Datei ist größer als 20 MB.",
     "fileUpload": "Datei-Upload fehlgeschlagen.",
