@@ -10,9 +10,10 @@ import {
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { textBlockTitle, useAdminLocale } from '../text.block.title';
 import type { ITextBlockItem } from '../types';
 
-/** One page of blocks as a table: selection, key, title, type and visibility. */
+/** One page of blocks as a table: selection, title, key, type and visibility. */
 export const TextBlockTable: React.FC<{
   blocks: ITextBlockItem[];
   selected: Set<string>;
@@ -21,6 +22,7 @@ export const TextBlockTable: React.FC<{
   onOpen: (block: ITextBlockItem) => void;
 }> = ({ blocks, selected, onToggle, onToggleAll, onOpen }) => {
   const { t } = useTranslation('text-blocks');
+  const locale = useAdminLocale();
   const keys = blocks.map(block => block.key);
   const allSelected = keys.length > 0 && keys.every(key => selected.has(key));
   return (
@@ -34,8 +36,8 @@ export const TextBlockTable: React.FC<{
               aria-label={t('selection.all')}
             />
           </TableHead>
-          <TableHead>{t('column.key')}</TableHead>
           <TableHead>{t('column.title')}</TableHead>
+          <TableHead>{t('column.key')}</TableHead>
           <TableHead className="hidden md:table-cell">{t('column.type')}</TableHead>
           <TableHead className="hidden md:table-cell">{t('column.visibility')}</TableHead>
         </TableRow>
@@ -50,16 +52,16 @@ export const TextBlockTable: React.FC<{
                 aria-label={t('selection.one')}
               />
             </TableCell>
-            <TableCell>
+            <TableCell className="max-w-64">
               <button
                 type="button"
                 onClick={() => onOpen(block)}
-                className="text-left font-mono text-caption focus-visible:ring-2 focus-visible:outline-none"
+                className="block w-full truncate text-left font-bold focus-visible:ring-2 focus-visible:outline-none"
               >
-                {block.key}
+                {textBlockTitle(block, locale)}
               </button>
             </TableCell>
-            <TableCell className="font-bold">{block.title}</TableCell>
+            <TableCell className="font-mono text-caption text-muted-foreground">{block.key}</TableCell>
             <TableCell className="hidden md:table-cell">{t(`type.${block.type}`)}</TableCell>
             <TableCell className="hidden md:table-cell">
               {t(`visibility.${block.visibility}`)}

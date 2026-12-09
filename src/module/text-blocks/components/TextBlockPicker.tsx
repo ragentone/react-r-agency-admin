@@ -7,6 +7,7 @@ import { Braces, ChevronLeft, ChevronRight } from 'lucide-react';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { matchesTextBlock, textBlockTitle, useAdminLocale } from '../text.block.title';
 import type { ITextBlockItem } from '../types';
 
 const PAGE_SIZE = 25;
@@ -28,11 +29,9 @@ export const TextBlockPicker: React.FC<{
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
 
-  const q = query.trim().toLowerCase();
+  const locale = useAdminLocale();
   const shown = blocks.filter(
-    block =>
-      block.key !== exclude &&
-      (!q || block.key.includes(q) || block.title.toLowerCase().includes(q))
+    block => block.key !== exclude && matchesTextBlock(block, query, locale)
   );
   const pageCount = Math.max(1, Math.ceil(shown.length / PAGE_SIZE));
   const current = Math.min(page, pageCount);
@@ -121,7 +120,7 @@ export const TextBlockPicker: React.FC<{
                 {pageItems.map(block => (
                   <TableRow key={block.key} className="cursor-pointer" onClick={() => pick(block.key)}>
                     <TableCell className="truncate font-mono text-caption">{block.key}</TableCell>
-                    <TableCell className="truncate text-muted-foreground">{block.title}</TableCell>
+                    <TableCell className="truncate text-muted-foreground">{textBlockTitle(block, locale)}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>

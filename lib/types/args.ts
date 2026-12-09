@@ -79,21 +79,21 @@ export interface IMutationAdminCronRunArgs {
   name: string;
 }
 
-/** Arguments of `Mutation.adminDocumentCreate` */
-export interface IMutationAdminDocumentCreateArgs {
-  sourceId: ScalarID;
-  typeKey: string;
+/** Arguments of `Mutation.adminDocumentTemplateReset` */
+export interface IMutationAdminDocumentTemplateResetArgs {
+  key: string;
 }
 
-/** Arguments of `Mutation.adminDocumentFinalize` */
-export interface IMutationAdminDocumentFinalizeArgs {
-  documentId: ScalarID;
+/** Arguments of `Mutation.adminDocumentTemplateSaveJsx` */
+export interface IMutationAdminDocumentTemplateSaveJsxArgs {
+  jsx: string;
+  key: string;
 }
 
-/** Arguments of `Mutation.adminDocumentSend` */
-export interface IMutationAdminDocumentSendArgs {
-  documentId: ScalarID;
-  to: string;
+/** Arguments of `Mutation.adminDocumentTemplateSaveSettings` */
+export interface IMutationAdminDocumentTemplateSaveSettingsArgs {
+  key: string;
+  settings: ScalarJSON;
 }
 
 /** Arguments of `Mutation.adminFlowDelete` */
@@ -180,6 +180,8 @@ export interface IMutationAdminMailTemplateSubjectArgs {
 
 /** Arguments of `Mutation.adminMailTemplateTestJsx` */
 export interface IMutationAdminMailTemplateTestJsxArgs {
+  attachments?: InputMaybe<ScalarJSON>;
+  documents?: InputMaybe<ScalarJSON>;
   email: string;
   jsx: string;
   key: string;
@@ -1864,16 +1866,23 @@ export interface IQueryAdminCronRunsArgs {
   name?: InputMaybe<string>;
 }
 
-/** Arguments of `Query.adminDocumentList` */
-export interface IQueryAdminDocumentListArgs {
-  appKey?: InputMaybe<string>;
-  status?: InputMaybe<string>;
-  typeKey?: InputMaybe<string>;
+/** Arguments of `Query.adminDocumentTemplateCheckJsx` */
+export interface IQueryAdminDocumentTemplateCheckJsxArgs {
+  jsx: string;
+  key: string;
 }
 
-/** Arguments of `Query.adminDocumentPdf` */
-export interface IQueryAdminDocumentPdfArgs {
-  documentId: ScalarID;
+/** Arguments of `Query.adminDocumentTemplateGet` */
+export interface IQueryAdminDocumentTemplateGetArgs {
+  key: string;
+}
+
+/** Arguments of `Query.adminDocumentTemplatePreview` */
+export interface IQueryAdminDocumentTemplatePreviewArgs {
+  jsx: string;
+  key: string;
+  locale?: InputMaybe<string>;
+  settings?: InputMaybe<ScalarJSON>;
 }
 
 /** Arguments of `Query.adminFlowAdmins` */
@@ -2205,11 +2214,6 @@ export interface IQueryDebugReportListArgs {
   pageSize?: InputMaybe<number>;
 }
 
-/** Arguments of `Query.documentCustomerPdf` */
-export interface IQueryDocumentCustomerPdfArgs {
-  documentId: ScalarID;
-}
-
 /** Arguments of `Query.getLocationByCoords` */
 export interface IQueryGetLocationByCoordsArgs {
   lat: string;
@@ -2363,6 +2367,12 @@ export interface IQuerySearchArgs {
 /** Arguments of `Query.shopAccountOrder` */
 export interface IQueryShopAccountOrderArgs {
   id: string;
+}
+
+/** Arguments of `Query.shopAccountOrderDocument` */
+export interface IQueryShopAccountOrderDocumentArgs {
+  id: string;
+  kind: string;
 }
 
 /** Arguments of `Query.shopAccountRequest` */

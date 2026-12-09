@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { AdminPage } from '../../admin/ui/AdminPage';
 import { AdminPanel } from '../../admin/ui/AdminPanel';
+import { useTextBlockText } from '../../text-blocks/text.block.resolve';
 import { useShopVariants } from '../hooks/use.shop.variants';
 import type { IShopVariantGroup } from '../variant.types';
 import { ShopLoadState } from './ShopLoadState';
@@ -15,6 +16,7 @@ import { ShopVariantGroupDrawer } from './ShopVariantGroupDrawer';
 export const ShopVariantArea: React.FC = () => {
   const { t } = useTranslation('shop');
   const admin = useShopVariants();
+  const text = useTextBlockText();
   const [edit, setEdit] = useState<{ group: IShopVariantGroup | null; open: boolean; key: number }>(
     {
       group: null,
@@ -48,8 +50,10 @@ export const ShopVariantArea: React.FC = () => {
         {groups?.map(group => (
           <ShopRow
             key={group.id}
-            title={group.name}
-            value={group.options.map(option => option.label).join(', ') || t('variants.noOptions')}
+            title={text(group.name)}
+            value={
+              group.options.map(option => text(option.label)).join(', ') || t('variants.noOptions')
+            }
             onClick={() => open(group)}
           />
         ))}

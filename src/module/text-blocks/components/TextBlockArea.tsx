@@ -19,6 +19,7 @@ import { ConfirmPopoverButton } from '@ui/components/ConfirmPopoverButton.tsx';
 import { AdminPanel } from '../../admin/ui/AdminPanel';
 import { TextBlockAdminApi } from '../api';
 import { TEXT_BLOCK_PAGE_SIZE_DEFAULT } from '../const';
+import { matchesTextBlock, useAdminLocale } from '../text.block.title';
 import type { ITextBlockItem } from '../types';
 import { useTextBlocks } from '../use.text.blocks';
 import { TextBlockCacheSwitch } from './TextBlockCacheSwitch';
@@ -43,10 +44,8 @@ export const TextBlockArea: React.FC = () => {
   // Counts the openings: every opening starts with a fresh drawer state.
   const [session, setSession] = useState(0);
 
-  const search = query.trim().toLowerCase();
-  const shown = admin.blocks.filter(
-    block => !search || block.key.includes(search) || block.title.toLowerCase().includes(search)
-  );
+  const locale = useAdminLocale();
+  const shown = admin.blocks.filter(block => matchesTextBlock(block, query, locale));
   // A search or a smaller list can leave the current page behind: clamp it.
   const pageCount = Math.max(1, Math.ceil(shown.length / pageSize));
   const current = Math.min(page, pageCount);

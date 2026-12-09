@@ -2,6 +2,7 @@ import { Button } from '@ui/shad-cn/components/button.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { useTextBlockText } from '../../text-blocks/text.block.resolve';
 import { useItemVariants } from '../hooks/use.item.variants';
 import { useShopVariants } from '../hooks/use.shop.variants';
 import { SHOP_VARIANT_LIMITS } from '../variant.types';
@@ -13,6 +14,7 @@ import { ShopVariantTree } from './ShopVariantTree';
 export const ShopItemVariants: React.FC<{ itemId: string }> = ({ itemId }) => {
   const { t } = useTranslation('shop');
   const groups = useShopVariants();
+  const text = useTextBlockText();
   const item = useItemVariants(itemId);
   const [picked, setPicked] = useState<string[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -31,8 +33,14 @@ export const ShopItemVariants: React.FC<{ itemId: string }> = ({ itemId }) => {
   }
 
   const selected = picked ?? item.data.optionIds;
+  // Names and labels may hold text blocks (`{{i18n:…}}`): shown in the admin language.
+  const shown = groups.groups.map(group => ({
+    ...group,
+    name: text(group.name),
+    options: group.options.map(option => ({ ...option, label: text(option.label) })),
+  }));
   const labels = new Map(
-    groups.groups.flatMap(group => group.options.map(option => [option.id, option.label] as const))
+    shown.flatMap(group => group.options.map(option => [option.id, option.label] as const))
   );
   // One count per group with a choice; the combinations are their product.
   const perGroup = groups.groups
@@ -82,12 +90,7 @@ export const ShopItemVariants: React.FC<{ itemId: string }> = ({ itemId }) => {
           <h3 className="text-body font-bold">{t('variants.itemTitle')}</h3>
           <p className="text-caption text-muted-foreground">{t('variants.itemHint')}</p>
         </div>
-        <ShopVariantTree
-          groups={groups.groups}
-          selected={selected}
-          busy={item.busy}
-          onToggle={toggle}
-        />
+        <ShopVariantTree groups={shown} selected={selected} busy={item.busy} onToggle={toggle} />
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-caption text-muted-foreground tabular-nums">
             {t('variants.combinations', { count: combinations })}

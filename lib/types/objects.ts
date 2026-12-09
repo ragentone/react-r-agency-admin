@@ -83,46 +83,52 @@ export interface IAdminDbUsageReportReturn {
   success: Maybe<boolean>;
 }
 
-/** GraphQL: `adminDocumentCreateReturn` */
-export interface IAdminDocumentCreateReturn {
-  documentId: Maybe<ScalarID>;
+/** GraphQL: `adminDocumentTemplateCheckJsxReturn` */
+export interface IAdminDocumentTemplateCheckJsxReturn {
   error: Maybe<string>;
+  errors: Maybe<ScalarJSON>;
   success: Maybe<boolean>;
 }
 
-/** GraphQL: `adminDocumentFinalizeReturn` */
-export interface IAdminDocumentFinalizeReturn {
-  error: Maybe<string>;
-  number: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminDocumentListReturn` */
-export interface IAdminDocumentListReturn {
-  documents: Maybe<ScalarJSON>;
+/** GraphQL: `adminDocumentTemplateGetReturn` */
+export interface IAdminDocumentTemplateGetReturn {
   error: Maybe<string>;
   success: Maybe<boolean>;
+  template: Maybe<ScalarJSON>;
 }
 
-/** GraphQL: `adminDocumentPdfReturn` */
-export interface IAdminDocumentPdfReturn {
-  changed: Maybe<boolean>;
+/** GraphQL: `adminDocumentTemplateListReturn` */
+export interface IAdminDocumentTemplateListReturn {
   error: Maybe<string>;
+  success: Maybe<boolean>;
+  templates: Maybe<ScalarJSON>;
+}
+
+/** GraphQL: `adminDocumentTemplatePreviewReturn` */
+export interface IAdminDocumentTemplatePreviewReturn {
+  error: Maybe<string>;
+  errors: Maybe<ScalarJSON>;
   pdfBase64: Maybe<string>;
   success: Maybe<boolean>;
 }
 
-/** GraphQL: `adminDocumentSendReturn` */
-export interface IAdminDocumentSendReturn {
+/** GraphQL: `adminDocumentTemplateResetReturn` */
+export interface IAdminDocumentTemplateResetReturn {
   error: Maybe<string>;
   success: Maybe<boolean>;
 }
 
-/** GraphQL: `adminDocumentTypesReturn` */
-export interface IAdminDocumentTypesReturn {
+/** GraphQL: `adminDocumentTemplateSaveJsxReturn` */
+export interface IAdminDocumentTemplateSaveJsxReturn {
+  error: Maybe<string>;
+  errors: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminDocumentTemplateSaveSettingsReturn` */
+export interface IAdminDocumentTemplateSaveSettingsReturn {
   error: Maybe<string>;
   success: Maybe<boolean>;
-  types: Maybe<ScalarJSON>;
 }
 
 /** GraphQL: `adminFlowAdminsReturn` */
@@ -2303,20 +2309,6 @@ export interface IDeveloperTestSourceReturn {
   success: Maybe<boolean>;
 }
 
-/** GraphQL: `documentCustomerListReturn` */
-export interface IDocumentCustomerListReturn {
-  documents: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `documentCustomerPdfReturn` */
-export interface IDocumentCustomerPdfReturn {
-  error: Maybe<string>;
-  pdfBase64: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
 /** GraphQL: `getLocationByCoords` */
 export interface IGetLocationByCoords {
   address: Maybe<IGetLocationByCoordsAddress>;
@@ -2716,9 +2708,9 @@ export interface IMutation {
   adminAddUserRole: Maybe<IAdminAddUserRoleReturn>;
   adminAdminDelete: Maybe<IAdminAdminDeleteReturn>;
   adminCronRun: Maybe<IAdminCronRunReturn>;
-  adminDocumentCreate: Maybe<IAdminDocumentCreateReturn>;
-  adminDocumentFinalize: Maybe<IAdminDocumentFinalizeReturn>;
-  adminDocumentSend: Maybe<IAdminDocumentSendReturn>;
+  adminDocumentTemplateReset: Maybe<IAdminDocumentTemplateResetReturn>;
+  adminDocumentTemplateSaveJsx: Maybe<IAdminDocumentTemplateSaveJsxReturn>;
+  adminDocumentTemplateSaveSettings: Maybe<IAdminDocumentTemplateSaveSettingsReturn>;
   adminFlowDelete: Maybe<IAdminFlowDeleteReturn>;
   adminFlowSave: Maybe<IAdminFlowSaveReturn>;
   adminLegalPageRemove: Maybe<IAdminLegalPageRemoveReturn>;
@@ -3331,9 +3323,10 @@ export interface IQuery {
   adminCronRuns: Maybe<IAdminCronRunsReturn>;
   adminDbUsageEntities: Maybe<IAdminDbUsageEntitiesReturn>;
   adminDbUsageReport: Maybe<IAdminDbUsageReportReturn>;
-  adminDocumentList: Maybe<IAdminDocumentListReturn>;
-  adminDocumentPdf: Maybe<IAdminDocumentPdfReturn>;
-  adminDocumentTypes: Maybe<IAdminDocumentTypesReturn>;
+  adminDocumentTemplateCheckJsx: Maybe<IAdminDocumentTemplateCheckJsxReturn>;
+  adminDocumentTemplateGet: Maybe<IAdminDocumentTemplateGetReturn>;
+  adminDocumentTemplateList: Maybe<IAdminDocumentTemplateListReturn>;
+  adminDocumentTemplatePreview: Maybe<IAdminDocumentTemplatePreviewReturn>;
   adminFlowAdmins: Maybe<IAdminFlowAdminsReturn>;
   adminFlowGet: Maybe<IAdminFlowGetReturn>;
   adminFlowList: Maybe<IAdminFlowListReturn>;
@@ -3430,8 +3423,6 @@ export interface IQuery {
   currencyGet: Maybe<ICurrencyGetReturn>;
   debugReportList: Maybe<IDebugReportListReturn>;
   developerTestSource: Maybe<IDeveloperTestSourceReturn>;
-  documentCustomerList: Maybe<IDocumentCustomerListReturn>;
-  documentCustomerPdf: Maybe<IDocumentCustomerPdfReturn>;
   getLocationByCoords: Maybe<IGetLocationByCoords>;
   getLocationByIp: Maybe<IGetLocationByIp>;
   holidays: Maybe<IHolidays>;
@@ -3471,6 +3462,7 @@ export interface IQuery {
   shopAccountAddresses: Maybe<IShopAccountAddressesReturn>;
   shopAccountCartGet: Maybe<IShopAccountCartGetReturn>;
   shopAccountOrder: Maybe<IShopAccountOrderReturn>;
+  shopAccountOrderDocument: Maybe<IShopAccountOrderDocumentReturn>;
   shopAccountOrders: Maybe<IShopAccountOrdersReturn>;
   shopAccountRequest: Maybe<IShopAccountRequestReturn>;
   shopAccountRequests: Maybe<IShopAccountRequestsReturn>;
@@ -3705,6 +3697,14 @@ export interface IShopAccountCartSaveReturn {
 export interface IShopAccountOrderCancelReturn {
   error: Maybe<string>;
   field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `shopAccountOrderDocumentReturn` */
+export interface IShopAccountOrderDocumentReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  file: Maybe<ScalarJSON>;
   success: Maybe<boolean>;
 }
 
