@@ -1,16 +1,15 @@
-import { Button } from '@ui/shad-cn/components/button.tsx';
+import { AdminButton, AdminPage } from '@ui/admin-kit';
 import { Plus } from 'lucide-react';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
-import { AdminPage } from '../../admin/ui/AdminPage';
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import { LocaleAdminApi } from '../api';
 import { useLocales } from '../use.locales';
 import { type ILocaleDraft, LocaleConfigDrawer } from './LocaleConfigDrawer';
 import { LocaleCreateDrawer } from './LocaleCreateDrawer';
 import { LocaleTable } from './LocaleTable';
+import { Separator } from '@ui/shad-cn/components/separator.tsx';
 
 /** Languages as a table; a row opens the config drawer. Changes are saved with its footer button. */
 export const LocaleArea: React.FC = () => {
@@ -69,7 +68,7 @@ export const LocaleArea: React.FC = () => {
     admin.reload();
   };
 
-  const removeLocale = async () => {
+  const removeLocale = async (): Promise<void> => {
     if (!editingLocale) return;
     setBusy(true);
     const result = await LocaleAdminApi.remove(editingLocale.code);
@@ -83,28 +82,16 @@ export const LocaleArea: React.FC = () => {
     admin.reload();
   };
 
-  let content: React.ReactNode;
-  if (admin.loading) content = <p className="text-body text-muted-foreground">{t('loading')}</p>;
-  else if (admin.error) {
-    content = (
-      <div role="alert" className="flex flex-col items-start gap-3">
-        <p className="text-body text-muted-foreground">{t('error.load')}</p>
-        <Button className="font-bold" onClick={admin.retry}>
-          {t('retry')}
-        </Button>
-      </div>
-    );
-  } else {
-    content = <LocaleTable locales={admin.locales} onOpen={open} />;
-  }
-
   return (
-    <AdminPage slot="admin-locales">
-      <AdminPanel
-        title={t('languages')}
-        action={
-          <Button
-            variant="outline"
+    <AdminPage
+      title={t('title')}
+      description={t('subtitle')}
+      width="base"
+      slot="admin-locales"
+      actions={
+        <>
+          <AdminButton
+            variant="link"
             size="icon-lg"
             aria-label={t('newLanguage')}
             title={t('newLanguage')}
@@ -114,11 +101,18 @@ export const LocaleArea: React.FC = () => {
             }}
           >
             <Plus />
-          </Button>
-        }
-      >
-        {content}
-      </AdminPanel>
+          </AdminButton>
+          <Separator className={'mx-2'} orientation={'vertical'} />
+        </>
+      }
+    >
+      <LocaleTable
+        locales={admin.locales}
+        loading={admin.loading}
+        failed={admin.error}
+        onRetry={admin.retry}
+        onOpen={open}
+      />
       <LocaleCreateDrawer
         key={createKey}
         open={creating}
@@ -134,9 +128,9 @@ export const LocaleArea: React.FC = () => {
         dirty={dirty}
         onDraft={setDraft}
         onSave={() => void save()}
-        onDelete={() => void removeLocale()}
-        onOpenChange={open => {
-          if (!open) setEditing(null);
+        onDelete={removeLocale}
+        onOpenChange={next => {
+          if (!next) setEditing(null);
         }}
       />
     </AdminPage>

@@ -1,65 +1,60 @@
-import { Badge } from '@ui/shad-cn/components/badge.tsx';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@ui/shad-cn/components/table.tsx';
-import React from 'react';
+import { AdminDataTable, AdminStatusBadge, type IAdminColumn } from '@ui/admin-kit';
+import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { ILocaleItem } from '../types';
 
-/** All languages as a table: name, time zone, base marker and status. A row opens its config drawer. */
-export const LocaleTable: React.FC<{ locales: ILocaleItem[]; onOpen: (code: string) => void }> = ({
-  locales,
-  onOpen,
-}) => {
+/** All languages: name, code, time zone, base marker and status. A row opens its config drawer. */
+export const LocaleTable: React.FC<{
+  locales: ILocaleItem[];
+  loading: boolean;
+  failed: boolean;
+  onRetry: () => void;
+  onOpen: (code: string) => void;
+}> = ({ locales, loading, failed, onRetry, onOpen }) => {
   const { t } = useTranslation('admin-locales');
+
+  const columns = useMemo<IAdminColumn<ILocaleItem>[]>(
+    () => [
+      { id: 'language', header: t('column.language'), role: 'title', cell: locale => locale.name },
+      {
+        id: 'code',
+        header: t('column.code'),
+        role: 'subtitle',
+        cell: locale => <span className="font-mono">{locale.code}</span>,
+      },
+      { id: 'zone', header: t('column.zone'), role: 'meta', cell: locale => locale.timezone },
+      {
+        id: 'base',
+        header: t('column.base'),
+        hideBelow: 'xl',
+        cell: locale => (locale.isBase ? <AdminStatusBadge tone="info" label={t('base')} /> : '—'),
+      },
+      {
+        id: 'status',
+        header: t('column.status'),
+        role: 'end',
+        cell: locale => (
+          <AdminStatusBadge
+            tone={locale.active ? 'success' : 'default'}
+            label={t(locale.active ? 'active' : 'inactive')}
+          />
+        ),
+      },
+    ],
+    [t]
+  );
+
   return (
-    <Table>
-      <TableHeader>
-        <TableRow>
-          <TableHead>{t('column.language')}</TableHead>
-          <TableHead>{t('column.code')}</TableHead>
-          <TableHead>{t('column.zone')}</TableHead>
-          <TableHead>{t('column.base')}</TableHead>
-          <TableHead>{t('column.status')}</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {locales.map(locale => (
-          <TableRow
-            key={locale.code}
-            className="cursor-pointer"
-            onClick={() => onOpen(locale.code)}
-          >
-            <TableCell>
-              <button
-                type="button"
-                onClick={() => onOpen(locale.code)}
-                className="text-left font-bold focus-visible:ring-2 focus-visible:outline-none"
-              >
-                {locale.name}
-              </button>
-            </TableCell>
-            <TableCell className="font-mono text-muted-foreground">{locale.code}</TableCell>
-            <TableCell>{locale.timezone}</TableCell>
-            <TableCell>
-              {locale.isBase ? (
-                <Badge variant="outline" className="border-border/50">
-                  {t('base')}
-                </Badge>
-              ) : (
-                <span className="text-muted-foreground">—</span>
-              )}
-            </TableCell>
-            <TableCell>{t(locale.active ? 'active' : 'inactive')}</TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </Table>
+    <AdminDataTable
+      rows={loading || failed ? null : locales}
+      columns={columns}
+      rowKey={locale => locale.code}
+      rowLabel={locale => locale.name}
+      onOpen={locale => onOpen(locale.code)}
+      error={failed ? t('error.load') : null}
+      onRetry={onRetry}
+      empty={{ title: t('noLanguages') }}
+    />
   );
 };

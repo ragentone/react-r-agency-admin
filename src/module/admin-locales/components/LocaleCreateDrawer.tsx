@@ -1,13 +1,10 @@
-import { AppDrawer } from '@ui/patterns/drawer';
-import { Button } from '@ui/shad-cn/components/button.tsx';
-import { Field, FieldLabel } from '@ui/shad-cn/components/field.tsx';
+import { AdminDetailDrawer, AdminField, AdminSearchSelect } from '@ui/admin-kit';
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { COUNTRIES, countryNameOf } from './countries';
 import { englishNameOf, nativeNameOf } from './languages';
 import { LocaleZoneSelect } from './LocaleZoneSelect';
-import { OptionSelect } from './OptionSelect';
 
 interface IProps {
   open: boolean;
@@ -17,7 +14,7 @@ interface IProps {
   onCreate: (code: string, name: string, timezone: string) => void;
 }
 
-/** New language: country, then its language (asked when there are several), inheritance, zone. */
+/** New language: country, then its language (asked when there are several), zone. Created inactive. */
 export const LocaleCreateDrawer: React.FC<IProps> = ({
   open,
   busy,
@@ -34,92 +31,68 @@ export const LocaleCreateDrawer: React.FC<IProps> = ({
   // Countries with at least one language that is not created yet.
   const countries = useMemo(
     () =>
-      COUNTRIES.map(item => ({
-        code: item.code,
-        languages: item.languages.filter(code => !existing.includes(code)),
-      }))
-        .filter(item => item.languages.length > 0)
-        .map(item => ({
-          value: item.code,
-          label: countryNameOf(item.code, uiLocale),
-          hint: item.code,
-          languages: item.languages,
-        }))
+      COUNTRIES.filter(item => item.languages.some(code => !existing.includes(code)))
+        .map(item => ({ value: item.code, label: countryNameOf(item.code, uiLocale) }))
         .sort((a, b) => a.label.localeCompare(b.label, uiLocale)),
     [existing, uiLocale]
   );
 
-  const current = countries.find(item => item.value === country);
-  const languageOptions = (current?.languages ?? []).map(code => ({
-    value: code,
-    label: nativeNameOf(code),
-    hint: `${englishNameOf(code)} · ${code}`,
-  }));
+  const languageCodes = (COUNTRIES.find(item => item.code === country)?.languages ?? []).filter(
+    code => !existing.includes(code)
+  );
+  const languageOptions = languageCodes.map(code => ({ value: code, label: nativeNameOf(code) }));
   // One language left: it is picked automatically.
   const language = languageOptions.length === 1 ? languageOptions[0].value : picked;
 
   return (
-    <AppDrawer
+    <AdminDetailDrawer
       open={open}
       onOpenChange={onOpenChange}
       title={t('newLanguage')}
-      size="auto"
-      locked={busy}
-      footer={
-        <Button
-          size="xl"
-          fullWidth
-          isLoading={busy}
-          disabled={!language || busy}
-          onClick={() => onCreate(language, nativeNameOf(language), zone)}
-        >
-          {t('create')}
-        </Button>
-      }
+      description={t('createHint')}
+      loaded
+      busy={busy}
+      dirty={Boolean(language)}
+      onSave={() => onCreate(language, nativeNameOf(language), zone)}
+      saveLabel={t('create')}
     >
-      <div className="flex flex-col gap-6 p-4">
-        <p className="text-caption text-muted-foreground">{t('createHint')}</p>
-        <Field>
-          <FieldLabel>{t('countryLabel')}</FieldLabel>
-          <OptionSelect
-            label={t('countryLabel')}
+      <div className="flex flex-col gap-6">
+        <AdminField id="locale-country" label={t('countryLabel')}>
+          <AdminSearchSelect
+            id="locale-country"
             value={country}
             options={countries}
+            disabled={busy}
+            aria-label={t('countryLabel')}
             placeholder={t('pickCountry')}
             searchPlaceholder={t('countrySearch')}
             emptyText={t('countryEmpty')}
-            disabled={busy}
             onChange={value => {
               setCountry(value);
               setPicked('');
             }}
           />
-        </Field>
+        </AdminField>
         {languageOptions.length > 1 && (
-          <Field>
-            <FieldLabel>{t('languageLabel')}</FieldLabel>
-            <OptionSelect
-              label={t('languageLabel')}
+          <AdminField id="locale-language" label={t('languageLabel')}>
+            <AdminSearchSelect
+              id="locale-language"
               value={language}
-              options={languageOptions}
+              options={languageOptions.map(option => ({
+                ...option,
+                label: `${option.label} · ${englishNameOf(option.value)}`,
+              }))}
+              disabled={busy}
+              aria-label={t('languageLabel')}
               placeholder={t('pickLanguage')}
               searchPlaceholder={t('languageSearch')}
               emptyText={t('languageEmpty')}
-              disabled={busy}
               onChange={setPicked}
             />
-          </Field>
+          </AdminField>
         )}
-        <Field>
-          <FieldLabel>{t('column.zone')}</FieldLabel>
-          <LocaleZoneSelect
-            value={zone}
-            disabled={busy}
-            label={t('column.zone')}
-            onChange={setZone}
-          />
-        </Field>
+        <LocaleZoneSelect value={zone} disabled={busy} onChange={setZone} />
       </div>
-    </AppDrawer>
+    </AdminDetailDrawer>
   );
 };

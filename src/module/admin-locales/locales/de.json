@@ -53,5 +53,6 @@
   "deleteLanguage": "Sprache löschen",
   "deleteConfirm": "Sprache wirklich löschen?",
   "deleteHint": "Die Sprache verschwindet aus Frontend und Admin. Die Übersetzungen der Textbausteine bleiben erhalten.",
-  "deleted": "Sprache gelöscht"
+  "deleted": "Sprache gelöscht",
+  "noLanguages": "Noch keine Sprachen."
 }
