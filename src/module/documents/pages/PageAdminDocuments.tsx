@@ -13,7 +13,7 @@ export const PageAdminDocuments: React.FC = () => (
     width={ADMIN_WIDTH.base}
     scrollable={true}
     classes={{ scroll: ADMIN_SCROLL }}
-    header={{ fullWidth: true, className: 'bg-white', title: 'Dokumente', description: 'Vorlagen der Dokumenttypen' }}
+    header={{ fullWidth: true, className: 'bg-background', title: 'Dokumente', description: 'Vorlagen der Dokumenttypen' }}
   >
     <RoleGate roles={DOCUMENTS_ADMIN_ROLES} fallback={<AdminNoAccess />}>
       <AdminPage slot="admin-documents">

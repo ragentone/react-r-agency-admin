@@ -19,7 +19,7 @@ export const PageAdminFlow: React.FC = () => {
       width={ADMIN_WIDTH.base}
       scrollable={true}
       classes={{ scroll: ADMIN_SCROLL }}
-      header={{ fullWidth: true, className: 'bg-white', title: t('edit'), leading: <FlowBack /> }}
+      header={{ fullWidth: true, className: 'bg-background', title: t('edit'), leading: <FlowBack /> }}
     >
       <RoleGate roles={FLOW_ROLES} fallback={<AdminNoAccess />}>
         <AdminPage slot="admin-flow">

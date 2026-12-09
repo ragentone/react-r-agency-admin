@@ -21,7 +21,7 @@ export const PageAdminShopCategoryPage: React.FC = () => {
       classes={{ scroll: ADMIN_SCROLL }}
       header={{
         fullWidth: true,
-        className: 'bg-white',
+        className: 'bg-background',
         title: t('home.categoryTitle'),
         description: t('home.categorySubtitle'),
         leading: <ShopBackLink to={ADMIN_SHOP_CATEGORIES_ROUTE} />,

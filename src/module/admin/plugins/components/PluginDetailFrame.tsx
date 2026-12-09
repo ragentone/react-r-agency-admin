@@ -32,7 +32,7 @@ export const PluginDetailFrame: React.FC<IPluginDetailFrameProps> = ({
       classes={{ scroll: ADMIN_SCROLL }}
       header={{
         fullWidth: true,
-        className: 'bg-white',
+        className: 'bg-background',
         title: name ?? '',
         description: pluginId,
         leading: (

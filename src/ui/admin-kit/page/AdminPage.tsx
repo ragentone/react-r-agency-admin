@@ -6,6 +6,8 @@ import { useAdminShell } from './admin-shell.context';
 import { AdminPageFooter } from './AdminPageFooter';
 import { AdminPageHeader, type IAdminPageHeaderProps } from './AdminPageHeader';
 
+const ALIGN = { left: 'mr-auto', center: 'mx-auto', right: 'ml-auto' } as const;
+
 interface IAdminPageProps extends Pick<
   IAdminPageHeaderProps,
   'title' | 'description' | 'backLabel' | 'actions'
@@ -17,8 +19,12 @@ interface IAdminPageProps extends Pick<
    * `narrow` (820), a number (px) or any CSS width. Header and footer stay full width.
    */
   width?: AdminPageWidth;
+  /** Where a content narrower than the page sits: `left`, `center` (default) or `right`. */
+  align?: keyof typeof ALIGN;
   /** Fixed bottom bar (main actions). Without it the page has no footer. */
   footer?: React.ReactNode;
+  /** Where the footer buttons sit: `left`, `center` (default) or `right`. */
+  footerAlign?: 'left' | 'center' | 'right';
   className?: string;
   children: React.ReactNode;
   slot?: string;
@@ -36,7 +42,9 @@ export const AdminPage: React.FC<IAdminPageProps> = ({
   backLabel,
   actions,
   width = 'full',
+  align = 'center',
   footer,
+  footerAlign = 'center',
   className,
   children,
   slot = 'admin-page',
@@ -69,14 +77,15 @@ export const AdminPage: React.FC<IAdminPageProps> = ({
         <div
           style={{ maxWidth: adminMaxWidth(width) }}
           className={cn(
-            'mx-auto flex w-full flex-col gap-4 p-3 pb-10 sm:p-4 md:gap-6 md:p-6',
+            ALIGN[align],
+            'flex w-full flex-col gap-4 p-3 pb-10 sm:p-4 md:gap-6 md:p-6',
             className
           )}
         >
           {children}
         </div>
       </div>
-      {footer && <AdminPageFooter>{footer}</AdminPageFooter>}
+      {footer && <AdminPageFooter align={footerAlign}>{footer}</AdminPageFooter>}
     </div>
   );
 };

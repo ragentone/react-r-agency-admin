@@ -21,7 +21,7 @@ export const PageAdminShopChannelPage: React.FC = () => {
       classes={{ scroll: ADMIN_SCROLL }}
       header={{
         fullWidth: true,
-        className: 'bg-white',
+        className: 'bg-background',
         title: t('channels.edit'),
         leading: <ShopBackLink to={ADMIN_SHOP_CHANNELS_ROUTE} />,
       }}

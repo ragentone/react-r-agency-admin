@@ -18,7 +18,7 @@ export const PageAdminPages: React.FC = () => {
       classes={{ scroll: ADMIN_SCROLL }}
       header={{
         fullWidth: true,
-        className: 'bg-white',
+        className: 'bg-background',
         title: t('pagesArea.title'),
         description: t('pagesArea.subtitle'),
       }}

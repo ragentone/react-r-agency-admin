@@ -25,7 +25,7 @@ export const PageAdminPlugins: React.FC = () => {
       classes={{ scroll: ADMIN_SCROLL }}
       header={{
         fullWidth: true,
-        className: 'bg-white',
+        className: 'bg-background',
         title: t('plugins.title'),
         // Buttons only for admins: the dialogs they open live in the area that non-admins never see.
         actions: admin ? (

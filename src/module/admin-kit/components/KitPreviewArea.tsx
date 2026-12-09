@@ -15,12 +15,13 @@ export const KitPreviewArea: React.FC = () => {
       slot="admin-kit"
       title={t('title')}
       description={t('subtitle')}
+      width={'base'}
+      align={'left'}
+      footerAlign={'left'}
       footer={
         <>
-          <AdminButton variant="outline" className="flex-1">
-            {t('fields.secondary')}
-          </AdminButton>
-          <AdminButton className="flex-1">{t('fields.primary')}</AdminButton>
+          <AdminButton variant="outline">{t('fields.secondary')}</AdminButton>
+          <AdminButton>{t('fields.primary')}</AdminButton>
         </>
       }
     >

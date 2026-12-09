@@ -22,7 +22,7 @@ export const PageAdminMailerTemplate: React.FC = () => {
       classes={{ scroll: 'p-0 bg-background' }}
       header={{
         fullWidth: true,
-        className: 'bg-white',
+        className: 'bg-background',
         title: mailKey ?? '',
         leading: (
           <Button asChild variant="ghost" size="icon-lg" aria-label={t('back')} title={t('back')} className="shrink-0">

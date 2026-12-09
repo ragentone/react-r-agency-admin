@@ -20,7 +20,7 @@ export const PageAdminDocumentTemplate: React.FC = () => {
       classes={{ scroll: 'p-0 bg-background' }}
       header={{
         fullWidth: true,
-        className: 'bg-white',
+        className: 'bg-background',
         title: key ?? '',
         leading: (
           <Button asChild variant="ghost" size="icon-lg" aria-label="Zurück" title="Zurück" className="shrink-0">
