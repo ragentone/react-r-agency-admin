@@ -18,7 +18,7 @@ export const PageAdminMailerTemplate: React.FC = () => {
   return (
     <RoutePage
       width={ADMIN_WIDTH.base}
-      scrollable={true}
+      scrollable={false}
       classes={{ scroll: 'p-0 bg-background' }}
       header={{
         fullWidth: true,
@@ -34,7 +34,7 @@ export const PageAdminMailerTemplate: React.FC = () => {
       }}
     >
       <RoleGate roles={ADMIN_MAILER_ROLES} fallback={<AdminNoAccess />}>
-        <AdminPage slot="admin-mailer-template" className="pb-0 sm:pb-0 md:pb-0">
+        <AdminPage slot="admin-mailer-template" className="h-full min-h-0 overflow-hidden pb-0 pt-2 sm:pb-0 sm:pt-2 md:pb-0 md:pt-3">
           {mailKey && <MailerTemplateEditor key={mailKey} mailKey={mailKey} />}
         </AdminPage>
       </RoleGate>

@@ -31,10 +31,10 @@ export const DocumentTemplateEditor: React.FC<{ templateKey: string }> = ({ temp
   if (!detail) return error ? <p className="text-destructive">{error}</p> : <Skeleton className="h-40 w-full" />;
 
   return (
-    <div className="flex flex-1 flex-col gap-4">
+    <div className="flex min-h-0 flex-1 flex-col gap-3">
       {error && <p className="whitespace-pre-wrap text-destructive">{error}</p>}
-      <Tabs value={tab} onValueChange={value => setTab(value as EditorTab)}>
-        <div className="sticky top-0 z-20 -mx-3 bg-background px-3 py-2 sm:-mx-4 sm:px-4 md:-mx-6 md:px-6">
+      <Tabs value={tab} onValueChange={value => setTab(value as EditorTab)} className="flex min-h-0 flex-1 flex-col">
+        <div className="shrink-0">
           <AdminTabsBar
             label="Vorlage"
             fill
@@ -45,10 +45,10 @@ export const DocumentTemplateEditor: React.FC<{ templateKey: string }> = ({ temp
             ]}
           />
         </div>
-        <TabsContent value="general" className="mt-2">
+        <TabsContent value="general" className="mt-3 min-h-0 flex-1 overflow-y-auto">
           <DocumentTemplateInfo detail={detail} />
         </TabsContent>
-        <TabsContent value="code" className="mt-2 flex flex-col gap-3">
+        <TabsContent value="code" className="mt-3 flex min-h-0 flex-1 flex-col gap-3">
           <DocumentTemplateCode
             value={jsx}
             placeholders={detail.placeholders}
@@ -62,11 +62,11 @@ export const DocumentTemplateEditor: React.FC<{ templateKey: string }> = ({ temp
             </Alert>
           )}
         </TabsContent>
-        <TabsContent value="preview" className="mt-2">
+        <TabsContent value="preview" className="mt-3 flex min-h-0 flex-1 flex-col">
           <DocumentTemplatePreview templateKey={detail.key} jsx={jsx} />
         </TabsContent>
       </Tabs>
-      <div className="sticky bottom-0 z-10 -mx-3 mt-auto flex flex-wrap gap-2 border-t border-border/50 bg-background px-3 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:-mx-4 sm:px-4 md:-mx-6 md:px-6">
+      <div className="-mx-3 mt-auto flex shrink-0 flex-wrap gap-2 border-t border-border/50 bg-background px-3 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:-mx-4 sm:px-4 md:-mx-6 md:px-6">
         <Button onClick={() => void editor.save()} disabled={busy}>
           Speichern
         </Button>

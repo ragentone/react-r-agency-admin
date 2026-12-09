@@ -16,7 +16,7 @@ export const PageAdminDocumentTemplate: React.FC = () => {
   return (
     <RoutePage
       width={ADMIN_WIDTH.base}
-      scrollable={true}
+      scrollable={false}
       classes={{ scroll: 'p-0 bg-background' }}
       header={{
         fullWidth: true,
@@ -32,7 +32,7 @@ export const PageAdminDocumentTemplate: React.FC = () => {
       }}
     >
       <RoleGate roles={DOCUMENTS_ADMIN_ROLES} fallback={<AdminNoAccess />}>
-        <AdminPage slot="admin-document-template" className="pb-0 sm:pb-0 md:pb-0">
+        <AdminPage slot="admin-document-template" className="h-full min-h-0 overflow-hidden pb-0 pt-2 sm:pb-0 sm:pt-2 md:pb-0 md:pt-3">
           {key && <DocumentTemplateEditor key={key} templateKey={key} />}
         </AdminPage>
       </RoleGate>

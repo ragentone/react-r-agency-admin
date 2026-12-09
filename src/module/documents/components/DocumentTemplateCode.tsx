@@ -28,8 +28,8 @@ export const DocumentTemplateCode: React.FC<{
   );
 
   return (
-    <div className="flex flex-col gap-2">
-      <div className="relative h-[calc(100dvh-12.5rem)] min-h-96 overflow-hidden rounded-xl border border-border/50">
+    <div className="flex min-h-0 flex-1 flex-col gap-2">
+      <div className="relative min-h-0 flex-1 overflow-hidden rounded-xl border border-border/50">
         <div className="absolute right-3 top-3 z-10">
           <DocumentPlaceholderMenu placeholders={placeholders} required={required} onPick={insert} />
         </div>

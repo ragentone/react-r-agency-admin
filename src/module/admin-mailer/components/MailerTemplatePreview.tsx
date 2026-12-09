@@ -46,7 +46,7 @@ export const MailerTemplatePreview: React.FC<{ mailKey: string; jsx: string }> =
   }, [mailKey, jsx, locale, t]);
 
   return (
-    <div className="flex h-[calc(100dvh-14rem)] min-h-96 flex-col gap-2">
+    <div className="flex min-h-0 flex-1 flex-col gap-2">
       <div className="flex items-center gap-2">
         <Select value={locale} onValueChange={setLocale}>
           <SelectTrigger className="w-40 border-border/50" aria-label={t('preview.language')}>

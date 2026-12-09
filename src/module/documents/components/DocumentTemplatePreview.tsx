@@ -38,7 +38,7 @@ export const DocumentTemplatePreview: React.FC<{ templateKey: string; jsx: strin
   }, [templateKey, jsx]);
 
   return (
-    <div className="flex h-[calc(100dvh-14rem)] min-h-96 flex-col gap-2">
+    <div className="flex min-h-0 flex-1 flex-col gap-2">
       <DocumentJsxErrors errors={errors} />
       <div className="relative min-h-0 flex-1">
         {src !== null ? (
