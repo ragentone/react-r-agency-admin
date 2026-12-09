@@ -17,7 +17,7 @@ export interface IShopTaxRate {
 }
 export type IShopTaxValues = Omit<IShopTaxRate, 'id'>;
 
-export type ShopNumberKey = 'item' | 'request' | 'offer' | 'order' | 'customer' | 'invoice';
+export type ShopNumberKey = 'item' | 'request' | 'offer' | 'order' | 'customer' | 'invoice' | 'delivery';
 
 export interface IShopNumberRange {
   key: ShopNumberKey;

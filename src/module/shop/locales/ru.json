@@ -118,7 +118,8 @@
       "offer": "Предложения",
       "order": "Заказы",
       "customer": "Клиенты",
-      "invoice": "Счета"
+      "invoice": "Счета",
+      "delivery": "Накладные"
     },
     "nextValue": "Следующий: {{number}}",
     "prefix": "Префикс",

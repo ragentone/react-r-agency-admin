@@ -118,7 +118,8 @@
       "offer": "Angebote",
       "order": "Aufträge",
       "customer": "Kunden",
-      "invoice": "Rechnungen"
+      "invoice": "Rechnungen",
+      "delivery": "Lieferscheine"
     },
     "nextValue": "Nächste: {{number}}",
     "prefix": "Kürzel",

@@ -118,7 +118,8 @@
       "offer": "Offers",
       "order": "Orders",
       "customer": "Customers",
-      "invoice": "Invoices"
+      "invoice": "Invoices",
+      "delivery": "Delivery notes"
     },
     "nextValue": "Next: {{number}}",
     "prefix": "Prefix",
