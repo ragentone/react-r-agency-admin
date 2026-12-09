@@ -1,0 +1,105 @@
+{
+  "title": "Automation",
+  "subtitle": "Flows that run automatically when an event happens",
+  "menu": {
+    "label": "Automation",
+    "description": "Edit flows and view the protocol"
+  },
+  "new": "New flow",
+  "edit": "Edit flow",
+  "steps": "{{count}} step(s)",
+  "active": "Active",
+  "inactive": "Inactive",
+  "empty": {
+    "title": "No flows",
+    "text": "Create a flow, e.g. for new registrations."
+  },
+  "form": {
+    "name": "Name",
+    "trigger": "Trigger",
+    "active": "Active",
+    "steps": "Steps",
+    "addMail": "Add email",
+    "addDelay": "Add delay",
+    "save": "Save",
+    "saved": "Saved",
+    "delete": "Delete flow",
+    "deleteConfirm": "Really delete?",
+    "addNotify": "Add notification",
+    "addStop": "Add stop",
+    "triggerPick": "Choose a trigger",
+    "triggerSearch": "Search triggers",
+    "triggerEmpty": "No trigger found",
+    "triggerMissing": "Trigger is not registered. This flow will not run.",
+    "issues": "Check {{count}} entry(ies)",
+    "add": {
+      "mail": "Add email",
+      "notify": "Add notification",
+      "delay": "Add delay",
+      "stop": "Add stop"
+    },
+    "triggerSource": "Source",
+    "triggerName": "Trigger",
+    "triggerEvent": "Event",
+    "deleted": "Deleted",
+    "cancel": "Cancel",
+    "deleteText": "The flow and its steps will be deleted. This cannot be undone."
+  },
+  "step": {
+    "mail": "Email",
+    "delay": "Delay",
+    "subject": "Subject",
+    "body": "Text",
+    "bodyHint": "Placeholders: {{list}}",
+    "recipients": "Recipients",
+    "recipientsHint": "Comma-separated addresses, at most 10",
+    "delayHours": "Hours (1 to 720)",
+    "remove": "Remove step",
+    "notify": "Notification",
+    "stop": "Stop flow",
+    "stopHint": "The following steps will not run.",
+    "admins": "Recipients (admins)",
+    "adminsAll": "All admins",
+    "adminsCount": "{{count}} of {{max}} selected",
+    "adminsHint": "Leave empty = all admins. At most 10.",
+    "adminSearch": "Search admin",
+    "adminEmpty": "No admin found",
+    "removeConfirm": "Remove step?",
+    "removeText": "The step is removed from the flow. The change is saved with Save."
+  },
+  "logs": {
+    "title": "Protocol",
+    "empty": "No runs yet",
+    "done": "Done",
+    "failed": "Failed"
+  },
+  "error": {
+    "not_authorized": "Not authorized",
+    "not_found": "Flow not found",
+    "required": "Required field missing",
+    "invalid": "Invalid value",
+    "too_many": "Too many steps",
+    "unknown": "Unknown error",
+    "load": "Loading failed",
+    "step": "Step {{n}}",
+    "step_not_allowed": "This trigger does not allow this step"
+  },
+  "list": {
+    "triggerMissing": "Trigger not registered"
+  },
+  "page": {
+    "prev": "Previous page",
+    "next": "Next page",
+    "of": "Page {{page}} of {{count}}"
+  },
+  "validation": {
+    "required": "Required",
+    "max": "At most {{max}} characters",
+    "emailInvalid": "Invalid email address",
+    "recipientsMax": "At most {{max}} addresses",
+    "whole": "Please enter a whole number",
+    "hours": "Between 1 and {{max}} hours",
+    "stepsMax": "At most {{max}} steps",
+    "stepNotAllowed": "This trigger does not allow this step"
+  }
+}

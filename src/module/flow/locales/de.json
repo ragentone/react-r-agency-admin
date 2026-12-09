@@ -1,0 +1,105 @@
+{
+  "title": "Automatisierung",
+  "subtitle": "Abläufe, die bei einem Ereignis automatisch laufen",
+  "menu": {
+    "label": "Automatisierung",
+    "description": "Abläufe bearbeiten und Protokoll ansehen"
+  },
+  "new": "Neuer Ablauf",
+  "edit": "Ablauf bearbeiten",
+  "steps": "{{count}} Schritt(e)",
+  "active": "Aktiv",
+  "inactive": "Inaktiv",
+  "empty": {
+    "title": "Keine Abläufe",
+    "text": "Lege einen Ablauf an, z. B. für neue Registrierungen."
+  },
+  "form": {
+    "name": "Name",
+    "trigger": "Auslöser",
+    "active": "Aktiv",
+    "steps": "Schritte",
+    "addMail": "E-Mail hinzufügen",
+    "addDelay": "Verzögerung hinzufügen",
+    "save": "Speichern",
+    "saved": "Gespeichert",
+    "delete": "Ablauf löschen",
+    "deleteConfirm": "Wirklich löschen?",
+    "addNotify": "Benachrichtigung hinzufügen",
+    "addStop": "Ablauf beenden hinzufügen",
+    "triggerPick": "Auslöser wählen",
+    "triggerSearch": "Auslöser suchen",
+    "triggerEmpty": "Kein Auslöser gefunden",
+    "triggerMissing": "Auslöser ist nicht registriert. Dieser Ablauf läuft nicht.",
+    "issues": "{{count}} Angabe(n) prüfen",
+    "add": {
+      "mail": "E-Mail hinzufügen",
+      "notify": "Benachrichtigung hinzufügen",
+      "delay": "Verzögerung hinzufügen",
+      "stop": "Ablauf beenden hinzufügen"
+    },
+    "triggerSource": "Herkunft",
+    "triggerName": "Auslöser",
+    "triggerEvent": "Ereignis",
+    "deleted": "Gelöscht",
+    "cancel": "Abbrechen",
+    "deleteText": "Der Ablauf und seine Schritte werden gelöscht. Das lässt sich nicht rückgängig machen."
+  },
+  "step": {
+    "mail": "E-Mail",
+    "delay": "Verzögerung",
+    "subject": "Betreff",
+    "body": "Text",
+    "bodyHint": "Platzhalter: {{list}}",
+    "recipients": "Empfänger",
+    "recipientsHint": "Komma-getrennte Adressen, höchstens 10",
+    "delayHours": "Stunden (1 bis 720)",
+    "remove": "Schritt entfernen",
+    "notify": "Benachrichtigung",
+    "stop": "Ablauf beenden",
+    "stopHint": "Die folgenden Schritte werden nicht ausgeführt.",
+    "admins": "Empfänger (Admins)",
+    "adminsAll": "Alle Admins",
+    "adminsCount": "{{count}} von {{max}} ausgewählt",
+    "adminsHint": "Leer lassen = alle Admins. Höchstens 10.",
+    "adminSearch": "Admin suchen",
+    "adminEmpty": "Kein Admin gefunden",
+    "removeConfirm": "Schritt entfernen?",
+    "removeText": "Der Schritt wird aus dem Ablauf entfernt. Die Änderung wird mit Speichern übernommen."
+  },
+  "logs": {
+    "title": "Protokoll",
+    "empty": "Noch keine Ausführungen",
+    "done": "Erledigt",
+    "failed": "Fehler"
+  },
+  "error": {
+    "not_authorized": "Keine Berechtigung",
+    "not_found": "Ablauf nicht gefunden",
+    "required": "Pflichtfeld fehlt",
+    "invalid": "Ungültiger Wert",
+    "too_many": "Zu viele Schritte",
+    "unknown": "Unbekannter Fehler",
+    "load": "Laden fehlgeschlagen",
+    "step": "Schritt {{n}}",
+    "step_not_allowed": "Dieser Auslöser erlaubt diesen Schritt nicht"
+  },
+  "list": {
+    "triggerMissing": "Auslöser nicht registriert"
+  },
+  "page": {
+    "prev": "Vorherige Seite",
+    "next": "Nächste Seite",
+    "of": "Seite {{page}} von {{count}}"
+  },
+  "validation": {
+    "required": "Pflichtfeld",
+    "max": "Höchstens {{max}} Zeichen",
+    "emailInvalid": "Ungültige E-Mail-Adresse",
+    "recipientsMax": "Höchstens {{max}} Adressen",
+    "whole": "Bitte eine ganze Zahl eingeben",
+    "hours": "Zwischen 1 und {{max}} Stunden",
+    "stepsMax": "Höchstens {{max}} Schritte",
+    "stepNotAllowed": "Dieser Auslöser erlaubt diesen Schritt nicht"
+  }
+}
