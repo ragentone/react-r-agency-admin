@@ -1,5 +1,4 @@
 import { parse } from 'graphql';
-
 import { getMeshClient } from 'r-agency-mesh-client-v1/release';
 
 import { run } from '../shop/api.run';
@@ -12,9 +11,25 @@ export interface IDocumentTemplateItem {
   required: string[];
 }
 
+/** A switch of a document type, e.g. "Lieferdatum anzeigen"; templates read it as `settings.<key>`. */
+export interface IDocumentSetting {
+  key: string;
+  label: string;
+  description?: string;
+  type: 'boolean';
+  default: boolean;
+  value: boolean;
+}
+
+/** Values of the switches by key. */
+export type DocumentSettings = Record<string, boolean>;
+
 export interface IDocumentTemplateDetail extends IDocumentTemplateItem {
   jsx: string;
   defaultJsx: string;
+  settings: IDocumentSetting[];
+  /** Languages of the runtime (APP_LOCALES), e.g. `de`, `en`, `ru`. */
+  locales: string[];
 }
 
 export interface IJsxProblem {
@@ -39,13 +54,17 @@ const doc = {
     mutation AdminDocumentTemplateSaveJsx($key: String!, $jsx: String!) {
       adminDocumentTemplateSaveJsx(key: $key, jsx: $jsx) { ${RESULT} errors }
     }`),
+  saveSettings: parse(`
+    mutation AdminDocumentTemplateSaveSettings($key: String!, $settings: JSON!) {
+      adminDocumentTemplateSaveSettings(key: $key, settings: $settings) { ${RESULT} }
+    }`),
   reset: parse(`
     mutation AdminDocumentTemplateReset($key: String!) {
       adminDocumentTemplateReset(key: $key) { ${RESULT} }
     }`),
   preview: parse(`
-    query AdminDocumentTemplatePreview($key: String!, $jsx: String!) {
-      adminDocumentTemplatePreview(key: $key, jsx: $jsx) { ${RESULT} pdfBase64 errors }
+    query AdminDocumentTemplatePreview($key: String!, $jsx: String!, $settings: JSON, $locale: String) {
+      adminDocumentTemplatePreview(key: $key, jsx: $jsx, settings: $settings, locale: $locale) { ${RESULT} pdfBase64 errors }
     }`),
 };
 
@@ -79,7 +98,14 @@ export const DocumentTemplateApi = {
     run(doc.get, 'adminDocumentTemplateGet', raw => raw.template as IDocumentTemplateDetail, { key }),
   check: (key: string, jsx: string) => problems(doc.check, 'adminDocumentTemplateCheckJsx', { key, jsx }),
   save: (key: string, jsx: string) => problems(doc.save, 'adminDocumentTemplateSaveJsx', { key, jsx }, true),
+  saveSettings: (key: string, settings: DocumentSettings) =>
+    run(doc.saveSettings, 'adminDocumentTemplateSaveSettings', () => true, { key, settings }),
   reset: (key: string) => run(doc.reset, 'adminDocumentTemplateReset', () => true, { key }),
-  preview: (key: string, jsx: string) =>
-    run(doc.preview, 'adminDocumentTemplatePreview', raw => raw.pdfBase64 as string, { key, jsx }),
+  preview: (key: string, jsx: string, settings: DocumentSettings, locale: string) =>
+    run(doc.preview, 'adminDocumentTemplatePreview', raw => raw.pdfBase64 as string, {
+      key,
+      jsx,
+      settings,
+      locale,
+    }),
 };

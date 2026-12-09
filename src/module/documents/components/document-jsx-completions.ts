@@ -1,25 +1,7 @@
 import type { Completion, CompletionContext, CompletionSource } from '@codemirror/autocomplete';
 
-/** Document kit components and their props (mirrors src/shared/documents/templates/kit). */
-export const DOC_KIT: { name: string; props: string[]; void?: boolean }[] = [
-  { name: 'DocumentLayout', props: ['title'] },
-  { name: 'DocHeader', props: ['company', 'logo'], void: true },
-  { name: 'DocAddress', props: ['lines'], void: true },
-  { name: 'DocMeta', props: ['rows'], void: true },
-  { name: 'DocText', props: [] },
-  { name: 'DocNote', props: [] },
-  { name: 'DocItems', props: ['items', 'labels'], void: true },
-  { name: 'DocTotals', props: ['rows'], void: true },
-  { name: 'DocSignature', props: ['name'], void: true },
-  { name: 'DocFooter', props: ['lines'], void: true },
-];
-
-/** Filters callable in templates (mirrors jsx.filters.ts). */
-const FILTERS = [
-  { name: 'money', info: 'Betrag in Euro, z. B. money(order.total)' },
-  { name: 'date', info: 'Datum, z. B. date(order.createdAt)' },
-  { name: 'count', info: 'Anzahl eines Arrays' },
-];
+import type { IDocumentSetting } from '../template.api';
+import { DOC_KIT, FILTERS, PLACEHOLDER_INFO, PROP_VALUES } from './document-kit';
 
 /** Inserts a component as a tag pair (or a self-closing tag) and puts the cursor inside. */
 const insertComponent =
@@ -30,40 +12,89 @@ const insertComponent =
     view.dispatch({ changes: { from, to, insert: text }, selection: { anchor: cursor } });
   };
 
-/** `<DocItems ` → props of that component. */
-const propsOfTag: CompletionSource = (context: CompletionContext) => {
-  const tag = context.matchBefore(/<([A-Z]\w*)\s+\w*/);
-  if (!tag) return null;
-  const component = DOC_KIT.find(c => c.name === /<([A-Z]\w*)/.exec(tag.text)?.[1]);
-  if (!component) return null;
-  const word = context.matchBefore(/\w*/);
-  return {
-    from: word ? word.from : context.pos,
-    options: component.props.map(name => ({ label: name, type: 'property', apply: `${name}={` })),
-  };
-};
+const kitOptions = (): Completion[] =>
+  DOC_KIT.map(c => ({ label: c.name, type: 'class', detail: 'Dokument-Kit', info: c.info, apply: insertComponent(c.name, c.void) }));
 
-/** A typed word → placeholders, filters and components. After `<` only components. */
-const byWord = (placeholders: string[]): CompletionSource => (context: CompletionContext) => {
-  if (context.matchBefore(/<[A-Z]\w*\s+[^<>]*$/)) return null;
-  const open = context.matchBefore(/<\w*/);
-  if (open) {
+const placeholderOptions = (placeholders: string[], required: string[], boost: string[] = []): Completion[] =>
+  [...placeholders, 'settings'].map(name => ({
+    label: name,
+    type: 'variable',
+    detail: required.includes(name) ? 'Platzhalter · Pflicht' : name === 'settings' ? 'Einstellungen' : 'Platzhalter',
+    info: PLACEHOLDER_INFO[name],
+    boost: boost.includes(name) ? 10 : 0,
+  }));
+
+/** `settings.` → the switches of the type, with their label. */
+const settingsMember =
+  (settings: IDocumentSetting[]): CompletionSource =>
+  (context: CompletionContext) => {
+    const match = context.matchBefore(/settings\.\w*/);
+    if (!match) return null;
     return {
-      from: open.from + 1,
-      options: DOC_KIT.map(c => ({ label: c.name, type: 'class', detail: 'Dokument-Kit', apply: insertComponent(c.name, c.void) })),
+      from: match.from + 'settings.'.length,
+      options: settings.map(setting => ({
+        label: setting.key,
+        type: 'property',
+        detail: `Schalter · Standard ${setting.default ? 'an' : 'aus'}`,
+        info: [setting.label, setting.description].filter(Boolean).join(' – '),
+      })),
     };
-  }
-  const word = context.matchBefore(/\w+/);
-  if (!word && !context.explicit) return null;
-  return {
-    from: word ? word.from : context.pos,
-    options: [
-      ...placeholders.map(name => ({ label: name, type: 'variable', detail: 'Platzhalter' })),
-      ...FILTERS.map(filter => ({ label: filter.name, type: 'function', detail: 'Filter', info: filter.info, apply: `${filter.name}(` })),
-      ...DOC_KIT.map(c => ({ label: c.name, type: 'class', detail: 'Dokument-Kit', apply: insertComponent(c.name, c.void) })),
-    ],
   };
-};
+
+/** `<DocItems ` → props of that component; `items={` → the placeholders that fit that prop first. */
+const insideTag =
+  (placeholders: string[], required: string[]): CompletionSource =>
+  (context: CompletionContext) => {
+    const value = context.matchBefore(/<([A-Z]\w*)[^<>]*\s(\w+)=\{\w*$/);
+    if (value) {
+      const prop = /(\w+)=\{\w*$/.exec(value.text)?.[1] ?? '';
+      const word = context.matchBefore(/\w*/);
+      return { from: word ? word.from : context.pos, options: placeholderOptions(placeholders, required, PROP_VALUES[prop]) };
+    }
+    const tag = context.matchBefore(/<([A-Z]\w*)\s+[^<>]*$/);
+    // Inside an open `{…}` there are no props to suggest.
+    if (!tag || (tag.text.match(/\{/g)?.length ?? 0) !== (tag.text.match(/\}/g)?.length ?? 0)) return null;
+    const component = DOC_KIT.find(c => c.name === /<([A-Z]\w*)/.exec(tag.text)?.[1]);
+    if (!component) return null;
+    const used = new Set([...tag.text.matchAll(/(\w+)=/g)].map(m => m[1]));
+    const word = context.matchBefore(/\w*/);
+    return {
+      from: word ? word.from : context.pos,
+      options: component.props
+        .filter(name => !used.has(name))
+        .map(name => ({ label: name, type: 'property', detail: component.name, apply: `${name}={` })),
+    };
+  };
+
+/** A typed word → placeholders, switches as conditions, filters and components. After `<` only components. */
+const byWord =
+  (placeholders: string[], required: string[], settings: IDocumentSetting[]): CompletionSource =>
+  (context: CompletionContext) => {
+    if (context.matchBefore(/<[A-Z]\w*\s+[^<>]*$/) || context.matchBefore(/settings\.\w*/)) return null;
+    const open = context.matchBefore(/<\w*/);
+    if (open) return { from: open.from + 1, options: kitOptions() };
+    const word = context.matchBefore(/\w+/);
+    if (!word && !context.explicit) return null;
+    return {
+      from: word ? word.from : context.pos,
+      options: [
+        ...placeholderOptions(placeholders, required),
+        ...settings.map(setting => ({
+          label: `settings.${setting.key} &&`,
+          type: 'keyword',
+          detail: 'Nur wenn Schalter an',
+          info: setting.label,
+          apply: `settings.${setting.key} && `,
+        })),
+        ...FILTERS.map(f => ({ label: f.name, type: 'function', detail: 'Filter', info: f.info, apply: `${f.name}(` })),
+        ...kitOptions(),
+      ],
+    };
+  };
 
 /** All completion sources of a document template. */
-export const documentJsxCompletions = (placeholders: string[]): CompletionSource[] => [propsOfTag, byWord(placeholders)];
+export const documentJsxCompletions = (
+  placeholders: string[],
+  required: string[] = [],
+  settings: IDocumentSetting[] = []
+): CompletionSource[] => [settingsMember(settings), insideTag(placeholders, required), byWord(placeholders, required, settings)];

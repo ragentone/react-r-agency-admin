@@ -12,3 +12,6 @@ export const ADMIN_MAILER_TAB_KEY = 'admin-mailer:tab';
 
 /** sessionStorage key of the template list's scroll position. */
 export const ADMIN_MAILER_SCROLL_KEY = 'admin-mailer:templates-scroll';
+
+/** Limits of the files of a test mail, as in the runtime (TEST_ATTACHMENT_LIMITS): five files, 5 MB together. */
+export const TEST_FILE_LIMITS = { files: 5, bytes: 5 * 1024 * 1024 };

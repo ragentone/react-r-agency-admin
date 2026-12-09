@@ -1,11 +1,20 @@
 import React, { useEffect, useState } from 'react';
 
 import { pdfUrl } from '../document.pdf';
-import { DocumentTemplateApi, type IJsxProblem } from '../template.api';
+import { type DocumentSettings, DocumentTemplateApi, type IDocumentSetting, type IJsxProblem } from '../template.api';
 import { DocumentJsxErrors } from './DocumentJsxErrors';
+import { DocumentTemplateSettings } from './DocumentTemplateSettings';
 
-/** PDF preview of the JSX in the editor, rendered as soon as the tab opens. Nothing is saved. */
-export const DocumentTemplatePreview: React.FC<{ templateKey: string; jsx: string }> = ({ templateKey, jsx }) => {
+/** PDF preview of the JSX in the editor, rendered when the tab opens and on every switch change. Nothing is saved. */
+export const DocumentTemplatePreview: React.FC<{
+  templateKey: string;
+  jsx: string;
+  settings: IDocumentSetting[];
+  values: DocumentSettings;
+  onSettingChange: (key: string, value: boolean) => void;
+  locales: string[];
+}> = ({ templateKey, jsx, settings, values, onSettingChange, locales }) => {
+  const [locale, setLocale] = useState(locales.includes('de') ? 'de' : (locales[0] ?? 'de'));
   const [src, setSrc] = useState<string | null>(null);
   const [errors, setErrors] = useState<IJsxProblem[]>([]);
   const [status, setStatus] = useState<string | null>(null);
@@ -14,7 +23,7 @@ export const DocumentTemplatePreview: React.FC<{ templateKey: string; jsx: strin
   useEffect(() => {
     let cancelled = false;
     let url: string | null = null;
-    void DocumentTemplateApi.preview(templateKey, jsx).then(async result => {
+    void DocumentTemplateApi.preview(templateKey, jsx, values, locale).then(async result => {
       if (cancelled) return;
       if (result.ok && result.data) {
         url = pdfUrl(result.data);
@@ -35,12 +44,20 @@ export const DocumentTemplatePreview: React.FC<{ templateKey: string; jsx: strin
       cancelled = true;
       if (url) URL.revokeObjectURL(url);
     };
-  }, [templateKey, jsx]);
+  }, [templateKey, jsx, values, locale]);
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-2">
       <DocumentJsxErrors errors={errors} />
       <div className="relative min-h-0 flex-1">
+        <DocumentTemplateSettings
+          items={settings}
+          values={values}
+          onChange={onSettingChange}
+          locales={locales}
+          locale={locale}
+          onLocaleChange={setLocale}
+        />
         {src !== null ? (
           <iframe title="PDF-Vorschau" src={src} className="h-full w-full rounded-xl border border-border/50 bg-white" />
         ) : (

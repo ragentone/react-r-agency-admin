@@ -108,5 +108,15 @@
     "hint": "Text oder Übersetzungs-Key, z. B. sale.subject. Platzhalter wie {{number}} kommen aus dem Kontext der Mail.",
     "save": "Betreff speichern"
   },
-  "back": "Zurück"
+  "back": "Zurück",
+  "test": {
+    "attach": "Datei anhängen",
+    "attachHint": "Bis zu 5 Dateien, zusammen max. 5 MB.",
+    "remove": "{{name}} entfernen",
+    "tooLarge": "Zu viele oder zu große Dateien (max. 5 Dateien, 5 MB).",
+    "document": "Dokument anhängen",
+    "documentHint": "PDF mit Beispieldaten, in der Sprache der Testmail.",
+    "documentsEmpty": "Kein Dokumenttyp gefunden",
+    "documentSearch": "Dokument suchen"
+  }
 }

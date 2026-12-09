@@ -53,6 +53,7 @@ export const DocumentTemplateEditor: React.FC<{ templateKey: string }> = ({ temp
             value={jsx}
             placeholders={detail.placeholders}
             required={detail.required}
+            settings={detail.settings}
             onChange={editor.changeJsx}
           />
           <DocumentJsxErrors errors={jsx.trim() ? errors : []} />
@@ -63,7 +64,14 @@ export const DocumentTemplateEditor: React.FC<{ templateKey: string }> = ({ temp
           )}
         </TabsContent>
         <TabsContent value="preview" className="mt-3 flex min-h-0 flex-1 flex-col">
-          <DocumentTemplatePreview templateKey={detail.key} jsx={jsx} />
+          <DocumentTemplatePreview
+            templateKey={detail.key}
+            jsx={jsx}
+            settings={detail.settings ?? []}
+            values={editor.settings}
+            onSettingChange={editor.changeSetting}
+            locales={detail.locales ?? ['de']}
+          />
         </TabsContent>
       </Tabs>
       <div className="-mx-3 mt-auto flex shrink-0 flex-wrap gap-2 border-t border-border/50 bg-background px-3 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:-mx-4 sm:px-4 md:-mx-6 md:px-6">

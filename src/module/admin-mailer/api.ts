@@ -31,11 +31,39 @@ const doc = {
     query AdminMailTemplatePreviewJsx($key: String!, $locale: String, $jsx: String!) {
       adminMailTemplatePreviewJsx(key: $key, locale: $locale, jsx: $jsx) { ${ERRORS} preview }
     }`),
+  documentTypes: parse(`query AdminDocumentTemplateList { adminDocumentTemplateList { success error templates } }`),
   testJsx: parse(`
-    mutation AdminMailTemplateTestJsx($key: String!, $locale: String, $jsx: String!, $email: String!) {
-      adminMailTemplateTestJsx(key: $key, locale: $locale, jsx: $jsx, email: $email) { ${ERRORS} }
+    mutation AdminMailTemplateTestJsx(
+      $key: String!
+      $locale: String
+      $jsx: String!
+      $email: String!
+      $attachments: JSON
+      $documents: JSON
+    ) {
+      adminMailTemplateTestJsx(
+        key: $key
+        locale: $locale
+        jsx: $jsx
+        email: $email
+        attachments: $attachments
+        documents: $documents
+      ) { ${ERRORS} }
     }`),
 };
+
+/** A document type that can be attached to the test mail (rendered with its example data). */
+export interface IMailDocumentType {
+  key: string;
+  label: string;
+}
+
+/** A file of the test mail as the runtime expects it. */
+export interface IMailTestAttachment {
+  filename: string;
+  contentType: string;
+  contentBase64: string;
+}
 
 const client = () => getMeshClient().graphql();
 
@@ -93,9 +121,31 @@ export const MailTemplateApi = {
         }),
       'adminMailTemplatePreviewJsx'
     ),
-  testJsx: (key: string, jsx: string, email: string) =>
+  testJsx: (
+    key: string,
+    jsx: string,
+    email: string,
+    attachments: IMailTestAttachment[] = [],
+    documents: string[] = []
+  ) =>
     run<IJsxResult>(
-      () => client().mutate({ mutation: doc.testJsx as never, variables: { key, jsx, email } }),
+      () =>
+        client().mutate({
+          mutation: doc.testJsx as never,
+          variables: {
+            key,
+            jsx,
+            email,
+            attachments: attachments.length ? attachments : null,
+            documents: documents.length ? documents : null,
+          },
+        }),
       'adminMailTemplateTestJsx'
+    ),
+  /** Document types of the document module (key and label), attachable to the test mail. */
+  documentTypes: () =>
+    run<IJsxResult & { templates?: IMailDocumentType[] | null }>(
+      () => client().query({ query: doc.documentTypes as never, fetchPolicy: 'no-cache' }),
+      'adminDocumentTemplateList'
     ),
 };

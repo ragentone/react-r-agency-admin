@@ -108,5 +108,15 @@
     "hint": "Text or translation key, for example sale.subject. Placeholders like {{number}} come from the mail context.",
     "save": "Save subject"
   },
-  "back": "Back"
+  "back": "Back",
+  "test": {
+    "attach": "Attach file",
+    "attachHint": "Up to 5 files, 5 MB in total.",
+    "remove": "Remove {{name}}",
+    "tooLarge": "Too many or too large files (max. 5 files, 5 MB).",
+    "document": "Attach document",
+    "documentHint": "PDF with example data, in the language of the test mail.",
+    "documentsEmpty": "No document type found",
+    "documentSearch": "Search document"
+  }
 }

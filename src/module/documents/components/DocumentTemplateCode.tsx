@@ -4,6 +4,7 @@ import { useTheme } from '@core/theme';
 import CodeMirror, { type EditorView } from '@uiw/react-codemirror';
 import React, { useMemo, useRef } from 'react';
 
+import type { IDocumentSetting } from '../template.api';
 import { documentJsxCompletions } from './document-jsx-completions';
 import { DocumentPlaceholderMenu } from './DocumentPlaceholderMenu';
 
@@ -12,8 +13,9 @@ export const DocumentTemplateCode: React.FC<{
   value: string;
   placeholders: string[];
   required?: string[];
+  settings?: IDocumentSetting[];
   onChange: (value: string) => void;
-}> = ({ value, placeholders, required, onChange }) => {
+}> = ({ value, placeholders, required, settings, onChange }) => {
   const { theme } = useTheme();
   const viewRef = useRef<EditorView | null>(null);
   const insert = (name: string) => {
@@ -23,8 +25,8 @@ export const DocumentTemplateCode: React.FC<{
     view.focus();
   };
   const extensions = useMemo(
-    () => [javascript({ jsx: true }), autocompletion({ override: documentJsxCompletions(placeholders) })],
-    [placeholders]
+    () => [javascript({ jsx: true }), autocompletion({ override: documentJsxCompletions(placeholders, required, settings) })],
+    [placeholders, required, settings]
   );
 
   return (
