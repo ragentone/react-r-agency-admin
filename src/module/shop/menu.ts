@@ -13,7 +13,6 @@ import {
   Store,
   Truck,
   Users,
-  Workflow,
 } from 'lucide-react';
 
 import {
@@ -22,7 +21,6 @@ import {
   ADMIN_SHOP_CHECKOUT_ROUTE,
   ADMIN_SHOP_CUSTOMERS_ROUTE,
   ADMIN_SHOP_FIELDS_ROUTE,
-  ADMIN_SHOP_FLOWS_ROUTE,
   ADMIN_SHOP_HOME_ROUTE,
   ADMIN_SHOP_ITEMS_ROUTE,
   ADMIN_SHOP_MEDIA_ROUTE,
@@ -162,15 +160,6 @@ Core.menu.register({
       to: ADMIN_SHOP_CHECKOUT_ROUTE,
       roles: SHOP_ADMIN_ROLES,
       sortOrder: 0.6,
-    },
-    {
-      id: 'admin-shop-flows',
-      label: 'shop:menu.flows.label',
-      description: 'shop:menu.flows.description',
-      icon: Workflow,
-      to: ADMIN_SHOP_FLOWS_ROUTE,
-      roles: SHOP_ADMIN_ROLES,
-      sortOrder: 0.7,
     },
   ],
 });

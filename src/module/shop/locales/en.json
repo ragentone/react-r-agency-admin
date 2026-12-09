@@ -64,10 +64,6 @@
     "customers": {
       "label": "Customers",
       "description": "Customer records and requests"
-    },
-    "flows": {
-      "label": "Automation",
-      "description": "Flows: mails, notices, status"
     }
   },
   "tabs": {
@@ -511,7 +507,7 @@
       "remove": "Remove"
     },
     "minStock": "Minimum stock",
-    "minStockHint": "At this stock the flow “Low stock” starts."
+    "minStockHint": "At this stock the trigger “Stock low” fires in the flow module."
   },
   "images": {
     "add": "Add image",
@@ -1170,127 +1166,6 @@
     "tabs": {
       "profile": "Profile"
     }
-  },
-  "flows": {
-    "title": "Automation",
-    "subtitle": "Steps for requests, offers, orders and payments",
-    "new": "New flow",
-    "edit": "Edit flow",
-    "saved": "Flow saved",
-    "save": "Save",
-    "remove": "Remove",
-    "choose": "Please choose",
-    "name": "Name",
-    "event": "Trigger",
-    "active": "Active",
-    "on": "On",
-    "off": "Off",
-    "placeholders": "Placeholders: {number} number, {name} customer name, {email} email, {status} new status, {total} total",
-    "trigger": {
-      "title": "Trigger"
-    },
-    "conditions": {
-      "title": "Conditions",
-      "hint": "All conditions must match.",
-      "empty": "No condition: the flow runs on every trigger."
-    },
-    "actions": {
-      "title": "Actions",
-      "hint": "They run in this order."
-    },
-    "addCondition": "Add condition",
-    "addAction": "Add action",
-    "condition": {
-      "equals": "Value is"
-    },
-    "actionType": {
-      "mailCustomer": "Mail to customer",
-      "mailAdmin": "Mail to admins",
-      "notifyAdmin": "Notice to admins",
-      "setStatus": "Set status",
-      "mailCustom": "Send to custom emails",
-      "delay": "Delay",
-      "stop": "Stop flow",
-      "addNote": "Note on the case",
-      "adjustStock": "Adjust stock"
-    },
-    "events": {
-      "request_created": "New request",
-      "offer_answered": "Offer accepted or declined",
-      "order_status": "Order status changed",
-      "order_payment": "Payment status changed",
-      "checkout_order": "Customer placed an order",
-      "customer_created": "New customer",
-      "request_cancelled": "Request cancelled",
-      "stock_low": "Low stock"
-    },
-    "values": {
-      "accepted": "Accepted",
-      "declined": "Declined",
-      "new": "New",
-      "in_progress": "In progress",
-      "done": "Done",
-      "cancelled": "Cancelled",
-      "closed": "Closed",
-      "none": "None",
-      "waiting_deposit": "Waiting for deposit",
-      "deposit_paid": "Deposit paid",
-      "paid": "Paid"
-    },
-    "fields": {
-      "title": "Subject or heading",
-      "text": "Text",
-      "recipients": "Recipients",
-      "recipientsHint": "Separate several addresses with commas, at most 10.",
-      "hours": "Hours to wait",
-      "delta": "Change (e.g. -1 or 10)"
-    },
-    "columns": {
-      "name": "Name",
-      "event": "Trigger",
-      "steps": "Steps",
-      "active": "Status"
-    },
-    "empty": {
-      "title": "No flows yet",
-      "text": "A flow reacts to an event and runs its steps."
-    },
-    "logs": {
-      "title": "Recent runs",
-      "hint": "The latest steps of this flow.",
-      "empty": "Nothing has run yet.",
-      "condition": "Condition",
-      "result": {
-        "done": "Done",
-        "failed": "Failed",
-        "skipped": "Skipped"
-      }
-    },
-    "placeholderHints": {
-      "number": "Number of the request or order",
-      "name": "Customer name",
-      "email": "Customer email",
-      "status": "New status (e.g. in_progress)",
-      "total": "Order total in EUR",
-      "items": "Items as table",
-      "totals": "Totals and VAT",
-      "payment": "Payment note",
-      "date": "Today's date, e.g. 07.12.2026",
-      "time": "Current time, e.g. 18:52",
-      "datetime": "Date and time, e.g. 07.12.2026 18:52",
-      "date_long": "Date spelled out, e.g. 7 December 2026",
-      "date_short": "Short date, e.g. 07.12.26",
-      "date_iso": "ISO date, e.g. 2026-12-07",
-      "weekday": "Weekday, e.g. Monday",
-      "month": "Month, e.g. December",
-      "year": "Year, e.g. 2026",
-      "datetime_long": "Date spelled out with time, e.g. 7 December 2026, 18:52"
-    },
-    "editorPlaceholder": "Type your text",
-    "stopHint": "The remaining actions of this flow are not run.",
-    "placeholderSearch": "Search placeholders",
-    "placeholderEmpty": "No placeholder found",
-    "placeholderTitle": "Placeholders"
   },
   "mails": {
     "title": "Mail templates",

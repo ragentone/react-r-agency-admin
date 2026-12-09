@@ -64,10 +64,6 @@
     "customers": {
       "label": "Kunden",
       "description": "Kundenstamm und Anfragen"
-    },
-    "flows": {
-      "label": "Automatisierung",
-      "description": "Flows: Mails, Benachrichtigungen, Status"
     }
   },
   "tabs": {
@@ -511,7 +507,7 @@
       "remove": "Entfernen"
     },
     "minStock": "Mindestbestand",
-    "minStockHint": "Ab diesem Bestand startet der Flow „Lagerbestand niedrig“."
+    "minStockHint": "Ab diesem Bestand startet der Auslöser „Lagerbestand niedrig“ im Flow-Modul."
   },
   "images": {
     "add": "Bild hinzufügen",
@@ -1170,128 +1166,6 @@
     "tabs": {
       "profile": "Profil"
     }
-  },
-  "flows": {
-    "title": "Automatisierung",
-    "subtitle": "Abläufe bei Anfragen, Angeboten, Aufträgen und Zahlungen",
-    "new": "Neuer Flow",
-    "edit": "Flow bearbeiten",
-    "saved": "Flow gespeichert",
-    "save": "Speichern",
-    "remove": "Entfernen",
-    "choose": "Bitte wählen",
-    "name": "Name",
-    "event": "Auslöser",
-    "active": "Aktiv",
-    "on": "Aktiv",
-    "off": "Aus",
-    "placeholders": "Platzhalter: {number} Nummer, {name} Kundenname, {email} E-Mail, {status} neuer Status, {total} Summe",
-    "trigger": {
-      "title": "Auslöser"
-    },
-    "conditions": {
-      "title": "Bedingungen",
-      "hint": "Alle Bedingungen müssen zutreffen.",
-      "empty": "Keine Bedingung: der Flow läuft bei jedem Auslöser."
-    },
-    "actions": {
-      "title": "Aktionen",
-      "hint": "Laufen der Reihe nach."
-    },
-    "addCondition": "Bedingung hinzufügen",
-    "addAction": "Aktion hinzufügen",
-    "condition": {
-      "equals": "Wert ist"
-    },
-    "actionType": {
-      "mailCustomer": "Mail an Kunden",
-      "mailAdmin": "Mail an Admins",
-      "notifyAdmin": "Benachrichtigung an Admins",
-      "setStatus": "Status setzen",
-      "mailCustom": "Mail an eigene Adressen",
-      "delay": "Verzögerung",
-      "stop": "Flow beenden",
-      "addNote": "Notiz am Vorgang",
-      "adjustStock": "Bestand anpassen"
-    },
-    "events": {
-      "request_created": "Neue Anfrage",
-      "offer_answered": "Angebot angenommen oder abgelehnt",
-      "order_status": "Auftragsstatus geändert",
-      "order_payment": "Zahlungsstatus geändert",
-      "checkout_order": "Kunde hat bestellt",
-      "customer_created": "Neuer Kunde",
-      "request_cancelled": "Anfrage storniert",
-      "stock_low": "Lagerbestand niedrig"
-    },
-    "values": {
-      "accepted": "Angenommen",
-      "declined": "Abgelehnt",
-      "new": "Neu",
-      "in_progress": "In Arbeit",
-      "done": "Fertig",
-      "cancelled": "Storniert",
-      "closed": "Abgeschlossen",
-      "none": "Keine",
-      "waiting_deposit": "Wartet auf Anzahlung",
-      "deposit_paid": "Anzahlung bezahlt",
-      "paid": "Bezahlt",
-      "accepted_order": "Angenommen"
-    },
-    "fields": {
-      "title": "Betreff oder Überschrift",
-      "text": "Text",
-      "recipients": "Empfänger",
-      "recipientsHint": "Mehrere Adressen mit Komma trennen, höchstens 10.",
-      "hours": "Stunden warten",
-      "delta": "Änderung (z. B. -1 oder 10)"
-    },
-    "columns": {
-      "name": "Name",
-      "event": "Auslöser",
-      "steps": "Schritte",
-      "active": "Status"
-    },
-    "empty": {
-      "title": "Noch keine Flows",
-      "text": "Ein Flow reagiert auf ein Ereignis und führt Schritte aus."
-    },
-    "logs": {
-      "title": "Letzte Ausführungen",
-      "hint": "Die neuesten Schritte dieses Flows.",
-      "empty": "Noch nichts ausgeführt.",
-      "condition": "Bedingung",
-      "result": {
-        "done": "Ausgeführt",
-        "failed": "Fehler",
-        "skipped": "Übersprungen"
-      }
-    },
-    "placeholderHints": {
-      "number": "Nummer der Anfrage bzw. Bestellung",
-      "name": "Name des Kunden",
-      "email": "E-Mail des Kunden",
-      "status": "Neuer Status (z. B. in_progress)",
-      "total": "Bestellsumme in Euro",
-      "items": "Positionen als Tabelle",
-      "totals": "Summen und MwSt.",
-      "payment": "Zahlungshinweis",
-      "date": "Heutiges Datum, z. B. 07.12.2026",
-      "time": "Aktuelle Uhrzeit, z. B. 18:52",
-      "datetime": "Datum und Uhrzeit, z. B. 07.12.2026 18:52",
-      "date_long": "Datum ausgeschrieben, z. B. 7. Dezember 2026",
-      "date_short": "Kurzes Datum, z. B. 07.12.26",
-      "date_iso": "Datum ISO, z. B. 2026-12-07",
-      "weekday": "Wochentag, z. B. Montag",
-      "month": "Monat, z. B. Dezember",
-      "year": "Jahr, z. B. 2026",
-      "datetime_long": "Datum ausgeschrieben mit Uhrzeit, z. B. 7. Dezember 2026, 18:52"
-    },
-    "editorPlaceholder": "Text eingeben",
-    "stopHint": "Die übrigen Aktionen dieses Flows werden nicht ausgeführt.",
-    "placeholderSearch": "Platzhalter suchen",
-    "placeholderEmpty": "Kein Platzhalter gefunden",
-    "placeholderTitle": "Platzhalter"
   },
   "mails": {
     "title": "Mailvorlagen",
