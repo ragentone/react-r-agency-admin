@@ -11,27 +11,28 @@ import { DocumentPlaceholderMenu } from './DocumentPlaceholderMenu';
 export const DocumentTemplateCode: React.FC<{
   value: string;
   placeholders: string[];
+  required?: string[];
   onChange: (value: string) => void;
-}> = ({ value, placeholders, onChange }) => {
+}> = ({ value, placeholders, required, onChange }) => {
   const { theme } = useTheme();
   const viewRef = useRef<EditorView | null>(null);
-  const extensions = useMemo(
-    () => [javascript({ jsx: true }), autocompletion({ override: documentJsxCompletions(placeholders) })],
-    [placeholders]
-  );
-
   const insert = (name: string) => {
     const view = viewRef.current;
     if (!view) return;
     view.dispatch(view.state.replaceSelection(`{${name}}`));
     view.focus();
   };
+  const extensions = useMemo(
+    () => [javascript({ jsx: true }), autocompletion({ override: documentJsxCompletions(placeholders) })],
+    [placeholders]
+  );
 
   return (
-    <div className="relative h-[calc(100dvh-10.5rem)] min-h-96 [&_.cm-gutters]:!bg-background [&_.cm-gutters]:!border-border/50">
-      <div className="absolute right-3 top-3 z-10">
-        <DocumentPlaceholderMenu placeholders={placeholders} onPick={insert} />
-      </div>
+    <div className="flex flex-col gap-2">
+      <div className="relative h-[calc(100dvh-12.5rem)] min-h-96 overflow-hidden rounded-xl border border-border/50">
+        <div className="absolute right-3 top-3 z-10">
+          <DocumentPlaceholderMenu placeholders={placeholders} required={required} onPick={insert} />
+        </div>
         <CodeMirror
           value={value}
           height="100%"
@@ -43,6 +44,8 @@ export const DocumentTemplateCode: React.FC<{
             viewRef.current = view;
           }}
         />
+      </div>
+      {!value.trim() && <p className="text-muted-foreground">Die Vorlage ist leer.</p>}
     </div>
   );
 };

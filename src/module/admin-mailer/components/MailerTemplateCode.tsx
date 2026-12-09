@@ -34,10 +34,10 @@ export const MailerTemplateCode: React.FC<{
 
   return (
     <div className="flex flex-col gap-2">
-      <div>
-        <MailerPlaceholderMenu placeholders={placeholders ?? []} onPick={insert} />
-      </div>
-      <div className="h-[calc(100dvh-15.5rem)] min-h-96 rounded-xl border border-border/50">
+      <div className="relative h-[calc(100dvh-12.5rem)] min-h-96 overflow-hidden rounded-xl border border-border/50">
+        <div className="absolute right-3 top-3 z-10">
+          <MailerPlaceholderMenu placeholders={placeholders ?? []} onPick={insert} />
+        </div>
         <CodeMirror
           value={value}
           height="100%"

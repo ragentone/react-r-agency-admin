@@ -93,9 +93,8 @@
     "send": "Testmail senden",
     "sent": "Testmail wurde gesendet.",
     "failed": "Das hat nicht geklappt.",
-    "empty": "Noch keine Vorschau geladen. Oben rechts laden.",
-    "language": "Sprache",
-    "load": "Load"
+    "empty": "Vorschau wird erstellt …",
+    "language": "Sprache"
   },
   "drawer": {
     "label": "Bereiche des Editors",

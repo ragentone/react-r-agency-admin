@@ -26,20 +26,22 @@ export const MailerTemplateEditor: React.FC<{ mailKey: string }> = ({ mailKey })
   if (!detail) return error ? <p className="text-destructive">{error}</p> : <Skeleton className="h-40 w-full" />;
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-1 flex-col gap-4">
       {error && <p className="whitespace-pre-wrap text-destructive">{error}</p>}
       <Tabs value={tab} onValueChange={value => setTab(value as EditorTab)}>
-        <AdminTabsBar
-          label={t('drawer.label')}
-          fill
-          tabs={[
-            { value: 'general', label: t('drawer.general') },
-            { value: 'code', label: t('drawer.code') },
-            { value: 'preview', label: t('drawer.preview') },
-            { value: 'test', label: t('drawer.test') },
-          ]}
-        />
-        <TabsContent value="general" className="mt-4">
+        <div className="sticky top-0 z-20 -mx-3 bg-background px-3 py-2 sm:-mx-4 sm:px-4 md:-mx-6 md:px-6">
+          <AdminTabsBar
+            label={t('drawer.label')}
+            fill
+            tabs={[
+              { value: 'general', label: t('drawer.general') },
+              { value: 'code', label: t('drawer.code') },
+              { value: 'preview', label: t('drawer.preview') },
+              { value: 'test', label: t('drawer.test') },
+            ]}
+          />
+        </div>
+        <TabsContent value="general" className="mt-2">
           <MailerTemplateSubject
             key={detail.subject ?? ''}
             mailKey={detail.key}
@@ -48,7 +50,7 @@ export const MailerTemplateEditor: React.FC<{ mailKey: string }> = ({ mailKey })
           />
           <MailerTemplateInfo detail={detail} />
         </TabsContent>
-        <TabsContent value="code" className="mt-4 flex flex-col gap-3">
+        <TabsContent value="code" className="mt-2 flex flex-col gap-3">
           <MailerTemplateCode
             value={jsx}
             placeholders={detail.placeholders}
@@ -61,14 +63,14 @@ export const MailerTemplateEditor: React.FC<{ mailKey: string }> = ({ mailKey })
             </Alert>
           )}
         </TabsContent>
-        <TabsContent value="preview" className="mt-4">
+        <TabsContent value="preview" className="mt-2">
           <MailerTemplatePreview mailKey={detail.key} jsx={jsx} />
         </TabsContent>
-        <TabsContent value="test" className="mt-4">
+        <TabsContent value="test" className="mt-2">
           <MailerTemplateTest mailKey={detail.key} jsx={jsx} />
         </TabsContent>
       </Tabs>
-      <div className="sticky bottom-0 z-10 -mx-4 flex w-full flex-wrap gap-2 border-t border-border/50 bg-background px-4 py-3">
+      <div className="sticky bottom-0 z-10 -mx-3 mt-auto flex flex-wrap gap-2 border-t border-border/50 bg-background px-3 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:-mx-4 sm:px-4 md:-mx-6 md:px-6">
         <Button onClick={() => void editor.save()} disabled={busy}>
           {t('form.save')}
         </Button>

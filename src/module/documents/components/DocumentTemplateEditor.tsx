@@ -1,150 +1,80 @@
+import { useBlocker } from '@tanstack/react-router';
 import { Alert, AlertDescription } from '@ui/shad-cn/components/alert.tsx';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Skeleton } from '@ui/shad-cn/components/skeleton.tsx';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@ui/shad-cn/components/tooltip.tsx';
-import { Eye, RotateCcw, Save, ShieldCheck } from 'lucide-react';
-import React, { useEffect, useState } from 'react';
-import { toast } from 'sonner';
+import { Tabs, TabsContent } from '@ui/shad-cn/components/tabs.tsx';
+import React, { useState } from 'react';
 
-import { pdfUrl } from '../document.pdf';
-import { DocumentTemplateApi, type IJsxProblem } from '../template.api';
-import { DocumentPreviewDrawer } from './DocumentPreviewDrawer';
+import { AdminTabsBar } from '../../admin/ui/AdminTabsBar';
+import { useDocumentTemplateEditor } from '../hooks/use-document-template-editor';
+import { DocumentJsxErrors } from './DocumentJsxErrors';
+import { DocumentResetDialog } from './DocumentResetDialog';
 import { DocumentTemplateCode } from './DocumentTemplateCode';
+import { DocumentTemplateInfo } from './DocumentTemplateInfo';
+import { DocumentTemplatePreview } from './DocumentTemplatePreview';
 
-/** Icon-only footer action with a tooltip; the label is the accessible name. */
-const FooterAction: React.FC<{
-  label: string;
-  icon: React.ReactNode;
-  primary?: boolean;
-  disabled?: boolean;
-  onClick: () => void;
-}> = ({ label, icon, primary, disabled, onClick }) => (
-  <Tooltip>
-    <TooltipTrigger asChild>
-      <Button
-        size="icon-lg"
-        variant={primary ? 'default' : 'ghost'}
-        aria-label={label}
-        disabled={disabled}
-        onClick={onClick}
-      >
-        {icon}
-      </Button>
-    </TooltipTrigger>
-    <TooltipContent>{label}</TooltipContent>
-  </Tooltip>
-);
+type EditorTab = 'general' | 'code' | 'preview';
 
-/** Result of an action as a toast, like the notifications of the app. */
-const say = (text: string, ok: boolean) => (ok ? toast.success(text) : toast.error(text));
-
-/** Editor of one document template: code in the middle, check / preview / save / reset in a fixed footer. */
+/** Editor of one document type: General, Code (JSX in CodeMirror) and Preview; save and reset below the tabs. */
 export const DocumentTemplateEditor: React.FC<{ templateKey: string }> = ({ templateKey }) => {
-  const [jsx, setJsx] = useState('');
-  const [original, setOriginal] = useState('');
-  const [placeholders, setPlaceholders] = useState<string[]>([]);
-  const [problems, setProblems] = useState<IJsxProblem[]>([]);
-  const [loadError, setLoadError] = useState<string | null>(null);
-  const [loaded, setLoaded] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const [previewOpen, setPreviewOpen] = useState(false);
+  const [tab, setTab] = useState<EditorTab>('general');
+  const [confirmReset, setConfirmReset] = useState(false);
+  const editor = useDocumentTemplateEditor(templateKey);
+  const { detail, jsx, errors, busy, error, notice, dirty } = editor;
 
-  // Release the previous preview's object URL when a new one replaces it or the editor closes.
-  useEffect(() => () => {
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-  }, [previewUrl]);
+  // Leaving the page or closing the tab with unsaved changes asks first.
+  useBlocker({
+    shouldBlockFn: () => dirty && !window.confirm('Ungespeicherte Änderungen verwerfen?'),
+    enableBeforeUnload: () => dirty,
+  });
 
-  useEffect(() => {
-    DocumentTemplateApi.get(templateKey).then(result => {
-      if (!result.ok || !result.data) return setLoadError(result.error ?? 'error.unknown');
-      setJsx(result.data.jsx);
-      setOriginal(result.data.jsx);
-      setPlaceholders(result.data.placeholders);
-      setLoaded(true);
-    });
-  }, [templateKey]);
-
-  const run = async (action: () => Promise<void>) => {
-    setBusy(true);
-    await action();
-    setBusy(false);
-  };
-
-  const check = () =>
-    run(async () => {
-      const result = await DocumentTemplateApi.check(templateKey, jsx);
-      setProblems(result.errors);
-      if (!result.ok) say(result.error ?? 'error.unknown', false);
-      else if (result.errors.length === 0) say('Vorlage ist gültig.', true);
-      else say('Die Vorlage hat Fehler.', false);
-    });
-
-  const save = () =>
-    run(async () => {
-      const result = await DocumentTemplateApi.save(templateKey, jsx);
-      setProblems(result.errors);
-      if (!result.ok) return say(result.error ?? 'error.unknown', false);
-      if (result.errors.length === 0) {
-        setOriginal(jsx);
-        say('Gespeichert. Neue Dokumente nutzen diese Vorlage.', true);
-      } else say('Nicht gespeichert: Die Vorlage hat Fehler.', false);
-    });
-
-  const reset = () =>
-    run(async () => {
-      const result = await DocumentTemplateApi.reset(templateKey);
-      if (!result.ok) return say(result.error ?? 'error.unknown', false);
-      const fresh = await DocumentTemplateApi.get(templateKey);
-      if (fresh.ok && fresh.data) {
-        setJsx(fresh.data.jsx);
-        setOriginal(fresh.data.jsx);
-      }
-      setProblems([]);
-      say('Auf die Standardvorlage zurückgesetzt.', true);
-    });
-
-  const preview = () =>
-    run(async () => {
-      const result = await DocumentTemplateApi.preview(templateKey, jsx);
-      if (result.ok && result.data) {
-        setPreviewUrl(pdfUrl(result.data));
-        setPreviewOpen(true);
-      } else
-        say(
-          result.error === 'no_document'
-            ? 'Noch kein festgeschriebenes Dokument für die Vorschau.'
-            : result.error ?? 'error.unknown',
-          false
-        );
-    });
-
-  if (!loaded)
-    return loadError ? <p className="text-destructive">{loadError}</p> : <Skeleton className="h-40 w-full" />;
-
-  const dirty = jsx !== original;
+  if (!detail) return error ? <p className="text-destructive">{error}</p> : <Skeleton className="h-40 w-full" />;
 
   return (
-    <div className="flex flex-col">
-      <DocumentTemplateCode value={jsx} placeholders={placeholders} onChange={setJsx} />
-      {problems.length > 0 && (
-        <Alert variant="destructive" className="mt-4 border-border/50">
-          <AlertDescription>
-            {problems.map((problem, index) => (
-              <span key={index} className="block">
-                Zeile {problem.line}, Spalte {problem.column}: {problem.message}
-              </span>
-            ))}
-          </AlertDescription>
-        </Alert>
-      )}
-      <DocumentPreviewDrawer open={previewOpen} onOpenChange={setPreviewOpen} src={previewUrl} />
-      <div className="sticky bottom-0 z-10 flex w-full gap-2 border-t border-border/50 bg-background px-3 py-3">
-        <FooterAction label="Prüfen" icon={<ShieldCheck className="size-6" />} disabled={busy} onClick={check} />
-        <FooterAction label="Vorschau" icon={<Eye className="size-6" />} disabled={busy} onClick={preview} />
-        <FooterAction label="Speichern" icon={<Save className="size-6" />} primary disabled={busy || !dirty} onClick={save} />
-        <FooterAction label="Zurücksetzen" icon={<RotateCcw className="size-6" />} disabled={busy} onClick={reset} />
+    <div className="flex flex-1 flex-col gap-4">
+      {error && <p className="whitespace-pre-wrap text-destructive">{error}</p>}
+      <Tabs value={tab} onValueChange={value => setTab(value as EditorTab)}>
+        <div className="sticky top-0 z-20 -mx-3 bg-background px-3 py-2 sm:-mx-4 sm:px-4 md:-mx-6 md:px-6">
+          <AdminTabsBar
+            label="Vorlage"
+            fill
+            tabs={[
+              { value: 'general', label: 'Allgemein' },
+              { value: 'code', label: 'Code' },
+              { value: 'preview', label: 'Vorschau' },
+            ]}
+          />
+        </div>
+        <TabsContent value="general" className="mt-2">
+          <DocumentTemplateInfo detail={detail} />
+        </TabsContent>
+        <TabsContent value="code" className="mt-2 flex flex-col gap-3">
+          <DocumentTemplateCode
+            value={jsx}
+            placeholders={detail.placeholders}
+            required={detail.required}
+            onChange={editor.changeJsx}
+          />
+          <DocumentJsxErrors errors={jsx.trim() ? errors : []} />
+          {notice && (
+            <Alert className="border-border/50">
+              <AlertDescription>{notice}</AlertDescription>
+            </Alert>
+          )}
+        </TabsContent>
+        <TabsContent value="preview" className="mt-2">
+          <DocumentTemplatePreview templateKey={detail.key} jsx={jsx} />
+        </TabsContent>
+      </Tabs>
+      <div className="sticky bottom-0 z-10 -mx-3 mt-auto flex flex-wrap gap-2 border-t border-border/50 bg-background px-3 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:-mx-4 sm:px-4 md:-mx-6 md:px-6">
+        <Button onClick={() => void editor.save()} disabled={busy}>
+          Speichern
+        </Button>
+        <Button variant="outline" className="border-border/50" onClick={() => setConfirmReset(true)} disabled={busy}>
+          Zurücksetzen
+        </Button>
       </div>
+      <DocumentResetDialog open={confirmReset} onOpenChange={setConfirmReset} onConfirm={() => void editor.reset()} />
     </div>
   );
 };

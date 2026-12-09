@@ -34,7 +34,7 @@ export const PageAdminMailerTemplate: React.FC = () => {
       }}
     >
       <RoleGate roles={ADMIN_MAILER_ROLES} fallback={<AdminNoAccess />}>
-        <AdminPage slot="admin-mailer-template">
+        <AdminPage slot="admin-mailer-template" className="pb-0 sm:pb-0 md:pb-0">
           {mailKey && <MailerTemplateEditor key={mailKey} mailKey={mailKey} />}
         </AdminPage>
       </RoleGate>

@@ -5,3 +5,6 @@ export const ADMIN_DOCUMENT_TEMPLATE_ROUTE = `${ADMIN_DOCUMENT_TEMPLATES_ROUTE}/
 export const documentTemplatePath = (key: string) =>
   `${ADMIN_DOCUMENT_TEMPLATES_ROUTE}/${encodeURIComponent(key)}`;
 export const DOCUMENTS_ADMIN_ROLES = 'admin:user';
+
+/** sessionStorage key of the template list's scroll position. */
+export const ADMIN_DOCUMENTS_SCROLL_KEY = 'admin-documents:templates-scroll';

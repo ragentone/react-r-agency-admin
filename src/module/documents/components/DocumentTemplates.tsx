@@ -1,5 +1,7 @@
 import { useNavigate } from '@tanstack/react-router';
 import { Badge } from '@ui/shad-cn/components/badge.tsx';
+import { Button } from '@ui/shad-cn/components/button.tsx';
+import { Skeleton } from '@ui/shad-cn/components/skeleton.tsx';
 import {
   Table,
   TableBody,
@@ -8,49 +10,55 @@ import {
   TableHeader,
   TableRow,
 } from '@ui/shad-cn/components/table.tsx';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 
 import { AdminPanel } from '../../admin/ui/AdminPanel';
-import { documentTemplatePath } from '../const';
-import { DocumentTemplateApi, type IDocumentTemplateItem } from '../template.api';
+import { useScrollRestore } from '../../admin-mailer/hooks/use-scroll-restore';
+import { ADMIN_DOCUMENTS_SCROLL_KEY, documentTemplatePath } from '../const';
+import { useDocumentTemplates } from '../hooks/use-document-templates';
 
-/** Vorlagen tab: every registered document type; a row opens its template page. */
+/** Vorlagen: every registered document type with its state; a row opens its template page. */
 export const DocumentTemplates: React.FC = () => {
   const navigate = useNavigate();
-  const [rows, setRows] = useState<IDocumentTemplateItem[]>([]);
-  const [error, setError] = useState<string | null>(null);
+  const { data, loading, reload } = useDocumentTemplates();
+  const scrollRef = React.useRef<HTMLDivElement>(null);
+  useScrollRestore(scrollRef, ADMIN_DOCUMENTS_SCROLL_KEY, !!data);
 
-  useEffect(() => {
-    DocumentTemplateApi.list().then(result => {
-      if (result.ok) setRows(result.data ?? []);
-      else setError(result.error ?? 'error.unknown');
-    });
-  }, []);
+  if (!data && loading) return <Skeleton className="h-40 w-full" />;
+  if (!data) {
+    return (
+      <div className="flex flex-col items-start gap-3">
+        <p className="text-muted-foreground">Vorlagen konnten nicht geladen werden.</p>
+        <Button variant="outline" onClick={reload}>
+          Erneut versuchen
+        </Button>
+      </div>
+    );
+  }
 
   return (
-    <div className="flex flex-col gap-4">
-      {error && <p className="text-sm text-red-600">{error}</p>}
-      <AdminPanel flush>
+    <div ref={scrollRef}>
+      <AdminPanel>
         <Table>
           <TableHeader>
-            <TableRow className="border-border/50">
-              <TableHead>Dokumenttyp</TableHead>
+            <TableRow>
               <TableHead>Schlüssel</TableHead>
+              <TableHead>Dokumenttyp</TableHead>
               <TableHead>Stand</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {rows.map(row => (
+            {data.map(row => (
               <TableRow
                 key={row.key}
-                className="cursor-pointer border-border/50"
+                className="cursor-pointer"
                 onClick={() => void navigate({ to: documentTemplatePath(row.key) })}
               >
-                <TableCell className="font-bold">{row.label}</TableCell>
-                <TableCell className="font-mono text-xs">{row.key}</TableCell>
+                <TableCell className="font-bold">{row.key}</TableCell>
+                <TableCell>{row.label}</TableCell>
                 <TableCell>
-                  <Badge variant={row.customized ? 'default' : 'outline'} className="border-border/50">
-                    {row.customized ? 'angepasst' : 'Standard'}
+                  <Badge variant="outline" className="border-border/50">
+                    {row.customized ? 'Angepasst' : 'Standard'}
                   </Badge>
                 </TableCell>
               </TableRow>

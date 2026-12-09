@@ -26,11 +26,11 @@ export const MailerPlaceholderMenu: React.FC<{
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="icon" className="size-10 rounded-md" aria-label={t('code.placeholders')} title={t('code.placeholders')}>
+        <Button variant="outline" size="icon-lg" className="size-10 rounded-md bg-background shadow-sm" aria-label={t('code.placeholders')} title={t('code.placeholders')}>
           <Braces className="size-5" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-72 p-0">
+      <DropdownMenuContent align="end" className="w-72 p-0">
         <Command>
           <CommandInput placeholder={t('code.searchPlaceholders')} />
           <CommandList className="max-h-80">
