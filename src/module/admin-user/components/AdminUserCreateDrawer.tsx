@@ -1,6 +1,4 @@
-import { AppFormDrawer } from '@ui/patterns';
-import { Input } from '@ui/shad-cn/components/input.tsx';
-import { Switch } from '@ui/shad-cn/components/switch.tsx';
+import { AdminDetailDrawer, AdminInput, AdminSwitch } from '@ui/admin-kit';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -10,7 +8,6 @@ import { AdminPasswordFields } from './AdminPasswordFields';
 const EMPTY: IAdminUserCreateValues = { alias: '', email: '', password: '', confirmed: true };
 const ALIAS = /^[A-Za-z0-9_]{3,16}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const LABEL = 'text-caption font-medium text-foreground';
 
 export interface IAdminUserCreateDrawerProps {
   open: boolean;
@@ -75,8 +72,7 @@ export const AdminUserCreateDrawer: React.FC<IAdminUserCreateDrawerProps> = ({
   const repeatError = repeat === values.password ? null : t('users.create.passwordMismatch');
   const invalid = Boolean(errors.alias || errors.email || errors.password || repeatError);
 
-  const submit = async (event: React.FormEvent) => {
-    event.preventDefault();
+  const submit = async () => {
     setTouched(true);
     if (invalid || saving || checking.alias || checking.email) return;
     const error = await onSubmit({
@@ -96,55 +92,46 @@ export const AdminUserCreateDrawer: React.FC<IAdminUserCreateDrawerProps> = ({
     void check(key, key === 'email' ? value.toLowerCase() : value);
   };
 
-  const field = (
-    key: 'alias' | 'email',
-    label: string,
-    props: React.ComponentProps<typeof Input>
-  ) => (
-    <div className="space-y-1.5">
-      <label htmlFor={`admin-create-${key}`} className={LABEL}>
-        {label}
-      </label>
-      <Input
-        id={`admin-create-${key}`}
-        value={values[key]}
-        onChange={event => set(key, event.target.value)}
-        onBlur={() => blur(key)}
-        aria-invalid={(touched || taken[key]) && Boolean(errors[key])}
-        disabled={saving}
-        className="h-11 rounded-lg text-base sm:text-body"
-        {...props}
-      />
-      {(touched || taken[key]) && errors[key] && (
-        <p className="text-caption text-destructive" role="alert">
-          {errors[key]}
-        </p>
-      )}
-    </div>
-  );
-
   return (
-    <AppFormDrawer
+    <AdminDetailDrawer
+      narrow
       open={open}
       onOpenChange={onOpenChange}
       title={t('users.create.title')}
       description={t('users.create.description')}
-      onSubmit={event => void submit(event)}
-      submitLabel={t('users.create.submit')}
+      loaded
       busy={saving}
+      dirty={Boolean(values.alias || values.email || values.password)}
+      valid={!invalid}
+      onSave={() => void submit()}
+      saveLabel={t('users.create.submit')}
     >
-      <div className="space-y-4 px-4 py-4">
-        {field('alias', t('users.create.alias'), {
-          autoComplete: 'off',
-          autoCapitalize: 'none',
-          maxLength: 16,
-        })}
-        {field('email', t('users.create.email'), {
-          type: 'email',
-          autoComplete: 'off',
-          autoCapitalize: 'none',
-          inputMode: 'email',
-        })}
+      <div className="flex flex-col gap-5">
+        <AdminInput
+          id="admin-create-alias"
+          label={t('users.create.alias')}
+          value={values.alias}
+          onChange={event => set('alias', event.target.value)}
+          onBlur={() => blur('alias')}
+          disabled={saving}
+          maxLength={16}
+          autoComplete="off"
+          autoCapitalize="none"
+          error={(touched || taken.alias) && errors.alias ? errors.alias : null}
+        />
+        <AdminInput
+          id="admin-create-email"
+          label={t('users.create.email')}
+          value={values.email}
+          onChange={event => set('email', event.target.value)}
+          onBlur={() => blur('email')}
+          disabled={saving}
+          type="email"
+          inputMode="email"
+          autoComplete="off"
+          autoCapitalize="none"
+          error={(touched || taken.email) && errors.email ? errors.email : null}
+        />
         <AdminPasswordFields
           password={values.password}
           repeat={repeat}
@@ -158,20 +145,14 @@ export const AdminUserCreateDrawer: React.FC<IAdminUserCreateDrawerProps> = ({
           repeatError={repeatError}
           disabled={saving}
         />
-        <div className="flex items-center justify-between gap-4 rounded-lg border border-border/50 p-3">
-          <label htmlFor="admin-create-confirmed" className="min-w-0 flex-1 space-y-0.5">
-            <span className="block text-body font-medium">{t('users.create.confirmed')}</span>
-            <span className="block text-caption text-muted-foreground">
-              {t('users.create.confirmedHint')}
-            </span>
-          </label>
-          <Switch
-            id="admin-create-confirmed"
-            checked={values.confirmed}
-            onCheckedChange={checked => setValues(prev => ({ ...prev, confirmed: checked }))}
-            disabled={saving}
-          />
-        </div>
+        <AdminSwitch
+          id="admin-create-confirmed"
+          label={t('users.create.confirmed')}
+          description={t('users.create.confirmedHint')}
+          checked={values.confirmed}
+          onChange={checked => setValues(prev => ({ ...prev, confirmed: checked }))}
+          disabled={saving}
+        />
         <p className="text-caption text-muted-foreground">{t('users.create.note')}</p>
         {serverError && (
           <p className="text-caption text-destructive" role="alert">
@@ -179,6 +160,6 @@ export const AdminUserCreateDrawer: React.FC<IAdminUserCreateDrawerProps> = ({
           </p>
         )}
       </div>
-    </AppFormDrawer>
+    </AdminDetailDrawer>
   );
 };

@@ -1,3 +1,5 @@
+import type { ISystemDeployHistory, ISystemStorage } from '@module/admin-system/types';
+import { formatBytes } from '@module/admin-system/utils';
 import { Progress } from '@ui/shad-cn/components/progress.tsx';
 import { Skeleton } from '@ui/shad-cn/components/skeleton.tsx';
 import { HardDrive, Rocket } from 'lucide-react';
@@ -6,8 +8,6 @@ import { useTranslation } from 'react-i18next';
 
 import { ADMIN_SYSTEM_ROUTE } from '../../const';
 import { formatAgo } from '../../stats/utils';
-import type { ISystemDeployHistory, ISystemStorage } from '../../system/types';
-import { formatBytes } from '../../system/utils';
 import { rememberSystemTab } from '../utils';
 import { HomeError, HomeSection } from './HomeSection';
 

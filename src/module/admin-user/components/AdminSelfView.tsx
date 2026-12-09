@@ -1,6 +1,6 @@
 import { useAuthStore } from '@core/auth/auth.store.tsx';
 import type { AdminRoleUpdate, IAdminRoleResult, IAdminUser } from '@module/admin/types';
-import { Button } from '@ui/shad-cn/components/button.tsx';
+import { AdminButton } from '@ui/admin-kit';
 import { Skeleton } from '@ui/shad-cn/components/skeleton.tsx';
 import { ShieldCheck } from 'lucide-react';
 import React, { useEffect } from 'react';
@@ -30,9 +30,9 @@ export const AdminSelfView: React.FC<IAdminSelfViewProps> = ({ saving, onUpdate 
       return (
         <div role="alert" className="px-8 py-16 text-center">
           <p className="text-body text-muted-foreground">{t('error.load')}</p>
-          <Button onClick={() => selfId && void load(selfId)} size="lg" className="mt-4">
+          <AdminButton onClick={() => selfId && void load(selfId)} className="mt-4">
             {t('retry')}
-          </Button>
+          </AdminButton>
         </div>
       );
     }

@@ -1,5 +1,6 @@
 import { CmsContainer } from '@core/cms';
 import { PluginSlot } from '@core/plugin';
+import { SystemApi } from '@module/admin-system/api';
 import { RoutePage } from '@router/components';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -14,7 +15,6 @@ import { HomeWelcome } from '../home/components/HomeWelcome';
 import { useAdminAccess } from '../hooks';
 import { StatsUserDrawer } from '../stats/components/StatsUserDrawer';
 import { useStatsQuery } from '../stats/hooks/use.stats.query';
-import { SystemApi } from '../system/api';
 import { ADMIN_SCROLL, ADMIN_WIDTH, AdminHeading, AdminPage } from '../ui/AdminPage';
 
 /**

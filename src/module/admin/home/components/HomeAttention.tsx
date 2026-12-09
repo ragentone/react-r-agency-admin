@@ -1,3 +1,5 @@
+import type { ISystemDeployHistory, ISystemStorage } from '@module/admin-system/types';
+import { formatBytes } from '@module/admin-system/utils';
 import { Link } from '@tanstack/react-router';
 import { cn } from '@ui/lib/utils';
 import { Badge } from '@ui/shad-cn/components/badge.tsx';
@@ -7,8 +9,6 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ADMIN_SYSTEM_ROUTE } from '../../const';
-import type { ISystemDeployHistory, ISystemStorage } from '../../system/types';
-import { formatBytes } from '../../system/utils';
 import { rememberSystemTab } from '../utils';
 import { HomeError, HomeSection } from './HomeSection';
 

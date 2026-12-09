@@ -1,4 +1,4 @@
-import { Switch } from '@ui/shad-cn/components/switch';
+import { AdminSwitch } from '@ui/admin-kit';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -25,14 +25,14 @@ export const AdminAuthFlagsSection: React.FC = () => {
     <div className="flex flex-col border-b border-border/50">
       <p className="px-4 pt-3 text-sm font-medium">{t('registration.signIn')}</p>
       {ROWS.map(row => (
-        <label key={row.key} className="flex min-h-11 items-center justify-between gap-3 px-4 py-3">
-          <span className="text-sm">{t(row.label)}</span>
-          <Switch
-            checked={flags[row.key]}
-            disabled={loading || saving || error}
-            onCheckedChange={value => void toggle(row.key, value)}
-          />
-        </label>
+        <AdminSwitch
+          key={row.key}
+          className="px-4"
+          label={t(row.label)}
+          checked={flags[row.key]}
+          disabled={loading || saving || error}
+          onChange={value => void toggle(row.key, value)}
+        />
       ))}
       {(error || failed) && (
         <p className="text-destructive px-4 pb-3 text-sm">

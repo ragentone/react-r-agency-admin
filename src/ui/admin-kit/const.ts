@@ -11,6 +11,11 @@ export const ADMIN_DETAIL_DRAWER = {
   style: { '--drawer-content-width': 'min(94dvw, 56rem)' } as CSSProperties,
 };
 
+/** Narrow detail drawer: forms and short lists (same width as the small drawers). */
+export const ADMIN_DETAIL_DRAWER_NARROW = {
+  style: { '--drawer-content-width': 'min(94dvw, 28rem)' } as CSSProperties,
+};
+
 /** Page widths: mobile first, the canvas only grows on large screens. */
 export const ADMIN_WIDTH = { wide: 1200, base: 1040, narrow: 820 } as const;
 

@@ -1,3 +1,4 @@
+import { AdminButton } from '@ui/admin-kit';
 import {
   AlertDialog,
   AlertDialogContent,
@@ -6,7 +7,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@ui/shad-cn/components/alert-dialog.tsx';
-import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Copy } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -46,15 +46,13 @@ const Row: React.FC<{ label: string; value: string; mono?: boolean }> = ({
         <span className={`min-w-0 flex-1 truncate text-body ${mono ? 'font-mono' : ''}`}>
           {value}
         </span>
-        <Button
-          type="button"
+        <AdminButton
           variant="ghost"
           size="icon-md"
           onClick={() => void copy()}
           aria-label={t('users.created.copy', { label })}
-        >
-          <Copy className="size-4" aria-hidden="true" />
-        </Button>
+          icon={<Copy className="size-4" aria-hidden="true" />}
+        />
       </div>
     </div>
   );
@@ -87,9 +85,9 @@ export const AdminUserCredentialsDialog: React.FC<IAdminUserCredentialsDialogPro
               {credentials.confirmed ? t('users.created.confirmed') : t('users.created.mailSent')}
             </p>
             <AlertDialogFooter className="flex-col gap-3 sm:flex-col sm:space-x-0">
-              <Button type="button" size="lg" fullWidth onClick={onClose}>
+              <AdminButton fullWidth onClick={onClose}>
                 {t('users.created.done')}
-              </Button>
+              </AdminButton>
             </AlertDialogFooter>
           </>
         )}

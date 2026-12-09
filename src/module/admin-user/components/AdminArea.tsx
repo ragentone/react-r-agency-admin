@@ -1,7 +1,6 @@
 import { useRoles } from '@core/auth/roles/use.roles.ts';
-import { AdminPage } from '@module/admin/ui/AdminPage';
-import { AdminPanel } from '@module/admin/ui/AdminPanel';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@ui/shad-cn/components/tabs.tsx';
+import { AdminPage, AdminPanel, AdminTabsBar, type IAdminTab } from '@ui/admin-kit';
+import { Tabs, TabsContent } from '@ui/shad-cn/components/tabs.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -12,10 +11,7 @@ import { AdminSelfView } from './AdminSelfView';
 import { AdminUsersView } from './AdminUsersView';
 import { AdminUserTablesView } from './AdminUserTablesView';
 
-const TABS = ['users', 'self', 'registration', 'tables'] as const;
-const ADMINS_TAB = 'admins';
-
-/** `/admin` (user management): segmented tabs "Users | My roles" above one panel. Pages: `AdminPagesArea`. */
+/** `/admin` (user management): tabs above one view. Pages: `AdminPagesArea` in the admin module. */
 export const AdminArea: React.FC = () => {
   const { t } = useTranslation('admin-user');
   const { saving, update } = useAdminRoleUpdate();
@@ -23,51 +19,39 @@ export const AdminArea: React.FC = () => {
   // Only the super administrator manages the admin accounts.
   const showAdmins = can('super:admin:user');
   const shared = { saving, onUpdate: update };
+  const tabs: IAdminTab[] = [
+    { value: 'users', label: t('tabs.users') },
+    { value: 'self', label: t('tabs.self') },
+    { value: 'registration', label: t('tabs.registration') },
+    { value: 'tables', label: t('tabs.tables') },
+    ...(showAdmins ? [{ value: 'admins', label: t('tabs.admins') }] : []),
+  ];
 
   return (
-    <AdminPage slot="admin">
+    <AdminPage title={t('title')} description={t('subtitle')} width="base" slot="admin-user">
       <Tabs defaultValue="users" className="flex flex-col gap-4">
-        <TabsList aria-label={t('title')} className="h-10 w-full justify-start sm:w-fit">
-          {TABS.map(value => (
-            <TabsTrigger
-              key={value}
-              value={value}
-              className="h-8 flex-1 px-4 font-semibold sm:flex-none"
-            >
-              {t(`tabs.${value}`)}
-            </TabsTrigger>
-          ))}
-          {showAdmins && (
-            <TabsTrigger value={ADMINS_TAB} className="h-8 flex-1 px-4 font-semibold sm:flex-none">
-              {t(`tabs.${ADMINS_TAB}`)}
-            </TabsTrigger>
-          )}
-        </TabsList>
+        <AdminTabsBar tabs={tabs} label={t('title')} fill />
         <TabsContent value="users" className="mt-0">
-          <AdminPanel flush={true}>
-            <AdminUsersView {...shared} />
-          </AdminPanel>
+          <AdminUsersView {...shared} />
         </TabsContent>
         <TabsContent value="self" className="mt-0">
-          <AdminPanel flush={true}>
+          <AdminPanel flush>
             <AdminSelfView {...shared} />
           </AdminPanel>
         </TabsContent>
         <TabsContent value="registration" className="mt-0">
-          <AdminPanel flush={true}>
+          <AdminPanel flush>
             <AdminRegistrationView />
           </AdminPanel>
         </TabsContent>
         <TabsContent value="tables" className="mt-0">
-          <AdminPanel flush={true}>
+          <AdminPanel flush>
             <AdminUserTablesView />
           </AdminPanel>
         </TabsContent>
         {showAdmins && (
-          <TabsContent value={ADMINS_TAB} className="mt-0">
-            <AdminPanel flush={true}>
-              <AdminAdminsView {...shared} />
-            </AdminPanel>
+          <TabsContent value="admins" className="mt-0">
+            <AdminAdminsView {...shared} />
           </TabsContent>
         )}
       </Tabs>

@@ -1,7 +1,7 @@
 import { useRoles } from '@core/auth/roles/use.roles.ts';
 import { AdminBanPanel } from '@core/security/components/AdminBanPanel.tsx';
 import type { AdminRoleUpdate, IAdminRoleResult, IAdminUser } from '@module/admin/types';
-import { AppDrawer } from '@ui/patterns';
+import { AdminDetailDrawer } from '@ui/admin-kit';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -23,7 +23,7 @@ export interface IAdminUserDrawerProps {
   onForceDeleted?: (user: IAdminUser) => void;
 }
 
-/** Bottom drawer: one user – roles and ban. */
+/** Right drawer: one user – roles, ban and deletion. Closing is blocked while saving. */
 export const AdminUserDrawer: React.FC<IAdminUserDrawerProps> = ({
   open,
   onOpenChange,
@@ -36,35 +36,25 @@ export const AdminUserDrawer: React.FC<IAdminUserDrawerProps> = ({
 }) => {
   const { t } = useTranslation('admin-user');
   const { can } = useRoles();
-  const canDelete =
-    Boolean(onDeleted) &&
-    can('super:admin:user') &&
-    Boolean(user) &&
-    !user?.superUser &&
-    !user?.self;
-  const canForceDelete =
-    Boolean(onForceDeleted) &&
-    can('super:admin:user') &&
-    Boolean(user) &&
-    !user?.superUser &&
-    !user?.self;
+  const deletable = can('super:admin:user') && Boolean(user) && !user?.superUser && !user?.self;
+  const canDelete = Boolean(onDeleted) && deletable;
+  const canForceDelete = Boolean(onForceDeleted) && deletable;
   const close = (next: boolean) => {
     if (!saving) onOpenChange(next);
   };
 
   return (
-    <AppDrawer
+    <AdminDetailDrawer
+      narrow
       open={open}
       onOpenChange={close}
       title={t('drawer.title')}
       description={t('drawer.description')}
-      closeLabel={t('drawer.close')}
-      locked={saving}
-      bodyKey={user?.id ?? ''}
-      bodyClassName="space-y-6 py-5 sm:px-6"
+      loaded={user !== null}
+      busy={saving}
     >
       {user && (
-        <>
+        <div className="flex flex-col gap-6">
           <AdminUserHeader user={user} />
           <AdminRoleEditor user={user} saving={saving} onUpdate={onUpdate} onChanged={onChanged} />
           {canDelete && onDeleted && <AdminUserDeletePanel user={user} onDeleted={onDeleted} />}
@@ -72,8 +62,8 @@ export const AdminUserDrawer: React.FC<IAdminUserDrawerProps> = ({
             <AdminUserForceDeletePanel user={user} onDeleted={onForceDeleted} />
           )}
           {!user.superUser && <AdminBanPanel key={user.id} userId={user.id} disabled={saving} />}
-        </>
+        </div>
       )}
-    </AppDrawer>
+    </AdminDetailDrawer>
   );
 };

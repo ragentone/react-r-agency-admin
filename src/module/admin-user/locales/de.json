@@ -53,7 +53,8 @@
     "col": {
       "user": "Benutzer",
       "roles": "Rollen",
-      "status": "Status"
+      "status": "Status",
+      "email": "E-Mail"
     },
     "create": {
       "open": "Neuer Admin",
@@ -1546,7 +1547,8 @@
       "confirm": "Löschen",
       "cancel": "Abbrechen",
       "toast": "Admin @{{alias}} gelöscht"
-    }
+    },
+    "empty": "Keine Admin-Konten."
   },
   "registration": {
     "title": "Rollen bei Registrierung",

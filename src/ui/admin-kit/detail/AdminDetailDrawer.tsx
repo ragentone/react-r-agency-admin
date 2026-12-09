@@ -3,7 +3,7 @@ import { Tabs, TabsContent } from '@ui/shad-cn/components/tabs.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ADMIN_DETAIL_DRAWER } from '../const';
+import { ADMIN_DETAIL_DRAWER, ADMIN_DETAIL_DRAWER_NARROW } from '../const';
 import { AdminTabsBar, type IAdminTab } from '../display/AdminTabsBar';
 import { AdminLoadState } from '../list/AdminLoadState';
 
@@ -31,6 +31,8 @@ interface IAdminDetailDrawerProps {
   valid?: boolean;
   busy?: boolean;
   saveLabel?: string;
+  /** Narrow drawer (28 rem) instead of the wide one (56 rem). */
+  narrow?: boolean;
 }
 
 /** Detail view of a list row: wide drawer from the right, optional tabs, save only when changed. */
@@ -50,6 +52,7 @@ export const AdminDetailDrawer: React.FC<IAdminDetailDrawerProps> = ({
   valid = true,
   busy = false,
   saveLabel,
+  narrow = false,
 }) => {
   const { t } = useTranslation('base');
   return (
@@ -60,7 +63,7 @@ export const AdminDetailDrawer: React.FC<IAdminDetailDrawerProps> = ({
       description={description}
       size="full"
       direction="right"
-      contentProps={ADMIN_DETAIL_DRAWER}
+      contentProps={narrow ? ADMIN_DETAIL_DRAWER_NARROW : ADMIN_DETAIL_DRAWER}
       busy={busy}
       submitLabel={onSave ? (saveLabel ?? t('adminKit.save')) : undefined}
       submitDisabled={!dirty || !valid}

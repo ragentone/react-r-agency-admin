@@ -1,10 +1,8 @@
-import { Button } from '@ui/shad-cn/components/button.tsx';
+import { AdminButton, AdminField } from '@ui/admin-kit';
 import { Input } from '@ui/shad-cn/components/input.tsx';
 import { Eye, EyeOff } from 'lucide-react';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-
-const LABEL = 'text-caption font-medium text-foreground';
 
 export interface IAdminPasswordFieldsProps {
   password: string;
@@ -31,7 +29,6 @@ export const AdminPasswordFields: React.FC<IAdminPasswordFieldsProps> = ({
 }) => {
   const { t } = useTranslation('admin-user');
   const [visible, setVisible] = useState(false);
-  const type = visible ? 'text' : 'password';
 
   const item = (
     id: string,
@@ -41,49 +38,43 @@ export const AdminPasswordFields: React.FC<IAdminPasswordFieldsProps> = ({
     error: string | null,
     toggle: boolean
   ) => (
-    <div className="space-y-1.5">
-      <label htmlFor={id} className={LABEL}>
-        {label}
-      </label>
+    <AdminField id={id} label={label} error={touched ? error : null}>
       <div className="relative">
         <Input
           id={id}
-          type={type}
+          size="xl"
+          type={toggle && visible ? 'text' : 'password'}
           value={value}
           onChange={event => onChange(event.target.value)}
-          aria-invalid={touched && Boolean(error)}
+          aria-invalid={(touched && Boolean(error)) || undefined}
           disabled={disabled}
           autoComplete="new-password"
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}
           maxLength={64}
-          className="h-11 rounded-lg pr-12 text-base sm:text-body"
+          className="border-border/50 pr-14"
         />
         {toggle && (
-          <Button
+          <AdminButton
             type="button"
             variant="ghost"
             size="icon-md"
             onClick={() => setVisible(prev => !prev)}
             aria-label={t(visible ? 'users.create.hidePassword' : 'users.create.showPassword')}
             aria-pressed={visible}
-            className="absolute top-1/2 right-1 -translate-y-1/2"
-          >
-            {visible ? (
-              <EyeOff className="size-4" aria-hidden="true" />
-            ) : (
-              <Eye className="size-4" aria-hidden="true" />
-            )}
-          </Button>
+            className="absolute top-1/2 right-1.5 -translate-y-1/2"
+            icon={
+              visible ? (
+                <EyeOff className="size-4" aria-hidden="true" />
+              ) : (
+                <Eye className="size-4" aria-hidden="true" />
+              )
+            }
+          />
         )}
       </div>
-      {touched && error && (
-        <p className="text-caption text-destructive" role="alert">
-          {error}
-        </p>
-      )}
-    </div>
+    </AdminField>
   );
 
   return (

@@ -1,4 +1,4 @@
-import { Button } from '@ui/shad-cn/components/button';
+import { AdminButton } from '@ui/admin-kit';
 import { Checkbox } from '@ui/shad-cn/components/checkbox';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -38,9 +38,9 @@ export const AdminRegistrationView: React.FC = () => {
     return (
       <div className="flex flex-col items-start gap-3 p-4">
         <p className="text-muted-foreground text-sm">{t('registration.error')}</p>
-        <Button variant="outline" onClick={() => void retry()}>
+        <AdminButton variant="outline" onClick={() => void retry()}>
           {t('retry')}
-        </Button>
+        </AdminButton>
       </div>
     );
   }
@@ -72,13 +72,9 @@ export const AdminRegistrationView: React.FC = () => {
       ))}
       <div className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-end">
         {failed && <p className="text-destructive text-sm">{t('registration.saveError')}</p>}
-        <Button
-          className="min-h-11 sm:min-h-9"
-          disabled={!dirty || saving}
-          onClick={() => void submit()}
-        >
+        <AdminButton disabled={!dirty || saving} onClick={() => void submit()}>
           {t('registration.save')}
-        </Button>
+        </AdminButton>
       </div>
     </div>
   );

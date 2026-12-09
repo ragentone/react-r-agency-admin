@@ -1,5 +1,5 @@
 import { useUserRoleRegistry } from '@core/auth/roles/role.manager.ts';
-import { Button } from '@ui/shad-cn/components/button.tsx';
+import { AdminButton } from '@ui/admin-kit';
 import { Plus, X } from 'lucide-react';
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -42,15 +42,15 @@ export const RoleListField: React.FC<IRoleListFieldProps> = ({
           {roles.map(role => (
             <li key={role} className="flex items-center">
               <RoleChip role={role} className="pr-1" />
-              <button
-                type="button"
+              <AdminButton
+                variant="ghost"
+                size="icon-md"
                 onClick={() => onChange(roles.filter(item => item !== role))}
                 disabled={disabled}
                 aria-label={t('pages.access.removeRole', { role })}
-                className="-ml-1 grid size-7 place-items-center rounded-full text-muted-foreground hover:bg-foreground/10 hover:text-foreground disabled:opacity-50"
-              >
-                <X className="size-3.5" />
-              </button>
+                className="-ml-1"
+                icon={<X className="size-3.5" />}
+              />
             </li>
           ))}
         </ul>
@@ -59,19 +59,16 @@ export const RoleListField: React.FC<IRoleListFieldProps> = ({
       )}
       {options.length > 0 && (
         <>
-          <Button
-            type="button"
+          <AdminButton
             variant="outline"
-            pill
-            size="lg"
             fullWidth
             onClick={() => setPicking(true)}
             disabled={disabled}
             aria-haspopup="dialog"
+            icon={<Plus />}
           >
-            <Plus />
             {t('pages.access.addRole')}
-          </Button>
+          </AdminButton>
           <RolePickerSheet
             open={picking}
             onOpenChange={setPicking}

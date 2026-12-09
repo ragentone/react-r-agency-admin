@@ -1,15 +1,6 @@
 import { type IUserRoleDefinition, useUserRoleRegistry } from '@core/auth/roles/role.manager.ts';
 import type { AdminRoleUpdate, IAdminRoleResult, IAdminUser } from '@module/admin/types';
-import {
-  AlertDialog,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from '@ui/shad-cn/components/alert-dialog.tsx';
-import { Button } from '@ui/shad-cn/components/button.tsx';
+import { AdminButton, AdminConfirm } from '@ui/admin-kit';
 import { Loader2, Lock, Pencil, Plus, Trash2 } from 'lucide-react';
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -169,24 +160,23 @@ export const AdminRoleEditor: React.FC<IAdminRoleEditorProps> = ({
                   </div>
                   {canEdit && (
                     <>
-                      <button
-                        type="button"
-                        onClick={() => setEditing(role)}
+                      <AdminButton
+                        size="icon-lg"
+                        variant="ghost"
                         disabled={saving}
                         aria-label={t('role.changeLabel', { role })}
-                        className="grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground disabled:opacity-40"
-                      >
-                        <Pencil className="size-4" aria-hidden="true" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setConfirmRemove(role)}
+                        onClick={() => setEditing(role)}
+                        icon={<Pencil className="size-4" aria-hidden="true" />}
+                      />
+                      <AdminButton
+                        size="icon-lg"
+                        variant="ghost"
                         disabled={saving}
                         aria-label={t('role.removeLabel', { role })}
-                        className="grid size-11 shrink-0 place-items-center rounded-full text-destructive transition-colors hover:bg-destructive/10 disabled:opacity-40"
-                      >
-                        <Trash2 className="size-4" aria-hidden="true" />
-                      </button>
+                        className="text-destructive hover:bg-destructive/10"
+                        onClick={() => setConfirmRemove(role)}
+                        icon={<Trash2 className="size-4" aria-hidden="true" />}
+                      />
                     </>
                   )}
                 </li>
@@ -219,18 +209,16 @@ export const AdminRoleEditor: React.FC<IAdminRoleEditorProps> = ({
               {t('role.allAssigned')}
             </p>
           ) : (
-            <Button
+            <AdminButton
               variant="outline"
-              pill
-              size="lg"
               fullWidth
               onClick={() => setAdding(true)}
               disabled={saving}
               aria-haspopup="dialog"
+              icon={<Plus />}
             >
-              <Plus />
               {t('role.addOpen', { count: available.length })}
-            </Button>
+            </AdminButton>
           )}
         </section>
       )}
@@ -266,40 +254,19 @@ export const AdminRoleEditor: React.FC<IAdminRoleEditorProps> = ({
         saving={saving}
       />
 
-      <AlertDialog
+      <AdminConfirm
         open={confirmRemove !== null}
-        onOpenChange={next => !saving && !next && setConfirmRemove(null)}
-      >
-        <AlertDialogContent className="w-[calc(100%-2rem)] max-w-[340px] gap-6 rounded-2xl p-8">
-          <AlertDialogHeader className="space-y-2 text-left">
-            <AlertDialogTitle className="text-title font-bold">
-              {t('remove.title')}
-            </AlertDialogTitle>
-            <AlertDialogDescription className="text-body leading-5">
-              {user.self
-                ? t('remove.descriptionSelf', { role: confirmRemove })
-                : t('remove.description', { role: confirmRemove, user: user.alias })}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter className="flex-col gap-3 sm:flex-col sm:space-x-0">
-            <button
-              type="button"
-              disabled={saving}
-              onClick={() => void remove()}
-              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-destructive text-body font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
-            >
-              {saving && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
-              {t('remove.confirm')}
-            </button>
-            <AlertDialogCancel
-              disabled={saving}
-              className="mt-0 h-11 w-full rounded-full text-body font-bold sm:mt-0"
-            >
-              {t('role.cancel')}
-            </AlertDialogCancel>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+        onOpenChange={next => !next && setConfirmRemove(null)}
+        title={t('remove.title')}
+        description={
+          user.self
+            ? t('remove.descriptionSelf', { role: confirmRemove })
+            : t('remove.description', { role: confirmRemove, user: user.alias })
+        }
+        confirmLabel={t('remove.confirm')}
+        destructive
+        onConfirm={remove}
+      />
     </div>
   );
 };

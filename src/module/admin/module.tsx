@@ -1,16 +1,8 @@
 import { Core } from '@core/core.api.ts';
 import { lazyPage } from '@core/page/lazy.page.ts';
-import { BookOpen, FileText, Puzzle, Server } from 'lucide-react';
+import { FileText } from 'lucide-react';
 
-import {
-  ADMIN_DOCS_ROUTE,
-  ADMIN_PAGES_ROUTE,
-  ADMIN_PLUGIN_ROUTE,
-  ADMIN_PLUGINS_ROUTE,
-  ADMIN_ROLES,
-  ADMIN_SYSTEM_ROUTE,
-  SITE_PAGE_ROUTE,
-} from './const';
+import { ADMIN_PAGES_ROUTE, ADMIN_ROLES, SITE_PAGE_ROUTE } from './const';
 
 // Own chunks. Backend: runtime shared/admin (users / roles) + apps/site-page (pages).
 const PageAdminPages = lazyPage(
@@ -21,22 +13,6 @@ const PageAdminPages = lazyPage(
 const PageAdminHome = lazyPage(
   () => import('./pages/PageAdminHome.tsx').then(m => m.PageAdminHome),
   'PageAdminHome'
-);
-const PageAdminSystem = lazyPage(
-  () => import('./pages/PageAdminSystem.tsx').then(m => m.PageAdminSystem),
-  'PageAdminSystem'
-);
-const PageAdminPlugins = lazyPage(
-  () => import('./pages/PageAdminPlugins.tsx').then(m => m.PageAdminPlugins),
-  'PageAdminPlugins'
-);
-const PageAdminPluginDetail = lazyPage(
-  () => import('./pages/PageAdminPluginDetail.tsx').then(m => m.PageAdminPluginDetail),
-  'PageAdminPluginDetail'
-);
-const PageAdminDocs = lazyPage(
-  () => import('./pages/PageAdminDocs.tsx').then(m => m.PageAdminDocs),
-  'PageAdminDocs'
 );
 // Public dynamic pages (created in the admin area).
 const PageSite = lazyPage(() => import('./pages/PageSite.tsx').then(m => m.PageSite), 'PageSite');
@@ -51,28 +27,7 @@ Core.router.register({
   meta: { title: 'Admin' },
 });
 
-Core.router.register({
-  path: ADMIN_SYSTEM_ROUTE,
-  target: 'admin',
-  page: PageAdminSystem,
-  meta: { title: 'Admin' },
-});
-
 // Public: published pages for everybody, drafts only for `admin:user` (preview + edit).
-Core.router.register({
-  path: ADMIN_PLUGINS_ROUTE,
-  target: 'admin',
-  page: PageAdminPlugins,
-  meta: { title: 'Admin' },
-});
-
-Core.router.register({
-  path: ADMIN_PLUGIN_ROUTE,
-  target: 'admin',
-  page: PageAdminPluginDetail,
-  meta: { title: 'Admin' },
-});
-
 Core.router.register({
   path: SITE_PAGE_ROUTE,
   target: 'index',
@@ -90,45 +45,4 @@ Core.menu.register({
   section: 'admin',
   roles: ADMIN_ROLES,
   sortOrder: 20,
-});
-
-Core.menu.register({
-  id: 'admin-system',
-  label: 'admin:menu.systemLabel',
-  description: 'admin:menu.systemDescription',
-  icon: Server,
-  to: ADMIN_SYSTEM_ROUTE,
-  section: 'admin',
-  roles: ADMIN_ROLES,
-  sortOrder: 40,
-});
-
-Core.menu.register({
-  id: 'admin-plugins',
-  label: 'admin:menu.pluginsLabel',
-  description: 'admin:menu.pluginsDescription',
-  icon: Puzzle,
-  to: ADMIN_PLUGINS_ROUTE,
-  section: 'admin',
-  roles: ADMIN_ROLES,
-  sortOrder: 45,
-});
-
-Core.router.register({
-  path: ADMIN_DOCS_ROUTE,
-  target: 'admin',
-  page: PageAdminDocs,
-  meta: { title: 'Admin' },
-});
-
-// Admin area – runtime docs (Markdown) in the "Administration" group.
-Core.menu.register({
-  id: 'admin-docs',
-  label: 'admin:menu.docsLabel',
-  description: 'admin:menu.docsDescription',
-  icon: BookOpen,
-  to: ADMIN_DOCS_ROUTE,
-  section: 'admin',
-  roles: ADMIN_ROLES,
-  sortOrder: 50,
 });

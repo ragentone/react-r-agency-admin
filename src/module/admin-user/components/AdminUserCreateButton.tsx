@@ -1,5 +1,5 @@
 import { useRoles } from '@core/auth/roles/use.roles.ts';
-import { Button } from '@ui/shad-cn/components/button.tsx';
+import { AdminButton } from '@ui/admin-kit';
 import { UserPlus } from 'lucide-react';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -35,14 +35,13 @@ export const AdminUserCreateButton: React.FC<IAdminUserCreateButtonProps> = ({ o
 
   return (
     <>
-      <Button
+      <AdminButton
         onClick={() => setOpen(true)}
         aria-label={t('users.create.open')}
-        className="h-10 px-3 sm:px-4"
+        icon={<UserPlus className="size-4" aria-hidden="true" />}
       >
-        <UserPlus className="size-4" aria-hidden="true" />
         <span className="hidden sm:inline">{t('users.create.open')}</span>
-      </Button>
+      </AdminButton>
       <AdminUserCreateDrawer open={open} onOpenChange={setOpen} saving={saving} onSubmit={submit} />
       <AdminUserCredentialsDialog credentials={created} onClose={() => setCreated(null)} />
     </>

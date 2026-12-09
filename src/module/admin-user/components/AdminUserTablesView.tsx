@@ -1,7 +1,4 @@
-import { Button } from '@ui/shad-cn/components/button';
-import { Input } from '@ui/shad-cn/components/input';
-import { Label } from '@ui/shad-cn/components/label';
-import { Switch } from '@ui/shad-cn/components/switch';
+import { AdminButton, AdminInput, AdminSwitch } from '@ui/admin-kit';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -37,30 +34,30 @@ export const AdminUserTablesView: React.FC = () => {
 
   return (
     <div className="flex flex-col border-b border-border/50">
-      <label className="flex min-h-11 items-center justify-between gap-3 px-4 py-3">
-        <span className="text-sm">{t('userTables.enabled')}</span>
-        <Switch
+      <div className="px-4 py-3">
+        <AdminSwitch
+          label={t('userTables.enabled')}
           checked={settings.enabled}
           disabled={saving}
-          onCheckedChange={value => void toggle(value)}
+          onChange={value => void toggle(value)}
         />
-      </label>
+      </div>
       <div className="flex flex-col gap-2 px-4 py-3">
-        <Label htmlFor="ut-max">{t('userTables.maxPerUser')}</Label>
-        <div className="flex gap-2">
-          <Input
+        <div className="flex items-end gap-2">
+          <AdminInput
             id="ut-max"
+            label={t('userTables.maxPerUser')}
             inputMode="numeric"
             value={limit}
             onChange={event => setDraft(event.target.value.replace(/\D/g, ''))}
-            className="max-w-28 border-border/50"
+            className="max-w-28"
           />
-          <Button
+          <AdminButton
             disabled={!limitValid || saving || parsed === settings.maxPerUser}
             onClick={() => void saveLimit()}
           >
             {t('userTables.save')}
-          </Button>
+          </AdminButton>
         </div>
         <p className="text-muted-foreground text-sm">{t('userTables.hint', { max: MAX_LIMIT })}</p>
       </div>
