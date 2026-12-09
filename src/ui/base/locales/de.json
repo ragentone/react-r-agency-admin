@@ -23,5 +23,30 @@
   "confirm": {
     "ok": "Bestätigen",
     "cancel": "Abbrechen"
+  },
+  "adminKit": {
+    "search": "Suchen",
+    "retry": "Erneut versuchen",
+    "pager": {
+      "perPage": "Pro Seite",
+      "page": "Seite {{page}} von {{pages}}",
+      "prev": "Zurück",
+      "next": "Weiter"
+    },
+    "confirm": {
+      "ok": "Bestätigen",
+      "cancel": "Abbrechen"
+    },
+    "save": "Speichern",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "detail": {
+      "tabs": "Bereiche"
+    },
+    "select": {
+      "pick": "Auswählen",
+      "search": "Suchen",
+      "empty": "Keine Treffer"
+    }
   }
 }

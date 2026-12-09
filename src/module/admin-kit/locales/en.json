@@ -1,0 +1,86 @@
+{
+  "title": "Admin kit",
+  "subtitle": "Every block with sample data",
+  "menu": {
+    "label": "Admin kit",
+    "description": "Preview of the admin blocks"
+  },
+  "tabs": {
+    "fields": "Fields",
+    "list": "List",
+    "display": "Display"
+  },
+  "status": {
+    "active": "Active",
+    "pending": "Pending",
+    "blocked": "Blocked"
+  },
+  "fields": {
+    "buttons": "Buttons",
+    "inputs": "Inputs",
+    "toggles": "Toggles",
+    "primary": "Main action",
+    "secondary": "Secondary",
+    "quiet": "Quiet",
+    "ghost": "Ghost",
+    "delete": "Delete",
+    "deleteQuiet": "Delete (quiet)",
+    "loading": "Loads 1 second",
+    "disabled": "Disabled",
+    "name": "Name",
+    "nameHint": "How the name appears in the list",
+    "nameError": "Name with error",
+    "errorText": "This field is required",
+    "country": "Country",
+    "countrySearch": "Country with search",
+    "countryError": "Country with error",
+    "pick": "Select",
+    "message": "Message",
+    "switch": "Notifications",
+    "switchHint": "A short explanation under the title",
+    "checkbox": "I have read the terms"
+  },
+  "list": {
+    "title": "Entry",
+    "search": "Name or e-mail",
+    "name": "Name",
+    "email": "E-mail",
+    "status": "Status",
+    "requests": "Requests",
+    "mode": {
+      "data": "With data",
+      "loading": "Loading",
+      "error": "Error",
+      "empty": "Empty"
+    },
+    "error": "The list could not be loaded.",
+    "emptyTitle": "No entries",
+    "emptyText": "There is nothing to show.",
+    "profile": "Profile",
+    "info": "Info",
+    "active": "Active",
+    "saved": "Saved",
+    "deleted": "Deleted",
+    "confirmTitle": "Delete entry?",
+    "confirmText": "The entry is deleted for good. This cannot be undone."
+  },
+  "display": {
+    "status": "Status",
+    "tone": {
+      "success": "Done",
+      "warning": "Waiting",
+      "error": "Failed",
+      "info": "New",
+      "default": "Inactive"
+    },
+    "kpi": "Key figures",
+    "requests": "Requests",
+    "customers": "Customers",
+    "hint": "Last 30 days",
+    "keyValue": "Label and value",
+    "keyValueHint": "With copy button",
+    "phone": "Phone",
+    "number": "Number",
+    "empty": "Empty"
+  }
+}

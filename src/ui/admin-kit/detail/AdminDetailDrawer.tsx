@@ -1,0 +1,83 @@
+import { AppFormDrawer } from '@ui/patterns/drawer';
+import { Tabs, TabsContent } from '@ui/shad-cn/components/tabs.tsx';
+import React from 'react';
+import { useTranslation } from 'react-i18next';
+
+import { ADMIN_DETAIL_DRAWER } from '../const';
+import { AdminTabsBar, type IAdminTab } from '../display/AdminTabsBar';
+import { AdminLoadState } from '../list/AdminLoadState';
+
+export interface IAdminDetailTab extends IAdminTab {
+  content: React.ReactNode;
+}
+
+interface IAdminDetailDrawerProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  title: string;
+  description?: string;
+  /** Record is loaded; until then a skeleton (or the error) is shown. */
+  loaded: boolean;
+  error?: string | null;
+  onRetry?: () => void;
+  /** Tabs with their content. Without tabs the `children` are shown. */
+  tabs?: IAdminDetailTab[];
+  tabsLabel?: string;
+  children?: React.ReactNode;
+  /** Without `onSave` the drawer is read-only (no button). */
+  onSave?: () => void | Promise<void>;
+  dirty?: boolean;
+  /** Required fields are filled; the button stays off until true. */
+  valid?: boolean;
+  busy?: boolean;
+  saveLabel?: string;
+}
+
+/** Detail view of a list row: wide drawer from the right, optional tabs, save only when changed. */
+export const AdminDetailDrawer: React.FC<IAdminDetailDrawerProps> = ({
+  open,
+  onOpenChange,
+  title,
+  description,
+  loaded,
+  error = null,
+  onRetry,
+  tabs,
+  tabsLabel,
+  children,
+  onSave,
+  dirty = false,
+  valid = true,
+  busy = false,
+  saveLabel,
+}) => {
+  const { t } = useTranslation('base');
+  return (
+    <AppFormDrawer
+      open={open}
+      onOpenChange={onOpenChange}
+      title={title}
+      description={description}
+      size="full"
+      direction="right"
+      contentProps={ADMIN_DETAIL_DRAWER}
+      busy={busy}
+      submitLabel={onSave ? (saveLabel ?? t('adminKit.save')) : undefined}
+      submitDisabled={!dirty || !valid}
+      onSubmit={() => void onSave?.()}
+    >
+      {!loaded && <AdminLoadState error={error} onRetry={onRetry ?? (() => undefined)} />}
+      {loaded && tabs && (
+        <Tabs defaultValue={tabs[0]?.value} className="flex flex-col gap-4">
+          <AdminTabsBar tabs={tabs} fill label={tabsLabel ?? t('adminKit.detail.tabs')} />
+          {tabs.map(tab => (
+            <TabsContent key={tab.value} value={tab.value} className="mt-0">
+              {tab.content}
+            </TabsContent>
+          ))}
+        </Tabs>
+      )}
+      {loaded && !tabs && children}
+    </AppFormDrawer>
+  );
+};

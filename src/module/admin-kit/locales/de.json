@@ -1,0 +1,86 @@
+{
+  "title": "Admin-Kit",
+  "subtitle": "Alle Bausteine mit Beispieldaten",
+  "menu": {
+    "label": "Admin-Kit",
+    "description": "Vorschau der Admin-Bausteine"
+  },
+  "tabs": {
+    "fields": "Felder",
+    "list": "Liste",
+    "display": "Anzeige"
+  },
+  "status": {
+    "active": "Aktiv",
+    "pending": "Wartet",
+    "blocked": "Gesperrt"
+  },
+  "fields": {
+    "buttons": "Buttons",
+    "inputs": "Eingaben",
+    "toggles": "Schalter",
+    "primary": "Hauptaktion",
+    "secondary": "Nebenaktion",
+    "quiet": "Ruhig",
+    "ghost": "Ghost",
+    "delete": "Löschen",
+    "deleteQuiet": "Löschen (leise)",
+    "loading": "Lädt 1 Sekunde",
+    "disabled": "Gesperrt",
+    "name": "Name",
+    "nameHint": "So erscheint der Name in der Liste",
+    "nameError": "Name mit Fehler",
+    "errorText": "Dieses Feld ist erforderlich",
+    "country": "Land",
+    "countrySearch": "Land mit Suche",
+    "countryError": "Land mit Fehler",
+    "pick": "Auswählen",
+    "message": "Nachricht",
+    "switch": "Benachrichtigungen",
+    "switchHint": "Eine kurze Erklärung unter dem Titel",
+    "checkbox": "Ich habe die Bedingungen gelesen"
+  },
+  "list": {
+    "title": "Eintrag",
+    "search": "Name oder E-Mail",
+    "name": "Name",
+    "email": "E-Mail",
+    "status": "Status",
+    "requests": "Anfragen",
+    "mode": {
+      "data": "Mit Daten",
+      "loading": "Lädt",
+      "error": "Fehler",
+      "empty": "Leer"
+    },
+    "error": "Die Liste konnte nicht geladen werden.",
+    "emptyTitle": "Keine Einträge",
+    "emptyText": "Es gibt nichts zu zeigen.",
+    "profile": "Profil",
+    "info": "Info",
+    "active": "Aktiv",
+    "saved": "Gespeichert",
+    "deleted": "Gelöscht",
+    "confirmTitle": "Eintrag löschen?",
+    "confirmText": "Der Eintrag wird endgültig gelöscht. Das lässt sich nicht rückgängig machen."
+  },
+  "display": {
+    "status": "Status",
+    "tone": {
+      "success": "Erledigt",
+      "warning": "Wartet",
+      "error": "Fehler",
+      "info": "Neu",
+      "default": "Inaktiv"
+    },
+    "kpi": "Kennzahlen",
+    "requests": "Anfragen",
+    "customers": "Kunden",
+    "hint": "Letzte 30 Tage",
+    "keyValue": "Label und Wert",
+    "keyValueHint": "Mit Kopieren-Knopf",
+    "phone": "Telefon",
+    "number": "Nummer",
+    "empty": "Leer"
+  }
+}
