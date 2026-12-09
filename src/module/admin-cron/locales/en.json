@@ -10,7 +10,8 @@
   "filter": {
     "all": "All",
     "active": "Active",
-    "inactive": "Inactive"
+    "inactive": "Inactive",
+    "label": "Filter"
   },
   "status": {
     "running": "Running",

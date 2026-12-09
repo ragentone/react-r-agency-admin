@@ -18,3 +18,7 @@ export const dateTime = (value: string): string => {
   const date = new Date(value);
   return `${date.toLocaleDateString([], { day: '2-digit', month: '2-digit' })} ${date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
 };
+
+/** `inactive`, `running` or `scheduled`; the key of `status.*`. */
+export const cronStatusKey = (job: ICronJob): 'inactive' | 'running' | 'scheduled' =>
+  !job.active ? 'inactive' : job.status === 'running' ? 'running' : 'scheduled';

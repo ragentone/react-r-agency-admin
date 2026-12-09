@@ -10,7 +10,8 @@
   "filter": {
     "all": "Все",
     "active": "Активные",
-    "inactive": "Неактивные"
+    "inactive": "Неактивные",
+    "label": "Фильтр"
   },
   "status": {
     "running": "Выполняется",

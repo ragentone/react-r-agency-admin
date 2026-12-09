@@ -1,5 +1,4 @@
-import { AppDrawer } from '@ui/patterns/drawer';
-import { Button } from '@ui/shad-cn/components/button.tsx';
+import { AdminDetailDrawer, AdminKeyValue, AdminStatusBadge } from '@ui/admin-kit';
 import { Play } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -7,9 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { useCronRuns } from '../hooks/use-cron';
 import { useCronRun } from '../hooks/use-cron-run';
 import type { ICronJob } from '../types';
-import { dateTime } from '../utils';
+import { cronStatusKey, dateTime } from '../utils';
 import { CronRuns } from './CronRuns';
-import { CronStatus } from './CronStatus';
 
 /** Details of a job, its manual runs and "Run now" (asks to confirm the identity first). */
 export const CronDrawer: React.FC<{
@@ -24,48 +22,43 @@ export const CronDrawer: React.FC<{
     onChanged();
   });
   const canRun = Boolean(job?.active) && job?.status !== 'running';
+  const key = job ? cronStatusKey(job) : 'scheduled';
 
   return (
-    <AppDrawer
+    <AdminDetailDrawer
       open={job !== null}
       onOpenChange={open => !open && onClose()}
       title={job?.name ?? ''}
       description={t('drawer.description')}
-      size="auto"
-      locked={busy}
-      footer={
-        <Button
-          size="xl"
-          fullWidth
-          isLoading={busy}
-          disabled={!canRun || busy}
-          onClick={() => job && void run(job.name)}
-        >
-          <Play className="size-4" aria-hidden />
-          {t('run.action')}
-        </Button>
-      }
+      loaded={job !== null}
+      saveLabel={t('run.action')}
+      dirty={canRun}
+      busy={busy}
+      onSave={() => (job ? run(job.name) : undefined)}
     >
       {job && (
-        <div className="flex flex-col gap-4 p-4">
-          <dl className="flex flex-col gap-3 text-body">
-            <div className="flex items-center justify-between gap-2">
-              <dt className="text-caption text-muted-foreground">{t('drawer.status')}</dt>
-              <dd>
-                <CronStatus job={job} />
-              </dd>
-            </div>
-            <div>
-              <dt className="text-caption text-muted-foreground">{t('drawer.expression')}</dt>
-              <dd className="font-mono text-caption">{job.expression}</dd>
-            </div>
-            <div>
-              <dt className="text-caption text-muted-foreground">{t('drawer.next')}</dt>
-              <dd className="tabular-nums">{job.nextRun ? dateTime(job.nextRun) : '–'}</dd>
-            </div>
-          </dl>
+        <div className="flex flex-col gap-4">
+          <AdminKeyValue
+            items={[
+              {
+                label: t('drawer.status'),
+                value: (
+                  <AdminStatusBadge
+                    tone={key === 'running' ? 'info' : 'default'}
+                    label={t(`status.${key}`)}
+                  />
+                ),
+              },
+              {
+                label: t('drawer.expression'),
+                value: <span className="font-mono text-caption">{job.expression}</span>,
+              },
+              { label: t('drawer.next'), value: job.nextRun ? dateTime(job.nextRun) : '–' },
+            ]}
+          />
           {!canRun && (
-            <p className="text-caption text-muted-foreground">
+            <p className="flex items-center gap-2 text-caption text-muted-foreground">
+              <Play className="size-3.5 shrink-0" aria-hidden />
               {t(job.active ? 'drawer.runningHint' : 'drawer.inactiveHint')}
             </p>
           )}
@@ -75,6 +68,6 @@ export const CronDrawer: React.FC<{
           </section>
         </div>
       )}
-    </AppDrawer>
+    </AdminDetailDrawer>
   );
 };

@@ -1,43 +1,49 @@
-import { Skeleton } from '@ui/shad-cn/components/skeleton.tsx';
+import { AdminPage, AdminSearchInput, AdminTabsBar } from '@ui/admin-kit';
+import { Tabs } from '@ui/shad-cn/components/tabs.tsx';
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { HomeError } from '../../admin/home/components/HomeSection';
-import { AdminPage } from '../../admin/ui/AdminPage';
 import { useCronJobs } from '../hooks/use-cron';
 import type { CronFilter, ICronJob } from '../types';
 import { filterJobs } from '../utils';
 import { CronDrawer } from './CronDrawer';
-import { CronList } from './CronList';
-import { CronToolbar } from './CronToolbar';
+import { CronTable } from './CronTable';
 
-/** Composes the cron page: search + filter, job list, detail drawer. */
+const FILTERS: CronFilter[] = ['all', 'active', 'inactive'];
+
+/** Composes the cron page: search + filter, job table, detail drawer. */
 export const CronArea: React.FC = () => {
   const { t } = useTranslation('admin-cron');
-  const { data, loading, error, reload } = useCronJobs();
+  const { data, error, reload } = useCronJobs();
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<CronFilter>('all');
   const [openName, setOpenName] = useState<string | null>(null);
 
-  const jobs = useMemo(() => filterJobs(data ?? [], filter, query), [data, filter, query]);
+  const rows = useMemo(
+    () => (data ? filterJobs(data, filter, query) : null),
+    [data, filter, query]
+  );
   // Keep the drawer in sync with the polled list (status / next run).
   const open: ICronJob | null = data?.find(job => job.name === openName) ?? null;
-
-  if (loading) return <Skeleton className="h-72 rounded-xl" />;
-  if (error && !data) {
-    return <HomeError text={t('error.load')} retry={t('retry')} onRetry={() => void reload()} />;
-  }
+  const tabs = FILTERS.map(value => ({ value, label: t(`filter.${value}`) }));
 
   return (
-    <AdminPage>
-      <div className="overflow-hidden rounded-xl border border-border/50">
-        <CronToolbar query={query} filter={filter} onQuery={setQuery} onFilter={setFilter} />
-        <CronList
-          jobs={jobs}
-          filtered={query !== '' || filter !== 'all'}
-          onOpen={job => setOpenName(job.name)}
-        />
+    <AdminPage title={t('title')} description={t('subtitle')} width="base">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="sm:flex-1">
+          <AdminSearchInput value={query} onChange={setQuery} placeholder={t('search')} />
+        </div>
+        <Tabs value={filter} onValueChange={value => setFilter(value as CronFilter)}>
+          <AdminTabsBar tabs={tabs} label={t('filter.label')} />
+        </Tabs>
       </div>
+      <CronTable
+        rows={rows}
+        error={error && !data ? t('error.load') : null}
+        onRetry={() => void reload()}
+        filtered={query !== '' || filter !== 'all'}
+        onOpen={job => setOpenName(job.name)}
+      />
       <CronDrawer job={open} onClose={() => setOpenName(null)} onChanged={() => void reload()} />
     </AdminPage>
   );
