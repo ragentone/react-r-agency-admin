@@ -34,7 +34,9 @@ export const CronDrawer: React.FC<{
       saveLabel={t('run.action')}
       dirty={canRun}
       busy={busy}
-      onSave={() => (job ? run(job.name) : undefined)}
+      onSave={() => {
+        if (job) void run(job.name);
+      }}
     >
       {job && (
         <div className="flex flex-col gap-4">

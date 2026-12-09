@@ -1,6 +1,6 @@
 import { Core } from '@core/core.api.ts';
 import { lazyPage } from '@core/page/lazy.page.ts';
-import { BookOpen, FileText, Puzzle, Server, UsersRound } from 'lucide-react';
+import { BookOpen, FileText, Puzzle, Server } from 'lucide-react';
 
 import {
   ADMIN_DOCS_ROUTE,
@@ -8,16 +8,11 @@ import {
   ADMIN_PLUGIN_ROUTE,
   ADMIN_PLUGINS_ROUTE,
   ADMIN_ROLES,
-  ADMIN_ROUTE,
   ADMIN_SYSTEM_ROUTE,
   SITE_PAGE_ROUTE,
 } from './const';
 
 // Own chunks. Backend: runtime shared/admin (users / roles) + apps/site-page (pages).
-const PageAdmin = lazyPage(
-  () => import('./pages/PageAdmin.tsx').then(m => m.PageAdmin),
-  'PageAdmin'
-);
 const PageAdminPages = lazyPage(
   () => import('./pages/PageAdminPages.tsx').then(m => m.PageAdminPages),
   'PageAdminPages'
@@ -49,13 +44,6 @@ const PageSite = lazyPage(() => import('./pages/PageSite.tsx').then(m => m.PageS
 Core.page.setPage('index', PageAdminHome);
 
 // `admin` target → `_admin` layout route: guests go to login, non-admins back home.
-Core.router.register({
-  path: ADMIN_ROUTE,
-  target: 'admin',
-  page: PageAdmin,
-  meta: { title: 'Admin' },
-});
-
 Core.router.register({
   path: ADMIN_PAGES_ROUTE,
   target: 'admin',
@@ -93,18 +81,6 @@ Core.router.register({
 });
 
 // Admin area – role management + page builder in the "Administration" group.
-Core.menu.register({
-  id: 'admin',
-  label: 'admin:menu.label',
-  description: 'admin:menu.description',
-  icon: UsersRound,
-  to: ADMIN_ROUTE,
-  exact: true,
-  section: 'admin',
-  roles: ADMIN_ROLES,
-  sortOrder: 10,
-});
-
 Core.menu.register({
   id: 'admin-pages',
   label: 'admin:menu.pagesLabel',

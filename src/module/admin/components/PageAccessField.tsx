@@ -1,10 +1,10 @@
+import { RoleListField } from '@module/admin-user/components/RoleListField';
 import { cn } from '@ui/lib/utils';
 import { Globe, Lock } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { SitePageVisibility } from '../types';
-import { RoleListField } from './RoleListField';
 
 const OPTIONS: { value: SitePageVisibility; icon: typeof Globe }[] = [
   { value: 'all', icon: Globe },

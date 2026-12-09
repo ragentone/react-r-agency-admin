@@ -1,3 +1,6 @@
+import { AdminAvatar } from '@module/admin-user/components/AdminAvatar';
+import { AdminUserBadges } from '@module/admin-user/components/AdminUserBadges';
+import { useAdminUsers } from '@module/admin-user/hooks';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import {
   Command,
@@ -13,10 +16,7 @@ import { Search } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminAvatar } from '../../components/AdminAvatar';
-import { AdminUserBadges } from '../../components/AdminUserBadges';
 import { ADMIN_SEARCH_DEBOUNCE, ADMIN_SEARCH_MIN } from '../../const';
-import { useAdminUsers } from '../../hooks';
 
 const isMac = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 

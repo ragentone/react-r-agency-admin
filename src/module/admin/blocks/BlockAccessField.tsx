@@ -1,7 +1,7 @@
+import { RoleListField } from '@module/admin-user/components/RoleListField';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { RoleListField } from '../components/RoleListField';
 import { ChoiceField } from './BlockFields';
 import {
   type IBlockAccess,

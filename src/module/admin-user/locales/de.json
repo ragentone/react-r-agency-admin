@@ -1,0 +1,1571 @@
+{
+  "select": {
+    "pick": "Auswählen …",
+    "search": "Suchen …",
+    "empty": "Keine Treffer."
+  },
+  "title": "Benutzerverwaltung",
+  "subtitle": "Benutzer suchen und Rollen verwalten",
+  "retry": "Erneut versuchen",
+  "menu": {
+    "group": "Administrator",
+    "label": "Benutzerverwaltung",
+    "description": "Benutzer suchen und Rollen verwalten",
+    "pagesLabel": "Seiten verwalten",
+    "pagesDescription": "Eigene Seiten erstellen und bearbeiten",
+    "pagesSection": "Seiten",
+    "systemLabel": "System",
+    "systemDescription": "Version, Deploys und Server-Speicher",
+    "pluginsLabel": "Plugins",
+    "pluginsDescription": "Plugin-ZIP hochladen und installierte Plugins ansehen",
+    "docsLabel": "Dokumentation",
+    "docsDescription": "Markdown-Dokumente des Backends lesen"
+  },
+  "tabs": {
+    "users": "Benutzer",
+    "self": "Meine Rollen",
+    "admins": "Admins",
+    "registration": "Registrierung",
+    "tables": "Tabellen"
+  },
+  "noAccess": {
+    "title": "Kein Zugriff",
+    "description": "Dieser Bereich ist nur für Administratoren."
+  },
+  "users": {
+    "searchPlaceholder": "Name, E-Mail oder ID",
+    "found_one": "{{count}} Treffer",
+    "found_other": "{{count}} Treffer",
+    "noResults": "Kein Benutzer passt zu „{{term}}“.",
+    "more": "Weitere laden ({{count}})",
+    "open": "Rollen von {{user}} bearbeiten",
+    "idleTitle": "Benutzer suchen",
+    "idle": "Gib mindestens {{count}} Zeichen ein – Name, E-Mail oder ID.",
+    "forceDelete": {
+      "hint": "Löscht das Konto samt Daten endgültig. Der Benutzer wird überall abgemeldet.",
+      "action": "Benutzer endgültig löschen",
+      "title": "@{{alias}} endgültig löschen?",
+      "description": "Konto, Sitzungen, Uploads und Daten werden entfernt. Der Benutzer wird sofort abgemeldet. Das kann nicht rückgängig gemacht werden.",
+      "confirm": "Endgültig löschen",
+      "cancel": "Abbrechen",
+      "toast": "@{{alias}} gelöscht"
+    },
+    "col": {
+      "user": "Benutzer",
+      "roles": "Rollen",
+      "status": "Status"
+    },
+    "create": {
+      "open": "Neuer Admin",
+      "title": "Neues Admin-Konto",
+      "description": "Legt ein Konto mit Admin-Rechten an.",
+      "alias": "Benutzername",
+      "email": "E-Mail",
+      "password": "Passwort",
+      "aliasHint": "3–16 Zeichen: Buchstaben, Zahlen, Unterstrich.",
+      "passwordHint": "8–64 Zeichen, mindestens ein Buchstabe und eine Zahl.",
+      "note": "Das Konto ist sofort aktiv und hat die Rolle admin:user. Gib das Passwort sicher weiter.",
+      "submit": "Konto erstellen",
+      "confirmed": "Bestätigt",
+      "confirmedHint": "Aus: Der neue Admin bekommt eine E-Mail mit Bestätigungslink. An: kein E-Mail-Versand, das Konto ist sofort bestätigt.",
+      "passwordRepeat": "Passwort bestätigen",
+      "passwordMismatch": "Die Passwörter stimmen nicht überein.",
+      "showPassword": "Passwort anzeigen",
+      "hidePassword": "Passwort verbergen"
+    },
+    "created": {
+      "title": "Admin @{{alias}} erstellt",
+      "description": "Diese Zugangsdaten werden nur jetzt einmal angezeigt. Gib sie sicher weiter.",
+      "copy": "{{label}} kopieren",
+      "copied": "{{label}} kopiert",
+      "copyFailed": "Kopieren nicht möglich.",
+      "confirmed": "Das Konto ist bestätigt – die Anmeldung ist sofort möglich.",
+      "mailSent": "Das Konto ist noch nicht bestätigt. Eine Bestätigungs-E-Mail wurde gesendet.",
+      "done": "Fertig"
+    }
+  },
+  "self": {
+    "hint": "Du kannst dir selbst Rollen geben, ändern und entfernen. admin:user und default:user sind geschützt, damit du dich nicht aussperrst."
+  },
+  "drawer": {
+    "title": "Benutzer",
+    "description": "Rollen dieses Benutzers hinzufügen, ändern oder entfernen",
+    "close": "Schließen",
+    "tabsLabel": "Bereiche"
+  },
+  "badge": {
+    "self": "Du",
+    "superUser": "Super-Admin",
+    "blocked": "Gesperrt",
+    "inactive": "Inaktiv"
+  },
+  "role": {
+    "title_one": "{{count}} Rolle",
+    "title_other": "{{count}} Rollen",
+    "empty": "Keine Rollen",
+    "add": "Rolle hinzufügen",
+    "protected": "Geschützt – kann nicht entfernt werden",
+    "protectedSelf": "Geschützt – eigene Basisrolle",
+    "superUserLocked": "Super-Admin – Rollen können nur von ihm selbst geändert werden.",
+    "changeLabel": "Rolle {{role}} ändern",
+    "removeLabel": "Rolle {{role}} entfernen",
+    "cancel": "Abbrechen",
+    "allAssigned": "Alle registrierten Rollen sind bereits vergeben.",
+    "unregistered": "Nicht registriert – keine App kennt diese Rolle",
+    "system": "Wird vom System vergeben",
+    "loading": "Rollen werden geladen …",
+    "loadError": "Die Rollen konnten nicht vom Server geladen werden – es werden nur die bekannten angezeigt.",
+    "addOpen_one": "Rollen auswählen ({{count}} verfügbar)",
+    "addOpen_other": "Rollen auswählen ({{count}} verfügbar)"
+  },
+  "remove": {
+    "title": "Rolle entfernen?",
+    "description": "{{user}} verliert die Rolle {{role}} sofort.",
+    "descriptionSelf": "Du verlierst die Rolle {{role}} sofort – inklusive aller Bereiche, die daran hängen.",
+    "confirm": "Entfernen"
+  },
+  "toast": {
+    "changed": "Rolle in {{role}} geändert",
+    "removed": "Rolle {{role}} entfernt",
+    "addedMany_one": "Rolle {{role}} hinzugefügt",
+    "addedMany_other": "{{count}} Rollen hinzugefügt: {{role}}"
+  },
+  "error": {
+    "load": "Laden fehlgeschlagen.",
+    "save": "Speichern fehlgeschlagen.",
+    "protected": "default:user ist geschützt und kann nicht entfernt oder geändert werden.",
+    "protectedSelf": "Diese Rolle ist für dein eigenes Konto geschützt.",
+    "exists": "Diese Rolle ist bereits vergeben.",
+    "missing": "Diese Rolle gibt es bei dem Benutzer nicht (mehr).",
+    "invalid": "Ungültige Rolle.",
+    "superUser": "Rollen eines Super-Admins können nicht geändert werden.",
+    "userMissing": "Benutzer nicht gefunden.",
+    "notAuthorized": "Keine Berechtigung.",
+    "delete": "Löschen fehlgeschlagen.",
+    "slugExists": "Diese Adresse ist schon vergeben.",
+    "slugInvalid": "Nur Kleinbuchstaben, Zahlen und einzelne Bindestriche.",
+    "titleRequired": "Bitte gib einen Titel ein.",
+    "titleTooLong": "Der Titel ist zu lang.",
+    "summaryTooLong": "Die Kurzbeschreibung ist zu lang.",
+    "contentTooLong": "Der Inhalt ist zu lang.",
+    "pageMissing": "Diese Seite gibt es nicht mehr.",
+    "menuOrderInvalid": "Die Position muss eine ganze Zahl zwischen -9999 und 9999 sein.",
+    "blocksTooMany": "Zu viele Blöcke auf der Seite.",
+    "blockItemsTooMany": "Zu viele Einträge in einem Block.",
+    "blocksInvalid": "Ein Block ist ungültig.",
+    "imageType": "Nur JPG, PNG, WebP, GIF oder AVIF.",
+    "imageTooLarge": "Das Bild ist größer als 8 MB.",
+    "imageUpload": "Bild-Upload fehlgeschlagen.",
+    "accessInvalid": "Ungültige Sichtbarkeit oder Rolle.",
+    "roleUnknown": "Diese Rolle ist im System nicht registriert.",
+    "roleNotAssignable": "Diese Rolle wird vom System vergeben und kann nicht manuell zugewiesen werden.",
+    "create": "Konto konnte nicht erstellt werden.",
+    "aliasInvalid": "Ungültiger Benutzername.",
+    "emailInvalid": "Ungültige E-Mail-Adresse.",
+    "aliasExists": "Dieser Benutzername ist schon vergeben.",
+    "emailExists": "Diese E-Mail ist schon registriert.",
+    "passwordWeak": "Das Passwort ist zu schwach.",
+    "passwordPwned": "Dieses Passwort ist in Datenlecks aufgetaucht.",
+    "deleteSelf": "Du kannst dein eigenes Konto nicht löschen.",
+    "deleteSuper": "Ein Super-Admin kann nicht gelöscht werden.",
+    "deleteNotAdmin": "Dieses Konto ist kein Admin.",
+    "forceDeleteSelf": "Du kannst dein eigenes Konto nicht löschen.",
+    "forceDeleteSuper": "Ein Super-Admin kann nicht gelöscht werden.",
+    "fileType": "Nur PDF, Word, Excel, PowerPoint, TXT, CSV oder ZIP.",
+    "fileTooLarge": "Die Datei ist größer als 20 MB.",
+    "fileUpload": "Datei-Upload fehlgeschlagen.",
+    "canonicalInvalid": "Die kanonische Adresse ist ungültig."
+  },
+  "pages": {
+    "searchPlaceholder": "Titel oder Adresse",
+    "new": "Neu",
+    "create": "Neue Seite",
+    "open": "Seite „{{title}}“ bearbeiten",
+    "emptyTitle": "Noch keine Seiten",
+    "empty": "Erstelle Seiten wie „Über uns“, „Impressum“ oder „FAQ“ – sie sind unter /site/… erreichbar.",
+    "noResults": "Keine Seite passt zu deiner Suche.",
+    "updated": "Geändert {{date}}",
+    "filterLabel": "Seiten filtern",
+    "filter": {
+      "all": "Alle",
+      "published": "Veröffentlicht",
+      "draft": "Entwürfe"
+    },
+    "status": {
+      "published": "Veröffentlicht",
+      "draft": "Entwurf"
+    },
+    "view": "Seite ansehen",
+    "preview": "Vorschau",
+    "form": {
+      "description": "Titel, Adresse, Inhalt und Sichtbarkeit der Seite",
+      "createTitle": "Neue Seite",
+      "editTitle": "Seite bearbeiten",
+      "create": "Erstellen",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "title": "Titel",
+      "titlePlaceholder": "z. B. Über uns",
+      "titleRequired": "Bitte gib einen Titel ein.",
+      "tooLong": "Maximal {{max}} Zeichen.",
+      "slug": "Adresse",
+      "slugPlaceholder": "ueber-uns",
+      "slugRequired": "Bitte gib eine Adresse ein.",
+      "slugHint": "Kleinbuchstaben, Zahlen und Bindestriche.",
+      "slugChanged": "Achtung: Die alte Adresse funktioniert danach nicht mehr.",
+      "summary": "Kurzbeschreibung",
+      "summaryPlaceholder": "Ein, zwei Sätze, worum es auf der Seite geht (optional)",
+      "content": "Inhalt",
+      "contentPlaceholder": "Schreib los …",
+      "published": "Veröffentlicht",
+      "publishedHint": "Für alle sichtbar. Entwürfe sehen nur Administratoren.",
+      "showInMenu": "Im Hauptmenü anzeigen",
+      "showInMenuHint": "Erscheint in der Gruppe „Seiten“ im Hauptmenü.",
+      "showInMenuDraftHint": "Erscheint im Menü, sobald die Seite veröffentlicht ist.",
+      "menuOrder": "Position im Menü (kleiner = weiter oben)",
+      "seoIndex": "In Suchmaschinen zeigen",
+      "seoIndexHint": "Steht in der Sitemap, Google darf die Seite finden.",
+      "seoIndexDraftHint": "Kommt in die Sitemap, sobald die Seite veröffentlicht ist.",
+      "seoIndexOffHint": "Nicht in der Sitemap, Suchmaschinen bekommen noindex.",
+      "seoIndexPrivate": "Seiten nur für Angemeldete stehen nie in Suchmaschinen.",
+      "tabs": {
+        "label": "Bereiche",
+        "blocks": "Blöcke",
+        "general": "Allgemein",
+        "visibility": "Sichtbarkeit",
+        "seo": "SEO"
+      },
+      "seoImage": "Vorschau-Bild",
+      "seoImageHint": "Erscheint in Suchergebnissen und beim Teilen. Leer = erstes Bild der Seite. Format 1200 × 630.",
+      "seoCanonical": "Kanonische Adresse",
+      "seoCanonicalHint": "Nur nötig, wenn die Seite auch unter einer anderen Adresse erreichbar ist. Leer = eigene Adresse.",
+      "seoCanonicalInvalid": "Bitte eine vollständige Adresse mit https:// angeben."
+    },
+    "delete": {
+      "action": "Seite löschen",
+      "title": "Seite löschen?",
+      "description": "„{{title}}“ wird endgültig gelöscht. Die Adresse ist danach nicht mehr erreichbar.",
+      "confirm": "Löschen"
+    },
+    "toast": {
+      "created": "Seite „{{title}}“ erstellt",
+      "saved": "Seite „{{title}}“ gespeichert",
+      "deleted": "Seite „{{title}}“ gelöscht"
+    },
+    "access": {
+      "title": "Wer darf die Seite sehen?",
+      "all": "Alle",
+      "allHint": "Auch Gäste ohne Anmeldung",
+      "authenticated": "Nur angemeldete",
+      "authenticatedHint": "Gäste werden zur Anmeldung geschickt",
+      "roles": "Nur mit Rolle (optional)",
+      "rolesEmpty": "Keine Rolle gewählt – jeder angemeldete Nutzer darf die Seite sehen.",
+      "rolesHint": "Eine der gewählten Rollen reicht. Admins sehen die Seite immer.",
+      "addRole": "Rolle hinzufügen",
+      "removeRole": "Rolle {{role}} entfernen",
+      "badge": "Angemeldet",
+      "badgeRoles_one": "{{count}} Rolle",
+      "badgeRoles_other": "{{count}} Rollen"
+    },
+    "discard": {
+      "title": "Änderungen verwerfen?",
+      "description": "Deine ungespeicherten Änderungen an dieser Seite gehen verloren. Neu hochgeladene Bilder werden gelöscht.",
+      "save": "Speichern",
+      "create": "Seite erstellen",
+      "confirm": "Verwerfen",
+      "keep": "Weiter bearbeiten"
+    },
+    "noindexBadge": "Nicht in Suche",
+    "displayMode": {
+      "title": "Anzeige",
+      "route": "Im Layout",
+      "routeHint": "Die Seite bleibt im Layout, das Menü bleibt sichtbar.",
+      "fullscreen": "Vollbild",
+      "fullscreenHint": "Die Seite füllt den ganzen Bildschirm."
+    },
+    "col": {
+      "title": "Seite",
+      "status": "Status",
+      "updated": "Geändert"
+    }
+  },
+  "sitePage": {
+    "missingTitle": "Seite nicht gefunden",
+    "missing": "Diese Seite gibt es nicht (mehr).",
+    "home": "Zur Startseite",
+    "created": "Erstellt {{date}}",
+    "updated": "Zuletzt aktualisiert {{date}}",
+    "edit": "Bearbeiten",
+    "draftHint": "Entwurf – nur für Administratoren sichtbar",
+    "adminHint": "Für alle sichtbar",
+    "loginTitle": "Bitte anmelden",
+    "login": "Diese Seite ist nur für angemeldete Nutzer.",
+    "loginAction": "Anmelden",
+    "forbiddenTitle": "Kein Zugriff",
+    "forbidden": "Für diese Seite fehlt dir die nötige Berechtigung."
+  },
+  "pagesArea": {
+    "title": "Seiten",
+    "subtitle": "Eigene Seiten erstellen, bearbeiten und veröffentlichen"
+  },
+  "blocks": {
+    "title": "Inhalt (Blöcke)",
+    "emptyTitle": "Noch keine Inhalte",
+    "empty": "Baue die Seite aus Blöcken: Banner, Text, Bilder, Karten, FAQ …",
+    "add": "Block hinzufügen",
+    "addAfter": "Block darunter einfügen",
+    "pickTitle": "Welcher Block?",
+    "noContent": "Noch leer – antippen zum Bearbeiten",
+    "removed": "{{type}} entfernt",
+    "undo": "Rückgängig",
+    "full": "Maximal {{max}} Blöcke pro Seite.",
+    "action": {
+      "up": "Nach oben",
+      "down": "Nach unten",
+      "duplicate": "Duplizieren",
+      "remove": "Entfernen",
+      "removeItem": "Eintrag entfernen"
+    },
+    "type": {
+      "hero": {
+        "label": "Banner",
+        "description": "Großer Einstieg mit Bild und Button"
+      },
+      "text": {
+        "label": "Text",
+        "description": "Formatierter Text mit Überschriften"
+      },
+      "image": {
+        "label": "Bild",
+        "description": "Einzelnes Bild mit Bildunterschrift"
+      },
+      "cards": {
+        "label": "Karten",
+        "description": "Raster mit Bild, Text und Link"
+      },
+      "cta": {
+        "label": "Aufruf",
+        "description": "Hervorgehobene Box mit Buttons"
+      },
+      "notice": {
+        "label": "Hinweis",
+        "description": "Info, Erfolg, Warnung"
+      },
+      "faq": {
+        "label": "FAQ",
+        "description": "Fragen und Antworten zum Aufklappen"
+      },
+      "quote": {
+        "label": "Zitat",
+        "description": "Stimme oder Kundenmeinung"
+      },
+      "video": {
+        "label": "Video",
+        "description": "YouTube oder Vimeo, datenschutzfreundlich"
+      },
+      "divider": {
+        "label": "Trenner",
+        "description": "Linie oder Abstand"
+      },
+      "split": {
+        "label": "Bild + Text",
+        "description": "Bild neben Text, auf dem Handy untereinander"
+      },
+      "gallery": {
+        "label": "Galerie",
+        "description": "Mehrere Bilder als Raster oder Slider"
+      },
+      "stats": {
+        "label": "Kennzahlen",
+        "description": "Große Zahlen mit Beschriftung"
+      },
+      "steps": {
+        "label": "Schritte",
+        "description": "Ablauf in nummerierten Schritten"
+      },
+      "map": {
+        "label": "Karte",
+        "description": "Ein Ort auf OpenStreetMap"
+      },
+      "tabs": {
+        "label": "Tabs",
+        "description": "Inhalte zum Umschalten"
+      },
+      "countdown": {
+        "label": "Countdown",
+        "description": "Zählt bis zu einem Datum herunter"
+      },
+      "table": {
+        "label": "Tabelle",
+        "description": "Daten in Zeilen und Spalten, auch aus Excel"
+      },
+      "code": {
+        "label": "Code",
+        "description": "Code-Ausschnitt mit Kopieren-Knopf"
+      },
+      "contact": {
+        "label": "Kontakt",
+        "description": "Telefon, E-Mail, Adresse und Öffnungszeiten"
+      },
+      "downloads": {
+        "label": "Downloads",
+        "description": "Dateien zum Herunterladen, z. B. PDF oder Excel"
+      },
+      "columns": {
+        "label": "Spalten",
+        "description": "2 oder 3 Textspalten nebeneinander"
+      },
+      "toc": {
+        "label": "Inhaltsverzeichnis",
+        "description": "Sprunglinks zu allen Blöcken mit Anker"
+      },
+      "carousel": {
+        "label": "Karussell",
+        "description": "Bilder zum Wischen"
+      },
+      "compare": {
+        "label": "Vorher / Nachher",
+        "description": "Zwei Bilder mit Schieberegler"
+      },
+      "event": {
+        "label": "Termin",
+        "description": "Datum, Ort und Kalender-Download"
+      },
+      "pricing": {
+        "label": "Preise",
+        "description": "Pläne mit Preis, Punkten und Button"
+      },
+      "timeline": {
+        "label": "Zeitstrahl",
+        "description": "Ereignisse mit Datum, Text und Bild"
+      },
+      "chart": {
+        "label": "Diagramm",
+        "description": "Balken, Linie oder Kreis aus eigenen Werten"
+      }
+    },
+    "field": {
+      "title": "Titel",
+      "heading": "Überschrift (optional)",
+      "text": "Text",
+      "style": "Stil",
+      "image": "Bild",
+      "imageOptional": "Bild (optional)",
+      "buttonLabel": "Button-Text",
+      "buttonUrl": "Button-Link",
+      "linkLabel": "Link-Text",
+      "linkUrl": "Link",
+      "align": "Ausrichtung",
+      "height": "Höhe",
+      "spacing": "Abstand",
+      "tone": "Art",
+      "alt": "Alternativtext",
+      "altHint": "Beschreibt das Bild für Screenreader und Suchmaschinen.",
+      "caption": "Bildunterschrift (optional)",
+      "urlPlaceholder": "/site/kontakt oder https://…",
+      "urlHint": "Interne Adresse (/site/…) oder https://, mailto:, tel:",
+      "urlInvalid": "Erlaubt: /…, https://…, mailto:… oder tel:…",
+      "imageUpload": "Bild hochladen",
+      "imageUploading": "Wird hochgeladen …",
+      "imageReplace": "Ersetzen",
+      "imageRemove": "Bild entfernen",
+      "imageFormats": "JPG, PNG, WebP, GIF · max. 8 MB",
+      "imageUrl": "Bild-URL",
+      "format": "Format",
+      "imageEdit": "Bearbeiten",
+      "editLoadError": "Das Bild kann nicht geladen werden – lade es neu hoch, um es zu bearbeiten.",
+      "imageRestore": "Original wiederherstellen",
+      "altMissing": "Fehlt noch: Ohne Alternativtext ist das Bild für Screenreader unsichtbar."
+    },
+    "align": {
+      "left": "Links",
+      "center": "Mittig"
+    },
+    "size": {
+      "sm": "Klein",
+      "md": "Mittel",
+      "lg": "Groß",
+      "custom": "Eigene"
+    },
+    "hero": {
+      "variant": {
+        "brand": "Farbig",
+        "muted": "Hell"
+      },
+      "imageHint": "Liegt als Hintergrund unter dem Text. Bearbeiten ändert nie das Original – es bleibt gespeichert und lässt sich jederzeit neu zuschneiden oder wiederherstellen.",
+      "focus": "Bildausschnitt (Fokuspunkt)",
+      "focusHint": "Tippe auf die wichtigste Stelle – sie bleibt bei jeder Bildschirmgröße in der Mitte des Banners.",
+      "focusReset": "Mitte",
+      "textPosition": "Textposition",
+      "rounded": "Abgerundet",
+      "roundedHint": "Runde Ecken und Abstand zum Seitenrand statt randlos.",
+      "tone": {
+        "dark": "Schwarz",
+        "light": "Hell"
+      },
+      "overlay": "Abdunkeln",
+      "overlayHint": "Legt Schwarz über das Bild, damit der Text auf hellen Fotos lesbar bleibt."
+    },
+    "image": {
+      "wide": "Volle Breite",
+      "wideHint": "Auf dem Handy randlos bis zum Bildschirmrand."
+    },
+    "notice": {
+      "tone": {
+        "info": "Info",
+        "success": "Erfolg",
+        "warning": "Warnung",
+        "danger": "Wichtig"
+      }
+    },
+    "cards": {
+      "columns": "Spalten (ab Tablet)",
+      "columnsValue_one": "{{count}} Spalte",
+      "columnsValue_other": "{{count}} Spalten",
+      "items": "Karten",
+      "item": "Karte",
+      "add": "Karte hinzufügen",
+      "linkHint": "Die ganze Karte wird antippbar, der Text erscheint als Link unten."
+    },
+    "cta": {
+      "primaryLabel": "Haupt-Button: Text",
+      "primaryUrl": "Haupt-Button: Link",
+      "secondaryLabel": "Zweiter Button: Text (optional)",
+      "secondaryUrl": "Zweiter Button: Link"
+    },
+    "faq": {
+      "items": "Fragen",
+      "item": "Frage",
+      "add": "Frage hinzufügen",
+      "question": "Frage",
+      "answer": "Antwort"
+    },
+    "quote": {
+      "text": "Zitat",
+      "author": "Name",
+      "role": "Rolle / Firma (optional)"
+    },
+    "video": {
+      "url": "Video-Link",
+      "hint": "Link von YouTube oder Vimeo einfügen.",
+      "invalid": "Kein gültiger YouTube- oder Vimeo-Link.",
+      "consent": "Antippen lädt das Video von {{provider}}. Dabei werden Daten an {{provider}} übertragen.",
+      "poster": "Vorschaubild (optional)",
+      "posterHint": "Eigenes Bild statt dunkler Fläche. Es wird vor dem Antippen nichts vom Anbieter geladen.",
+      "ratio": "Format",
+      "play": "Video von {{provider}} abspielen"
+    },
+    "divider": {
+      "variant": {
+        "line": "Linie",
+        "space": "Nur Abstand"
+      }
+    },
+    "pickApps": "Aus Apps",
+    "appMissing": "Die App dieses Blocks ist nicht geladen – er wird auf der Seite nicht angezeigt.",
+    "appNoSettings": "Dieser Block hat keine Einstellungen.",
+    "position": {
+      "h": {
+        "left": "Links",
+        "center": "Mitte",
+        "right": "Rechts"
+      },
+      "v": {
+        "top": "Oben",
+        "center": "Mitte",
+        "bottom": "Unten"
+      }
+    },
+    "split": {
+      "imageSide": "Bild-Seite (ab Tablet)"
+    },
+    "gallery": {
+      "layout": "Darstellung",
+      "layoutValue": {
+        "grid": "Raster",
+        "slider": "Slider"
+      },
+      "items": "Bilder",
+      "item": "Bild",
+      "add": "Bild hinzufügen",
+      "open": "Bild {{index}} öffnen"
+    },
+    "stats": {
+      "items": "Kennzahlen",
+      "item": "Kennzahl",
+      "add": "Kennzahl hinzufügen",
+      "value": "Zahl",
+      "label": "Beschriftung"
+    },
+    "steps": {
+      "items": "Schritte",
+      "item": "Schritt",
+      "add": "Schritt hinzufügen"
+    },
+    "map": {
+      "address": "Ort oder Adresse",
+      "noPosition": "Noch kein Ort gewählt – bitte einen Vorschlag auswählen.",
+      "clearPosition": "Position entfernen",
+      "zoom": "Zoom",
+      "zoomHint": "1 = Welt, 14 = Stadtteil, 19 = Haus.",
+      "open": "In Google Maps öffnen"
+    },
+    "tabs": {
+      "items": "Tabs",
+      "item": "Tab",
+      "add": "Tab hinzufügen",
+      "label": "Tab-Name"
+    },
+    "countdown": {
+      "target": "Datum & Uhrzeit",
+      "targetHint": "In deiner Zeitzone – Besucher sehen die Zeit in ihrer.",
+      "doneText": "Text danach (optional)",
+      "doneHint": "Leer = „Es ist so weit!“",
+      "done": "Es ist so weit!",
+      "days_one": "Tag",
+      "days_other": "Tage",
+      "hours_one": "Stunde",
+      "hours_other": "Std.",
+      "minutes_one": "Minute",
+      "minutes_other": "Min.",
+      "seconds_one": "Sekunde",
+      "seconds_other": "Sek."
+    },
+    "table": {
+      "content": "Inhalt",
+      "column": "Spalte {{index}}",
+      "columnLabel": "Überschrift",
+      "columnLabelOf": "Überschrift Spalte {{index}}",
+      "cellOf": "Zeile {{row}}, {{column}}",
+      "alignValue": "Ausrichtung: {{value}} – tippen zum Wechseln",
+      "addRow": "Zeile",
+      "addColumn": "Spalte",
+      "removeRow": "Zeile entfernen",
+      "removeColumn": "Spalte entfernen",
+      "size": "{{columns}} × {{rows}}",
+      "pasteHint": "Tipp: Zellen aus Excel oder Google Sheets kopieren und in eine Zelle einfügen. Enter springt eine Zeile tiefer.",
+      "import": "Tabelle einfügen (Excel, CSV)",
+      "importPlaceholder": "Bereich in Excel / Google Sheets kopieren und hier einfügen – oder CSV mit ; bzw. ,",
+      "importHeader": "Erste Zeile sind Überschriften",
+      "importLimit": "Es werden maximal {{columns}} Spalten und {{rows}} Zeilen übernommen.",
+      "importApply_one": "{{count}} Zeile übernehmen (ersetzt die Tabelle)",
+      "importApply_other": "{{count}} Zeilen übernehmen (ersetzt die Tabelle)",
+      "variant": {
+        "striped": "Gestreift",
+        "lines": "Linien",
+        "grid": "Raster"
+      },
+      "mobile": "Auf dem Handy",
+      "mobileValue": {
+        "scroll": "Seitlich wischen",
+        "stack": "Als Karten"
+      },
+      "firstColumn": "Erste Spalte hervorheben",
+      "firstColumnHint": "Fett als Zeilenüberschrift – auf dem Handy als Kartentitel.",
+      "caption": "Fußnote (optional)",
+      "captionHint": "Quelle, Stand oder Erläuterung unter der Tabelle."
+    },
+    "ratio": {
+      "auto": "Original"
+    },
+    "imageGone_one": "Ein Bild war zu lange ungespeichert und wurde vom Server entfernt – bitte lade es neu hoch.",
+    "imageGone_other": "{{count}} Bilder waren zu lange ungespeichert und wurden vom Server entfernt – bitte lade sie neu hoch.",
+    "code": {
+      "title": "Titel",
+      "language": "Sprache",
+      "code": "Code"
+    },
+    "contact": {
+      "phone": "Telefon",
+      "email": "E-Mail",
+      "address": "Adresse",
+      "addressHint": "Vorschläge beim Tippen (OpenStreetMap). Antippen im Block öffnet die Karte.",
+      "hours": "Öffnungszeiten",
+      "hoursHint": "Freier Text, z. B. „Mo–Fr 9–18 Uhr“."
+    },
+    "downloads": {
+      "items": "Dateien",
+      "item": "Datei",
+      "add": "Datei hinzufügen",
+      "file": "Datei oder Link",
+      "upload": "Datei hochladen",
+      "formats": "PDF, Word, Excel, PowerPoint, TXT, CSV, ZIP · max. 20 MB",
+      "label": "Name",
+      "size": "Größe",
+      "note": "Hinweis (optional)",
+      "open": "Datei öffnen"
+    },
+    "columns": {
+      "items": "Spalten",
+      "item": "Spalte {{n}}",
+      "add": "Spalte hinzufügen",
+      "divider": "Trennlinie",
+      "dividerHint": "Dünne Linie zwischen den Spalten.",
+      "hint": "Auf dem Handy stehen die Spalten untereinander. 3 Spalten erst ab Tablet-Breite."
+    },
+    "access": {
+      "title": "Wer sieht diesen Block?",
+      "all": "Alle",
+      "allHint": "Jeder Besucher sieht den Block.",
+      "guests": "Nur Gäste",
+      "guestsHint": "Nur ohne Anmeldung, z. B. „Jetzt registrieren“. Angemeldete sehen ihn nicht.",
+      "authenticated": "Nur angemeldete",
+      "authenticatedHint": "Gäste sehen den Block nicht – der Server schickt ihn gar nicht erst mit.",
+      "rolesEmpty": "Keine Rolle gewählt – jeder angemeldete Nutzer sieht den Block.",
+      "rolesHint": "Eine der gewählten Rollen reicht. Admins sehen den Block immer, außer bei „Nur Gäste“.",
+      "badgeRoles_one": "{{count}} Rolle",
+      "badgeRoles_other": "{{count}} Rollen"
+    },
+    "anchor": {
+      "label": "Anker (optional)",
+      "hint": "Name für Sprunglinks auf diesen Block, z. B. „preise“.",
+      "linkHint": "Link: #{{anchor}} auf dieser Seite oder /site/<seite>#{{anchor}} von woanders.",
+      "invalid": "Nur a–z, 0–9 und Bindestriche, mit einem Buchstaben am Anfang.",
+      "taken": "Diesen Anker hat schon ein anderer Block dieser Seite."
+    },
+    "toc": {
+      "titlePlaceholder": "Inhalt",
+      "numbered": "Nummeriert",
+      "hint": "Zeigt jeden Block, der einen Anker hat – mit seiner Überschrift (oder der ersten Überschrift im Text). Blöcke ohne Anker erscheinen nicht. Besucher sehen nur Einträge zu Blöcken, die sie auch sehen dürfen."
+    },
+    "carousel": {
+      "items": "Bilder",
+      "item": "Bild",
+      "add": "Bild hinzufügen",
+      "addMany": "Mehrere Bilder wählen",
+      "hint": "Auswahl → verkleinern → zuschneiden: Nur der Ausschnitt wird gespeichert.",
+      "uploadFailed": "{{count}} Bild(er) konnten nicht hochgeladen werden.",
+      "slide": "Bild {{current}} von {{total}}",
+      "ratioHint": "Neue Bilder werden in diesem Format zugeschnitten. Schon hochgeladene passen sich mittig an – bei Bedarf „Zuschneiden“ an der Folie.",
+      "perView": "Bilder nebeneinander (ab Tablet)",
+      "fit": "Bildanpassung",
+      "fitValue": {
+        "cover": "Füllen",
+        "contain": "Ganz zeigen"
+      },
+      "caption": "Bildunterschrift",
+      "captionValue": {
+        "below": "Darunter",
+        "overlay": "Auf dem Bild"
+      },
+      "arrows": "Pfeile (ab Tablet)",
+      "dots": "Punkte",
+      "loop": "Endlos wiederholen",
+      "autoplay": "Automatisch weiterschalten",
+      "autoplayHint": "Pausiert beim Berühren, bei Mauszeiger und mit „Bewegung reduzieren“.",
+      "interval": "Sekunden pro Bild",
+      "rounded": "Abgerundete Ecken",
+      "wide": "Volle Breite auf dem Handy",
+      "prev": "Zurück",
+      "next": "Weiter",
+      "moveLeft": "Nach links",
+      "moveRight": "Nach rechts"
+    },
+    "crop": {
+      "title": "Bild {{current}} von {{total}} zuschneiden",
+      "action": "Zuschneiden",
+      "description": "Format {{ratio}} – alle Bilder bekommen dasselbe Format. Nur der Ausschnitt wird hochgeladen.",
+      "apply": "Zuschneiden & hochladen"
+    },
+    "compare": {
+      "before": "Vorher",
+      "after": "Nachher",
+      "slider": "Vergleich {{before}} / {{after}}: Trennlinie verschieben",
+      "beforeImage": "Bild „Vorher“",
+      "afterImage": "Bild „Nachher“",
+      "beforeLabel": "Beschriftung „Vorher“",
+      "afterLabel": "Beschriftung „Nachher“",
+      "labelHint": "Leer = „Vorher“ bzw. „Nachher“.",
+      "start": "Startposition der Trennlinie"
+    },
+    "event": {
+      "addToCalendar": "Zum Kalender hinzufügen",
+      "over": "Vorbei",
+      "start": "Beginn",
+      "allDay": "Ganztägig",
+      "allDayHint": "Zeigt nur den Tag, ohne Uhrzeit.",
+      "hasEnd": "Mit Ende",
+      "end": "Ende",
+      "endInvalid": "Das Ende muss nach dem Beginn liegen.",
+      "location": "Ort",
+      "locationHint": "Vorschläge beim Tippen (OpenStreetMap). Antippen im Block öffnet die Karte."
+    },
+    "place": {
+      "placeholder": "Ort oder Adresse suchen …"
+    },
+    "pricing": {
+      "items": "Pläne",
+      "item": "Plan",
+      "add": "Plan hinzufügen",
+      "name": "Name",
+      "price": "Preis",
+      "priceHint": "Betrag, z. B. 9,90. Bei 0 steht „Kostenlos“.",
+      "period": "Zeitraum (optional)",
+      "features": "Leistungen",
+      "featuresHint": "Am besten als Aufzählung (Listen-Button in der Leiste).",
+      "highlight": "Empfohlen (hervorheben)",
+      "badge": "Beschriftung",
+      "badgePlaceholder": "Beliebt",
+      "free": "Kostenlos",
+      "from": "ab",
+      "showPrice": "Preis anzeigen",
+      "currency": "Währung",
+      "fromHint": "Zeigt „ab 9,90 €“.",
+      "description": "Beschreibung"
+    },
+    "timeline": {
+      "items": "Einträge",
+      "item": "Eintrag",
+      "add": "Eintrag hinzufügen",
+      "date": "Datum",
+      "dateHint": "Datum wählen. Das Datum erscheint ausgeschrieben (z. B. „12. März 2025“).",
+      "datePlaceholder": "Datum wählen",
+      "dateClear": "Datum entfernen",
+      "dateLegacy": "Bisheriger Text: „{{value}}“ – wird weiter angezeigt, bis ein Datum gewählt wird."
+    },
+    "width": {
+      "label": "Breite",
+      "auto": "Standard",
+      "column": "800 px",
+      "wide": "1200 px",
+      "full": "100 %",
+      "hint": "Standard: Lesespalte mit 800 px. Auf dem Handy immer volle Breite.",
+      "hintFull": "Standard: volle Breite (bei Banner randlos). Auf dem Handy immer volle Breite."
+    },
+    "chart": {
+      "kind": "Diagrammart",
+      "kinds": {
+        "bar": "Balken",
+        "line": "Linie",
+        "pie": "Kreis"
+      },
+      "unit": "Einheit (optional)",
+      "unitHint": "Wird an die Werte angehängt, z. B. „%“ oder „€“.",
+      "showValues": "Werte anzeigen",
+      "items": "Datenpunkte",
+      "item": "Datenpunkt",
+      "add": "Datenpunkt hinzufügen",
+      "label": "Beschriftung",
+      "value": "Wert"
+    },
+    "background": {
+      "label": "Hintergrund",
+      "default": "Standard",
+      "muted": "Gedämpft (Muted)",
+      "inverted": "Invertiert",
+      "hint": "Randloses Band hinter dem Block. Invertiert: dunkel auf hellen Seiten, hell auf dunklen."
+    }
+  },
+  "stats": {
+    "range": {
+      "7": "7 Tage"
+    },
+    "users": "Nutzer",
+    "guests": "Gäste",
+    "guest": "Gast",
+    "kpi": {
+      "registrations": "Neue Nutzer",
+      "views": "Seitenaufrufe"
+    },
+    "security": {
+      "failures": "Fehlgeschlagene Anmeldungen"
+    },
+    "bots": "Bots",
+    "error": {
+      "title": "Konnte nicht laden",
+      "text": "Bitte versuche es gleich noch einmal."
+    }
+  },
+  "system": {
+    "title": "System",
+    "subtitle": "Version, Deploys und Server-Speicher",
+    "tabsLabel": "Bereiche des Systems",
+    "tabs": {
+      "deployments": "Deployments",
+      "storage": "Speicher",
+      "database": "Datenbank"
+    },
+    "storage": {
+      "title": "Server-Speicher",
+      "used": "{{percent}} % belegt",
+      "free": "{{free}} frei von {{total}}",
+      "warn": "Ab {{percent}} % bekommen Admins täglich eine Nachricht.",
+      "warnActive": "Speicher fast voll – unten steht, was Platz braucht.",
+      "parts": "Was Platz braucht",
+      "partsText": "Anteile an der ganzen Platte.",
+      "uploads": "Uploads",
+      "backups": "Datenbank-Backups",
+      "logs": "Logs",
+      "binlogs": "Datenbank-Binlogs",
+      "binlogsOff": "aus oder nicht lesbar",
+      "other": "System und Rest",
+      "measured": "Gemessen {{ago}}",
+      "refresh": "Neu messen",
+      "refreshing": "Wird gemessen …",
+      "hints": {
+        "title": "Hinweise",
+        "binlogs": "Binlogs über 1 GB: binlog_expire_logs_seconds setzen ({{expire}}).",
+        "backups": "Backups über 5 GB: KEEP in shell/db-backup.sh verkleinern.",
+        "logs": "Logs über 500 MB: werden täglich ab 20 MB rotiert, ältere Kopien prüfen.",
+        "ok": "Alles im grünen Bereich."
+      }
+    },
+    "deploys": {
+      "last": "Live-Version",
+      "version": "v{{version}}",
+      "emptyTitle": "Noch keine Deploys",
+      "emptyText": "Sie erscheinen nach dem nächsten Produktions-Build mit DEPLOY_TOKEN.",
+      "liveSince": "seit {{ago}}",
+      "requiredBadge": "Pflicht",
+      "bump": {
+        "patch": "Patch",
+        "minor": "Minor",
+        "major": "Major"
+      },
+      "next": {
+        "title": "Nächste Version",
+        "text": "Gilt für den nächsten Produktions-Build, danach wieder Patch.",
+        "first": "Der nächste Build bekommt die erste Versionsnummer 1.0.0.",
+        "bumpLabel": "Art des Updates",
+        "bumpHint": {
+          "patch": "Kleine Fixes – Hinweis „Neue Version“.",
+          "minor": "Neue Funktionen – mit „Was ist neu“.",
+          "major": "Große Änderung – mit „Was ist neu“."
+        },
+        "notes": "Was ist neu",
+        "notesHint": "Optional · eine Zeile pro Punkt · höchstens {{max}}",
+        "notesPlaceholder": "Kalender teilen\nSchnellere Kids-Aufgaben",
+        "required": "Update erzwingen",
+        "requiredHint": "Alte Versionen können den Hinweis nicht wegklicken und laden neu, sobald nichts offen ist.",
+        "save": "Für nächsten Deploy speichern",
+        "saved": "Gespeichert – gilt für den nächsten Deploy",
+        "saveError": "Konnte nicht gespeichert werden",
+        "reset": "Zurücksetzen",
+        "buildPath": {
+          "label": "Build-Pfad",
+          "placeholder": "../dev-r.agency.org",
+          "hint": "Ordner des Frontend-Projekts auf dem Live-Server. Absolut oder relativ zum Runtime-Ordner (z. B. ../dev-r.agency.org). Leer = Frontend-Deploy aus."
+        }
+      }
+    },
+    "database": {
+      "title": "Datenbank",
+      "meta": "{{name}} · Stand {{ago}}",
+      "refresh": "Aktualisieren",
+      "refreshing": "Aktualisiere …",
+      "hint": "Hilfe zum Aufräumen, keine Löschempfehlung. Vor dem Löschen prüfen, ob die Tabelle wirklich ungenutzt ist.",
+      "filterLabel": "Filter",
+      "listLabel": "Tabellen",
+      "summary": {
+        "candidates": "Kandidaten",
+        "storage": "Storages",
+        "inUse": "In Benutzung",
+        "missing": "Fehlen"
+      },
+      "filter": {
+        "candidates": "Kandidaten",
+        "storage": "Storages",
+        "in-use": "In Benutzung",
+        "all": "Alle"
+      },
+      "status": {
+        "unknown": "Nicht im Code",
+        "plugin-orphan": "Plugin verwaist",
+        "storage": "Storage",
+        "in-use": "In Benutzung"
+      },
+      "rows": "{{count}} Zeilen",
+      "empty": "Keine Tabellen in dieser Ansicht.",
+      "missing": {
+        "title": "Im Code erwartet, fehlt in der DB",
+        "text": "Diese Tabellen gehören zum Code, existieren aber nicht. Oft fehlt die Schema-Synchronisierung."
+      },
+      "sql": {
+        "header1": "Vor dem Ausführen: Backup erstellen und prüfen, ob jede Tabelle wirklich ungenutzt ist.",
+        "header2": "Storage-Tabellen ohne Registrierung können zur Laufzeit angelegt worden sein.",
+        "title": "Lösch-SQL",
+        "text": "Automatisch aus den Kandidaten erzeugt. Hier wird nichts ausgeführt.",
+        "copy": "Kopieren",
+        "copied": "SQL kopiert",
+        "copyFailed": "Kopieren nicht möglich",
+        "empty": "Keine Kandidaten, kein SQL nötig.",
+        "open": "SQL anzeigen"
+      },
+      "views": {
+        "usage": "Nutzung",
+        "entities": "Entities"
+      },
+      "viewsLabel": "Datenbank-Ansicht"
+    },
+    "entities": {
+      "title": "Entities",
+      "count": "{{count}} Entities",
+      "search": "Name oder Tabelle suchen",
+      "listLabel": "Entities",
+      "columns": "{{count}} Spalten",
+      "relations": "{{count}} Relationen",
+      "rows": "{{count}} Zeilen",
+      "missing": "Fehlt in DB",
+      "empty": "Keine Entities gefunden."
+    },
+    "deployments": {
+      "scope": {
+        "frontend": "Frontend",
+        "admin": "Admin",
+        "runtime": "Runtime"
+      },
+      "columns": {
+        "scope": "Bereich",
+        "version": "Version",
+        "last": "Letztes Deployment",
+        "actions": "Aktion"
+      },
+      "edit": "Bearbeiten",
+      "editAria": "{{scope}} bearbeiten",
+      "dialog": {
+        "title": "Deployment: {{scope}}",
+        "description": "Version und Notizen der nächsten Veröffentlichung."
+      },
+      "deploy": {
+        "running": "Deploy läuft …",
+        "started": "Gestartet – der Vorgang läuft auf dem Server.",
+        "error": "Konnte nicht gestartet werden.",
+        "confirm": "Starten",
+        "cancel": "Abbrechen",
+        "runtime": {
+          "button": "Deploy",
+          "confirmTitle": "Runtime deployen?",
+          "confirmText": "Holt origin/main per git reset --hard (lokale Änderungen auf dem Server gehen verloren), macht ein Datenbank-Backup, baut neu und startet den Server neu. Die Seite ist währenddessen nicht erreichbar."
+        },
+        "frontend": {
+          "button": "Deploy",
+          "confirmTitle": "Frontend neu bauen?",
+          "confirmText": "Holt origin/main per git reset --hard, baut das Frontend auf dem Server und tauscht es live. Bis dahin läuft die bisherige Version weiter. Offene Tabs bekommen danach den Update-Hinweis."
+        },
+        "admin": {
+          "button": "Deploy",
+          "confirmTitle": "Admin neu bauen?",
+          "confirmText": "Holt origin/main per git reset --hard, baut die Admin-App auf dem Server und tauscht sie live. Bis dahin läuft die bisherige Version weiter."
+        }
+      },
+      "log": {
+        "button": "Log",
+        "title": "Log: {{scope}}",
+        "running": "Läuft …",
+        "done": "Fertig",
+        "empty": "Noch keine Ausgabe."
+      },
+      "actionsAria": "Aktionen für {{scope}}"
+    }
+  },
+  "rolePicker": {
+    "addTitle": "Rollen hinzufügen",
+    "addDescription": "Für {{user}} – mehrere Rollen auf einmal möglich.",
+    "addConfirm_one": "{{count}} Rolle hinzufügen",
+    "addConfirm_other": "{{count}} Rollen hinzufügen",
+    "addNone": "Rollen auswählen",
+    "changeTitle": "Rolle ändern",
+    "changeDescription": "{{role}} wird durch die gewählte Rolle ersetzt.",
+    "changeConfirm": "Rolle ändern",
+    "search": "Rolle suchen",
+    "noMatch": "Keine Rolle gefunden.",
+    "clear": "Leeren",
+    "close": "Schließen"
+  },
+  "home": {
+    "welcome": {
+      "title": "Willkommen",
+      "description": "Melde dich an, um das Admin-Dashboard zu öffnen.",
+      "login": "Anmelden",
+      "noAccess": "Dein Konto hat keinen Zugriff auf das Admin-Dashboard."
+    },
+    "newUsers": {
+      "title": "Neue Registrierungen",
+      "empty": "Keine neuen Registrierungen in den letzten 7 Tagen",
+      "minor": "Unter 16 – ohne Angaben",
+      "unconfirmed": "Nicht bestätigt",
+      "more": "{{value}} weitere in den letzten 7 Tagen",
+      "col": {
+        "user": "Benutzer",
+        "email": "E-Mail",
+        "status": "Status",
+        "date": "Registriert"
+      }
+    },
+    "error": "Konnte nicht geladen werden.",
+    "more": "Alle",
+    "live": {
+      "title": "Gerade online",
+      "split": "{{users}} Mitglieder · {{guests}} Gäste"
+    },
+    "kpi": {
+      "title": "Letzte 7 Tage",
+      "change": "Veränderung gegenüber den 7 Tagen davor",
+      "today": "Heute: {{value}}"
+    },
+    "attention": {
+      "title": "Braucht Aufmerksamkeit",
+      "count_one": "{{count}} Warnung",
+      "count_other": "{{count}} Warnungen",
+      "notes_one": "{{count}} Notiz für den nächsten Build",
+      "notes_other": "{{count}} Notizen für den nächsten Build",
+      "notesText": "Wird v{{version}}",
+      "storage": "Speicher zu {{percent}} % belegt",
+      "storageText": "Nur noch {{free}} frei",
+      "ips_one": "{{count}} auffällige IP-Adresse",
+      "ips_other": "{{count}} auffällige IP-Adressen",
+      "ipsText": "Viele Fehlversuche oder mehrere Konten (7 Tage)",
+      "quiet": "Alles ruhig",
+      "quietText": "Gerade gibt es nichts zu tun.",
+      "silentText": "Eine kurze Erinnerung holt sie vielleicht zurück"
+    },
+    "system": {
+      "title": "System",
+      "version": "Live-Version",
+      "storage": "Server-Speicher",
+      "lastBuild": "Veröffentlicht {{ago}}",
+      "noBuild": "Noch kein Build",
+      "free": "{{free}} frei"
+    },
+    "search": {
+      "placeholder": "Benutzer suchen …",
+      "title": "Benutzer suchen",
+      "hint": "Alias, E-Mail oder ID eingeben (ab {{count}} Zeichen)",
+      "loading": "Wird gesucht …",
+      "results": "Benutzer"
+    },
+    "title": "Dashboard",
+    "subtitle": "Überblick über Nutzer, System und offene Aufgaben"
+  },
+  "plugins": {
+    "title": "Plugins",
+    "subtitle": "Plugin-ZIP hochladen und installierte Plugins ansehen",
+    "upload": {
+      "button": "Plugin hochladen",
+      "title": "Plugin hochladen",
+      "description": "ZIP-Datei mit plugin.json im Wurzelordner.",
+      "file": "Plugin-Datei (.zip)",
+      "fileHint": "Maximal {{size}} MB",
+      "submit": "Hochladen",
+      "uploading": "Wird hochgeladen …",
+      "success": "Plugin {{name}} {{version}} installiert"
+    },
+    "empty": {
+      "title": "Noch keine Plugins",
+      "description": "Lade ein Plugin-ZIP hoch, dann erscheint es hier.",
+      "action": "Plugin anlegen"
+    },
+    "error": {
+      "title": "Plugins konnten nicht geladen werden",
+      "retry": "Erneut versuchen"
+    },
+    "status": {
+      "installed": "Installiert",
+      "active": "Aktiv",
+      "inactive": "Inaktiv",
+      "draft": "In Entwicklung",
+      "inDevelopment": "In Entwicklung"
+    },
+    "errors": {
+      "no_file": "No file selected.",
+      "not_zip": "Please choose a ZIP file.",
+      "too_large": "The file is too large.",
+      "zip_unreadable": "The file is not a readable ZIP.",
+      "package_invalid": "The ZIP contains disallowed files or paths.",
+      "manifest_missing": "plugin.json is missing in the root folder.",
+      "manifest_invalid": "plugin.json is invalid.",
+      "version_not_newer": "This version is not newer than the installed one.",
+      "not_authorized": "Not authorized.",
+      "unknown": "Unknown error. Please try again.",
+      "dev_disabled": "Im Live-Betrieb können keine Entwicklungsprojekte angelegt oder bearbeitet werden. Bitte eine ZIP-Datei hochladen."
+    },
+    "toggle": {
+      "label": "{{name}} aktiv schalten",
+      "activated": "{{name}} ist aktiv",
+      "deactivated": "{{name}} ist inaktiv",
+      "error": "Status could not be changed",
+      "appVersionTooOld": "This plugin needs a newer app version.",
+      "errors": {
+        "draft_not_activatable": "Draft: upload first, then activate"
+      }
+    },
+    "remove": {
+      "button": "{{name}} löschen",
+      "title": "{{name}} löschen?",
+      "description": "Das Plugin und alle seine Dateien werden entfernt. Das lässt sich nicht rückgängig machen.",
+      "cancel": "Abbrechen",
+      "confirm": "Endgültig löschen",
+      "busy": "Wird gelöscht …",
+      "activeHint": "Erst deaktivieren, dann löschen",
+      "success": "{{name}} gelöscht",
+      "errors": {
+        "still_active": "The plugin is still active. Please deactivate it first.",
+        "not_found": "Plugin not found.",
+        "unknown": "Deletion failed. Please try again."
+      },
+      "withData": "Gespeicherte Daten ebenfalls löschen"
+    },
+    "create": {
+      "button": "Entwicklungs-Plugin anlegen",
+      "title": "Entwicklungs-Plugin anlegen",
+      "description": "Legt eine Vorlage mit Manifest und Platzhalter-Code an. Der Code wird lokal in plugin-dev weitergebaut.",
+      "idHint": "Die Plugin-Id wird automatisch aus dem Namen erstellt.",
+      "nameLabel": "Name",
+      "scope": {
+        "label": "Bereich",
+        "hint": "Wo das Plugin läuft. Mindestens einer muss gewählt sein.",
+        "frontend": "Frontend",
+        "admin": "Admin"
+      },
+      "submit": "Vorlage anlegen",
+      "busy": "Wird angelegt …",
+      "success": "Vorlage {{id}} angelegt (Status: in Entwicklung). Abhängigkeiten werden im Hintergrund installiert.",
+      "errors": {
+        "invalid_manifest": "The input is invalid.",
+        "exists": "This plugin id already exists.",
+        "not_authorized": "Not authorized.",
+        "unknown": "Could not create. Please try again."
+      },
+      "scopeProtected": {
+        "label": "Bereich festlegen",
+        "hint": "Sperrt den Bereich. Er lässt sich danach im Admin nicht mehr ändern (scopeProtected in plugin.json)."
+      }
+    },
+    "scope": {
+      "title": "Bereich",
+      "drawerTitle": "Bereich ändern",
+      "description": "Wo das Plugin läuft: im Frontend, im Admin oder in beiden.",
+      "change": "Ändern",
+      "submit": "Speichern",
+      "busy": "Wird gespeichert …",
+      "saved": "Bereich von {{name}} geändert.",
+      "errors": {
+        "not_found": "Plugin nicht gefunden.",
+        "invalid_scope": "Wähle mindestens einen Bereich.",
+        "unknown": "Bereich konnte nicht geändert werden.",
+        "scope_protected": "Der Bereich ist im Plugin festgelegt."
+      },
+      "locked": "Im Plugin festgelegt (scopeProtected). Der Bereich lässt sich hier nicht ändern."
+    },
+    "deploy": {
+      "button": "{{name}} neu deployen",
+      "hint": "Version erhöhen, bauen und aktivieren.",
+      "success": "{{name}} {{version}} deployt und aktiviert.",
+      "errors": {
+        "not_found": "Plugin not found.",
+        "not_development": "Only development plugins can be redeployed.",
+        "not_available": "Only available in development.",
+        "project_missing": "No development project found.",
+        "dependencies_missing": "Dependencies are missing. npm install is still running or failed.",
+        "build_failed": "Build failed.",
+        "manifest_invalid": "plugin.json is invalid.",
+        "version_not_newer": "The version in plugin.json is not newer than the active one. Please bump it.",
+        "app_version_too_old": "The app is too old for this plugin.",
+        "package_invalid": "The package is invalid.",
+        "zip_missing": "The build did not produce a ZIP file.",
+        "invalid_plugin_id": "Invalid plugin id.",
+        "unknown": "Deploy failed. Please try again."
+      },
+      "dialogTitle": "{{name}} deployen",
+      "dialogDescription": "Aktuelle Version {{version}}. Welche Erhöhung soll die neue Version bekommen?",
+      "cancel": "Abbrechen",
+      "bump": {
+        "patch": "Patch · Fehlerbehebung",
+        "minor": "Minor · neue Funktionen",
+        "major": "Major · grundlegende Änderung"
+      },
+      "confirm": "{{version}} deployen und aktivieren?",
+      "confirmButton": "Deployen",
+      "versionLabel": "Version",
+      "start": "Deployen",
+      "busy": "Wird deployt …"
+    },
+    "details": {
+      "open": "{{name}} Details öffnen",
+      "version": "Version",
+      "minAppVersion": "Mindest-App-Version",
+      "state": "Status",
+      "active": "Aktiv",
+      "deploy": "Neu deployen",
+      "remove": "Löschen",
+      "download": "ZIP herunterladen",
+      "code": "Code bearbeiten",
+      "notFound": "Plugin nicht gefunden.",
+      "back": "Zurück zur Plugin-Liste",
+      "build": "Build",
+      "install": "npm install",
+      "reinstall": "Neu installieren",
+      "tabs": {
+        "general": "Allgemein",
+        "config": "Konfiguration",
+        "repositories": "Repositories",
+        "manifest": "Manifest",
+        "releases": "Releases"
+      },
+      "more": "Aktionen",
+      "config": "Konfiguration"
+    },
+    "download": {
+      "errors": {
+        "not_found": "Plugin not found.",
+        "files_missing": "The plugin files are missing on the server.",
+        "unknown": "Download failed. Please try again."
+      }
+    },
+    "code": {
+      "hint": "Änderungen wirken erst nach „Neu deployen“. Speichern mit dem Button oder Strg/⌘+S.",
+      "files": "Dateien",
+      "selectFile": "Datei auswählen",
+      "loading": "Lädt …",
+      "save": "Speichern",
+      "saving": "Wird gespeichert …",
+      "discard": "Verwerfen",
+      "saved": "{{path}} gespeichert.",
+      "unsaved": "Erst speichern oder verwerfen.",
+      "errors": {
+        "invalid_path": "This file cannot be edited.",
+        "too_large": "The file is too large (max. 512 KB).",
+        "invalid_manifest": "plugin.json is invalid.",
+        "not_found": "File not found.",
+        "project_missing": "No development project found.",
+        "unknown": "That did not work. Please try again."
+      },
+      "backToFiles": "Zurück zu den Dateien",
+      "env": {
+        "key": "Schlüssel",
+        "value": "Wert",
+        "add": "Variable hinzufügen",
+        "remove": "Entfernen",
+        "empty": "Noch keine Variablen.",
+        "cancel": "Abbrechen",
+        "errors": {
+          "keyRequired": "Schlüssel fehlt.",
+          "keyInvalid": "Nur Buchstaben, Ziffern und _, erstes Zeichen kein Ziffer.",
+          "keyDuplicate": "Ein Schlüssel kommt doppelt vor."
+        }
+      }
+    },
+    "install": {
+      "started": "npm install für {{name}} läuft im Hintergrund. Das Ergebnis erscheint als Hinweis.",
+      "errors": {
+        "not_found": "Plugin nicht gefunden.",
+        "not_development": "Nur Entwicklungsplugins können installiert werden.",
+        "project_missing": "Kein Entwicklungsprojekt gefunden.",
+        "invalid_plugin_id": "Ungültige Plugin-Id.",
+        "install_running": "npm install läuft für dieses Plugin bereits.",
+        "dev_disabled": "Nur in der Entwicklungsumgebung verfügbar.",
+        "unknown": "npm install konnte nicht gestartet werden."
+      }
+    },
+    "build": {
+      "success": "{{name}} wurde gebaut.",
+      "unknown": "Build fehlgeschlagen.",
+      "errors": {
+        "not_found": "Plugin nicht gefunden.",
+        "not_development": "Nur Entwicklungsplugins können gebaut werden.",
+        "project_missing": "Kein Entwicklungsprojekt gefunden.",
+        "dependencies_missing": "Abhängigkeiten fehlen. npm install läuft noch oder ist fehlgeschlagen.",
+        "build_failed": "Der Build ist fehlgeschlagen.",
+        "invalid_plugin_id": "Ungültige Plugin-Id.",
+        "unknown": "Build fehlgeschlagen.",
+        "sync_failed": "Die installierte Version konnte nicht aktualisiert werden.",
+        "backend_failed": "Das Backend des Plugins konnte nicht neu geladen werden."
+      },
+      "synced": "{{name}} wurde gebaut und im Server aktualisiert."
+    },
+    "tabs": {
+      "installed": "Installiert",
+      "unknown": "Development"
+    },
+    "unknown": {
+      "install": "Installieren",
+      "installed": "{{id}} wurde installiert. Zum Aktivieren die Details öffnen.",
+      "removed": "Dateien von {{id}} wurden gelöscht.",
+      "failed": "Die Aktion ist fehlgeschlagen.",
+      "delete": "Dateien von {{name}} löschen",
+      "removeTitle": "{{name}} löschen?",
+      "removeDescription": "Die Dateien des Plugins (Plugin-Ordner und Entwicklungsprojekt, falls vorhanden) werden endgültig gelöscht. Die Registry bleibt unverändert.",
+      "removeConfirm": "Dateien löschen",
+      "removeBusy": "Wird gelöscht …",
+      "empty": {
+        "title": "Keine unbekannten Plugins",
+        "description": "Alle Plugin-Ordner sind registriert."
+      },
+      "errors": {
+        "no_version": "Kein Versionsordner gefunden.",
+        "manifest_missing": "plugin.json fehlt.",
+        "manifest_invalid": "plugin.json ist ungültig.",
+        "id_mismatch": "Die Id im Manifest passt nicht zum Ordner.",
+        "bundle_missing": "frontend/index.js fehlt.",
+        "exists": "Plugin ist bereits registriert.",
+        "still_registered": "Plugin ist registriert und kann hier nicht gelöscht werden.",
+        "not_found": "Ordner nicht gefunden."
+      },
+      "badge": "Nicht registriert"
+    },
+    "configFields": {
+      "title": "Konfigurationsfelder",
+      "empty": "Dieses Plugin hat keine Konfigurationsfelder.",
+      "key": "Schlüssel",
+      "label": "Bezeichnung",
+      "type": "Typ",
+      "required": "Pflichtfeld",
+      "default": "Standard",
+      "yes": "Ja",
+      "no": "Nein"
+    },
+    "actions": {
+      "create": "Plugin anlegen",
+      "upload": "ZIP hochladen"
+    },
+    "purge": {
+      "button": "Daten löschen",
+      "title": "Daten von {{name}} löschen?",
+      "description": "Alle gespeicherten Daten dieses Plugins werden endgültig entfernt. Das Plugin selbst bleibt unverändert.",
+      "cancel": "Abbrechen",
+      "confirm": "Endgültig löschen",
+      "busy": "Wird gelöscht …",
+      "success": "{{count}} Einträge von {{name}} gelöscht",
+      "errors": {
+        "still_active": "Das Plugin ist noch aktiv. Bitte zuerst deaktivieren.",
+        "invalid_plugin_id": "Ungültige Plugin-Id.",
+        "unknown": "Die Daten konnten nicht gelöscht werden. Bitte erneut versuchen."
+      }
+    },
+    "config": {
+      "title": "Konfiguration · {{name}}",
+      "description": "Globale Werte für alle Nutzer. Gespeichert wird nur, wenn alle Eingaben gültig sind.",
+      "save": "Speichern",
+      "busy": "Speichert …",
+      "resetAll": "Alles zurücksetzen",
+      "resetField": "Standard",
+      "resetFieldAria": "{{name}} auf Standard zurücksetzen",
+      "public": "Im Browser sichtbar",
+      "selectPlaceholder": "Auswählen …",
+      "saved": "{{name}}: Konfiguration gespeichert",
+      "empty": {
+        "title": "Keine Konfiguration",
+        "description": "Dieses Plugin hat keine einstellbaren Werte."
+      },
+      "errors": {
+        "formTitle": "Speichern nicht möglich",
+        "load": "Konfiguration konnte nicht geladen werden",
+        "retry": "Erneut versuchen",
+        "required": "Pflichtfeld",
+        "type": "Ungültiger Wert",
+        "minLength": "Mindestens {{min}} Zeichen",
+        "maxLength": "Höchstens {{max}} Zeichen",
+        "pattern": "Format passt nicht",
+        "min": "Mindestens {{min}}",
+        "max": "Höchstens {{max}}",
+        "option": "Bitte eine Option wählen",
+        "unknown_field": "Unbekanntes Feld",
+        "values_invalid": "Eingabe ungültig",
+        "save_failed": "Speichern fehlgeschlagen",
+        "no_config": "Dieses Plugin hat keine Konfiguration",
+        "not_found": "Plugin nicht gefunden",
+        "invalid_plugin_id": "Ungültige Plugin-Id",
+        "invalid_values": "Eingabe ungültig",
+        "validation_failed": "Bitte die markierten Felder prüfen",
+        "unknown": "Unbekannter Fehler",
+        "json": "Ungültiges JSON",
+        "custom": "Ungültiger Wert",
+        "validator_failed": "Prüfung fehlgeschlagen"
+      },
+      "summary": "{{count}} Felder · {{required}} Pflicht",
+      "noVisibleFields": "Für die aktuelle Auswahl gibt es keine Felder."
+    },
+    "repositories": {
+      "title": "Repositories",
+      "empty": "Dieses Plugin deklariert keine Tabellen.",
+      "keys": {
+        "type": "Typ",
+        "required": "Pflicht",
+        "default": "Standard",
+        "from": "Früherer Name",
+        "owner": "Besitzer"
+      },
+      "errors": {
+        "load": "Repositories konnten nicht geladen werden."
+      }
+    },
+    "releases": {
+      "title": "Releases",
+      "description": "ZIP-Dateien im Ordner dist/ dieses Projekts. Die Version aus plugin.json lässt sich nicht löschen.",
+      "loading": "Releases werden geladen …",
+      "empty": "Noch keine Releases im Ordner dist/.",
+      "loadError": "Releases konnten nicht geladen werden.",
+      "current": "aktuell",
+      "currentHint": "Die Version aus plugin.json kann nicht gelöscht werden.",
+      "remove": "Löschen",
+      "removeTitle": "Release {{version}} löschen?",
+      "removeDescription": "Die ZIP-Datei wird aus dist/ entfernt. Das ist endgültig.",
+      "confirm": "Endgültig löschen",
+      "busy": "Wird gelöscht …",
+      "cancel": "Abbrechen",
+      "success": "Release {{version}} gelöscht.",
+      "errors": {
+        "current_version": "Die Version aus plugin.json kann nicht gelöscht werden.",
+        "not_found": "Release nicht gefunden.",
+        "invalid_version": "Ungültige Version.",
+        "invalid_plugin_id": "Ungültige Plugin-Id.",
+        "project_missing": "Entwicklungsprojekt fehlt.",
+        "unknown": "Release konnte nicht gelöscht werden."
+      }
+    }
+  },
+  "docs": {
+    "title": "Dokumentation",
+    "subtitle": "Markdown-Dateien aus dem Backend",
+    "empty": "Noch keine Dokumente.",
+    "error": "Dokumente konnten nicht geladen werden.",
+    "search": {
+      "placeholder": "Im Dokument suchen",
+      "label": "Im Dokument suchen",
+      "none": "Keine Treffer",
+      "prev": "Vorheriger Treffer",
+      "next": "Nächster Treffer",
+      "open": "Im Dokument suchen"
+    },
+    "sections": {
+      "open": "Abschnitte",
+      "none": "Keine Abschnitte",
+      "title": "Inhalt",
+      "current": "Aktuell"
+    }
+  },
+  "back": "Zurück",
+  "admins": {
+    "count": "{{count}} Admin-Konten",
+    "reload": "Liste neu laden",
+    "delete": {
+      "action": "Admin löschen",
+      "hint": "Der Admin wird sofort überall abgemeldet und kann sich nicht mehr anmelden.",
+      "title": "Admin löschen?",
+      "description": "@{{alias}} wird gelöscht und sofort abgemeldet, auch auf allen verbundenen Geräten.",
+      "confirm": "Löschen",
+      "cancel": "Abbrechen",
+      "toast": "Admin @{{alias}} gelöscht"
+    }
+  },
+  "registration": {
+    "title": "Rollen bei Registrierung",
+    "description": "Diese Rollen bekommt jeder neue Benutzer. Die Basis-Rolle bleibt immer erhalten.",
+    "base": "Basis-Rolle (immer)",
+    "empty": "Keine weiteren Rollen verfügbar.",
+    "error": "Rollen konnten nicht geladen werden.",
+    "save": "Speichern",
+    "saveError": "Speichern fehlgeschlagen.",
+    "signIn": "Anmeldung",
+    "allowRegister": "Registrierung erlauben",
+    "allowGoogle": "Neue Konten über Google erlauben"
+  },
+  "userTables": {
+    "enabled": "Eigene Tabellen erlauben",
+    "maxPerUser": "Maximale Anzahl pro Nutzer",
+    "save": "Speichern",
+    "hint": "Zwischen 1 und {{max}}.",
+    "error": "Die Einstellungen konnten nicht geladen werden.",
+    "saveError": "Speichern hat nicht geklappt."
+  }
+}

@@ -1,7 +1,6 @@
+import { AdminUserDrawer } from '@module/admin-user/components/AdminUserDrawer';
+import { useAdminRoleUpdate, useAdminUser } from '@module/admin-user/hooks';
 import React, { useEffect, useState } from 'react';
-
-import { AdminUserDrawer } from '../../components/AdminUserDrawer';
-import { useAdminRoleUpdate, useAdminUser } from '../../hooks';
 
 /** Opens the admin user drawer (roles, ban) for a user picked on the start page. */
 export const StatsUserDrawer: React.FC<{
