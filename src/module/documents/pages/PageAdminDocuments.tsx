@@ -4,20 +4,20 @@ import { RoutePage } from '@router/components';
 import React from 'react';
 
 import { ADMIN_SCROLL, ADMIN_WIDTH, AdminPage } from '../../admin/ui/AdminPage';
-import { DocumentsArea, type DocumentsTab } from '../components/DocumentsArea';
+import { DocumentTemplates } from '../components/DocumentTemplates';
 import { DOCUMENTS_ADMIN_ROLES } from '../const';
 
-/** `/admin/dokumente`: Dokumente und Vorlagen, gleicher Aufbau wie der Mailer. */
-export const PageAdminDocuments: React.FC<{ initialTab?: DocumentsTab }> = ({ initialTab }) => (
+/** `/admin/dokumente`: Vorlagen der Dokumenttypen. Dokumente werden nicht gespeichert, nur verwaltet und gerendert. */
+export const PageAdminDocuments: React.FC = () => (
   <RoutePage
     width={ADMIN_WIDTH.base}
     scrollable={true}
     classes={{ scroll: ADMIN_SCROLL }}
-    header={{ fullWidth: true, className: 'bg-white', title: 'Dokumente', description: 'Festgeschriebene Dokumente und Vorlagen' }}
+    header={{ fullWidth: true, className: 'bg-white', title: 'Dokumente', description: 'Vorlagen der Dokumenttypen' }}
   >
     <RoleGate roles={DOCUMENTS_ADMIN_ROLES} fallback={<AdminNoAccess />}>
       <AdminPage slot="admin-documents">
-        <DocumentsArea initialTab={initialTab} />
+        <DocumentTemplates />
       </AdminPage>
     </RoleGate>
   </RoutePage>
