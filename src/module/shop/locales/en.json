@@ -1151,22 +1151,24 @@
       "phone": "Phone",
       "account": "Account",
       "name": "Name",
-      "emailFixed": "The e-mail stays unchanged; requests and orders depend on it."
+      "emailFixed": "The e-mail stays unchanged; requests and orders depend on it.",
+      "nameRequired": "Please enter a name."
     },
     "requests": {
-      "title": "Requests ({{count}})",
       "empty": "No requests"
     },
     "orders": {
-      "title": "Orders ({{count}})",
-      "empty": "No orders (guest or no account yet)"
+      "empty": "No orders yet",
+      "guest": "Guests have no orders until the e-mail is confirmed."
     },
-    "edit": "Edit",
-    "save": "Save",
-    "cancel": "Cancel",
     "tabs": {
-      "profile": "Profile"
-    }
+      "profile": "Profile",
+      "orders": "Orders",
+      "requests": "Requests"
+    },
+    "saved": "Customer saved",
+    "copy": "Copy",
+    "copied": "Copied"
   },
   "mails": {
     "title": "Mail templates",

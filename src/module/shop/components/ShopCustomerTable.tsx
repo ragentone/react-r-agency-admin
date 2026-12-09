@@ -43,7 +43,7 @@ export const ShopCustomerTable: React.FC<{
           <TableRow>
             <TableHead>{t('customers.columns.customer')}</TableHead>
             <TableHead className="hidden md:table-cell">{t('customers.columns.phone')}</TableHead>
-            <TableHead>{t('customers.columns.requests')}</TableHead>
+            <TableHead className="text-right">{t('customers.columns.requests')}</TableHead>
             <TableHead className="hidden sm:table-cell">{t('customers.columns.last')}</TableHead>
           </TableRow>
         </TableHeader>
@@ -51,24 +51,33 @@ export const ShopCustomerTable: React.FC<{
           {rows.map(row => (
             <TableRow
               key={row.id}
-              className="cursor-pointer hover:bg-muted"
+              tabIndex={0}
+              aria-label={row.name}
+              className="cursor-pointer hover:bg-muted focus-visible:bg-muted focus-visible:outline-none"
               onClick={() => onOpen(row.id)}
+              onKeyDown={event => {
+                if (event.key !== 'Enter' && event.key !== ' ') return;
+                event.preventDefault();
+                onOpen(row.id);
+              }}
             >
-              <TableCell>
+              <TableCell className="max-w-0 w-full">
                 <div className="flex min-w-0 flex-col">
-                  <span className="truncate font-bold">{row.name}</span>
+                  <span className="flex min-w-0 items-center gap-2">
+                    <span className="truncate font-bold">{row.name}</span>
+                    {row.account && (
+                      <Badge variant="outline" className="shrink-0 border-border/50">
+                        {t('customers.account')}
+                      </Badge>
+                    )}
+                  </span>
                   <span className="truncate text-xs text-muted-foreground">
                     {row.number} · {row.email}
                   </span>
                 </div>
-                {row.account && (
-                  <Badge variant="outline" className="mt-1 border-border/50">
-                    {t('customers.account')}
-                  </Badge>
-                )}
               </TableCell>
               <TableCell className="hidden md:table-cell">{row.phone || '–'}</TableCell>
-              <TableCell className="tabular-nums">{row.requestCount}</TableCell>
+              <TableCell className="text-right tabular-nums">{row.requestCount}</TableCell>
               <TableCell className="hidden tabular-nums sm:table-cell">
                 {row.lastRequestAt
                   ? new Date(row.lastRequestAt).toLocaleDateString(i18n.language)

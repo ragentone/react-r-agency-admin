@@ -1,102 +1,85 @@
 import { Badge } from '@ui/shad-cn/components/badge.tsx';
-import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Input } from '@ui/shad-cn/components/input.tsx';
-import { useState } from 'react';
+import { Label } from '@ui/shad-cn/components/label.tsx';
 import { useTranslation } from 'react-i18next';
-import { toast } from 'sonner';
 
-import { ShopCustomerApi } from '../customer.api';
 import type { IShopCustomerDetail } from '../customer.types';
+import { ShopCustomerContact } from './ShopCustomerContact';
 
-/** Name and phone are editable, the e-mail stays fixed. */
+export interface IShopCustomerDraft {
+  name: string;
+  phone: string;
+}
+
+/** Name and phone are edited in place (saved with the drawer button), the e-mail stays fixed. */
 export const ShopCustomerProfile = ({
   detail,
-  onSaved,
+  values,
+  onChange,
 }: {
   detail: IShopCustomerDetail;
-  onSaved: () => void;
+  values: IShopCustomerDraft;
+  onChange: (values: IShopCustomerDraft) => void;
 }) => {
-  const { t } = useTranslation('shop');
-  const [editing, setEditing] = useState(false);
-  const [draft, setDraft] = useState({ name: '', phone: '' });
-  const [saving, setSaving] = useState(false);
-
-  const startEdit = () => {
-    setDraft({ name: detail.name, phone: detail.phone });
-    setEditing(true);
-  };
-
-  const save = async () => {
-    setSaving(true);
-    const result = await ShopCustomerApi.save(detail.id, draft);
-    setSaving(false);
-    if (!result.ok) {
-      toast.error(t(result.error ?? 'error.unknown'));
-      return;
-    }
-    setEditing(false);
-    onSaved();
-  };
+  const { t, i18n } = useTranslation('shop');
+  const nameMissing = !values.name.trim();
 
   return (
-    <div className="flex flex-col gap-5 text-body">
-      {editing ? (
-        <form
-          className="flex flex-col gap-3"
-          onSubmit={event => {
-            event.preventDefault();
-            void save();
-          }}
-        >
-          <label className="flex flex-col gap-1">
-            <span className="text-muted-foreground">{t('customers.fields.name')}</span>
-            <Input
-              value={draft.name}
-              maxLength={80}
-              onChange={event => setDraft(previous => ({ ...previous, name: event.target.value }))}
-              className="h-10 rounded-md border-border/50"
-            />
-          </label>
-          <label className="flex flex-col gap-1">
-            <span className="text-muted-foreground">{t('customers.fields.phone')}</span>
-            <Input
-              value={draft.phone}
-              maxLength={40}
-              onChange={event => setDraft(previous => ({ ...previous, phone: event.target.value }))}
-              className="h-10 rounded-md border-border/50"
-            />
-          </label>
-          <p className="text-xs text-muted-foreground">{t('customers.fields.emailFixed')}</p>
-          <div className="flex gap-2">
-            <Button type="submit" disabled={saving || !draft.name.trim()} isLoading={saving}>
-              {t('customers.save')}
-            </Button>
-            <Button type="button" variant="outline" className="border-border/50" onClick={() => setEditing(false)}>
-              {t('customers.cancel')}
-            </Button>
-          </div>
-        </form>
-      ) : (
-        <Button variant="outline" size="sm" className="self-start border-border/50" onClick={startEdit}>
-          {t('customers.edit')}
-        </Button>
-      )}
-      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
+    <div className="flex flex-col gap-6 text-body">
+      <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="shop-customer-name">{t('customers.fields.name')}</Label>
+          <Input
+            id="shop-customer-name"
+            value={values.name}
+            maxLength={80}
+            autoComplete="off"
+            aria-invalid={nameMissing}
+            onChange={event => onChange({ ...values, name: event.target.value })}
+            className="h-10 rounded-md border-border/50"
+          />
+          {nameMissing && (
+            <p className="text-xs text-destructive">{t('customers.fields.nameRequired')}</p>
+          )}
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="shop-customer-phone">{t('customers.fields.phone')}</Label>
+          <Input
+            id="shop-customer-phone"
+            type="tel"
+            inputMode="tel"
+            value={values.phone}
+            maxLength={40}
+            autoComplete="off"
+            onChange={event => onChange({ ...values, phone: event.target.value })}
+            className="h-10 rounded-md border-border/50"
+          />
+        </div>
+      </div>
+
+      <dl className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 rounded-lg border border-border/50 p-3">
         <dt className="text-muted-foreground">{t('customers.fields.email')}</dt>
-        <dd className="break-all">{detail.email}</dd>
+        <dd className="min-w-0">
+          <ShopCustomerContact value={detail.email} kind="email" />
+        </dd>
         <dt className="text-muted-foreground">{t('customers.fields.phone')}</dt>
-        <dd>{detail.phone || '–'}</dd>
+        <dd className="min-w-0">
+          <ShopCustomerContact value={detail.phone} kind="phone" />
+        </dd>
         <dt className="text-muted-foreground">{t('customers.fields.account')}</dt>
         <dd>
-          {detail.account ? (
-            <Badge variant="outline" className="border-border/50">
-              {t('customers.account')}
-            </Badge>
-          ) : (
-            t('customers.guest')
-          )}
+          <Badge variant={detail.account ? 'default' : 'outline'} className="border-border/50">
+            {t(detail.account ? 'customers.account' : 'customers.guest')}
+          </Badge>
+        </dd>
+        <dt className="text-muted-foreground">{t('customers.columns.last')}</dt>
+        <dd className="tabular-nums">
+          {detail.lastRequestAt
+            ? new Date(detail.lastRequestAt).toLocaleDateString(i18n.language)
+            : '–'}
         </dd>
       </dl>
+      <p className="text-xs text-muted-foreground">{t('customers.fields.emailFixed')}</p>
     </div>
   );
 };
