@@ -3,7 +3,7 @@ import { Field, FieldError } from '@ui/shad-cn/components/field.tsx';
 import { Input } from '@ui/shad-cn/components/input.tsx';
 import { Label } from '@ui/shad-cn/components/label.tsx';
 import { Textarea } from '@ui/shad-cn/components/textarea.tsx';
-import { Bell, Clock, Mail, OctagonX } from 'lucide-react';
+import { Bell, Clock, Forward, Mail, OctagonX } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -33,6 +33,7 @@ const TYPES: { type: FlowStepType; icon: React.ElementType; label: string }[] = 
   { type: 'notify', icon: Bell, label: 'step.notify' },
   { type: 'delay', icon: Clock, label: 'step.delay' },
   { type: 'stop', icon: OctagonX, label: 'step.stop' },
+  { type: 'forward', icon: Forward, label: 'step.forward' },
 ];
 
 /** One step in the editor: type switch, then the fields of the type. Errors show under each field. */
@@ -74,48 +75,51 @@ export const FlowStepCard: React.FC<IProps> = ({
       </div>
       <FieldError>{errors.type}</FieldError>
 
-      {(step.type === 'mail' || step.type === 'notify') && (
+      {(step.type === 'mail' || step.type === 'notify' || step.type === 'forward') && (
         <div className="flex flex-col gap-3">
-          <Field className="gap-1.5" data-invalid={invalid('subject')}>
-            <Label htmlFor={`step-${index}-subject`}>{t('step.subject')}</Label>
-            <Input
-              id={`step-${index}-subject`}
-              className="h-12 border-border/50 text-base"
-              aria-invalid={invalid('subject')}
-              value={step.subject}
-              onChange={e => set({ subject: e.target.value })}
-            />
-            <FieldError>{errors.subject}</FieldError>
-          </Field>
-
-          {step.type === 'mail' ? (
-            <FlowMailBody
-              id={`step-${index}-body`}
-              label={t('step.body')}
-              hint={t('step.bodyHint', { list: placeholders.map(key => `{${key}}`).join(', ') })}
-              value={step.body}
-              error={errors.body}
-              placeholders={placeholders}
-              onChange={body => set({ body })}
-            />
-          ) : (
-            <Field className="gap-1.5" data-invalid={invalid('body')}>
-              <Label htmlFor={`step-${index}-body`}>{t('step.body')}</Label>
-              <Textarea
-                id={`step-${index}-body`}
-                className="min-h-28 border-border/50"
-                aria-invalid={invalid('body')}
-                value={step.body}
-                onChange={e => set({ body: e.target.value })}
+          {step.type !== 'forward' && (
+            <Field className="gap-1.5" data-invalid={invalid('subject')}>
+              <Label htmlFor={`step-${index}-subject`}>{t('step.subject')}</Label>
+              <Input
+                id={`step-${index}-subject`}
+                className="h-12 border-border/50 text-base"
+                aria-invalid={invalid('subject')}
+                value={step.subject}
+                onChange={e => set({ subject: e.target.value })}
               />
-              <p className="text-xs text-muted-foreground">
-                {t('step.bodyHint', { list: placeholders.map(key => `{${key}}`).join(', ') })}
-              </p>
-              <FieldError>{errors.body}</FieldError>
+              <FieldError>{errors.subject}</FieldError>
             </Field>
           )}
 
-          {step.type === 'mail' && (
+          {step.type !== 'forward' &&
+            (step.type === 'mail' ? (
+              <FlowMailBody
+                id={`step-${index}-body`}
+                label={t('step.body')}
+                hint={t('step.bodyHint', { list: placeholders.map(key => `{${key}}`).join(', ') })}
+                value={step.body}
+                error={errors.body}
+                placeholders={placeholders}
+                onChange={body => set({ body })}
+              />
+            ) : (
+              <Field className="gap-1.5" data-invalid={invalid('body')}>
+                <Label htmlFor={`step-${index}-body`}>{t('step.body')}</Label>
+                <Textarea
+                  id={`step-${index}-body`}
+                  className="min-h-28 border-border/50"
+                  aria-invalid={invalid('body')}
+                  value={step.body}
+                  onChange={e => set({ body: e.target.value })}
+                />
+                <p className="text-xs text-muted-foreground">
+                  {t('step.bodyHint', { list: placeholders.map(key => `{${key}}`).join(', ') })}
+                </p>
+                <FieldError>{errors.body}</FieldError>
+              </Field>
+            ))}
+
+          {(step.type === 'mail' || step.type === 'forward') && (
             <Field className="gap-1.5" data-invalid={invalid('recipients')}>
               <Label htmlFor={`step-${index}-recipients`}>{t('step.recipients')}</Label>
               <Input
