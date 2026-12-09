@@ -1,14 +1,22 @@
 import { cn } from '@ui/lib/utils';
 import React, { useEffect, useRef } from 'react';
 
+import { adminMaxWidth, type AdminPageWidth } from '../const';
 import { useAdminShell } from './admin-shell.context';
 import { AdminPageFooter } from './AdminPageFooter';
 import { AdminPageHeader, type IAdminPageHeaderProps } from './AdminPageHeader';
 
 interface IAdminPageProps extends Pick<
   IAdminPageHeaderProps,
-  'title' | 'description' | 'onBack' | 'backLabel' | 'actions'
+  'title' | 'description' | 'backLabel' | 'actions'
 > {
+  /** Back arrow handler. Default: the shell's (browser back, or home without history). */
+  onBack?: () => void;
+  /**
+   * Width of the content, centered. `full` (default) or `wide` (1200), `base` (1040),
+   * `narrow` (820), a number (px) or any CSS width. Header and footer stay full width.
+   */
+  width?: AdminPageWidth;
   /** Fixed bottom bar (main actions). Without it the page has no footer. */
   footer?: React.ReactNode;
   className?: string;
@@ -27,6 +35,7 @@ export const AdminPage: React.FC<IAdminPageProps> = ({
   onBack,
   backLabel,
   actions,
+  width = 'full',
   footer,
   className,
   children,
@@ -36,6 +45,8 @@ export const AdminPage: React.FC<IAdminPageProps> = ({
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => shell.claim?.(), [shell]);
+
+  const goBack = onBack ?? shell.back ?? (() => window.history.back());
 
   const scrollTop = () => {
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -47,7 +58,7 @@ export const AdminPage: React.FC<IAdminPageProps> = ({
       <AdminPageHeader
         title={title}
         description={description}
-        onBack={onBack}
+        onBack={goBack}
         backLabel={backLabel}
         actions={actions}
         leading={shell.leading}
@@ -55,7 +66,13 @@ export const AdminPage: React.FC<IAdminPageProps> = ({
         onTitleClick={scrollTop}
       />
       <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-        <div className={cn('flex flex-col gap-4 p-3 pb-10 sm:p-4 md:gap-6 md:p-6', className)}>
+        <div
+          style={{ maxWidth: adminMaxWidth(width) }}
+          className={cn(
+            'mx-auto flex w-full flex-col gap-4 p-3 pb-10 sm:p-4 md:gap-6 md:p-6',
+            className
+          )}
+        >
           {children}
         </div>
       </div>

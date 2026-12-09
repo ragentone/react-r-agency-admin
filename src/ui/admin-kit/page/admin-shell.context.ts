@@ -10,6 +10,8 @@ export interface IAdminShell {
   leading?: ReactNode;
   /** Right edge of the header, after the page actions (notifications, settings …). */
   trailing?: ReactNode;
+  /** Default for the back arrow: browser back, or home when there is no history. */
+  back?: () => void;
   /** Called while a page with its own fixed footer is open; returns the release function. */
   claim?: () => () => void;
 }

@@ -1,26 +1,33 @@
 import { useAuth } from '@core/auth/components/use.auth.ts';
+import { CoreVariables } from '@core/core.variables.ts';
 import { DockEntries } from '@core/dock/components';
 import { DockManager } from '@core/dock/manager.ts';
 import { useEvents } from '@core/event';
 import { LayoutFooter, LayoutHeader } from '@core/layout';
 import { MenuSectionDrawerHost, MenuSidebar } from '@core/menu/components';
 import { useMeshState } from '@core/mesh/components/use.mesh.ts';
-import { Outlet } from '@tanstack/react-router';
+import { Outlet, useRouter } from '@tanstack/react-router';
 import { AdminShellContext, type IAdminShell } from '@ui/admin-kit';
 import { cn } from '@ui/lib';
 import { Spinner } from '@ui/shad-cn/components/spinner.tsx';
 import { useEffect, useMemo } from 'react';
 
 /** Header controls of `AdminPage`: the dock entries move up, the dock itself steps aside. */
-const useShellValue = (): IAdminShell =>
-  useMemo(
+const useShellValue = (): IAdminShell => {
+  const router = useRouter();
+  return useMemo(
     () => ({
       leading: <DockEntries aligns={['left']} />,
       trailing: <DockEntries aligns={['right']} exclude={['scroll-top']} />,
+      back: () => {
+        if (window.history.length > 1) router.history.back();
+        else void router.navigate({ to: CoreVariables.routePathHome });
+      },
       claim: () => DockManager.hide(),
     }),
-    []
+    [router]
   );
+};
 
 /**
  * Represents the main layout component for the application.
