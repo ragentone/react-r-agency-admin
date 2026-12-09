@@ -7,9 +7,9 @@
 
 | Bereich               | Anzahl |
 | --------------------- | -----: |
-| [Query](#query)       |    222 |
-| [Mutation](#mutation) |    326 |
-| Object-Types          |    603 |
+| [Query](#query)       |    224 |
+| [Mutation](#mutation) |    327 |
+| Object-Types          |    606 |
 | Interfaces            |      0 |
 | Unions                |      0 |
 | [Inputs](#inputs)     |     21 |
@@ -69,6 +69,23 @@ Query  ‹IQuery›
 │   ├── error: String
 │   ├── report: JSON
 │   └── success: Boolean
+├── adminDocumentList: adminDocumentListReturn  ‹IAdminDocumentListReturn›
+│   ├── $appKey: String
+│   ├── $status: String
+│   ├── $typeKey: String
+│   ├── documents: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── adminDocumentPdf: adminDocumentPdfReturn  ‹IAdminDocumentPdfReturn›
+│   ├── $documentId: ID!
+│   ├── changed: Boolean
+│   ├── error: String
+│   ├── pdfBase64: String
+│   └── success: Boolean
+├── adminDocumentTypes: adminDocumentTypesReturn  ‹IAdminDocumentTypesReturn›
+│   ├── error: String
+│   ├── success: Boolean
+│   └── types: JSON
 ├── adminFlowAdmins: adminFlowAdminsReturn  ‹IAdminFlowAdminsReturn›
 │   ├── $ids: String
 │   ├── $page: Int
@@ -339,27 +356,6 @@ Query  ‹IQuery›
 │   ├── error: String
 │   ├── field: String
 │   ├── sets: JSON
-│   └── success: Boolean
-├── adminShopFlowGet: adminShopFlowGetReturn  ‹IAdminShopFlowGetReturn›
-│   ├── $id: ID!
-│   ├── error: String
-│   ├── field: String
-│   ├── flow: JSON
-│   └── success: Boolean
-├── adminShopFlowList: adminShopFlowListReturn  ‹IAdminShopFlowListReturn›
-│   ├── $page: Int
-│   ├── $pageSize: Int
-│   ├── $search: String
-│   ├── error: String
-│   ├── field: String
-│   ├── flows: JSON
-│   ├── success: Boolean
-│   └── total: Int
-├── adminShopFlowLogs: adminShopFlowLogsReturn  ‹IAdminShopFlowLogsReturn›
-│   ├── $id: ID!
-│   ├── error: String
-│   ├── field: String
-│   ├── logs: JSON
 │   └── success: Boolean
 ├── adminShopItemGet: adminShopItemGetReturn  ‹IAdminShopItemGetReturn›
 │   ├── $id: ID!
@@ -691,6 +687,15 @@ Query  ‹IQuery›
 │   └── total: Int
 ├── developerTestSource: developerTestSourceReturn  ‹IDeveloperTestSourceReturn›
 │   ├── news: JSON
+│   └── success: Boolean
+├── documentCustomerList: documentCustomerListReturn  ‹IDocumentCustomerListReturn›
+│   ├── documents: JSON
+│   ├── error: String
+│   └── success: Boolean
+├── documentCustomerPdf: documentCustomerPdfReturn  ‹IDocumentCustomerPdfReturn›
+│   ├── $documentId: ID!
+│   ├── error: String
+│   ├── pdfBase64: String
 │   └── success: Boolean
 ├── getLocationByCoords: getLocationByCoords  ‹IGetLocationByCoords›
 │   ├── $lat: String!
@@ -1660,6 +1665,22 @@ Mutation  ‹IMutation›
 │   ├── error: String
 │   ├── run: JSON
 │   └── success: Boolean
+├── adminDocumentCreate: adminDocumentCreateReturn  ‹IAdminDocumentCreateReturn›
+│   ├── $sourceId: ID!
+│   ├── $typeKey: String!
+│   ├── documentId: ID
+│   ├── error: String
+│   └── success: Boolean
+├── adminDocumentFinalize: adminDocumentFinalizeReturn  ‹IAdminDocumentFinalizeReturn›
+│   ├── $documentId: ID!
+│   ├── error: String
+│   ├── number: String
+│   └── success: Boolean
+├── adminDocumentSend: adminDocumentSendReturn  ‹IAdminDocumentSendReturn›
+│   ├── $documentId: ID!
+│   ├── $to: String!
+│   ├── error: String
+│   └── success: Boolean
 ├── adminFlowDelete: adminFlowDeleteReturn  ‹IAdminFlowDeleteReturn›
 │   ├── $id: ID!
 │   ├── error: String
@@ -2155,18 +2176,6 @@ Mutation  ‹IMutation›
 │   ├── error: String
 │   ├── field: String
 │   ├── sets: JSON
-│   └── success: Boolean
-├── adminShopFlowDelete: adminShopFlowDeleteReturn  ‹IAdminShopFlowDeleteReturn›
-│   ├── $id: ID!
-│   ├── error: String
-│   ├── field: String
-│   └── success: Boolean
-├── adminShopFlowSave: adminShopFlowSaveReturn  ‹IAdminShopFlowSaveReturn›
-│   ├── $id: ID
-│   ├── $values: JSON!
-│   ├── error: String
-│   ├── field: String
-│   ├── id: ID
 │   └── success: Boolean
 ├── adminShopFolderRemove: adminShopFolderRemoveReturn  ‹IAdminShopFolderRemoveReturn›
 │   ├── $id: ID!
@@ -3881,6 +3890,12 @@ Inputs
 | `adminCronRunsReturn`                    | Object | `IAdminCronRunsReturn`                    | `objects.ts` |                                                                                  |
 | `adminDbUsageEntitiesReturn`             | Object | `IAdminDbUsageEntitiesReturn`             | `objects.ts` |                                                                                  |
 | `adminDbUsageReportReturn`               | Object | `IAdminDbUsageReportReturn`               | `objects.ts` |                                                                                  |
+| `adminDocumentCreateReturn`              | Object | `IAdminDocumentCreateReturn`              | `objects.ts` |                                                                                  |
+| `adminDocumentFinalizeReturn`            | Object | `IAdminDocumentFinalizeReturn`            | `objects.ts` |                                                                                  |
+| `adminDocumentListReturn`                | Object | `IAdminDocumentListReturn`                | `objects.ts` |                                                                                  |
+| `adminDocumentPdfReturn`                 | Object | `IAdminDocumentPdfReturn`                 | `objects.ts` |                                                                                  |
+| `adminDocumentSendReturn`                | Object | `IAdminDocumentSendReturn`                | `objects.ts` |                                                                                  |
+| `adminDocumentTypesReturn`               | Object | `IAdminDocumentTypesReturn`               | `objects.ts` |                                                                                  |
 | `adminFlowAdminsReturn`                  | Object | `IAdminFlowAdminsReturn`                  | `objects.ts` |                                                                                  |
 | `adminFlowDeleteReturn`                  | Object | `IAdminFlowDeleteReturn`                  | `objects.ts` |                                                                                  |
 | `adminFlowGetReturn`                     | Object | `IAdminFlowGetReturn`                     | `objects.ts` |                                                                                  |
@@ -4012,11 +4027,6 @@ Inputs
 | `adminShopFieldDeleteReturn`             | Object | `IAdminShopFieldDeleteReturn`             | `objects.ts` |                                                                                  |
 | `adminShopFieldListReturn`               | Object | `IAdminShopFieldListReturn`               | `objects.ts` |                                                                                  |
 | `adminShopFieldSaveReturn`               | Object | `IAdminShopFieldSaveReturn`               | `objects.ts` |                                                                                  |
-| `adminShopFlowDeleteReturn`              | Object | `IAdminShopFlowDeleteReturn`              | `objects.ts` |                                                                                  |
-| `adminShopFlowGetReturn`                 | Object | `IAdminShopFlowGetReturn`                 | `objects.ts` |                                                                                  |
-| `adminShopFlowListReturn`                | Object | `IAdminShopFlowListReturn`                | `objects.ts` |                                                                                  |
-| `adminShopFlowLogsReturn`                | Object | `IAdminShopFlowLogsReturn`                | `objects.ts` |                                                                                  |
-| `adminShopFlowSaveReturn`                | Object | `IAdminShopFlowSaveReturn`                | `objects.ts` |                                                                                  |
 | `adminShopFolderRemoveReturn`            | Object | `IAdminShopFolderRemoveReturn`            | `objects.ts` |                                                                                  |
 | `adminShopFolderSaveReturn`              | Object | `IAdminShopFolderSaveReturn`              | `objects.ts` |                                                                                  |
 | `adminShopImageDiscardReturn`            | Object | `IAdminShopImageDiscardReturn`            | `objects.ts` |                                                                                  |
@@ -4170,6 +4180,8 @@ Inputs
 | `deleteMediaReturn`                      | Object | `IDeleteMediaReturn`                      | `objects.ts` |                                                                                  |
 | `developerTestReturn`                    | Object | `IDeveloperTestReturn`                    | `objects.ts` |                                                                                  |
 | `developerTestSourceReturn`              | Object | `IDeveloperTestSourceReturn`              | `objects.ts` |                                                                                  |
+| `documentCustomerListReturn`             | Object | `IDocumentCustomerListReturn`             | `objects.ts` |                                                                                  |
+| `documentCustomerPdfReturn`              | Object | `IDocumentCustomerPdfReturn`              | `objects.ts` |                                                                                  |
 | `Email`                                  | Scalar | `ScalarEmail`                             | `scalars.ts` |                                                                                  |
 | `findOptions`                            | Input  | `IFindOptions`                            | `inputs.ts`  |                                                                                  |
 | `Float`                                  | Scalar | –                                         | built-in     | The `Float` scalar type represents signed double-precision fractional values as… |

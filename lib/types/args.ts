@@ -79,6 +79,23 @@ export interface IMutationAdminCronRunArgs {
   name: string;
 }
 
+/** Arguments of `Mutation.adminDocumentCreate` */
+export interface IMutationAdminDocumentCreateArgs {
+  sourceId: ScalarID;
+  typeKey: string;
+}
+
+/** Arguments of `Mutation.adminDocumentFinalize` */
+export interface IMutationAdminDocumentFinalizeArgs {
+  documentId: ScalarID;
+}
+
+/** Arguments of `Mutation.adminDocumentSend` */
+export interface IMutationAdminDocumentSendArgs {
+  documentId: ScalarID;
+  to: string;
+}
+
 /** Arguments of `Mutation.adminFlowDelete` */
 export interface IMutationAdminFlowDeleteArgs {
   id: ScalarID;
@@ -553,17 +570,6 @@ export interface IMutationAdminShopFieldDeleteArgs {
 
 /** Arguments of `Mutation.adminShopFieldSave` */
 export interface IMutationAdminShopFieldSaveArgs {
-  id?: InputMaybe<ScalarID>;
-  values: ScalarJSON;
-}
-
-/** Arguments of `Mutation.adminShopFlowDelete` */
-export interface IMutationAdminShopFlowDeleteArgs {
-  id: ScalarID;
-}
-
-/** Arguments of `Mutation.adminShopFlowSave` */
-export interface IMutationAdminShopFlowSaveArgs {
   id?: InputMaybe<ScalarID>;
   values: ScalarJSON;
 }
@@ -1858,6 +1864,18 @@ export interface IQueryAdminCronRunsArgs {
   name?: InputMaybe<string>;
 }
 
+/** Arguments of `Query.adminDocumentList` */
+export interface IQueryAdminDocumentListArgs {
+  appKey?: InputMaybe<string>;
+  status?: InputMaybe<string>;
+  typeKey?: InputMaybe<string>;
+}
+
+/** Arguments of `Query.adminDocumentPdf` */
+export interface IQueryAdminDocumentPdfArgs {
+  documentId: ScalarID;
+}
+
 /** Arguments of `Query.adminFlowAdmins` */
 export interface IQueryAdminFlowAdminsArgs {
   ids?: InputMaybe<string>;
@@ -2002,23 +2020,6 @@ export interface IQueryAdminShopCustomerListArgs {
 /** Arguments of `Query.adminShopDashboardGet` */
 export interface IQueryAdminShopDashboardGetArgs {
   values?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Query.adminShopFlowGet` */
-export interface IQueryAdminShopFlowGetArgs {
-  id: ScalarID;
-}
-
-/** Arguments of `Query.adminShopFlowList` */
-export interface IQueryAdminShopFlowListArgs {
-  page?: InputMaybe<number>;
-  pageSize?: InputMaybe<number>;
-  search?: InputMaybe<string>;
-}
-
-/** Arguments of `Query.adminShopFlowLogs` */
-export interface IQueryAdminShopFlowLogsArgs {
-  id: ScalarID;
 }
 
 /** Arguments of `Query.adminShopItemGet` */
@@ -2202,6 +2203,11 @@ export interface IQueryDebugReportListArgs {
   orderDir?: InputMaybe<string>;
   page?: InputMaybe<number>;
   pageSize?: InputMaybe<number>;
+}
+
+/** Arguments of `Query.documentCustomerPdf` */
+export interface IQueryDocumentCustomerPdfArgs {
+  documentId: ScalarID;
 }
 
 /** Arguments of `Query.getLocationByCoords` */
