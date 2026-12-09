@@ -48,6 +48,10 @@
       "search": "Search",
       "empty": "No results"
     },
-    "back": "Back"
+    "back": "Back",
+    "discard": "Discard",
+    "saving": "Saving…",
+    "close": "Close",
+    "unsaved": "Unsaved changes. Save or discard them first."
   }
 }

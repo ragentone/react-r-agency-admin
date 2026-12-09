@@ -18,6 +18,8 @@ export interface IAppFormDrawerProps extends Omit<IAppDrawerProps, 'wrapper'> {
    * `footer` = big black button in the thumb zone (forms with several fields).
    */
   submitPlacement?: 'header' | 'footer';
+  /** `destructive` = red submit button, for deleting and other irreversible actions. */
+  submitVariant?: 'default' | 'destructive';
   /**
    * Left of the submit button in the footer (e.g. „Löschen“). Only with `footer` placement.
    * `footer` (from `AppDrawer`) is rendered above the button row, or alone with `header` placement.
@@ -32,6 +34,7 @@ export const AppFormDrawer: React.FC<IAppFormDrawerProps> = ({
   busy = false,
   submitDisabled = false,
   submitIcon,
+  submitVariant,
   submitPlacement = 'footer',
   secondaryAction,
   locked,
@@ -45,6 +48,7 @@ export const AppFormDrawer: React.FC<IAppFormDrawerProps> = ({
   const submit = submitLabel ? (
     <Button
       type="submit"
+      variant={submitVariant}
       size={submitPlacement === 'header' ? (iconOnly ? 'icon-md' : 'md') : 'xl'}
       aria-label={iconOnly ? submitLabel : undefined}
       title={iconOnly ? submitLabel : undefined}

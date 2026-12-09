@@ -1,6 +1,5 @@
-import { AdminButton } from '@ui/admin-kit';
+import { AdminButton, AdminEmpty } from '@ui/admin-kit';
 import { Alert, AlertDescription, AlertTitle } from '@ui/shad-cn/components/alert.tsx';
-import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@ui/shad-cn/components/empty.tsx';
 import { Skeleton } from '@ui/shad-cn/components/skeleton.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -53,12 +52,10 @@ export const PluginConfigBody: React.FC<IPluginConfigBodyProps> = ({ config }) =
 
   if (config.fields.length === 0) {
     return (
-      <Empty>
-        <EmptyHeader>
-          <EmptyTitle>{t('plugins.config.empty.title')}</EmptyTitle>
-          <EmptyDescription>{t('plugins.config.empty.description')}</EmptyDescription>
-        </EmptyHeader>
-      </Empty>
+      <AdminEmpty
+        title={t('plugins.config.empty.title')}
+        text={t('plugins.config.empty.description')}
+      />
     );
   }
 

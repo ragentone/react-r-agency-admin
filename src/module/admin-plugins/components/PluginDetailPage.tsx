@@ -1,5 +1,4 @@
-import { AdminButton } from '@ui/admin-kit';
-import { Empty, EmptyContent, EmptyHeader, EmptyTitle } from '@ui/shad-cn/components/empty.tsx';
+import { AdminButton, AdminEmpty } from '@ui/admin-kit';
 import { Skeleton } from '@ui/shad-cn/components/skeleton.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -31,20 +30,16 @@ export const PluginDetailPage: React.FC<{ pluginId: string }> = ({ pluginId }) =
   if (plugin === null || error) {
     return (
       <PluginDetailFrame>
-        <Empty>
-          <EmptyHeader>
-            <EmptyTitle>
-              {error ? t('plugins.error.title') : t('plugins.details.notFound')}
-            </EmptyTitle>
-          </EmptyHeader>
-          <EmptyContent>
-            {error && (
+        <AdminEmpty
+          title={error ? t('plugins.error.title') : t('plugins.details.notFound')}
+          action={
+            error && (
               <AdminButton variant="outline" onClick={() => void reload()}>
                 {t('plugins.error.retry')}
               </AdminButton>
-            )}
-          </EmptyContent>
-        </Empty>
+            )
+          }
+        />
       </PluginDetailFrame>
     );
   }

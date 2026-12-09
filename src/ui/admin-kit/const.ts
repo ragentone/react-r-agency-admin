@@ -16,6 +16,11 @@ export const ADMIN_DETAIL_DRAWER_NARROW = {
   style: { '--drawer-content-width': 'min(94dvw, 28rem)' } as CSSProperties,
 };
 
+/** Code drawer: wider than the detail drawer, for source files. */
+export const ADMIN_CODE_DRAWER = {
+  style: { '--drawer-content-width': 'min(96dvw, 72rem)' } as CSSProperties,
+};
+
 /** Page widths: mobile first, the canvas only grows on large screens. */
 export const ADMIN_WIDTH = { wide: 1200, base: 1040, narrow: 820 } as const;
 

@@ -33,6 +33,10 @@ interface IAdminDetailDrawerProps {
   saveLabel?: string;
   /** Narrow drawer (28 rem) instead of the wide one (56 rem). */
   narrow?: boolean;
+  /** Extra button next to save, e.g. reset. */
+  secondaryAction?: React.ReactNode;
+  /** Red save button, for deleting and other irreversible actions. */
+  destructive?: boolean;
 }
 
 /** Detail view of a list row: wide drawer from the right, optional tabs, save only when changed. */
@@ -53,6 +57,8 @@ export const AdminDetailDrawer: React.FC<IAdminDetailDrawerProps> = ({
   busy = false,
   saveLabel,
   narrow = false,
+  secondaryAction,
+  destructive = false,
 }) => {
   const { t } = useTranslation('base');
   return (
@@ -68,6 +74,8 @@ export const AdminDetailDrawer: React.FC<IAdminDetailDrawerProps> = ({
       submitLabel={onSave ? (saveLabel ?? t('adminKit.save')) : undefined}
       submitDisabled={!dirty || !valid}
       onSubmit={() => void onSave?.()}
+      secondaryAction={secondaryAction}
+      submitVariant={destructive ? 'destructive' : undefined}
     >
       {!loaded && <AdminLoadState error={error} onRetry={onRetry ?? (() => undefined)} />}
       {loaded && tabs && (

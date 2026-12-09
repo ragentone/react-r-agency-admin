@@ -1,6 +1,4 @@
-import { AdminButton } from '@ui/admin-kit';
-import { AppDrawer } from '@ui/patterns';
-import { Checkbox } from '@ui/shad-cn/components/checkbox.tsx';
+import { AdminCheckBox, AdminDetailDrawer } from '@ui/admin-kit';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -27,36 +25,31 @@ export const PluginRemoveDrawer: React.FC<IPluginRemoveDrawerProps> = ({
   useEffect(() => setWithData(false), [plugin?.pluginId]);
 
   return (
-    <AppDrawer
+    <AdminDetailDrawer
+      narrow
       open={plugin !== null}
       onOpenChange={onOpenChange}
       title={t('plugins.remove.title', { name: plugin?.name ?? '' })}
       description={t('plugins.remove.description')}
-      size="auto"
-      locked={busy}
+      loaded={true}
+      onSave={() => {
+        if (plugin) onConfirm(plugin, withData);
+      }}
+      dirty={plugin !== null}
+      destructive
+      busy={busy}
+      saveLabel={busy ? t('plugins.remove.busy') : t('plugins.remove.confirm')}
     >
-      <div className="flex flex-col gap-2 px-4 py-4">
-        <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-border/50 p-4 select-none">
-          <Checkbox
+      <div className="flex flex-col gap-2">
+        <div className="rounded-2xl border border-border/50 px-4">
+          <AdminCheckBox
             checked={withData}
             disabled={busy}
-            onCheckedChange={value => setWithData(value === true)}
-            className="mt-0.5"
+            onChange={setWithData}
+            label={t('plugins.remove.withData')}
           />
-          <span className="text-body leading-5 font-medium">{t('plugins.remove.withData')}</span>
-        </label>
-        <AdminButton
-          variant="destructive"
-          size="lg"
-          disabled={busy || !plugin}
-          onClick={() => plugin && onConfirm(plugin, withData)}
-        >
-          {busy ? t('plugins.remove.busy') : t('plugins.remove.confirm')}
-        </AdminButton>
-        <AdminButton variant="ghost" size="lg" disabled={busy} onClick={() => onOpenChange(false)}>
-          {t('plugins.remove.cancel')}
-        </AdminButton>
+        </div>
       </div>
-    </AppDrawer>
+    </AdminDetailDrawer>
   );
 };

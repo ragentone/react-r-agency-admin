@@ -1,5 +1,4 @@
-import { AdminButton } from '@ui/admin-kit';
-import { AppDrawer } from '@ui/patterns';
+import { AdminButton, AdminConfirm } from '@ui/admin-kit';
 import {
   Item,
   ItemActions,
@@ -86,30 +85,19 @@ export const PluginDetailReleases: React.FC<IPluginDetailReleasesProps> = ({ plu
         </Item>
       ))}
 
-      <AppDrawer
+      <AdminConfirm
         open={pending !== null}
         onOpenChange={open => {
           if (!open && !busy) setPending(null);
         }}
         title={t('plugins.releases.removeTitle', { version: pending?.version ?? '' })}
         description={t('plugins.releases.removeDescription')}
-        size="auto"
-        locked={busy}
-      >
-        <div className="flex flex-col gap-2 px-4 py-4">
-          <AdminButton
-            variant="destructive"
-            size="lg"
-            disabled={busy || !pending}
-            onClick={() => void confirmRemove()}
-          >
-            {busy ? t('plugins.releases.busy') : t('plugins.releases.confirm')}
-          </AdminButton>
-          <AdminButton variant="ghost" size="lg" disabled={busy} onClick={() => setPending(null)}>
-            {t('plugins.releases.cancel')}
-          </AdminButton>
-        </div>
-      </AppDrawer>
+        confirmLabel={t('plugins.releases.confirm')}
+        destructive
+        onConfirm={async () => {
+          await confirmRemove();
+        }}
+      />
     </section>
   );
 };

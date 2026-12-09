@@ -1,4 +1,4 @@
-import { AppFormDrawer } from '@ui/patterns';
+import { AdminDetailDrawer } from '@ui/admin-kit';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -35,8 +35,7 @@ export const PluginScopeDrawer: React.FC<IPluginScopeDrawerProps> = ({
     scope.length > 0 &&
     (scope.length !== plugin.scope.length || scope.some(item => !plugin.scope.includes(item)));
 
-  const submit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const submit = async () => {
     if (!changed) return;
     setBusy(true);
     const ok = await onSave(scope);
@@ -45,24 +44,25 @@ export const PluginScopeDrawer: React.FC<IPluginScopeDrawerProps> = ({
   };
 
   return (
-    <AppFormDrawer
-      autoHeight={true}
+    <AdminDetailDrawer
+      narrow
       open={open}
       onOpenChange={next => {
         if (!busy) onOpenChange(next);
       }}
       title={t('plugins.scope.drawerTitle')}
       description={t('plugins.scope.description')}
-      onSubmit={submit}
-      submitLabel={busy ? t('plugins.scope.busy') : t('plugins.scope.submit')}
-      submitDisabled={!changed}
+      loaded={true}
+      onSave={submit}
+      dirty={changed}
+      valid={scope.length > 0}
       busy={busy}
-      locked={busy}
+      saveLabel={busy ? t('plugins.scope.busy') : t('plugins.scope.submit')}
     >
-      <div className="flex flex-col gap-4 px-4 py-3">
+      <div className="flex flex-col gap-4">
         <PluginScopeCheckboxes value={scope} onChange={setScope} disabled={busy} />
         <p className="text-caption text-muted-foreground">{t('plugins.create.scope.hint')}</p>
       </div>
-    </AppFormDrawer>
+    </AdminDetailDrawer>
   );
 };

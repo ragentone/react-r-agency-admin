@@ -1,5 +1,4 @@
-import { AdminButton } from '@ui/admin-kit';
-import { AppFormDrawer } from '@ui/patterns';
+import { AdminButton, AdminDetailDrawer } from '@ui/admin-kit';
 import { Alert, AlertDescription, AlertTitle } from '@ui/shad-cn/components/alert.tsx';
 import {
   FileUpload,
@@ -44,8 +43,7 @@ export const PluginUploadDrawer: React.FC<IPluginUploadDrawerProps> = ({
     onOpenChange(next);
   };
 
-  const submit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const submit = async () => {
     if (!file) return;
     const response = await upload(file);
     if (response.success) {
@@ -61,17 +59,17 @@ export const PluginUploadDrawer: React.FC<IPluginUploadDrawerProps> = ({
   };
 
   return (
-    <AppFormDrawer
-      autoHeight={true}
+    <AdminDetailDrawer
+      narrow
       open={open}
       onOpenChange={close}
       title={t('plugins.upload.title')}
       description={t('plugins.upload.description')}
-      onSubmit={submit}
-      submitLabel={busy ? t('plugins.upload.uploading') : t('plugins.upload.submit')}
-      submitDisabled={!file}
+      loaded={true}
+      onSave={submit}
+      dirty={file !== null}
       busy={busy}
-      locked={busy}
+      saveLabel={busy ? t('plugins.upload.uploading') : t('plugins.upload.submit')}
     >
       <div className="flex flex-col gap-4 px-4 py-3">
         <p className="text-caption text-muted-foreground">{t('plugins.upload.description')}</p>
@@ -113,6 +111,6 @@ export const PluginUploadDrawer: React.FC<IPluginUploadDrawerProps> = ({
           </Alert>
         )}
       </div>
-    </AppFormDrawer>
+    </AdminDetailDrawer>
   );
 };

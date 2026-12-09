@@ -1,5 +1,4 @@
-import { AdminButton } from '@ui/admin-kit';
-import { AppFormDrawer } from '@ui/patterns';
+import { AdminButton, AdminDetailDrawer } from '@ui/admin-kit';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
@@ -23,8 +22,7 @@ export const PluginConfigDrawer: React.FC<IPluginConfigDrawerProps> = ({
   const { t } = useTranslation('admin-plugins');
   const config = usePluginConfig(plugin.pluginId, open);
 
-  const submit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const submit = async () => {
     if (!config.dirty) return;
     if (await config.save()) {
       toast.success(t('plugins.config.saved', { name: plugin.name }));
@@ -37,16 +35,17 @@ export const PluginConfigDrawer: React.FC<IPluginConfigDrawerProps> = ({
   };
 
   return (
-    <AppFormDrawer
+    <AdminDetailDrawer
       open={open}
       onOpenChange={close}
       title={t('plugins.config.title', { name: plugin.name })}
       description={t('plugins.config.description')}
-      onSubmit={submit}
-      submitLabel={config.saving ? t('plugins.config.busy') : t('plugins.config.save')}
-      submitDisabled={!config.dirty || config.loading || config.loadError !== null}
+      loaded={true}
+      onSave={submit}
+      dirty={config.dirty}
+      valid={!config.loading && config.loadError === null}
       busy={config.saving}
-      locked={config.saving}
+      saveLabel={config.saving ? t('plugins.config.busy') : t('plugins.config.save')}
       secondaryAction={
         <AdminButton
           type="button"
@@ -60,6 +59,6 @@ export const PluginConfigDrawer: React.FC<IPluginConfigDrawerProps> = ({
       }
     >
       <PluginConfigBody config={config} />
-    </AppFormDrawer>
+    </AdminDetailDrawer>
   );
 };

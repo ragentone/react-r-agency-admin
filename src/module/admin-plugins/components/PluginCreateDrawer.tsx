@@ -1,8 +1,5 @@
-import { AppFormDrawer } from '@ui/patterns';
+import { AdminCheckBox, AdminDetailDrawer, AdminInput } from '@ui/admin-kit';
 import { Alert, AlertDescription, AlertTitle } from '@ui/shad-cn/components/alert.tsx';
-import { Checkbox } from '@ui/shad-cn/components/checkbox.tsx';
-import { Input } from '@ui/shad-cn/components/input.tsx';
-import { Label } from '@ui/shad-cn/components/label.tsx';
 import React, { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -45,8 +42,7 @@ export const PluginCreateDrawer: React.FC<IPluginCreateDrawerProps> = ({
     onOpenChange(next);
   };
 
-  const submit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const submit = async () => {
     if (!valid) return;
     const response = await create({ name: name.trim(), scope, scopeProtected });
     if (response.success) {
@@ -61,51 +57,36 @@ export const PluginCreateDrawer: React.FC<IPluginCreateDrawerProps> = ({
       : 'unknown';
 
   return (
-    <AppFormDrawer
+    <AdminDetailDrawer
       open={open}
       onOpenChange={close}
       title={t('plugins.create.title')}
       description={t('plugins.create.description')}
-      onSubmit={submit}
-      submitLabel={busy ? t('plugins.create.busy') : t('plugins.create.submit')}
-      submitDisabled={!valid}
+      loaded={true}
+      narrow
+      onSave={submit}
+      dirty={name.trim().length > 0}
+      valid={valid}
       busy={busy}
-      locked={busy}
+      saveLabel={busy ? t('plugins.create.busy') : t('plugins.create.submit')}
     >
-      <div className="flex flex-col gap-4 px-4 py-3">
-        <p className="text-caption text-muted-foreground">{t('plugins.create.description')}</p>
-        <div className="flex flex-col gap-2">
-          <Label htmlFor={nameId}>{t('plugins.create.nameLabel')}</Label>
-          <Input
-            id={nameId}
-            value={name}
-            disabled={busy}
-            onChange={event => setName(event.target.value)}
-            className="h-12 text-base"
-          />
-          <p className="text-caption text-muted-foreground">{t('plugins.create.idHint')}</p>
-        </div>
-        <div className="flex flex-col gap-2">
-          <Label>{t('plugins.create.scope.label')}</Label>
-          <PluginScopeCheckboxes value={scope} onChange={setScope} disabled={busy} />
-          <p className="text-caption text-muted-foreground">{t('plugins.create.scope.hint')}</p>
-        </div>
-        <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-border/50 p-4 select-none">
-          <Checkbox
-            checked={scopeProtected}
-            disabled={busy}
-            onCheckedChange={value => setScopeProtected(value === true)}
-            className="mt-0.5"
-          />
-          <span className="flex flex-col gap-1">
-            <span className="text-body leading-5 font-medium">
-              {t('plugins.create.scopeProtected.label')}
-            </span>
-            <span className="text-caption text-muted-foreground">
-              {t('plugins.create.scopeProtected.hint')}
-            </span>
-          </span>
-        </label>
+      <div className="flex flex-col gap-4">
+        <AdminInput
+          id={nameId}
+          label={t('plugins.create.nameLabel')}
+          description={t('plugins.create.idHint')}
+          value={name}
+          disabled={busy}
+          onChange={event => setName(event.target.value)}
+        />
+        <PluginScopeCheckboxes value={scope} onChange={setScope} disabled={busy} />
+        <AdminCheckBox
+          checked={scopeProtected}
+          onChange={setScopeProtected}
+          disabled={busy}
+          label={t('plugins.create.scopeProtected.label')}
+          description={t('plugins.create.scopeProtected.hint')}
+        />
         {result && !result.success && (
           <Alert variant="destructive">
             <AlertTitle>{t(`plugins.create.errors.${errorKey}`)}</AlertTitle>
@@ -121,6 +102,6 @@ export const PluginCreateDrawer: React.FC<IPluginCreateDrawerProps> = ({
           </Alert>
         )}
       </div>
-    </AppFormDrawer>
+    </AdminDetailDrawer>
   );
 };

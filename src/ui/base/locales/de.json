@@ -48,6 +48,10 @@
       "search": "Suchen",
       "empty": "Keine Treffer"
     },
-    "back": "Zurück"
+    "back": "Zurück",
+    "discard": "Verwerfen",
+    "saving": "Speichern …",
+    "close": "Schließen",
+    "unsaved": "Nicht gespeicherte Änderungen. Bitte zuerst speichern oder verwerfen."
   }
 }

@@ -1,16 +1,5 @@
-import { useTheme } from '@core/theme';
-import { AdminButton } from '@ui/admin-kit';
-import { AppDrawer } from '@ui/patterns';
+import { AdminCodeMirrorDrawer } from '@ui/admin-kit';
 import { Alert, AlertDescription, AlertTitle } from '@ui/shad-cn/components/alert.tsx';
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemTitle,
-} from '@ui/shad-cn/components/item.tsx';
-import CodeMirror from '@uiw/react-codemirror';
-import { X } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
@@ -37,10 +26,10 @@ export const PluginFileEditorDialog: React.FC<IPluginFileEditorDialogProps> = ({
   onClose,
 }) => {
   const { t } = useTranslation('admin-plugins');
-  const { theme } = useTheme();
 
   const [loadedPath, setLoadedPath] = useState<string | null>(null);
   const [loadFailure, setLoadFailure] = useState<{ path: string; error: string } | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const [original, setOriginal] = useState('');
   const [draft, setDraft] = useState('');
   const [saving, setSaving] = useState(false);
@@ -68,13 +57,10 @@ export const PluginFileEditorDialog: React.FC<IPluginFileEditorDialogProps> = ({
     return () => {
       active = false;
     };
-  }, [pluginId, path]);
+  }, [pluginId, path, attempt]);
 
-  const close = () => {
-    if (dirty) {
-      toast.warning(t('plugins.code.unsaved'));
-      return;
-    }
+  const close = (open: boolean) => {
+    if (open) return;
     setLoadedPath(null);
     onClose();
   };
@@ -93,70 +79,36 @@ export const PluginFileEditorDialog: React.FC<IPluginFileEditorDialogProps> = ({
     }
   };
 
+  const errorText = (code: string) =>
+    t(`plugins.code.errors.${code}`, { defaultValue: t('plugins.code.errors.unknown') });
+
   return (
-    <AppDrawer
+    <AdminCodeMirrorDrawer
       open={path !== null}
-      onOpenChange={open => !open && close()}
+      onOpenChange={close}
       title={path ?? ''}
       description={pluginName}
-      contentProps={{
-        className: 'p-0',
+      loaded={path !== null && !loading && !loadError}
+      error={loadError ? errorText(loadError) : null}
+      onRetry={() => {
+        setLoadFailure(null);
+        setAttempt(n => n + 1);
       }}
-      size={'fullscreen'}
-      hideHeader={true}
-      locked={saving}
-    >
-      <div
-        className="flex h-full flex-col gap-3 px-4 pb-4"
-        onKeyDown={event => {
-          if (event.key === 's' && (event.metaKey || event.ctrlKey)) {
-            event.preventDefault();
-            void save();
-          }
-        }}
-      >
-        <Item className={'p-0'} size={'sm'}>
-          <ItemContent className={'gap-0'}>
-            <ItemTitle className={'font-bold'}>{pluginName}</ItemTitle>
-            <ItemDescription className={'text-caption'}>{path}</ItemDescription>
-          </ItemContent>
-          <ItemActions>
-            <AdminButton
-              size="sm"
-              disabled={!dirty || saving}
-              onClick={() => {
-                setDraft(original);
-                setSaveError(null);
-              }}
-            >
-              {t('plugins.code.discard')}
-            </AdminButton>
-            <AdminButton size="sm" disabled={!dirty || saving} onClick={() => void save()}>
-              {saving ? t('plugins.code.saving') : t('plugins.code.save')}
-            </AdminButton>
-            <AdminButton size={'sm'} onClick={close}>
-              <X />
-            </AdminButton>
-          </ItemActions>
-        </Item>
-
-        {loadError && (
+      value={draft}
+      onChange={setDraft}
+      extensions={path !== null ? languageOfPath(path) : []}
+      readOnly={saving}
+      dirty={dirty}
+      busy={saving}
+      onSave={save}
+      onDiscard={() => {
+        setDraft(original);
+        setSaveError(null);
+      }}
+      notice={
+        saveError && (
           <Alert variant="destructive">
-            <AlertTitle>
-              {t(`plugins.code.errors.${loadError}`, {
-                defaultValue: t('plugins.code.errors.unknown'),
-              })}
-            </AlertTitle>
-          </Alert>
-        )}
-
-        {saveError && (
-          <Alert variant="destructive">
-            <AlertTitle>
-              {t(`plugins.code.errors.${saveError.error}`, {
-                defaultValue: t('plugins.code.errors.unknown'),
-              })}
-            </AlertTitle>
+            <AlertTitle>{errorText(saveError.error)}</AlertTitle>
             {saveError.errors.length > 0 && (
               <AlertDescription>
                 <ul className="list-disc pl-4">
@@ -167,23 +119,8 @@ export const PluginFileEditorDialog: React.FC<IPluginFileEditorDialogProps> = ({
               </AlertDescription>
             )}
           </Alert>
-        )}
-
-        <div className="min-h-0 min-w-0 flex-1 overflow-hidden rounded-md border border-border/50">
-          {path !== null && !loading && !loadError && (
-            <CodeMirror
-              value={draft}
-              height="100%"
-              className="h-full"
-              theme={theme === 'dark' ? 'dark' : 'light'}
-              extensions={languageOfPath(path)}
-              editable={!saving}
-              onChange={value => setDraft(value)}
-              basicSetup={{ foldGutter: false }}
-            />
-          )}
-        </div>
-      </div>
-    </AppDrawer>
+        )
+      }
+    />
   );
 };

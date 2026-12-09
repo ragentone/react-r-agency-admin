@@ -1,12 +1,4 @@
-import { AdminButton } from '@ui/admin-kit';
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from '@ui/shad-cn/components/empty.tsx';
+import { AdminButton, AdminEmpty } from '@ui/admin-kit';
 import { Skeleton } from '@ui/shad-cn/components/skeleton.tsx';
 import { RotateCcw } from 'lucide-react';
 import React from 'react';
@@ -29,16 +21,14 @@ interface IPluginListErrorProps {
 export const PluginListError: React.FC<IPluginListErrorProps> = ({ onRetry }) => {
   const { t } = useTranslation('admin-plugins');
   return (
-    <Empty>
-      <EmptyHeader>
-        <EmptyTitle>{t('plugins.error.title')}</EmptyTitle>
-      </EmptyHeader>
-      <EmptyContent>
+    <AdminEmpty
+      title={t('plugins.error.title')}
+      action={
         <AdminButton variant="outline" onClick={onRetry} icon={<RotateCcw className="size-4" />}>
           {t('plugins.error.retry')}
         </AdminButton>
-      </EmptyContent>
-    </Empty>
+      }
+    />
   );
 };
 
@@ -52,12 +42,5 @@ interface IPluginEmptyProps {
 
 /** Empty list: icon, what is missing, and at most one action. */
 export const PluginEmpty: React.FC<IPluginEmptyProps> = ({ icon, title, description, action }) => (
-  <Empty>
-    <EmptyHeader>
-      <EmptyMedia>{icon}</EmptyMedia>
-      <EmptyTitle>{title}</EmptyTitle>
-      <EmptyDescription>{description}</EmptyDescription>
-    </EmptyHeader>
-    {action && <EmptyContent>{action}</EmptyContent>}
-  </Empty>
+  <AdminEmpty title={title} text={description} icon={icon} action={action} />
 );

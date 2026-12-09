@@ -1,6 +1,4 @@
-import { AdminSearchSelect } from '@ui/admin-kit';
-import { AdminButton } from '@ui/admin-kit';
-import { AppFormDrawer } from '@ui/patterns';
+import { AdminDetailDrawer, AdminSearchSelect } from '@ui/admin-kit';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -29,24 +27,17 @@ export const PluginDeployDrawer: React.FC<IPluginDeployDrawerProps> = ({
   const [bump, setBump] = useState<PluginBump>('minor');
 
   return (
-    <AppFormDrawer
+    <AdminDetailDrawer
+      narrow
       open={open}
       onOpenChange={next => !busy && onOpenChange(next)}
-      autoHeight={true}
       title={t('plugins.deploy.dialogTitle', { name: plugin.name })}
       description={t('plugins.deploy.dialogDescription', { version: plugin.version })}
-      onSubmit={event => {
-        event.preventDefault();
-        void onDeploy(bump);
-      }}
-      submitLabel={busy ? t('plugins.deploy.busy') : t('plugins.deploy.start')}
+      loaded={true}
+      onSave={() => onDeploy(bump)}
+      dirty={true}
       busy={busy}
-      locked={busy}
-      secondaryAction={
-        <AdminButton variant="ghost" size="lg" disabled={busy} onClick={() => onOpenChange(false)}>
-          {t('plugins.deploy.cancel')}
-        </AdminButton>
-      }
+      saveLabel={busy ? t('plugins.deploy.busy') : t('plugins.deploy.start')}
     >
       <div className="flex flex-col gap-2 px-4 py-4">
         <span className="text-caption font-medium">{t('plugins.deploy.versionLabel')}</span>
@@ -60,6 +51,6 @@ export const PluginDeployDrawer: React.FC<IPluginDeployDrawerProps> = ({
           }))}
         />
       </div>
-    </AppFormDrawer>
+    </AdminDetailDrawer>
   );
 };

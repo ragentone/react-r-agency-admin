@@ -119,9 +119,10 @@ export const PluginArea: React.FC = () => {
       />
       <PluginUnknownRemoveDrawer
         plugin={removeTarget}
-        busy={unknown.busy}
         onOpenChange={open => !open && setRemoveTarget(null)}
-        onConfirm={plugin => void confirmRemove(plugin)}
+        onConfirm={async plugin => {
+          await confirmRemove(plugin);
+        }}
       />
     </AdminPage>
   );

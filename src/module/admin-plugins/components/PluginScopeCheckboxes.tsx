@@ -1,5 +1,4 @@
-import { Checkbox } from '@ui/shad-cn/components/checkbox.tsx';
-import { Label } from '@ui/shad-cn/components/label.tsx';
+import { AdminCheckBox } from '@ui/admin-kit';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -33,18 +32,14 @@ export const PluginScopeCheckboxes: React.FC<IPluginScopeCheckboxesProps> = ({
   return (
     <div className="flex flex-col gap-2">
       {PLUGIN_SCOPE_OPTIONS.map(option => (
-        <Label
-          key={option}
-          className="flex min-h-12 cursor-pointer items-center gap-3 rounded-md border border-border/50 px-3 py-2 text-base font-normal"
-        >
-          <Checkbox
+        <div key={option} className="rounded-md border border-border/50 px-3">
+          <AdminCheckBox
             checked={value.includes(option)}
             disabled={disabled}
-            onCheckedChange={next => toggle(option, next === true)}
-            className="size-5 shrink-0"
+            onChange={next => toggle(option, next)}
+            label={t(`plugins.create.scope.${option}`)}
           />
-          {t(`plugins.create.scope.${option}`)}
-        </Label>
+        </div>
       ))}
     </div>
   );

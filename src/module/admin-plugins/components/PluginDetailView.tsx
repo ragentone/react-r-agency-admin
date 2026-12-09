@@ -159,9 +159,10 @@ export const PluginDetailView: React.FC<IPluginDetailViewProps> = ({ plugin, rel
 
         <PluginPurgeDrawer
           plugin={purgeOpen ? plugin : null}
-          busy={detail.purgeBusy}
           onOpenChange={open => !open && setPurgeOpen(false)}
-          onConfirm={() => void detail.purge().then(ok => ok && setPurgeOpen(false))}
+          onConfirm={async () => {
+            if (await detail.purge()) setPurgeOpen(false);
+          }}
         />
       </>
     </PluginDetailFrame>
