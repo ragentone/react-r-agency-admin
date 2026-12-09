@@ -1,4 +1,5 @@
 import { AdminButton, AdminPage } from '@ui/admin-kit';
+import { Separator } from '@ui/shad-cn/components/separator.tsx';
 import { Plus } from 'lucide-react';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -9,7 +10,6 @@ import { useLocales } from '../use.locales';
 import { type ILocaleDraft, LocaleConfigDrawer } from './LocaleConfigDrawer';
 import { LocaleCreateDrawer } from './LocaleCreateDrawer';
 import { LocaleTable } from './LocaleTable';
-import { Separator } from '@ui/shad-cn/components/separator.tsx';
 
 /** Languages as a table; a row opens the config drawer. Changes are saved with its footer button. */
 export const LocaleArea: React.FC = () => {
