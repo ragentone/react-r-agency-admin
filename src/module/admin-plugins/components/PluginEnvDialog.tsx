@@ -1,5 +1,4 @@
-import { AdminButton } from '@ui/admin-kit';
-import { AppDialog } from '@ui/components';
+import { AdminButton, AdminDetailDrawer } from '@ui/admin-kit';
 import { Alert, AlertTitle } from '@ui/shad-cn/components/alert.tsx';
 import { Form, Formik } from 'formik';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -19,7 +18,7 @@ interface IPluginEnvDialogProps {
   onClose: () => void;
 }
 
-/** Env file as dialog with a validated key/value form. Mount it with a `key` per path. */
+/** Env file in the detail drawer with a validated key/value form. Mount it with a `key` per path. */
 export const PluginEnvDialog: React.FC<IPluginEnvDialogProps> = ({
   pluginId,
   pluginName,
@@ -66,7 +65,7 @@ export const PluginEnvDialog: React.FC<IPluginEnvDialogProps> = ({
       enableReinitialize
       onSubmit={onSubmit}
     >
-      {({ dirty, isSubmitting, isValid, resetForm }) => {
+      {({ dirty, isSubmitting, isValid, resetForm, submitForm }) => {
         const requestClose = () => {
           if (dirty) {
             toast.warning(t('plugins.code.unsaved'));
@@ -75,44 +74,35 @@ export const PluginEnvDialog: React.FC<IPluginEnvDialogProps> = ({
           onClose();
         };
         return (
-          <AppDialog
+          <AdminDetailDrawer
             open
             onOpenChange={open => !open && requestClose()}
             title={path}
             description={pluginName}
-            size="lg"
-            footer={
-              <div className="flex w-full justify-end gap-2">
-                <AdminButton
-                  variant="outline"
-                  disabled={!dirty || isSubmitting}
-                  onClick={() => resetForm()}
-                >
-                  {t('plugins.code.discard')}
-                </AdminButton>
-                <AdminButton variant="outline" disabled={isSubmitting} onClick={requestClose}>
-                  {t('plugins.code.env.cancel')}
-                </AdminButton>
-                <AdminButton
-                  type="submit"
-                  form="plugin-env-form"
-                  disabled={!dirty || !isValid || isSubmitting || content === null}
-                >
-                  {isSubmitting ? t('plugins.code.saving') : t('plugins.code.save')}
-                </AdminButton>
-              </div>
+            loaded={content !== null}
+            error={
+              loadError
+                ? t(`plugins.code.errors.${loadError}`, {
+                    defaultValue: t('plugins.code.errors.unknown'),
+                  })
+                : null
+            }
+            onSave={submitForm}
+            dirty={dirty}
+            valid={isValid}
+            busy={isSubmitting}
+            saveLabel={isSubmitting ? t('plugins.code.saving') : t('plugins.code.save')}
+            secondaryAction={
+              <AdminButton
+                variant="outline"
+                disabled={!dirty || isSubmitting}
+                onClick={() => resetForm()}
+              >
+                {t('plugins.code.discard')}
+              </AdminButton>
             }
           >
-            <Form id="plugin-env-form" className="flex flex-col gap-3 py-4 px-3">
-              {loadError && (
-                <Alert variant="destructive">
-                  <AlertTitle>
-                    {t(`plugins.code.errors.${loadError}`, {
-                      defaultValue: t('plugins.code.errors.unknown'),
-                    })}
-                  </AlertTitle>
-                </Alert>
-              )}
+            <Form className="flex flex-col gap-3 px-4 py-3">
               {saveError && (
                 <Alert variant="destructive">
                   <AlertTitle>
@@ -122,12 +112,9 @@ export const PluginEnvDialog: React.FC<IPluginEnvDialogProps> = ({
                   </AlertTitle>
                 </Alert>
               )}
-              {content === null && !loadError && (
-                <p className="text-caption text-muted-foreground">{t('plugins.code.loading')}</p>
-              )}
               {content !== null && <PluginEnvEditor disabled={isSubmitting} />}
             </Form>
-          </AppDialog>
+          </AdminDetailDrawer>
         );
       }}
     </Formik>

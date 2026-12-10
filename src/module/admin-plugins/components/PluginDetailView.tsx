@@ -67,13 +67,6 @@ export const PluginDetailView: React.FC<IPluginDetailViewProps> = ({ plugin, rel
       }
     >
       <>
-        <AdminPanel>
-          <div className="flex flex-col gap-2 p-4">
-            <PluginDetailActivation plugin={plugin} detail={detail} />
-            <PluginDetailScope plugin={plugin} detail={detail} />
-          </div>
-        </AdminPanel>
-
         <Tabs
           value={plugin.development ? tab : 'general'}
           onValueChange={setTab}
@@ -83,6 +76,10 @@ export const PluginDetailView: React.FC<IPluginDetailViewProps> = ({ plugin, rel
 
           <AdminPanel flush={true}>
             <TabsContent value="general" className="mt-0">
+              <div className="flex flex-col gap-2 border-b border-border/50 p-4">
+                <PluginDetailActivation plugin={plugin} detail={detail} />
+                <PluginDetailScope plugin={plugin} detail={detail} />
+              </div>
               <PluginDetailInfo plugin={plugin} />
             </TabsContent>
 

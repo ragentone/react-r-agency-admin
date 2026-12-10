@@ -31,7 +31,7 @@ export const AdminTableGrid = <T,>({
     <TableHeader>
       <TableRow>
         {columns.map(column => (
-          <TableHead key={column.id} className={cellClass(column)}>
+          <TableHead key={column.id} className={cn(cellClass(column), 'first:pl-4 last:pr-4')}>
             {column.header}
           </TableHead>
         ))}
@@ -50,7 +50,10 @@ export const AdminTableGrid = <T,>({
           {columns.map((column, index) => (
             <TableCell
               key={column.id}
-              className={cn(cellClass(column), index === 0 && 'w-full whitespace-nowrap')}
+              className={cn(
+                cellClass(column),
+                index === 0 && 'w-full whitespace-nowrap first:pl-4 last:pr-4'
+              )}
             >
               {column.cell(row)}
             </TableCell>
