@@ -1,8 +1,8 @@
+import { compressPageImage } from '@core/media/utils/compress.image';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
-import { compressPageImage } from '@module/admin-site/hooks/use.admin.page.image';
 import { type IShopImage, SHOP_IMAGE_ACCEPT, SHOP_IMAGE_MAX_SIZE } from '../image.types';
 
 /**

@@ -5,7 +5,7 @@ import { type IImageBlockData, type ISplitBlockData } from '../types';
 import { pageImageSrcSet, RATIO_CLASS } from '../utils/image.utils';
 import { BlockLink } from './BlockLink';
 import { FocusImage } from './FocusImage';
-import { COLUMN_SIZES } from './image.sizes';
+import { COLUMN_SIZES, HALF_SIZES } from './image.sizes';
 
 const BUTTON =
   'inline-flex h-11 items-center justify-center gap-2 rounded-full bg-foreground px-5 text-body font-bold text-background transition-opacity hover:opacity-85';

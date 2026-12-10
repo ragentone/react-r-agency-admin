@@ -1,6 +1,6 @@
+import { compressPageImage } from '@core/media/utils/compress.image';
 import { useGraphQlGetter } from '@core/mesh';
 import { type MutationDocument } from '@module/admin/hooks/graphql.client';
-import Compressor from 'compressorjs';
 import { useCallback } from 'react';
 
 import { siteErrorKey } from '../error.keys';
@@ -13,24 +13,6 @@ import {
 /** Same as the backend (`SITE_PAGE_IMAGE_*`). */
 export const SITE_PAGE_IMAGE_MAX_SIZE = 8 * 1024 * 1024;
 export const SITE_PAGE_IMAGE_ACCEPT = 'image/jpeg,image/png,image/webp,image/gif,image/avif';
-
-/** Big photos (phone camera) → max 2400 px, JPEG / WebP re-encoded. GIFs stay untouched. */
-export const compressPageImage = (file: File): Promise<File> =>
-  file.type === 'image/gif' || file.size < 600 * 1024
-    ? Promise.resolve(file)
-    : new Promise(resolve => {
-        new Compressor(file, {
-          maxWidth: 2400,
-          maxHeight: 2400,
-          quality: 0.85,
-          convertSize: 2 * 1024 * 1024,
-          success: result =>
-            resolve(
-              result.size < file.size ? new File([result], file.name, { type: result.type }) : file
-            ),
-          error: () => resolve(file),
-        });
-      });
 
 export interface IImageUploadResult {
   ok: boolean;

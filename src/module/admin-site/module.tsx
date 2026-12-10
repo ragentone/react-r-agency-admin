@@ -3,6 +3,7 @@ import { lazyPage } from '@core/page/lazy.page.ts';
 import { ADMIN_ROLES } from '@module/admin/const';
 import { FileText } from 'lucide-react';
 
+import { SitePageMenuLoader } from './components/SitePageMenuLoader';
 import { ADMIN_PAGES_ROUTE, SITE_PAGE_ROUTE } from './const';
 
 // Own chunks. Backend: runtime apps/site-page (dynamic pages + blocks).
@@ -40,3 +41,6 @@ Core.menu.register({
   roles: ADMIN_ROLES,
   sortOrder: 20,
 });
+
+// Loads the published pages into the "Pages" group of the main menu (renders nothing).
+Core.extension.add({ component: SitePageMenuLoader, sortOrder: 220 });
