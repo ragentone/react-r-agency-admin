@@ -3,9 +3,9 @@ import { getMeshClient } from 'r-agency-mesh-client-v1/release';
 
 export interface IAdminBrand {
   logoUrl: string | null;
+  /** Text with `{{i18n:key}}` tokens; empty = the frontend default. */
+  title: string;
   subtitle: string;
-  /** Key of the text block used as subtitle, null = own subtitle. */
-  subtitleKey: string | null;
 }
 
 export type BrandResult = { ok: true; brand: IAdminBrand } | { ok: false; error: string };
@@ -22,8 +22,8 @@ const GetQuery = parse(`
   }
 `);
 const SaveMutation = parse(`
-  mutation AdminBrandSave($subtitle: String, $subtitleKey: String) {
-    adminBrandSave(subtitle: $subtitle, subtitleKey: $subtitleKey) { success error field brand }
+  mutation AdminBrandSave($title: String, $subtitle: String) {
+    adminBrandSave(title: $title, subtitle: $subtitle) { success error field brand }
   }
 `);
 const LogoMutation = parse(`
@@ -58,7 +58,7 @@ const run = async (
 /** Admin only (`admin:user`, checked in the runtime `shared/brand`). */
 export const AdminBrandApi = {
   get: () => run('query', GetQuery, 'adminBrandGet'),
-  save: (values: { subtitle?: string; subtitleKey?: string | null }) =>
+  save: (values: { title?: string; subtitle?: string }) =>
     run('mutate', SaveMutation, 'adminBrandSave', values),
   uploadLogo: (file: File) => run('mutate', LogoMutation, 'adminBrandLogoUpload', { file: [file] }),
 };

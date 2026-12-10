@@ -1,24 +1,23 @@
 {
   "title": "Frontend",
-  "description": "Logo and subtitle of the start page.",
+  "description": "Logo, title and subtitle of the start page.",
   "menu": {
     "label": "Frontend",
-    "description": "Logo and subtitle of the start page"
+    "description": "Logo, title and subtitle of the start page"
   },
   "logo": {
     "label": "Logo",
     "none": "No logo",
     "upload": "Upload logo",
-    "hint": "PNG, JPG, WebP or SVG, at most {{max}} MB."
+    "hint": "PNG, JPG or WebP. Cropped to a circle, uploaded when you save.",
+    "cropTitle": "Crop logo",
+    "cropDescription": "Choose the area for the round logo.",
+    "cropApply": "Crop & upload"
   },
   "subtitle": {
     "label": "Subtitle",
     "placeholder": "e.g. Your network",
-    "section": "Subtitle"
-  },
-  "subtitleBlock": {
-    "label": "Or use a text block",
-    "none": "No text block"
+    "hint": "Text or a text block with { }. The block is filled in per language."
   },
   "save": "Save",
   "saved": "Saved",
@@ -26,6 +25,15 @@
     "unknown": "That did not work.",
     "network": "No connection to the runtime.",
     "brand_logo_invalid": "The file is not a valid logo.",
-    "brand_logo_too_large": "The logo is too large."
+    "brand_logo_too_large": "The logo is too large.",
+    "logo_prepare": "The logo could not be prepared."
+  },
+  "texts": {
+    "section": "Title and subtitle"
+  },
+  "titleField": {
+    "label": "Title",
+    "placeholder": "r-agency",
+    "hint": "Text or a text block with { }. Empty: default title."
   }
 }

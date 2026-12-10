@@ -1,24 +1,23 @@
 {
   "title": "Frontend",
-  "description": "Logo und Untertitel der Startseite.",
+  "description": "Logo, Titel und Untertitel der Startseite.",
   "menu": {
     "label": "Frontend",
-    "description": "Logo und Untertitel der Startseite"
+    "description": "Logo, Titel und Untertitel der Startseite"
   },
   "logo": {
     "label": "Logo",
     "none": "Kein Logo",
     "upload": "Logo hochladen",
-    "hint": "PNG, JPG, WebP oder SVG, höchstens {{max}} MB."
+    "hint": "PNG, JPG oder WebP. Rund zugeschnitten, wird beim Speichern hochgeladen.",
+    "cropTitle": "Logo zuschneiden",
+    "cropDescription": "Wähle den Ausschnitt für das runde Logo.",
+    "cropApply": "Zuschneiden & Hochladen"
   },
   "subtitle": {
     "label": "Untertitel",
     "placeholder": "z. B. Dein Netzwerk",
-    "section": "Untertitel"
-  },
-  "subtitleBlock": {
-    "label": "Oder Textbaustein verwenden",
-    "none": "Kein Textbaustein"
+    "hint": "Text oder Textbaustein mit { }. Der Baustein wird je Sprache eingesetzt."
   },
   "save": "Speichern",
   "saved": "Gespeichert",
@@ -26,6 +25,15 @@
     "unknown": "Das hat nicht geklappt.",
     "network": "Keine Verbindung zur Runtime.",
     "brand_logo_invalid": "Die Datei ist kein gültiges Logo.",
-    "brand_logo_too_large": "Das Logo ist zu groß."
+    "brand_logo_too_large": "Das Logo ist zu groß.",
+    "logo_prepare": "Das Logo konnte nicht vorbereitet werden."
+  },
+  "texts": {
+    "section": "Titel und Untertitel"
+  },
+  "titleField": {
+    "label": "Titel",
+    "placeholder": "r-agency",
+    "hint": "Text oder Textbaustein mit { }. Leer: Standardtitel."
   }
 }

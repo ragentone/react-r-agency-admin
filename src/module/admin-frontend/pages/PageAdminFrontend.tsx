@@ -1,25 +1,24 @@
 import { RoleGate } from '@core/auth/roles/RoleGate.tsx';
 import { AdminNoAccess } from '@module/admin/components/AdminNoAccess';
 import { RoutePage } from '@router/components';
-import { ADMIN_SCROLL, AdminButton, AdminNotice, AdminPage } from '@ui/admin-kit';
+import { ADMIN_SCROLL, AdminButton, AdminPage } from '@ui/admin-kit';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
 
-import { TextBlockAdminApi } from '../../text-blocks/api';
 import { AdminBrandApi, type IAdminBrand } from '../api';
 import { BrandLogoField } from '../components/BrandLogoField';
-import { BrandSubtitleField } from '../components/BrandSubtitleField';
+import { BrandTextField } from '../components/BrandTextField';
 import { ADMIN_FRONTEND_ROLES } from '../const';
 
-const EMPTY: IAdminBrand = { logoUrl: null, subtitle: '', subtitleKey: null };
+const EMPTY: IAdminBrand = { logoUrl: null, title: '', subtitle: '' };
 
-/** `/admin/frontend`: logo and subtitle of the start page. */
+/** `/admin/frontend`: logo, title and subtitle of the start page. */
 const FrontendForm: React.FC = () => {
   const { t } = useTranslation('admin-frontend');
   const [brand, setBrand] = useState<IAdminBrand>(EMPTY);
-  const [blocks, setBlocks] = useState<{ key: string; title: string }[]>([]);
+  const [logo, setLogo] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
-  const [notice, setNotice] = useState<{ tone: 'success' | 'error'; text: string } | null>(null);
 
   const errorText = useCallback(
     (code: string) => t(`errors.${code}`, { defaultValue: t('errors.unknown') }),
@@ -29,61 +28,50 @@ const FrontendForm: React.FC = () => {
   useEffect(() => {
     void AdminBrandApi.get().then(result => {
       if (result.ok) setBrand(result.brand);
-      else setNotice({ tone: 'error', text: errorText(result.error) });
-    });
-    void TextBlockAdminApi.list().then(result => {
-      if (!result.ok) return;
-      setBlocks(
-        result.data
-          .filter(block => block.visibility === 'public' && block.type !== 'html')
-          .map(block => ({ key: block.key, title: block.title }))
-      );
+      else toast.error(errorText(result.error));
     });
   }, [errorText]);
 
-  const upload = async (file: File) => {
-    setBusy(true);
-    const result = await AdminBrandApi.uploadLogo(file);
-    setBusy(false);
-    if (result.ok) {
-      setBrand(result.brand);
-      setNotice({ tone: 'success', text: t('saved') });
-    } else {
-      setNotice({ tone: 'error', text: errorText(result.error) });
-    }
-  };
-
+  /** The logo is uploaded together with the texts, not when it is chosen. */
   const save = async () => {
     setBusy(true);
-    const result = await AdminBrandApi.save({
-      subtitle: brand.subtitle,
-      subtitleKey: brand.subtitleKey,
-    });
-    setBusy(false);
-    if (result.ok) {
-      setBrand(result.brand);
-      setNotice({ tone: 'success', text: t('saved') });
-    } else {
-      setNotice({ tone: 'error', text: errorText(result.error) });
+    let failure: string | null = null;
+    let next = brand;
+    if (logo) {
+      const uploaded = await AdminBrandApi.uploadLogo(logo);
+      if (uploaded.ok) next = { ...brand, logoUrl: uploaded.brand.logoUrl };
+      else failure = uploaded.error;
     }
+    if (!failure) {
+      const saved = await AdminBrandApi.save({ title: brand.title, subtitle: brand.subtitle });
+      if (saved.ok) {
+        next = saved.brand;
+        setLogo(null);
+      } else {
+        failure = saved.error;
+      }
+    }
+    setBrand(next);
+    setBusy(false);
+    if (failure) toast.error(errorText(failure));
+    else toast.success(t('saved'));
   };
 
   return (
     <div className="flex flex-col gap-8">
-      <BrandLogoField logoUrl={brand.logoUrl} busy={busy} onUpload={upload} />
-      <BrandSubtitleField
-        subtitle={brand.subtitle}
-        subtitleKey={brand.subtitleKey}
-        blocks={blocks}
-        onSubtitle={value => setBrand({ ...brand, subtitle: value })}
-        onSubtitleKey={key => setBrand({ ...brand, subtitleKey: key })}
+      <BrandLogoField
+        logoUrl={brand.logoUrl}
+        pending={logo}
+        busy={busy}
+        onPick={setLogo}
+        onError={text => toast.error(text)}
       />
-      {notice && (
-        <AdminNotice
-          tone={notice.tone}
-          description={notice.text}
-        />
-      )}
+      <BrandTextField
+        title={brand.title}
+        subtitle={brand.subtitle}
+        onTitle={value => setBrand({ ...brand, title: value })}
+        onSubtitle={value => setBrand({ ...brand, subtitle: value })}
+      />
       <div className="flex justify-end">
         <AdminButton loading={busy} onClick={save}>
           {t('save')}
