@@ -23,6 +23,7 @@ import {
   ShieldCheck,
   UsersRound,
   Workflow,
+  PanelTop,
 } from 'lucide-react';
 
 import { ADMIN_CRON_ROLES, ADMIN_CRON_ROUTE } from '../admin-cron/const';
@@ -38,6 +39,7 @@ import { ADMIN_LEGAL_ROUTE, LEGAL_ADMIN_ROLES } from '../legal/const';
 import { ADMIN_MINECRAFT_ROLES, ADMIN_MINECRAFT_ROUTE } from '../minecraft/const';
 import { ADMIN_SEO_ROUTE, SEO_ADMIN_ROLES } from '../seo/const';
 import { ADMIN_TEXT_BLOCKS_ROUTE, TEXT_BLOCKS_ADMIN_ROLES } from '../text-blocks/const';
+import { ADMIN_FRONTEND_ROLES, ADMIN_FRONTEND_ROUTE } from '../admin-frontend/const';
 
 /* Administration menu: one group, the admin pages are its sub entries (like the shop). */
 Core.menu.register({
@@ -111,6 +113,15 @@ Core.menu.register({
       to: ADMIN_KIT_ROUTE,
       roles: ADMIN_KIT_ROLES,
       sortOrder: 20,
+    },
+    {
+      id: 'admin-frontend',
+      label: 'admin-frontend:menu.label',
+      description: 'admin-frontend:menu.description',
+      icon: PanelTop,
+      to: ADMIN_FRONTEND_ROUTE,
+      roles: ADMIN_FRONTEND_ROLES,
+      sortOrder: 22,
     },
     {
       id: 'admin-text-blocks',

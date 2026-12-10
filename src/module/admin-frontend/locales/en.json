@@ -1,0 +1,31 @@
+{
+  "title": "Frontend",
+  "description": "Logo and subtitle of the start page.",
+  "menu": {
+    "label": "Frontend",
+    "description": "Logo and subtitle of the start page"
+  },
+  "logo": {
+    "label": "Logo",
+    "none": "No logo",
+    "upload": "Upload logo",
+    "hint": "PNG, JPG, WebP or SVG, at most {{max}} MB."
+  },
+  "subtitle": {
+    "label": "Subtitle",
+    "placeholder": "e.g. Your network",
+    "section": "Subtitle"
+  },
+  "subtitleBlock": {
+    "label": "Or use a text block",
+    "none": "No text block"
+  },
+  "save": "Save",
+  "saved": "Saved",
+  "errors": {
+    "unknown": "That did not work.",
+    "network": "No connection to the runtime.",
+    "brand_logo_invalid": "The file is not a valid logo.",
+    "brand_logo_too_large": "The logo is too large."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../../vite/import/module.config.schema.json",
+  "active": true,
+  "name": "module-admin-frontend",
+  "entries": [
+    "module.tsx"
+  ],
+  "sortOrder": 0
+}

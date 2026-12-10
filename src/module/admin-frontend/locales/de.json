@@ -1,0 +1,31 @@
+{
+  "title": "Frontend",
+  "description": "Logo und Untertitel der Startseite.",
+  "menu": {
+    "label": "Frontend",
+    "description": "Logo und Untertitel der Startseite"
+  },
+  "logo": {
+    "label": "Logo",
+    "none": "Kein Logo",
+    "upload": "Logo hochladen",
+    "hint": "PNG, JPG, WebP oder SVG, höchstens {{max}} MB."
+  },
+  "subtitle": {
+    "label": "Untertitel",
+    "placeholder": "z. B. Dein Netzwerk",
+    "section": "Untertitel"
+  },
+  "subtitleBlock": {
+    "label": "Oder Textbaustein verwenden",
+    "none": "Kein Textbaustein"
+  },
+  "save": "Speichern",
+  "saved": "Gespeichert",
+  "errors": {
+    "unknown": "Das hat nicht geklappt.",
+    "network": "Keine Verbindung zur Runtime.",
+    "brand_logo_invalid": "Die Datei ist kein gültiges Logo.",
+    "brand_logo_too_large": "Das Logo ist zu groß."
+  }
+}
