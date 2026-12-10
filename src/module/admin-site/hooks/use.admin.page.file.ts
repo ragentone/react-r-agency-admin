@@ -1,5 +1,6 @@
 import { useGraphQlGetter } from '@core/mesh';
-import { errorKey, type MutationDocument } from '@module/admin/hooks/graphql.client';
+import { , type MutationDocument } from '@module/admin/hooks/graphql.client';
+import { siteErrorKey } from '../error.keys';
 import { useCallback } from 'react';
 
 import { AdminPageFileUploadMutation } from '../graphql';
@@ -69,7 +70,7 @@ export const useAdminPageFileUpload = () => {
 
 /** Server errors → file texts (the shared list maps them to the image texts). */
 const fileError = (errors: unknown) => {
-  const key = errorKey(errors, 'error.fileUpload');
+  const key = siteErrorKey(errors, 'error.fileUpload');
   if (key === 'error.imageType') return 'error.fileType';
   if (key === 'error.imageTooLarge') return 'error.fileTooLarge';
   if (key === 'error.imageUpload') return 'error.fileUpload';

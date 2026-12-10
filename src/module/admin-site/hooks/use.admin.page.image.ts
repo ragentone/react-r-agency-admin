@@ -1,5 +1,6 @@
 import { useGraphQlGetter } from '@core/mesh';
-import { errorKey, type MutationDocument } from '@module/admin/hooks/graphql.client';
+import { , type MutationDocument } from '@module/admin/hooks/graphql.client';
+import { siteErrorKey } from '../error.keys';
 import Compressor from 'compressorjs';
 import { useCallback } from 'react';
 
@@ -60,11 +61,11 @@ export const useAdminPageImageUpload = () => {
         };
         const result = response.data?.adminPageImageUpload;
         if (!result?.success || !result.url) {
-          return { ok: false, error: errorKey(response.errors, 'error.imageUpload') };
+          return { ok: false, error: siteErrorKey(response.errors, 'error.imageUpload') };
         }
         return { ok: true, url: result.url };
       } catch (err) {
-        return { ok: false, error: errorKey(err, 'error.imageUpload') };
+        return { ok: false, error: siteErrorKey(err, 'error.imageUpload') };
       }
     },
     [getGraphql]

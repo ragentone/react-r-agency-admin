@@ -1,10 +1,11 @@
 import { useGraphQlGetter } from '@core/mesh';
 import {
-  errorKey,
+  ,
   type MutationDocument,
   type QueryDocument,
   toError,
 } from '@module/admin/hooks/graphql.client';
+import { siteErrorKey } from '../error.keys';
 import { useCallback, useState } from 'react';
 
 import {
@@ -69,11 +70,11 @@ export const useAdminPages = () => {
         })) as PageResponse<'adminPageGet'>;
         const result = response.data?.adminPageGet;
         if (!result?.success || !result.page) {
-          return { ok: false, error: errorKey(response.errors, 'error.load') };
+          return { ok: false, error: siteErrorKey(response.errors, 'error.load') };
         }
         return { ok: true, page: result.page };
       } catch (err) {
-        return { ok: false, error: errorKey(err, 'error.load') };
+        return { ok: false, error: siteErrorKey(err, 'error.load') };
       }
     },
     [getGraphql]
@@ -91,7 +92,7 @@ export const useAdminPages = () => {
         })) as PageResponse<typeof field>;
         const result = response.data?.[field];
         if (!result?.success || !result.page) {
-          return { ok: false, error: errorKey(response.errors) };
+          return { ok: false, error: siteErrorKey(response.errors) };
         }
         const page = result.page;
         refreshSitePageMenu();
@@ -100,7 +101,7 @@ export const useAdminPages = () => {
         );
         return { ok: true, page };
       } catch (err) {
-        return { ok: false, error: errorKey(err) };
+        return { ok: false, error: siteErrorKey(err) };
       } finally {
         setSaving(false);
       }
@@ -121,13 +122,13 @@ export const useAdminPages = () => {
           errorPolicy: 'all',
         })) as { data?: { adminPageDelete?: { success?: boolean } }; errors?: unknown };
         if (!response.data?.adminPageDelete?.success) {
-          return { ok: false, error: errorKey(response.errors, 'error.delete') };
+          return { ok: false, error: siteErrorKey(response.errors, 'error.delete') };
         }
         setPages(prev => prev.filter(page => page.id !== id));
         refreshSitePageMenu();
         return { ok: true };
       } catch (err) {
-        return { ok: false, error: errorKey(err, 'error.delete') };
+        return { ok: false, error: siteErrorKey(err, 'error.delete') };
       } finally {
         setSaving(false);
       }

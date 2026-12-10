@@ -1,0 +1,713 @@
+{
+  "blocks": {
+    "title": "Inhalt (Blöcke)",
+    "emptyTitle": "Noch keine Inhalte",
+    "empty": "Baue die Seite aus Blöcken: Banner, Text, Bilder, Karten, FAQ …",
+    "add": "Block hinzufügen",
+    "addAfter": "Block darunter einfügen",
+    "pickTitle": "Welcher Block?",
+    "noContent": "Noch leer – antippen zum Bearbeiten",
+    "removed": "{{type}} entfernt",
+    "undo": "Rückgängig",
+    "full": "Maximal {{max}} Blöcke pro Seite.",
+    "action": {
+      "up": "Nach oben",
+      "down": "Nach unten",
+      "duplicate": "Duplizieren",
+      "remove": "Entfernen",
+      "removeItem": "Eintrag entfernen"
+    },
+    "type": {
+      "hero": {
+        "label": "Banner",
+        "description": "Großer Einstieg mit Bild und Button"
+      },
+      "text": {
+        "label": "Text",
+        "description": "Formatierter Text mit Überschriften"
+      },
+      "image": {
+        "label": "Bild",
+        "description": "Einzelnes Bild mit Bildunterschrift"
+      },
+      "cards": {
+        "label": "Karten",
+        "description": "Raster mit Bild, Text und Link"
+      },
+      "cta": {
+        "label": "Aufruf",
+        "description": "Hervorgehobene Box mit Buttons"
+      },
+      "notice": {
+        "label": "Hinweis",
+        "description": "Info, Erfolg, Warnung"
+      },
+      "faq": {
+        "label": "FAQ",
+        "description": "Fragen und Antworten zum Aufklappen"
+      },
+      "quote": {
+        "label": "Zitat",
+        "description": "Stimme oder Kundenmeinung"
+      },
+      "video": {
+        "label": "Video",
+        "description": "YouTube oder Vimeo, datenschutzfreundlich"
+      },
+      "divider": {
+        "label": "Trenner",
+        "description": "Linie oder Abstand"
+      },
+      "split": {
+        "label": "Bild + Text",
+        "description": "Bild neben Text, auf dem Handy untereinander"
+      },
+      "gallery": {
+        "label": "Galerie",
+        "description": "Mehrere Bilder als Raster oder Slider"
+      },
+      "stats": {
+        "label": "Kennzahlen",
+        "description": "Große Zahlen mit Beschriftung"
+      },
+      "steps": {
+        "label": "Schritte",
+        "description": "Ablauf in nummerierten Schritten"
+      },
+      "map": {
+        "label": "Karte",
+        "description": "Ein Ort auf OpenStreetMap"
+      },
+      "tabs": {
+        "label": "Tabs",
+        "description": "Inhalte zum Umschalten"
+      },
+      "countdown": {
+        "label": "Countdown",
+        "description": "Zählt bis zu einem Datum herunter"
+      },
+      "table": {
+        "label": "Tabelle",
+        "description": "Daten in Zeilen und Spalten, auch aus Excel"
+      },
+      "code": {
+        "label": "Code",
+        "description": "Code-Ausschnitt mit Kopieren-Knopf"
+      },
+      "contact": {
+        "label": "Kontakt",
+        "description": "Telefon, E-Mail, Adresse und Öffnungszeiten"
+      },
+      "downloads": {
+        "label": "Downloads",
+        "description": "Dateien zum Herunterladen, z. B. PDF oder Excel"
+      },
+      "columns": {
+        "label": "Spalten",
+        "description": "2 oder 3 Textspalten nebeneinander"
+      },
+      "toc": {
+        "label": "Inhaltsverzeichnis",
+        "description": "Sprunglinks zu allen Blöcken mit Anker"
+      },
+      "carousel": {
+        "label": "Karussell",
+        "description": "Bilder zum Wischen"
+      },
+      "compare": {
+        "label": "Vorher / Nachher",
+        "description": "Zwei Bilder mit Schieberegler"
+      },
+      "event": {
+        "label": "Termin",
+        "description": "Datum, Ort und Kalender-Download"
+      },
+      "pricing": {
+        "label": "Preise",
+        "description": "Pläne mit Preis, Punkten und Button"
+      },
+      "timeline": {
+        "label": "Zeitstrahl",
+        "description": "Ereignisse mit Datum, Text und Bild"
+      },
+      "chart": {
+        "label": "Diagramm",
+        "description": "Balken, Linie oder Kreis aus eigenen Werten"
+      }
+    },
+    "field": {
+      "title": "Titel",
+      "heading": "Überschrift (optional)",
+      "text": "Text",
+      "style": "Stil",
+      "image": "Bild",
+      "imageOptional": "Bild (optional)",
+      "buttonLabel": "Button-Text",
+      "buttonUrl": "Button-Link",
+      "linkLabel": "Link-Text",
+      "linkUrl": "Link",
+      "align": "Ausrichtung",
+      "height": "Höhe",
+      "spacing": "Abstand",
+      "tone": "Art",
+      "alt": "Alternativtext",
+      "altHint": "Beschreibt das Bild für Screenreader und Suchmaschinen.",
+      "caption": "Bildunterschrift (optional)",
+      "urlPlaceholder": "/site/kontakt oder https://…",
+      "urlHint": "Interne Adresse (/site/…) oder https://, mailto:, tel:",
+      "urlInvalid": "Erlaubt: /…, https://…, mailto:… oder tel:…",
+      "imageUpload": "Bild hochladen",
+      "imageUploading": "Wird hochgeladen …",
+      "imageReplace": "Ersetzen",
+      "imageRemove": "Bild entfernen",
+      "imageFormats": "JPG, PNG, WebP, GIF · max. 8 MB",
+      "imageUrl": "Bild-URL",
+      "format": "Format",
+      "imageEdit": "Bearbeiten",
+      "editLoadError": "Das Bild kann nicht geladen werden – lade es neu hoch, um es zu bearbeiten.",
+      "imageRestore": "Original wiederherstellen",
+      "altMissing": "Fehlt noch: Ohne Alternativtext ist das Bild für Screenreader unsichtbar."
+    },
+    "align": {
+      "left": "Links",
+      "center": "Mittig"
+    },
+    "size": {
+      "sm": "Klein",
+      "md": "Mittel",
+      "lg": "Groß",
+      "custom": "Eigene"
+    },
+    "hero": {
+      "variant": {
+        "brand": "Farbig",
+        "muted": "Hell"
+      },
+      "imageHint": "Liegt als Hintergrund unter dem Text. Bearbeiten ändert nie das Original – es bleibt gespeichert und lässt sich jederzeit neu zuschneiden oder wiederherstellen.",
+      "focus": "Bildausschnitt (Fokuspunkt)",
+      "focusHint": "Tippe auf die wichtigste Stelle – sie bleibt bei jeder Bildschirmgröße in der Mitte des Banners.",
+      "focusReset": "Mitte",
+      "textPosition": "Textposition",
+      "rounded": "Abgerundet",
+      "roundedHint": "Runde Ecken und Abstand zum Seitenrand statt randlos.",
+      "tone": {
+        "dark": "Schwarz",
+        "light": "Hell"
+      },
+      "overlay": "Abdunkeln",
+      "overlayHint": "Legt Schwarz über das Bild, damit der Text auf hellen Fotos lesbar bleibt."
+    },
+    "image": {
+      "wide": "Volle Breite",
+      "wideHint": "Auf dem Handy randlos bis zum Bildschirmrand."
+    },
+    "notice": {
+      "tone": {
+        "info": "Info",
+        "success": "Erfolg",
+        "warning": "Warnung",
+        "danger": "Wichtig"
+      }
+    },
+    "cards": {
+      "columns": "Spalten (ab Tablet)",
+      "columnsValue_one": "{{count}} Spalte",
+      "columnsValue_other": "{{count}} Spalten",
+      "items": "Karten",
+      "item": "Karte",
+      "add": "Karte hinzufügen",
+      "linkHint": "Die ganze Karte wird antippbar, der Text erscheint als Link unten."
+    },
+    "cta": {
+      "primaryLabel": "Haupt-Button: Text",
+      "primaryUrl": "Haupt-Button: Link",
+      "secondaryLabel": "Zweiter Button: Text (optional)",
+      "secondaryUrl": "Zweiter Button: Link"
+    },
+    "faq": {
+      "items": "Fragen",
+      "item": "Frage",
+      "add": "Frage hinzufügen",
+      "question": "Frage",
+      "answer": "Antwort"
+    },
+    "quote": {
+      "text": "Zitat",
+      "author": "Name",
+      "role": "Rolle / Firma (optional)"
+    },
+    "video": {
+      "url": "Video-Link",
+      "hint": "Link von YouTube oder Vimeo einfügen.",
+      "invalid": "Kein gültiger YouTube- oder Vimeo-Link.",
+      "consent": "Antippen lädt das Video von {{provider}}. Dabei werden Daten an {{provider}} übertragen.",
+      "poster": "Vorschaubild (optional)",
+      "posterHint": "Eigenes Bild statt dunkler Fläche. Es wird vor dem Antippen nichts vom Anbieter geladen.",
+      "ratio": "Format",
+      "play": "Video von {{provider}} abspielen"
+    },
+    "divider": {
+      "variant": {
+        "line": "Linie",
+        "space": "Nur Abstand"
+      }
+    },
+    "pickApps": "Aus Apps",
+    "appMissing": "Die App dieses Blocks ist nicht geladen – er wird auf der Seite nicht angezeigt.",
+    "appNoSettings": "Dieser Block hat keine Einstellungen.",
+    "position": {
+      "h": {
+        "left": "Links",
+        "center": "Mitte",
+        "right": "Rechts"
+      },
+      "v": {
+        "top": "Oben",
+        "center": "Mitte",
+        "bottom": "Unten"
+      }
+    },
+    "split": {
+      "imageSide": "Bild-Seite (ab Tablet)"
+    },
+    "gallery": {
+      "layout": "Darstellung",
+      "layoutValue": {
+        "grid": "Raster",
+        "slider": "Slider"
+      },
+      "items": "Bilder",
+      "item": "Bild",
+      "add": "Bild hinzufügen",
+      "open": "Bild {{index}} öffnen"
+    },
+    "stats": {
+      "items": "Kennzahlen",
+      "item": "Kennzahl",
+      "add": "Kennzahl hinzufügen",
+      "value": "Zahl",
+      "label": "Beschriftung"
+    },
+    "steps": {
+      "items": "Schritte",
+      "item": "Schritt",
+      "add": "Schritt hinzufügen"
+    },
+    "map": {
+      "address": "Ort oder Adresse",
+      "noPosition": "Noch kein Ort gewählt – bitte einen Vorschlag auswählen.",
+      "clearPosition": "Position entfernen",
+      "zoom": "Zoom",
+      "zoomHint": "1 = Welt, 14 = Stadtteil, 19 = Haus.",
+      "open": "In Google Maps öffnen"
+    },
+    "tabs": {
+      "items": "Tabs",
+      "item": "Tab",
+      "add": "Tab hinzufügen",
+      "label": "Tab-Name"
+    },
+    "countdown": {
+      "target": "Datum & Uhrzeit",
+      "targetHint": "In deiner Zeitzone – Besucher sehen die Zeit in ihrer.",
+      "doneText": "Text danach (optional)",
+      "doneHint": "Leer = „Es ist so weit!“",
+      "done": "Es ist so weit!",
+      "days_one": "Tag",
+      "days_other": "Tage",
+      "hours_one": "Stunde",
+      "hours_other": "Std.",
+      "minutes_one": "Minute",
+      "minutes_other": "Min.",
+      "seconds_one": "Sekunde",
+      "seconds_other": "Sek."
+    },
+    "table": {
+      "content": "Inhalt",
+      "column": "Spalte {{index}}",
+      "columnLabel": "Überschrift",
+      "columnLabelOf": "Überschrift Spalte {{index}}",
+      "cellOf": "Zeile {{row}}, {{column}}",
+      "alignValue": "Ausrichtung: {{value}} – tippen zum Wechseln",
+      "addRow": "Zeile",
+      "addColumn": "Spalte",
+      "removeRow": "Zeile entfernen",
+      "removeColumn": "Spalte entfernen",
+      "size": "{{columns}} × {{rows}}",
+      "pasteHint": "Tipp: Zellen aus Excel oder Google Sheets kopieren und in eine Zelle einfügen. Enter springt eine Zeile tiefer.",
+      "import": "Tabelle einfügen (Excel, CSV)",
+      "importPlaceholder": "Bereich in Excel / Google Sheets kopieren und hier einfügen – oder CSV mit ; bzw. ,",
+      "importHeader": "Erste Zeile sind Überschriften",
+      "importLimit": "Es werden maximal {{columns}} Spalten und {{rows}} Zeilen übernommen.",
+      "importApply_one": "{{count}} Zeile übernehmen (ersetzt die Tabelle)",
+      "importApply_other": "{{count}} Zeilen übernehmen (ersetzt die Tabelle)",
+      "variant": {
+        "striped": "Gestreift",
+        "lines": "Linien",
+        "grid": "Raster"
+      },
+      "mobile": "Auf dem Handy",
+      "mobileValue": {
+        "scroll": "Seitlich wischen",
+        "stack": "Als Karten"
+      },
+      "firstColumn": "Erste Spalte hervorheben",
+      "firstColumnHint": "Fett als Zeilenüberschrift – auf dem Handy als Kartentitel.",
+      "caption": "Fußnote (optional)",
+      "captionHint": "Quelle, Stand oder Erläuterung unter der Tabelle."
+    },
+    "ratio": {
+      "auto": "Original"
+    },
+    "imageGone_one": "Ein Bild war zu lange ungespeichert und wurde vom Server entfernt – bitte lade es neu hoch.",
+    "imageGone_other": "{{count}} Bilder waren zu lange ungespeichert und wurden vom Server entfernt – bitte lade sie neu hoch.",
+    "code": {
+      "title": "Titel",
+      "language": "Sprache",
+      "code": "Code"
+    },
+    "contact": {
+      "phone": "Telefon",
+      "email": "E-Mail",
+      "address": "Adresse",
+      "addressHint": "Vorschläge beim Tippen (OpenStreetMap). Antippen im Block öffnet die Karte.",
+      "hours": "Öffnungszeiten",
+      "hoursHint": "Freier Text, z. B. „Mo–Fr 9–18 Uhr“."
+    },
+    "downloads": {
+      "items": "Dateien",
+      "item": "Datei",
+      "add": "Datei hinzufügen",
+      "file": "Datei oder Link",
+      "upload": "Datei hochladen",
+      "formats": "PDF, Word, Excel, PowerPoint, TXT, CSV, ZIP · max. 20 MB",
+      "label": "Name",
+      "size": "Größe",
+      "note": "Hinweis (optional)",
+      "open": "Datei öffnen"
+    },
+    "columns": {
+      "items": "Spalten",
+      "item": "Spalte {{n}}",
+      "add": "Spalte hinzufügen",
+      "divider": "Trennlinie",
+      "dividerHint": "Dünne Linie zwischen den Spalten.",
+      "hint": "Auf dem Handy stehen die Spalten untereinander. 3 Spalten erst ab Tablet-Breite."
+    },
+    "access": {
+      "title": "Wer sieht diesen Block?",
+      "all": "Alle",
+      "allHint": "Jeder Besucher sieht den Block.",
+      "guests": "Nur Gäste",
+      "guestsHint": "Nur ohne Anmeldung, z. B. „Jetzt registrieren“. Angemeldete sehen ihn nicht.",
+      "authenticated": "Nur angemeldete",
+      "authenticatedHint": "Gäste sehen den Block nicht – der Server schickt ihn gar nicht erst mit.",
+      "rolesEmpty": "Keine Rolle gewählt – jeder angemeldete Nutzer sieht den Block.",
+      "rolesHint": "Eine der gewählten Rollen reicht. Admins sehen den Block immer, außer bei „Nur Gäste“.",
+      "badgeRoles_one": "{{count}} Rolle",
+      "badgeRoles_other": "{{count}} Rollen"
+    },
+    "anchor": {
+      "label": "Anker (optional)",
+      "hint": "Name für Sprunglinks auf diesen Block, z. B. „preise“.",
+      "linkHint": "Link: #{{anchor}} auf dieser Seite oder /site/<seite>#{{anchor}} von woanders.",
+      "invalid": "Nur a–z, 0–9 und Bindestriche, mit einem Buchstaben am Anfang.",
+      "taken": "Diesen Anker hat schon ein anderer Block dieser Seite."
+    },
+    "toc": {
+      "titlePlaceholder": "Inhalt",
+      "numbered": "Nummeriert",
+      "hint": "Zeigt jeden Block, der einen Anker hat – mit seiner Überschrift (oder der ersten Überschrift im Text). Blöcke ohne Anker erscheinen nicht. Besucher sehen nur Einträge zu Blöcken, die sie auch sehen dürfen."
+    },
+    "carousel": {
+      "items": "Bilder",
+      "item": "Bild",
+      "add": "Bild hinzufügen",
+      "addMany": "Mehrere Bilder wählen",
+      "hint": "Auswahl → verkleinern → zuschneiden: Nur der Ausschnitt wird gespeichert.",
+      "uploadFailed": "{{count}} Bild(er) konnten nicht hochgeladen werden.",
+      "slide": "Bild {{current}} von {{total}}",
+      "ratioHint": "Neue Bilder werden in diesem Format zugeschnitten. Schon hochgeladene passen sich mittig an – bei Bedarf „Zuschneiden“ an der Folie.",
+      "perView": "Bilder nebeneinander (ab Tablet)",
+      "fit": "Bildanpassung",
+      "fitValue": {
+        "cover": "Füllen",
+        "contain": "Ganz zeigen"
+      },
+      "caption": "Bildunterschrift",
+      "captionValue": {
+        "below": "Darunter",
+        "overlay": "Auf dem Bild"
+      },
+      "arrows": "Pfeile (ab Tablet)",
+      "dots": "Punkte",
+      "loop": "Endlos wiederholen",
+      "autoplay": "Automatisch weiterschalten",
+      "autoplayHint": "Pausiert beim Berühren, bei Mauszeiger und mit „Bewegung reduzieren“.",
+      "interval": "Sekunden pro Bild",
+      "rounded": "Abgerundete Ecken",
+      "wide": "Volle Breite auf dem Handy",
+      "prev": "Zurück",
+      "next": "Weiter",
+      "moveLeft": "Nach links",
+      "moveRight": "Nach rechts"
+    },
+    "crop": {
+      "title": "Bild {{current}} von {{total}} zuschneiden",
+      "action": "Zuschneiden",
+      "description": "Format {{ratio}} – alle Bilder bekommen dasselbe Format. Nur der Ausschnitt wird hochgeladen.",
+      "apply": "Zuschneiden & hochladen"
+    },
+    "compare": {
+      "before": "Vorher",
+      "after": "Nachher",
+      "slider": "Vergleich {{before}} / {{after}}: Trennlinie verschieben",
+      "beforeImage": "Bild „Vorher“",
+      "afterImage": "Bild „Nachher“",
+      "beforeLabel": "Beschriftung „Vorher“",
+      "afterLabel": "Beschriftung „Nachher“",
+      "labelHint": "Leer = „Vorher“ bzw. „Nachher“.",
+      "start": "Startposition der Trennlinie"
+    },
+    "event": {
+      "addToCalendar": "Zum Kalender hinzufügen",
+      "over": "Vorbei",
+      "start": "Beginn",
+      "allDay": "Ganztägig",
+      "allDayHint": "Zeigt nur den Tag, ohne Uhrzeit.",
+      "hasEnd": "Mit Ende",
+      "end": "Ende",
+      "endInvalid": "Das Ende muss nach dem Beginn liegen.",
+      "location": "Ort",
+      "locationHint": "Vorschläge beim Tippen (OpenStreetMap). Antippen im Block öffnet die Karte."
+    },
+    "place": {
+      "placeholder": "Ort oder Adresse suchen …"
+    },
+    "pricing": {
+      "items": "Pläne",
+      "item": "Plan",
+      "add": "Plan hinzufügen",
+      "name": "Name",
+      "price": "Preis",
+      "priceHint": "Betrag, z. B. 9,90. Bei 0 steht „Kostenlos“.",
+      "period": "Zeitraum (optional)",
+      "features": "Leistungen",
+      "featuresHint": "Am besten als Aufzählung (Listen-Button in der Leiste).",
+      "highlight": "Empfohlen (hervorheben)",
+      "badge": "Beschriftung",
+      "badgePlaceholder": "Beliebt",
+      "free": "Kostenlos",
+      "from": "ab",
+      "showPrice": "Preis anzeigen",
+      "currency": "Währung",
+      "fromHint": "Zeigt „ab 9,90 €“.",
+      "description": "Beschreibung"
+    },
+    "timeline": {
+      "items": "Einträge",
+      "item": "Eintrag",
+      "add": "Eintrag hinzufügen",
+      "date": "Datum",
+      "dateHint": "Datum wählen. Das Datum erscheint ausgeschrieben (z. B. „12. März 2025“).",
+      "datePlaceholder": "Datum wählen",
+      "dateClear": "Datum entfernen",
+      "dateLegacy": "Bisheriger Text: „{{value}}“ – wird weiter angezeigt, bis ein Datum gewählt wird."
+    },
+    "width": {
+      "label": "Breite",
+      "auto": "Standard",
+      "column": "800 px",
+      "wide": "1200 px",
+      "full": "100 %",
+      "hint": "Standard: Lesespalte mit 800 px. Auf dem Handy immer volle Breite.",
+      "hintFull": "Standard: volle Breite (bei Banner randlos). Auf dem Handy immer volle Breite."
+    },
+    "chart": {
+      "kind": "Diagrammart",
+      "kinds": {
+        "bar": "Balken",
+        "line": "Linie",
+        "pie": "Kreis"
+      },
+      "unit": "Einheit (optional)",
+      "unitHint": "Wird an die Werte angehängt, z. B. „%“ oder „€“.",
+      "showValues": "Werte anzeigen",
+      "items": "Datenpunkte",
+      "item": "Datenpunkt",
+      "add": "Datenpunkt hinzufügen",
+      "label": "Beschriftung",
+      "value": "Wert"
+    },
+    "background": {
+      "label": "Hintergrund",
+      "default": "Standard",
+      "muted": "Gedämpft (Muted)",
+      "inverted": "Invertiert",
+      "hint": "Randloses Band hinter dem Block. Invertiert: dunkel auf hellen Seiten, hell auf dunklen."
+    }
+  },
+  "pages": {
+    "searchPlaceholder": "Titel oder Adresse",
+    "new": "Neu",
+    "create": "Neue Seite",
+    "open": "Seite „{{title}}“ bearbeiten",
+    "emptyTitle": "Noch keine Seiten",
+    "empty": "Erstelle Seiten wie „Über uns“, „Impressum“ oder „FAQ“ – sie sind unter /site/… erreichbar.",
+    "noResults": "Keine Seite passt zu deiner Suche.",
+    "updated": "Geändert {{date}}",
+    "filterLabel": "Seiten filtern",
+    "filter": {
+      "all": "Alle",
+      "published": "Veröffentlicht",
+      "draft": "Entwürfe"
+    },
+    "status": {
+      "published": "Veröffentlicht",
+      "draft": "Entwurf"
+    },
+    "view": "Seite ansehen",
+    "preview": "Vorschau",
+    "form": {
+      "description": "Titel, Adresse, Inhalt und Sichtbarkeit der Seite",
+      "createTitle": "Neue Seite",
+      "editTitle": "Seite bearbeiten",
+      "create": "Erstellen",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "title": "Titel",
+      "titlePlaceholder": "z. B. Über uns",
+      "titleRequired": "Bitte gib einen Titel ein.",
+      "tooLong": "Maximal {{max}} Zeichen.",
+      "slug": "Adresse",
+      "slugPlaceholder": "ueber-uns",
+      "slugRequired": "Bitte gib eine Adresse ein.",
+      "slugHint": "Kleinbuchstaben, Zahlen und Bindestriche.",
+      "slugChanged": "Achtung: Die alte Adresse funktioniert danach nicht mehr.",
+      "summary": "Kurzbeschreibung",
+      "summaryPlaceholder": "Ein, zwei Sätze, worum es auf der Seite geht (optional)",
+      "content": "Inhalt",
+      "contentPlaceholder": "Schreib los …",
+      "published": "Veröffentlicht",
+      "publishedHint": "Für alle sichtbar. Entwürfe sehen nur Administratoren.",
+      "showInMenu": "Im Hauptmenü anzeigen",
+      "showInMenuHint": "Erscheint in der Gruppe „Seiten“ im Hauptmenü.",
+      "showInMenuDraftHint": "Erscheint im Menü, sobald die Seite veröffentlicht ist.",
+      "menuOrder": "Position im Menü (kleiner = weiter oben)",
+      "seoIndex": "In Suchmaschinen zeigen",
+      "seoIndexHint": "Steht in der Sitemap, Google darf die Seite finden.",
+      "seoIndexDraftHint": "Kommt in die Sitemap, sobald die Seite veröffentlicht ist.",
+      "seoIndexOffHint": "Nicht in der Sitemap, Suchmaschinen bekommen noindex.",
+      "seoIndexPrivate": "Seiten nur für Angemeldete stehen nie in Suchmaschinen.",
+      "tabs": {
+        "label": "Bereiche",
+        "blocks": "Blöcke",
+        "general": "Allgemein",
+        "visibility": "Sichtbarkeit",
+        "seo": "SEO"
+      },
+      "seoImage": "Vorschau-Bild",
+      "seoImageHint": "Erscheint in Suchergebnissen und beim Teilen. Leer = erstes Bild der Seite. Format 1200 × 630.",
+      "seoCanonical": "Kanonische Adresse",
+      "seoCanonicalHint": "Nur nötig, wenn die Seite auch unter einer anderen Adresse erreichbar ist. Leer = eigene Adresse.",
+      "seoCanonicalInvalid": "Bitte eine vollständige Adresse mit https:// angeben."
+    },
+    "delete": {
+      "action": "Seite löschen",
+      "title": "Seite löschen?",
+      "description": "„{{title}}“ wird endgültig gelöscht. Die Adresse ist danach nicht mehr erreichbar.",
+      "confirm": "Löschen"
+    },
+    "toast": {
+      "created": "Seite „{{title}}“ erstellt",
+      "saved": "Seite „{{title}}“ gespeichert",
+      "deleted": "Seite „{{title}}“ gelöscht"
+    },
+    "access": {
+      "title": "Wer darf die Seite sehen?",
+      "all": "Alle",
+      "allHint": "Auch Gäste ohne Anmeldung",
+      "authenticated": "Nur angemeldete",
+      "authenticatedHint": "Gäste werden zur Anmeldung geschickt",
+      "roles": "Nur mit Rolle (optional)",
+      "rolesEmpty": "Keine Rolle gewählt – jeder angemeldete Nutzer darf die Seite sehen.",
+      "rolesHint": "Eine der gewählten Rollen reicht. Admins sehen die Seite immer.",
+      "addRole": "Rolle hinzufügen",
+      "removeRole": "Rolle {{role}} entfernen",
+      "badge": "Angemeldet",
+      "badgeRoles_one": "{{count}} Rolle",
+      "badgeRoles_other": "{{count}} Rollen"
+    },
+    "discard": {
+      "title": "Änderungen verwerfen?",
+      "description": "Deine ungespeicherten Änderungen an dieser Seite gehen verloren. Neu hochgeladene Bilder werden gelöscht.",
+      "save": "Speichern",
+      "create": "Seite erstellen",
+      "confirm": "Verwerfen",
+      "keep": "Weiter bearbeiten"
+    },
+    "noindexBadge": "Nicht in Suche",
+    "displayMode": {
+      "title": "Anzeige",
+      "route": "Im Layout",
+      "routeHint": "Die Seite bleibt im Layout, das Menü bleibt sichtbar.",
+      "fullscreen": "Vollbild",
+      "fullscreenHint": "Die Seite füllt den ganzen Bildschirm."
+    },
+    "col": {
+      "title": "Seite",
+      "status": "Status",
+      "updated": "Geändert"
+    }
+  },
+  "sitePage": {
+    "missingTitle": "Seite nicht gefunden",
+    "missing": "Diese Seite gibt es nicht (mehr).",
+    "home": "Zur Startseite",
+    "created": "Erstellt {{date}}",
+    "updated": "Zuletzt aktualisiert {{date}}",
+    "edit": "Bearbeiten",
+    "draftHint": "Entwurf – nur für Administratoren sichtbar",
+    "adminHint": "Für alle sichtbar",
+    "loginTitle": "Bitte anmelden",
+    "login": "Diese Seite ist nur für angemeldete Nutzer.",
+    "loginAction": "Anmelden",
+    "forbiddenTitle": "Kein Zugriff",
+    "forbidden": "Für diese Seite fehlt dir die nötige Berechtigung."
+  },
+  "pagesArea": {
+    "title": "Seiten",
+    "subtitle": "Eigene Seiten erstellen, bearbeiten und veröffentlichen"
+  },
+  "menu": {
+    "pagesLabel": "Seiten verwalten",
+    "pagesDescription": "Eigene Seiten erstellen und bearbeiten",
+    "pagesSection": "Seiten"
+  },
+  "retry": "Erneut versuchen",
+  "back": "Zurück",
+  "error": {
+    "load": "Laden fehlgeschlagen.",
+    "save": "Speichern fehlgeschlagen.",
+    "delete": "Löschen fehlgeschlagen.",
+    "slugExists": "Diese Adresse ist schon vergeben.",
+    "slugInvalid": "Nur Kleinbuchstaben, Zahlen und einzelne Bindestriche.",
+    "titleRequired": "Bitte gib einen Titel ein.",
+    "titleTooLong": "Der Titel ist zu lang.",
+    "summaryTooLong": "Die Kurzbeschreibung ist zu lang.",
+    "contentTooLong": "Der Inhalt ist zu lang.",
+    "pageMissing": "Diese Seite gibt es nicht mehr.",
+    "menuOrderInvalid": "Die Position muss eine ganze Zahl zwischen -9999 und 9999 sein.",
+    "blocksTooMany": "Zu viele Blöcke auf der Seite.",
+    "blockItemsTooMany": "Zu viele Einträge in einem Block.",
+    "blocksInvalid": "Ein Block ist ungültig.",
+    "imageType": "Nur JPG, PNG, WebP, GIF oder AVIF.",
+    "imageTooLarge": "Das Bild ist größer als 8 MB.",
+    "imageUpload": "Bild-Upload fehlgeschlagen.",
+    "accessInvalid": "Ungültige Sichtbarkeit oder Rolle.",
+    "fileType": "Nur PDF, Word, Excel, PowerPoint, TXT, CSV oder ZIP.",
+    "fileTooLarge": "Die Datei ist größer als 20 MB.",
+    "fileUpload": "Datei-Upload fehlgeschlagen.",
+    "canonicalInvalid": "Die kanonische Adresse ist ungültig."
+  }
+}
