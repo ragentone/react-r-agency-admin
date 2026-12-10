@@ -19,7 +19,7 @@ const cellClass = <T,>(column: IAdminColumn<T>) =>
     column.hideBelow && HIDE[column.hideBelow]
   );
 
-/** The table on every screen size. The first column grows, the others take what they need. */
+/** The table on every screen size. The first column grows and never wraps or is cut (the table scrolls sideways when too wide), the others take what they need. */
 export const AdminTableGrid = <T,>({
   rows,
   columns,
@@ -50,7 +50,7 @@ export const AdminTableGrid = <T,>({
           {columns.map((column, index) => (
             <TableCell
               key={column.id}
-              className={cn(cellClass(column), index === 0 && 'w-full max-w-0')}
+              className={cn(cellClass(column), index === 0 && 'w-full whitespace-nowrap')}
             >
               {column.cell(row)}
             </TableCell>
