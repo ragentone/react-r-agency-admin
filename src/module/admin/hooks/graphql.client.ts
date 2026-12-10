@@ -6,11 +6,13 @@ export type MutationDocument = Parameters<GraphQlClient['mutate']>[0]['mutation'
 
 export const toError = (err: unknown) => (err instanceof Error ? err : new Error(String(err)));
 
+export type ErrorKeys = ReadonlyArray<readonly [needle: string, key: string]>;
+
 /**
  * Known backend errors → translation keys (`admin:error.*`).
  * Order matters: `admin_role_protected_self` before `admin_role_protected`.
  */
-const ERROR_KEYS: [needle: string, key: string][] = [
+const ERROR_KEYS: ErrorKeys = [
   ['admin_role_protected_self', 'error.protectedSelf'],
   ['admin_role_protected', 'error.protected'],
   ['admin_role_exists', 'error.exists'],
@@ -33,28 +35,13 @@ const ERROR_KEYS: [needle: string, key: string][] = [
   ['email_exists', 'error.emailExists'],
   ['pwned_password', 'error.passwordPwned'],
   ['weak_password', 'error.passwordWeak'],
-  // Dynamic pages (runtime apps/site-page)
-  ['site_page_slug_exists', 'error.slugExists'],
-  ['site_page_slug_invalid', 'error.slugInvalid'],
-  ['site_page_title_required', 'error.titleRequired'],
-  ['site_page_title_too_long', 'error.titleTooLong'],
-  ['site_page_summary_too_long', 'error.summaryTooLong'],
-  ['site_page_content_too_long', 'error.contentTooLong'],
-  ['site_page_not_found', 'error.pageMissing'],
-  ['site_page_menu_order_invalid', 'error.menuOrderInvalid'],
-  ['site_page_visibility_invalid', 'error.accessInvalid'],
-  ['site_page_roles_invalid', 'error.accessInvalid'],
-  ['site_page_canonical_invalid', 'error.canonicalInvalid'],
-  ['site_page_blocks_too_many', 'error.blocksTooMany'],
-  ['site_page_block_items_too_many', 'error.blockItemsTooMany'],
-  ['site_page_block_type_invalid', 'error.blocksInvalid'],
-  ['site_page_blocks_invalid', 'error.blocksInvalid'],
-  ['site_page_image_too_large', 'error.imageTooLarge'],
-  ['site_page_image', 'error.imageUpload'],
-  ['mime', 'error.imageType'],
 ];
 
-export const errorKey = (errors: unknown, fallback = 'error.save'): string => {
+export const errorKey = (
+  errors: unknown,
+  fallback = 'error.save',
+  keys: ErrorKeys = ERROR_KEYS
+): string => {
   const text = errors instanceof Error ? errors.message : JSON.stringify(errors ?? '');
-  return ERROR_KEYS.find(([needle]) => text.includes(needle))?.[1] ?? fallback;
+  return keys.find(([needle]) => text.includes(needle))?.[1] ?? fallback;
 };
