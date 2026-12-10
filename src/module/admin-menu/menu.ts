@@ -1,0 +1,206 @@
+import { Core } from '@core/core.api.ts';
+import {
+  ADMIN_DOCS_ROUTE,
+  ADMIN_PLUGINS_ROUTE,
+  ADMIN_ROLES,
+  ADMIN_ROUTE,
+  ADMIN_SYSTEM_ROUTE,
+} from '@module/admin/const';
+import {
+  Activity,
+  Blocks,
+  BookOpen,
+  Bug,
+  Clock,
+  FileText,
+  Gamepad2,
+  Languages,
+  Mail,
+  Puzzle,
+  Scale,
+  SearchCheck,
+  Server,
+  ShieldCheck,
+  UsersRound,
+  Workflow,
+} from 'lucide-react';
+
+import { ADMIN_CRON_ROLES, ADMIN_CRON_ROUTE } from '../admin-cron/const';
+import { ADMIN_DEBUG_ROLES, ADMIN_DEBUG_ROUTE } from '../admin-debug/const';
+import { ADMIN_KIT_ROLES, ADMIN_KIT_ROUTE } from '../admin-kit/const';
+import { ADMIN_LOCALES_ROUTE, LOCALES_ADMIN_ROLES } from '../admin-locales/const';
+import { ADMIN_MAILER_ROLES, ADMIN_MAILER_ROUTE } from '../admin-mailer/const';
+import { ADMIN_MONITOR_ROLES, ADMIN_MONITOR_ROUTE } from '../admin-monitor/const';
+import { ADMIN_PAGES_ROUTE } from '../admin-site/const';
+import { ADMIN_DOCUMENTS_ROUTE, DOCUMENTS_ADMIN_ROLES } from '../documents/const';
+import { FLOW_ROLES, FLOW_ROUTE } from '../flow/const';
+import { ADMIN_LEGAL_ROUTE, LEGAL_ADMIN_ROLES } from '../legal/const';
+import { ADMIN_MINECRAFT_ROLES, ADMIN_MINECRAFT_ROUTE } from '../minecraft/const';
+import { ADMIN_SEO_ROUTE, SEO_ADMIN_ROLES } from '../seo/const';
+import { ADMIN_TEXT_BLOCKS_ROUTE, TEXT_BLOCKS_ADMIN_ROLES } from '../text-blocks/const';
+
+/* Administration menu: one group, the admin pages are its sub entries (like the shop). */
+Core.menu.register({
+  id: 'admin-menu',
+  label: 'menu:items.administration',
+  description: 'menu:items.administrationDescription',
+  icon: ShieldCheck,
+  section: 'admin',
+  sortOrder: 10,
+  children: [
+    {
+      id: 'admin',
+      label: 'admin-user:menu.label',
+      description: 'admin-user:menu.description',
+      icon: UsersRound,
+      to: ADMIN_ROUTE,
+      exact: true,
+      roles: ADMIN_ROLES,
+      sortOrder: 10,
+    },
+    {
+      id: 'admin-flow',
+      label: 'flow:menu.label',
+      description: 'flow:menu.description',
+      icon: Workflow,
+      to: FLOW_ROUTE,
+      roles: FLOW_ROLES,
+      sortOrder: 10,
+    },
+    {
+      id: 'admin-debug',
+      label: 'admin-debug:menu.label',
+      description: 'admin-debug:menu.description',
+      icon: Bug,
+      to: ADMIN_DEBUG_ROUTE,
+      roles: ADMIN_DEBUG_ROLES,
+      sortOrder: 10,
+    },
+    {
+      id: 'admin-pages',
+      label: 'admin-site:menu.pagesLabel',
+      description: 'admin-site:menu.pagesDescription',
+      icon: FileText,
+      to: ADMIN_PAGES_ROUTE,
+      roles: ADMIN_ROLES,
+      sortOrder: 20,
+    },
+    {
+      id: 'admin-plugins',
+      label: 'admin-plugins:menu.pluginsLabel',
+      description: 'admin-plugins:menu.pluginsDescription',
+      icon: Puzzle,
+      to: ADMIN_PLUGINS_ROUTE,
+      roles: ADMIN_ROLES,
+      sortOrder: 20,
+    },
+    {
+      id: 'admin-cron',
+      label: 'admin-cron:menu.label',
+      description: 'admin-cron:menu.description',
+      icon: Clock,
+      to: ADMIN_CRON_ROUTE,
+      roles: ADMIN_CRON_ROLES,
+      sortOrder: 20,
+    },
+    {
+      id: 'admin-kit',
+      label: 'admin-kit:menu.label',
+      description: 'admin-kit:menu.description',
+      icon: Blocks,
+      to: ADMIN_KIT_ROUTE,
+      roles: ADMIN_KIT_ROLES,
+      sortOrder: 20,
+    },
+    {
+      id: 'admin-text-blocks',
+      label: 'text-blocks:menu.label',
+      description: 'text-blocks:menu.description',
+      icon: FileText,
+      to: ADMIN_TEXT_BLOCKS_ROUTE,
+      roles: TEXT_BLOCKS_ADMIN_ROLES,
+      sortOrder: 21,
+    },
+    {
+      id: 'admin-documents',
+      label: 'Dokumente',
+      description: 'Dokumente und Vorlagen',
+      icon: FileText,
+      to: ADMIN_DOCUMENTS_ROUTE,
+      roles: DOCUMENTS_ADMIN_ROLES,
+      sortOrder: 22,
+    },
+    {
+      id: 'admin-legal',
+      label: 'legal:menu.label',
+      description: 'legal:menu.description',
+      icon: Scale,
+      to: ADMIN_LEGAL_ROUTE,
+      roles: LEGAL_ADMIN_ROLES,
+      sortOrder: 23,
+    },
+    {
+      id: 'admin-seo',
+      label: 'seo:menu.label',
+      description: 'seo:menu.description',
+      icon: SearchCheck,
+      to: ADMIN_SEO_ROUTE,
+      roles: SEO_ADMIN_ROLES,
+      sortOrder: 24,
+    },
+    {
+      id: 'admin-mailer',
+      label: 'admin-mailer:menu.label',
+      description: 'admin-mailer:menu.description',
+      icon: Mail,
+      to: ADMIN_MAILER_ROUTE,
+      roles: ADMIN_MAILER_ROLES,
+      sortOrder: 25,
+    },
+    {
+      id: 'admin-system',
+      label: 'admin-system:menu.systemLabel',
+      description: 'admin-system:menu.systemDescription',
+      icon: Server,
+      to: ADMIN_SYSTEM_ROUTE,
+      roles: ADMIN_ROLES,
+      sortOrder: 40,
+    },
+    {
+      id: 'admin-monitor',
+      label: 'admin-monitor:menu.label',
+      description: 'admin-monitor:menu.description',
+      icon: Activity,
+      to: ADMIN_MONITOR_ROUTE,
+      roles: ADMIN_MONITOR_ROLES,
+      sortOrder: 41,
+    },
+    {
+      id: 'admin-locales',
+      label: 'admin-locales:menu.label',
+      description: 'admin-locales:menu.description',
+      icon: Languages,
+      to: ADMIN_LOCALES_ROUTE,
+      roles: LOCALES_ADMIN_ROLES,
+      sortOrder: 42,
+    },
+    {
+      id: 'minecraft',
+      label: 'minecraft:menu.label',
+      description: 'minecraft:menu.description',
+      icon: Gamepad2,
+      to: ADMIN_MINECRAFT_ROUTE,
+      roles: ADMIN_MINECRAFT_ROLES,
+      sortOrder: 43,
+    },
+    {
+      id: 'admin-docs',
+      label: 'admin-system:menu.docsLabel',
+      description: 'admin-system:menu.docsDescription',
+      icon: BookOpen,
+      to: ADMIN_DOCS_ROUTE,
+      roles: ADMIN_ROLES,
+      sortOrder: 50,
+    },
+  ],
+});

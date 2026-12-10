@@ -1,7 +1,6 @@
 import { Core } from '@core/core.api.ts';
 import { lazyPage } from '@core/page/lazy.page.ts';
-import { ADMIN_DOCS_ROUTE, ADMIN_ROLES, ADMIN_SYSTEM_ROUTE } from '@module/admin/const';
-import { BookOpen, Server } from 'lucide-react';
+import { ADMIN_DOCS_ROUTE, ADMIN_SYSTEM_ROUTE } from '@module/admin/const';
 
 // Own chunks. Backend: runtime shared/system and the runtime docs.
 const PageAdminSystem = lazyPage(
@@ -20,17 +19,6 @@ Core.router.register({
   meta: { title: 'Admin' },
 });
 
-Core.menu.register({
-  id: 'admin-system',
-  label: 'admin-system:menu.systemLabel',
-  description: 'admin-system:menu.systemDescription',
-  icon: Server,
-  to: ADMIN_SYSTEM_ROUTE,
-  parent: 'admin-ops',
-  roles: ADMIN_ROLES,
-  sortOrder: 40,
-});
-
 Core.router.register({
   path: ADMIN_DOCS_ROUTE,
   target: 'admin',
@@ -39,13 +27,3 @@ Core.router.register({
 });
 
 // Admin area – runtime docs (Markdown) in the "Administration" group.
-Core.menu.register({
-  id: 'admin-docs',
-  label: 'admin-system:menu.docsLabel',
-  description: 'admin-system:menu.docsDescription',
-  icon: BookOpen,
-  to: ADMIN_DOCS_ROUTE,
-  parent: 'admin-ops',
-  roles: ADMIN_ROLES,
-  sortOrder: 50,
-});

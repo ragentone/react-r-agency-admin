@@ -1,7 +1,6 @@
 import { Core } from '@core/core.api.ts';
 import { lazyPage } from '@core/page/lazy.page.ts';
-import { ADMIN_ROLES, ADMIN_ROUTE } from '@module/admin/const';
-import { UsersRound } from 'lucide-react';
+import { ADMIN_ROUTE } from '@module/admin/const';
 
 // Own chunk. Backend: runtime shared/admin (users / roles).
 const PageAdmin = lazyPage(
@@ -17,14 +16,3 @@ Core.router.register({
 });
 
 // Admin area – user search, own roles, admins, registration, user tables.
-Core.menu.register({
-  id: 'admin',
-  label: 'admin-user:menu.label',
-  description: 'admin-user:menu.description',
-  icon: UsersRound,
-  to: ADMIN_ROUTE,
-  exact: true,
-  parent: 'admin-users',
-  roles: ADMIN_ROLES,
-  sortOrder: 10,
-});

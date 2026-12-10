@@ -1,8 +1,7 @@
 import { Core } from '@core/core.api.ts';
 import { lazyPage } from '@core/page/lazy.page.ts';
-import { Mail } from 'lucide-react';
 
-import { ADMIN_MAILER_ROLES, ADMIN_MAILER_ROUTE, ADMIN_MAILER_TEMPLATE_ROUTE } from './const';
+import { ADMIN_MAILER_ROUTE, ADMIN_MAILER_TEMPLATE_ROUTE } from './const';
 
 // Own chunk. Zentrale Stelle für alle Mailvorlagen im Admin.
 const PageAdminMailer = lazyPage(
@@ -30,13 +29,3 @@ Core.router.register({
   meta: { title: 'Admin' },
 });
 
-Core.menu.register({
-  id: 'admin-mailer',
-  label: 'admin-mailer:menu.label',
-  description: 'admin-mailer:menu.description',
-  icon: Mail,
-  to: ADMIN_MAILER_ROUTE,
-  parent: 'admin-content',
-  roles: ADMIN_MAILER_ROLES,
-  sortOrder: 25,
-});
