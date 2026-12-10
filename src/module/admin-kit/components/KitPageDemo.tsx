@@ -1,5 +1,7 @@
 import {
+  AdminAccordion,
   AdminButton,
+  AdminCollapsible,
   AdminListRow,
   AdminNotice,
   AdminPanel,
@@ -115,6 +117,19 @@ export const KitPageDemo: React.FC = () => {
           )}
         </div>
       </AdminPanel>
+
+      <AdminPanel title={t('page.accordion')}>
+        <AdminAccordion
+          items={[
+            { value: 'q1', title: t('page.q1'), content: t('page.a1') },
+            { value: 'q2', title: t('page.q2'), content: t('page.a2') },
+          ]}
+        />
+      </AdminPanel>
+
+      <AdminCollapsible title={t('page.collapsible')} description={t('page.collapsibleText')}>
+        <p>{t('page.collapsibleBody')}</p>
+      </AdminCollapsible>
     </div>
   );
 };

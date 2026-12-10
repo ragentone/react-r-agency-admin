@@ -1,11 +1,11 @@
 import { LazyHtmlEditor } from '@core/editor/html/lazy.html-editor.tsx';
+import { htmlToPlainText } from '@ui/lib/html-to-text';
 import { cn } from '@ui/lib/utils';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { useIsMobile } from '@ui/shad-cn/hooks/use-media-query.tsx';
 import React, { useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { htmlToPlainText } from './admin-html.text';
 import { AdminField, type IAdminFieldProps } from './AdminField';
 import { AdminHtmlEditorDrawer, type AdminHtmlEditorOptions } from './AdminHtmlEditorDrawer';
 

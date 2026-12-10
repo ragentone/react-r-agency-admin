@@ -1,4 +1,5 @@
-import { LazyHtmlEditor } from '@core/editor/html/lazy.html-editor.tsx';
+import { AdminTextArea } from '@ui/admin-kit';
+import { plainTextFromStored } from '@ui/lib/html-to-text';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -29,15 +30,12 @@ export const ShopBlockFields: React.FC<{ form: BlockForm; categories: IShopCateg
         onChange={value => set('title', value)}
       />
       {(values.type === 'text' || values.type === 'banner') && (
-        <LazyHtmlEditor
-          id="shop-block-html"
-          value={values.html}
-          onChange={html => set('html', html)}
-          headingLevels={[2, 3, 4]}
-          features={{ preset: 'basic', emoji: false }}
-          minHeight={200}
-          stickyToolbar
-          className="rounded-xl"
+        <AdminTextArea
+          id="shop-block-text"
+          label={t('home.text')}
+          value={plainTextFromStored(values.html)}
+          error={form.errorOf('html')}
+          onChange={event => set('html', event.target.value)}
         />
       )}
       {(values.type === 'banner' || values.type === 'image') && (

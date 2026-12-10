@@ -33,7 +33,7 @@ Core.menu.register({
   description: 'flow:menu.description',
   icon: Workflow,
   to: FLOW_ROUTE,
-  section: 'admin',
+  parent: 'admin-automation',
   roles: FLOW_ROLES,
-  sortOrder: 43,
+  sortOrder: 10,
 });

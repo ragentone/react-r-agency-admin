@@ -53,7 +53,15 @@
     "choiceList": "List",
     "choiceGrid": "Grid",
     "choiceCards": "Cards",
-    "html": "Formatted text"
+    "html": "Formatted text",
+    "choiceBlock": "Choice and attachment",
+    "radio": "Shipping",
+    "radioStandard": "Standard",
+    "radioStandardHint": "3 to 5 business days",
+    "radioExpress": "Express",
+    "radioExpressHint": "Next business day",
+    "file": "Attachment",
+    "fileHint": "Up to 20 MB, ZIP only"
   },
   "list": {
     "title": "Entry",
@@ -117,7 +125,15 @@
     "open": "Open",
     "skeleton": "Loading state",
     "toggleLoading": "Toggle loading state",
-    "loaded": "Content loaded."
+    "loaded": "Content loaded.",
+    "accordion": "Accordion",
+    "q1": "How long does delivery take?",
+    "a1": "Usually 3 to 5 business days.",
+    "q2": "Can I return items?",
+    "a2": "Yes, within 14 days.",
+    "collapsible": "Advanced",
+    "collapsibleText": "Show more options",
+    "collapsibleBody": "This content starts collapsed."
   },
   "actions": {
     "rows": "Rows with menu and selection",

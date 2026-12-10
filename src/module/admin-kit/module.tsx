@@ -23,7 +23,7 @@ Core.menu.register({
   description: 'admin-kit:menu.description',
   icon: Blocks,
   to: ADMIN_KIT_ROUTE,
-  section: 'admin',
+  parent: 'admin-dev',
   roles: ADMIN_KIT_ROLES,
-  sortOrder: 90,
+  sortOrder: 20,
 });

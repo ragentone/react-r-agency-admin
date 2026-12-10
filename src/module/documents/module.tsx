@@ -29,9 +29,9 @@ Core.menu.register({
   description: 'Dokumente und Vorlagen',
   icon: FileText,
   to: ADMIN_DOCUMENTS_ROUTE,
-  section: 'admin',
+  parent: 'admin-content',
   roles: DOCUMENTS_ADMIN_ROLES,
-  sortOrder: 30,
+  sortOrder: 22,
 });
 
 Core.router.register({ path: ADMIN_DOCUMENTS_ROUTE, target: 'admin', page: PageAdminDocuments, meta: { title: 'Dokumente' } });

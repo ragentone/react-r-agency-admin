@@ -23,7 +23,7 @@ Core.menu.register({
   description: 'admin-debug:menu.description',
   icon: Bug,
   to: ADMIN_DEBUG_ROUTE,
-  section: 'admin',
+  parent: 'admin-dev',
   roles: ADMIN_DEBUG_ROLES,
-  sortOrder: 42,
+  sortOrder: 10,
 });

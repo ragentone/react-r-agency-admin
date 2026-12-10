@@ -26,7 +26,7 @@ Core.menu.register({
   description: 'admin-system:menu.systemDescription',
   icon: Server,
   to: ADMIN_SYSTEM_ROUTE,
-  section: 'admin',
+  parent: 'admin-ops',
   roles: ADMIN_ROLES,
   sortOrder: 40,
 });
@@ -45,7 +45,7 @@ Core.menu.register({
   description: 'admin-system:menu.docsDescription',
   icon: BookOpen,
   to: ADMIN_DOCS_ROUTE,
-  section: 'admin',
+  parent: 'admin-ops',
   roles: ADMIN_ROLES,
   sortOrder: 50,
 });

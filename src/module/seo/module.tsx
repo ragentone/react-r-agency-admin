@@ -48,7 +48,7 @@ Core.menu.register({
   description: 'seo:menu.description',
   icon: SearchCheck,
   to: ADMIN_SEO_ROUTE,
-  section: 'admin',
+  parent: 'admin-content',
   roles: SEO_ADMIN_ROLES,
-  sortOrder: 25,
+  sortOrder: 24,
 });

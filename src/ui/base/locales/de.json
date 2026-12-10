@@ -73,6 +73,10 @@
     "html": {
       "edit": "Bearbeiten",
       "empty": "Kein Inhalt"
+    },
+    "upload": {
+      "drop": "Datei hierher ziehen",
+      "pick": "Datei auswählen"
     }
   }
 }

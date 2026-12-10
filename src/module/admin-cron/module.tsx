@@ -23,7 +23,7 @@ Core.menu.register({
   description: 'admin-cron:menu.description',
   icon: Clock,
   to: ADMIN_CRON_ROUTE,
-  section: 'admin',
+  parent: 'admin-automation',
   roles: ADMIN_CRON_ROLES,
-  sortOrder: 42,
+  sortOrder: 20,
 });

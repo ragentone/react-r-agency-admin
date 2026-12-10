@@ -23,7 +23,7 @@ Core.menu.register({
   description: 'text-blocks:menu.description',
   icon: FileText,
   to: ADMIN_TEXT_BLOCKS_ROUTE,
-  section: 'admin',
+  parent: 'admin-content',
   roles: TEXT_BLOCKS_ADMIN_ROLES,
-  sortOrder: 26,
+  sortOrder: 21,
 });

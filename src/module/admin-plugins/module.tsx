@@ -35,7 +35,7 @@ Core.menu.register({
   description: 'admin-plugins:menu.pluginsDescription',
   icon: Puzzle,
   to: ADMIN_PLUGINS_ROUTE,
-  section: 'admin',
+  parent: 'admin-users',
   roles: ADMIN_ROLES,
-  sortOrder: 45,
+  sortOrder: 20,
 });

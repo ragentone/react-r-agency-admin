@@ -23,7 +23,7 @@ Core.menu.register({
   description: 'legal:menu.description',
   icon: Scale,
   to: ADMIN_LEGAL_ROUTE,
-  section: 'admin',
+  parent: 'admin-content',
   roles: LEGAL_ADMIN_ROLES,
-  sortOrder: 27,
+  sortOrder: 23,
 });

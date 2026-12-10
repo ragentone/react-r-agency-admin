@@ -24,7 +24,7 @@ Core.menu.register({
   icon: UsersRound,
   to: ADMIN_ROUTE,
   exact: true,
-  section: 'admin',
+  parent: 'admin-users',
   roles: ADMIN_ROLES,
   sortOrder: 10,
 });

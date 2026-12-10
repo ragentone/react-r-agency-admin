@@ -23,7 +23,7 @@ Core.menu.register({
   description: 'admin-locales:menu.description',
   icon: Languages,
   to: ADMIN_LOCALES_ROUTE,
-  section: 'admin',
+  parent: 'admin-ops',
   roles: LOCALES_ADMIN_ROLES,
-  sortOrder: 27,
+  sortOrder: 42,
 });

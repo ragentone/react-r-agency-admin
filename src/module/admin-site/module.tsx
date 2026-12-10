@@ -37,7 +37,7 @@ Core.menu.register({
   description: 'admin-site:menu.pagesDescription',
   icon: FileText,
   to: ADMIN_PAGES_ROUTE,
-  section: 'admin',
+  parent: 'admin-content',
   roles: ADMIN_ROLES,
   sortOrder: 20,
 });

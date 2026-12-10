@@ -23,7 +23,7 @@ Core.menu.register({
   description: 'admin-monitor:menu.description',
   icon: Activity,
   to: ADMIN_MONITOR_ROUTE,
-  section: 'admin',
+  parent: 'admin-ops',
   roles: ADMIN_MONITOR_ROLES,
   sortOrder: 41,
 });

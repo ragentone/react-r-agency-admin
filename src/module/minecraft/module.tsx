@@ -35,7 +35,7 @@ Core.menu.register({
   description: 'minecraft:menu.description',
   icon: Gamepad2,
   to: ADMIN_MINECRAFT_ROUTE,
-  section: 'admin',
+  parent: 'admin-ops',
   roles: ADMIN_MINECRAFT_ROLES,
-  sortOrder: 42,
+  sortOrder: 43,
 });

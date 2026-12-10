@@ -36,7 +36,7 @@ Core.menu.register({
   description: 'admin-mailer:menu.description',
   icon: Mail,
   to: ADMIN_MAILER_ROUTE,
-  section: 'admin',
+  parent: 'admin-content',
   roles: ADMIN_MAILER_ROLES,
-  sortOrder: 41,
+  sortOrder: 25,
 });

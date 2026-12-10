@@ -53,7 +53,15 @@
     "choiceList": "Liste",
     "choiceGrid": "Raster",
     "choiceCards": "Karten",
-    "html": "Formatierter Text"
+    "html": "Formatierter Text",
+    "choiceBlock": "Auswahl und Anhang",
+    "radio": "Versand",
+    "radioStandard": "Standard",
+    "radioStandardHint": "3 bis 5 Werktage",
+    "radioExpress": "Express",
+    "radioExpressHint": "Am nächsten Werktag",
+    "file": "Anhang",
+    "fileHint": "Bis 20 MB, nur ZIP"
   },
   "list": {
     "title": "Eintrag",
@@ -117,7 +125,15 @@
     "open": "Öffnen",
     "skeleton": "Ladezustand",
     "toggleLoading": "Ladezustand umschalten",
-    "loaded": "Inhalt geladen."
+    "loaded": "Inhalt geladen.",
+    "accordion": "Akkordeon",
+    "q1": "Wie lange dauert die Lieferung?",
+    "a1": "In der Regel 3 bis 5 Werktage.",
+    "q2": "Kann ich zurückgeben?",
+    "a2": "Ja, innerhalb von 14 Tagen.",
+    "collapsible": "Erweitert",
+    "collapsibleText": "Weitere Optionen anzeigen",
+    "collapsibleBody": "Dieser Inhalt ist zunächst eingeklappt."
   },
   "actions": {
     "rows": "Zeilen mit Menü und Auswahl",
