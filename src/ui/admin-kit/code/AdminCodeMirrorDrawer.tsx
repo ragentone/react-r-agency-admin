@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
 import { ADMIN_CODE_DRAWER } from '../const';
+import { useAdminDrawerSide } from '../detail/use-admin-drawer-side';
 import { AdminButton } from '../form/AdminButton';
 import { AdminLoadState } from '../list/AdminLoadState';
 import { AdminCodeMirrorEditor, type IAdminCodeMirrorEditorProps } from './AdminCodeMirrorEditor';
@@ -68,6 +69,7 @@ export const AdminCodeMirrorDrawer: React.FC<IAdminCodeMirrorDrawerProps> = ({
     onOpenChange(next);
   };
 
+  const side = useAdminDrawerSide();
   const save = () => {
     if (dirty && !busy && onSave) void onSave();
   };
@@ -78,10 +80,10 @@ export const AdminCodeMirrorDrawer: React.FC<IAdminCodeMirrorDrawerProps> = ({
       onOpenChange={requestOpen}
       title={title}
       description={description}
-      direction="right"
+      direction={side}
       hideHeader={true}
       locked={busy}
-      contentProps={{ className: 'p-0', ...ADMIN_CODE_DRAWER }}
+      contentProps={{ className: 'p-0', ...(side === 'right' ? ADMIN_CODE_DRAWER : {}) }}
     >
       <div
         className={cn('flex h-full flex-col gap-3 px-4 pb-4', className)}

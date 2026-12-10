@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { ADMIN_DETAIL_DRAWER, ADMIN_DETAIL_DRAWER_NARROW } from '../const';
 import { AdminTabsBar, type IAdminTab } from '../display/AdminTabsBar';
 import { AdminLoadState } from '../list/AdminLoadState';
+import { useAdminDrawerSide } from './use-admin-drawer-side';
 
 export interface IAdminDetailTab extends IAdminTab {
   content: React.ReactNode;
@@ -61,6 +62,7 @@ export const AdminDetailDrawer: React.FC<IAdminDetailDrawerProps> = ({
   destructive = false,
 }) => {
   const { t } = useTranslation('base');
+  const side = useAdminDrawerSide();
   return (
     <AppFormDrawer
       open={open}
@@ -68,8 +70,10 @@ export const AdminDetailDrawer: React.FC<IAdminDetailDrawerProps> = ({
       title={title}
       description={description}
       size="full"
-      direction="right"
-      contentProps={narrow ? ADMIN_DETAIL_DRAWER_NARROW : ADMIN_DETAIL_DRAWER}
+      direction={side}
+      contentProps={
+        side === 'right' ? (narrow ? ADMIN_DETAIL_DRAWER_NARROW : ADMIN_DETAIL_DRAWER) : undefined
+      }
       busy={busy}
       submitLabel={onSave ? (saveLabel ?? t('adminKit.save')) : undefined}
       submitDisabled={!dirty || !valid}

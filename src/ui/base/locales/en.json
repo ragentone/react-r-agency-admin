@@ -52,6 +52,23 @@
     "discard": "Discard",
     "saving": "Saving…",
     "close": "Close",
-    "unsaved": "Unsaved changes. Save or discard them first."
+    "unsaved": "Unsaved changes. Save or discard them first.",
+    "row": {
+      "actions": "Actions"
+    },
+    "filter": {
+      "apply": "Apply",
+      "reset": "Reset"
+    },
+    "bulk": {
+      "title": "Bulk actions",
+      "selected": "{{count}} selected",
+      "clear": "Clear selection"
+    },
+    "tree": {
+      "expand": "Expand",
+      "collapse": "Collapse"
+    },
+    "loading": "Loading"
   }
 }

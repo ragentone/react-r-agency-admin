@@ -52,6 +52,23 @@
     "discard": "Verwerfen",
     "saving": "Speichern …",
     "close": "Schließen",
-    "unsaved": "Nicht gespeicherte Änderungen. Bitte zuerst speichern oder verwerfen."
+    "unsaved": "Nicht gespeicherte Änderungen. Bitte zuerst speichern oder verwerfen.",
+    "row": {
+      "actions": "Aktionen"
+    },
+    "filter": {
+      "apply": "Anwenden",
+      "reset": "Zurücksetzen"
+    },
+    "bulk": {
+      "title": "Mehrfachauswahl",
+      "selected": "{{count}} ausgewählt",
+      "clear": "Auswahl aufheben"
+    },
+    "tree": {
+      "expand": "Ausklappen",
+      "collapse": "Einklappen"
+    },
+    "loading": "Lädt"
   }
 }
