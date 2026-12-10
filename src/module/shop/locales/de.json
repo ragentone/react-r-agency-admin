@@ -299,6 +299,7 @@
     "defaultCurrency": "Standard-Währung",
     "noDefault": "Keine",
     "pickMany": "Auswählen …",
+    "removeOne": "{{name}} entfernen",
     "searchMany": "Suchen …",
     "nothingFound": "Keine Treffer.",
     "countriesHint": "In diese Länder liefert der Kanal.",

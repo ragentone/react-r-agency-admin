@@ -299,6 +299,7 @@
     "defaultCurrency": "Default currency",
     "noDefault": "None",
     "pickMany": "Select …",
+    "removeOne": "Remove {{name}}",
     "searchMany": "Search …",
     "nothingFound": "No matches.",
     "countriesHint": "The channel delivers to these countries.",

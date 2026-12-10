@@ -301,6 +301,7 @@
     "defaultCurrency": "Валюта по умолчанию",
     "noDefault": "Нет",
     "pickMany": "Выбрать …",
+    "removeOne": "Убрать {{name}}",
     "searchMany": "Поиск …",
     "nothingFound": "Ничего не найдено.",
     "countriesHint": "Канал доставляет в эти страны.",

@@ -9,8 +9,9 @@ import {
   CommandList,
 } from '@ui/shad-cn/components/command.tsx';
 import { Field, FieldDescription, FieldLabel } from '@ui/shad-cn/components/field.tsx';
-import { Check, ChevronsUpDown } from 'lucide-react';
+import { Check, ChevronsUpDown, X } from 'lucide-react';
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import type { IShopOption } from '../channel.options';
 
@@ -26,6 +27,7 @@ export const ShopMultiSelect: React.FC<{
   searchPlaceholder: string;
   emptyText: string;
 }> = ({ id, label, hint, options, value, onChange, placeholder, searchPlaceholder, emptyText }) => {
+  const { t } = useTranslation('shop');
   const [open, setOpen] = useState(false);
   const labelOf = new Map(options.map(option => [option.value, option.label] as const));
   const toggle = (code: string) =>
@@ -49,9 +51,21 @@ export const ShopMultiSelect: React.FC<{
             {value.map(code => (
               <span
                 key={code}
-                className="rounded-sm bg-muted px-1.5 py-0.5 text-xs font-medium text-foreground"
+                className="inline-flex items-center gap-0.5 rounded-full bg-muted py-0.5 pr-0.5 pl-2.5 text-xs font-medium text-foreground"
               >
                 {labelOf.get(code) ?? code}
+                {/* Not a nested <button>: removes this pick without opening the list. */}
+                <span
+                  role="button"
+                  aria-label={t('channels.removeOne', { name: labelOf.get(code) ?? code })}
+                  className="flex size-5 items-center justify-center rounded-full hover:bg-border"
+                  onClick={event => {
+                    event.stopPropagation();
+                    toggle(code);
+                  }}
+                >
+                  <X className="size-3" aria-hidden="true" />
+                </span>
               </span>
             ))}
             <ChevronsUpDown
