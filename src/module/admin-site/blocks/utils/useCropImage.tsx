@@ -1,10 +1,11 @@
 import { ImageCropperDialog } from '@core/media/image-cropper';
 import type { CroppedImageResult } from '@core/media/image-cropper/types';
+import { compressPageImage } from '@core/media/utils/compress.image';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
-import { compressPageImage, useAdminPageImageUpload } from '../../hooks/use.admin.page.image';
+import { useAdminPageImageUpload } from '../../hooks/use.admin.page.image';
 import { usePageImageTracker } from './image.session';
 
 /** `'4/3'` → 1.333 (width / height). */
