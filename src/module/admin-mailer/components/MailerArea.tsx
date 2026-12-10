@@ -1,8 +1,8 @@
+import { AdminTabsBar } from '@ui/admin-kit';
 import { Tabs, TabsContent } from '@ui/shad-cn/components/tabs.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminTabsBar } from '../../admin/ui/AdminTabsBar';
 import { ADMIN_MAILER_TAB_KEY } from '../const';
 import { MailerConfig } from './MailerConfig';
 import { MailerTemplates } from './MailerTemplates';

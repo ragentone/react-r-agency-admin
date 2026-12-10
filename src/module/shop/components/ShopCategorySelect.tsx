@@ -1,8 +1,8 @@
+import { AdminSearchSelect } from '@ui/admin-kit';
 import { Field, FieldDescription, FieldError, FieldLabel } from '@ui/shad-cn/components/field.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminSearchSelect } from '../../admin/ui/AdminSearchSelect';
 import type { IShopCategoryNode } from '../category.types';
 
 /* Plain value for "no category" in the option list. */
@@ -35,7 +35,6 @@ export const ShopCategorySelect: React.FC<{
         value={value ?? NONE}
         options={items}
         onChange={next => onChange(next === NONE ? null : next)}
-        title={label}
         placeholder={noneLabel}
         searchPlaceholder={t('select.search')}
         emptyText={t('select.empty')}

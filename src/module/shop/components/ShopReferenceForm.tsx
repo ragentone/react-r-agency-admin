@@ -1,9 +1,9 @@
 import { LazyHtmlEditor } from '@core/editor/html/lazy.html-editor.tsx';
+import { AdminPanel } from '@ui/admin-kit';
 import { Field, FieldLabel } from '@ui/shad-cn/components/field.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import { flattenCategories } from '../category.tree';
 import type { IShopCategory } from '../category.types';
 import type { ReferenceForm } from '../hooks/use.reference.form';

@@ -1,6 +1,6 @@
 import { useGraphQlGetter } from '@core/mesh';
 import { type QueryDocument, toError } from '@module/admin/hooks/graphql.client';
-import type { IAdminUser } from '@module/admin/types';
+import type { IAdminUser } from '@module/admin-user/types';
 import { useCallback, useState } from 'react';
 
 import { AdminUserGetQuery } from '../graphql';

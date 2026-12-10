@@ -7,11 +7,11 @@ import { ADMIN_PAGES_ROUTE, SITE_PAGE_ROUTE } from './const';
 
 // Own chunks. Backend: runtime apps/site-page (dynamic pages + blocks).
 const PageAdminPages = lazyPage(
-  () => import('./pages/PageAdminPages.tsx').then(m => m.PageAdminPages),
+  () => import('./pages/PageAdminPages').then(m => m.PageAdminPages),
   'PageAdminPages'
 );
 // Public dynamic pages (created in the admin area).
-const PageSite = lazyPage(() => import('./pages/PageSite.tsx').then(m => m.PageSite), 'PageSite');
+const PageSite = lazyPage(() => import('./pages/PageSite').then(m => m.PageSite), 'PageSite');
 
 // `admin` target → `_admin` layout route: guests go to login, non-admins back home.
 Core.router.register({

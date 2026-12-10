@@ -1,9 +1,9 @@
+import { AdminPanel } from '@ui/admin-kit';
 import { ConfirmPopoverButton } from '@ui/components/ConfirmPopoverButton.tsx';
 import { AppFormDrawer } from '@ui/patterns/drawer';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import type { IShopCategory } from '../category.types';
 import { useCategoryForm } from '../hooks/use.category.form';
 import type { ShopCategories } from '../hooks/use.shop.categories';

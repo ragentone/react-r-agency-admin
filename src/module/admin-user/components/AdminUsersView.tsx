@@ -1,5 +1,5 @@
 import { ADMIN_SEARCH_DEBOUNCE, ADMIN_SEARCH_MIN } from '@module/admin/const';
-import type { AdminRoleUpdate, IAdminRoleResult, IAdminUser } from '@module/admin/types';
+import type { AdminRoleUpdate, IAdminRoleResult, IAdminUser } from '@module/admin-user/types';
 import { AdminButton, AdminDataTable, AdminPanel, AdminSearchInput } from '@ui/admin-kit';
 import { useDebounce } from '@uidotdev/usehooks';
 import { UserSearch } from 'lucide-react';

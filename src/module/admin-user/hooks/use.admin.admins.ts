@@ -1,7 +1,7 @@
 import { useGraphQlGetter } from '@core/mesh';
 import { ADMIN_LIST_LIMIT } from '@module/admin/const';
 import { type QueryDocument, toError } from '@module/admin/hooks/graphql.client';
-import type { IAdminUser } from '@module/admin/types';
+import type { IAdminUser } from '@module/admin-user/types';
 import { useCallback, useRef, useState } from 'react';
 
 import { AdminAdminListQuery } from '../graphql';

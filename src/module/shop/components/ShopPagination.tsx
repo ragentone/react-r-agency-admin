@@ -1,9 +1,8 @@
+import { AdminSearchSelect } from '@ui/admin-kit';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-
-import { AdminSearchSelect } from '../../admin/ui/AdminSearchSelect';
 
 export const PAGE_SIZES = [10, 25, 50, 100];
 

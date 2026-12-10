@@ -1,6 +1,7 @@
+import { AdminPanel } from '@ui/admin-kit';
+import { ConfirmPopoverButton } from '@ui/components/ConfirmPopoverButton.tsx';
 import { AppDrawer } from '@ui/patterns/drawer';
 import { Button } from '@ui/shad-cn/components/button.tsx';
-import { Input } from '@ui/shad-cn/components/input.tsx';
 import {
   Empty,
   EmptyContent,
@@ -9,14 +10,12 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '@ui/shad-cn/components/empty.tsx';
+import { Input } from '@ui/shad-cn/components/input.tsx';
 import { Plus, Settings, Trash2, Type, Upload } from 'lucide-react';
-import { toast } from 'sonner';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
 
-import { AdminPage } from '../../admin/ui/AdminPage';
-import { ConfirmPopoverButton } from '@ui/components/ConfirmPopoverButton.tsx';
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import { TextBlockAdminApi } from '../api';
 import { TEXT_BLOCK_PAGE_SIZE_DEFAULT } from '../const';
 import { matchesTextBlock, useAdminLocale } from '../text.block.title';
@@ -143,7 +142,7 @@ export const TextBlockArea: React.FC = () => {
   }
 
   return (
-    <AdminPage slot="admin-text-blocks">
+    <>
       <AdminPanel>
         <div className="flex items-center gap-2">
           <Input
@@ -189,7 +188,9 @@ export const TextBlockArea: React.FC = () => {
       {selected.size > 0 && (
         <AdminPanel>
           <div className="flex items-center justify-between gap-3">
-            <span className="text-body font-bold">{t('selection.count', { count: selected.size })}</span>
+            <span className="text-body font-bold">
+              {t('selection.count', { count: selected.size })}
+            </span>
             <ConfirmPopoverButton
               type="button"
               variant="destructive"
@@ -229,6 +230,6 @@ export const TextBlockArea: React.FC = () => {
         onSaved={admin.reload}
         blocks={admin.blocks}
       />
-    </AdminPage>
+    </>
   );
 };

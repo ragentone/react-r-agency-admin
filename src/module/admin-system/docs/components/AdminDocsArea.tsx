@@ -1,5 +1,4 @@
-import { AdminPage } from '@module/admin/ui/AdminPage';
-import { AdminPanel } from '@module/admin/ui/AdminPanel';
+import { AdminPanel } from '@ui/admin-kit';
 import { AppDrawer } from '@ui/patterns';
 import React, { useMemo, useState } from 'react';
 
@@ -48,7 +47,7 @@ export const AdminDocsArea: React.FC = () => {
   };
 
   return (
-    <AdminPage slot="admin-docs">
+    <>
       <AdminPanel flush={true}>
         <AdminDocsList
           docs={docs}
@@ -87,6 +86,6 @@ export const AdminDocsArea: React.FC = () => {
       >
         {active && <AdminDocView html={search.html} articleRef={search.articleRef} />}
       </AppDrawer>
-    </AdminPage>
+    </>
   );
 };

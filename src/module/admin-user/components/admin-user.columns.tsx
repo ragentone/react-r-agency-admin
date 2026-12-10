@@ -1,4 +1,4 @@
-import type { IAdminUser } from '@module/admin/types';
+import type { IAdminUser } from '@module/admin-user/types';
 import { type IAdminColumn } from '@ui/admin-kit';
 import { Lock } from 'lucide-react';
 import { useMemo } from 'react';

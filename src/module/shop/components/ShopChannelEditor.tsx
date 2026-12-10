@@ -1,9 +1,9 @@
+import { AdminPanel } from '@ui/admin-kit';
 import { cn } from '@ui/lib/utils';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import type { IShopCategory } from '../category.types';
 import {
   countryOptions,

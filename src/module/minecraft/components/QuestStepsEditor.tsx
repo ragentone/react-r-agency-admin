@@ -1,3 +1,4 @@
+import { AdminSearchSelect } from '@ui/admin-kit';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Input } from '@ui/shad-cn/components/input.tsx';
 import { Label } from '@ui/shad-cn/components/label.tsx';
@@ -5,7 +6,6 @@ import { Plus, Trash2 } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminSearchSelect } from '../../admin/ui/AdminSearchSelect';
 import { QUEST_SIGNALS } from '../quest-signals';
 import { type IMinecraftQuestStep, QUEST_MAX_STEPS } from '../types.quest';
 

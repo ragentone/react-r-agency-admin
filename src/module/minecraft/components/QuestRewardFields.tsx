@@ -1,9 +1,9 @@
+import { AdminSearchSelect } from '@ui/admin-kit';
 import { Input } from '@ui/shad-cn/components/input.tsx';
 import { Label } from '@ui/shad-cn/components/label.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminSearchSelect } from '../../admin/ui/AdminSearchSelect';
 import type { IMinecraftQuestItem, IMinecraftQuestReward } from '../types.quest';
 
 const NONE = 'none';

@@ -1,4 +1,4 @@
-import type { IAdminUser } from '@module/admin/types';
+import type { IAdminUser } from '@module/admin-user/types';
 import { AdminButton, AdminConfirm } from '@ui/admin-kit';
 import { Trash2 } from 'lucide-react';
 import React, { useState } from 'react';

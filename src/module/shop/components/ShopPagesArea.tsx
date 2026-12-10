@@ -1,11 +1,10 @@
+import { AdminPanel } from '@ui/admin-kit';
 import { Badge } from '@ui/shad-cn/components/badge.tsx';
 import { ChevronRight } from 'lucide-react';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
-import { AdminPage } from '../../admin/ui/AdminPage';
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import { useShopPages } from '../hooks/use.shop.pages';
 import type { ShopPageKey } from '../page.api';
 import { ShopLoadState } from './ShopLoadState';
@@ -25,11 +24,11 @@ export const ShopPagesArea: React.FC = () => {
 
   if (!data) {
     return (
-      <AdminPage slot="admin-shop-pages">
+      <>
         <AdminPanel flush={true}>
           <ShopLoadState error={admin.error} onRetry={admin.retry} />
         </AdminPanel>
-      </AdminPage>
+      </>
     );
   }
 
@@ -37,7 +36,7 @@ export const ShopPagesArea: React.FC = () => {
   const missing = REQUIRED.filter(key => !content(key));
 
   return (
-    <AdminPage slot="admin-shop-pages">
+    <>
       <AdminPanel title={t('pages.seo')}>
         <ShopSwitchRow
           label={t('pages.indexing')}
@@ -91,6 +90,6 @@ export const ShopPagesArea: React.FC = () => {
           onOpenChange={open => setEdit(previous => previous && { ...previous, open })}
         />
       )}
-    </AdminPage>
+    </>
   );
 };

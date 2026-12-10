@@ -1,3 +1,4 @@
+import { AdminKpi } from '@ui/admin-kit';
 import { changePercent } from '@ui/patterns/chart';
 import { Skeleton } from '@ui/shad-cn/components/skeleton.tsx';
 import { Bot, Eye, KeyRound, UserCheck, UserPlus, Users } from 'lucide-react';
@@ -7,7 +8,6 @@ import { useTranslation } from 'react-i18next';
 import { StatsApi } from '../../stats/api';
 import { useStatsQuery } from '../../stats/hooks/use.stats.query';
 import { formatNumber } from '../../stats/utils';
-import { AdminKpi } from '../../ui/AdminKpi';
 import { HomeError, HomeSection } from './HomeSection';
 
 const RANGE = 7;

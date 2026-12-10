@@ -1,9 +1,9 @@
 import { useNavigate } from '@tanstack/react-router';
+import { AdminPanel } from '@ui/admin-kit';
 import { Badge } from '@ui/shad-cn/components/badge.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import type { IShopCategory } from '../category.types';
 import type { IShopChannel } from '../channel.types';
 import { adminShopChannelPagePath } from '../const';

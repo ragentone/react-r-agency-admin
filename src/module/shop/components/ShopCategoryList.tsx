@@ -1,10 +1,10 @@
 import { useNavigate } from '@tanstack/react-router';
+import { AdminPanel } from '@ui/admin-kit';
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@ui/shad-cn/components/empty.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import type { IShopCategory } from '../category.types';
 import { adminShopCategoryPagePath } from '../const';
 import type { ShopCategories } from '../hooks/use.shop.categories';

@@ -1,4 +1,5 @@
 import { SEO_SCHEMA_TYPES } from '@core/seo/types';
+import { AdminSearchSelect } from '@ui/admin-kit';
 import {
   Accordion,
   AccordionContent,
@@ -9,7 +10,6 @@ import { Textarea } from '@ui/shad-cn/components/textarea.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminSearchSelect } from '../../admin/ui/AdminSearchSelect';
 import type { ISeoRouteValues } from '../types';
 import type { SeoRouteForm } from '../use.seo.route.form';
 import { SeoField } from './SeoField';

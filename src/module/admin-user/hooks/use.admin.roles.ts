@@ -1,8 +1,8 @@
 import { useAuth } from '@core/auth/components/use.auth.ts';
 import { useGraphQlGetter } from '@core/mesh';
 import { errorKey, type MutationDocument } from '@module/admin/hooks/graphql.client';
-import type { AdminRoleUpdate, IAdminRoleResult, IAdminUser } from '@module/admin/types';
-import { normalizeRole } from '@module/admin/utils';
+import type { AdminRoleUpdate, IAdminRoleResult, IAdminUser } from '@module/admin-user/types';
+import { normalizeRole } from '@module/admin-user/utils';
 import { useCallback, useState } from 'react';
 
 import { AdminRoleAddMutation, AdminRoleUpdateMutation } from '../graphql';

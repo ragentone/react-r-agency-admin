@@ -1,6 +1,6 @@
 import { useGraphQlGetter } from '@core/mesh';
 import { errorKey, type MutationDocument } from '@module/admin/hooks/graphql.client';
-import type { IAdminRoleResult, IAdminUser } from '@module/admin/types';
+import type { IAdminRoleResult, IAdminUser } from '@module/admin-user/types';
 import { useCallback, useState } from 'react';
 
 import { AdminUserCreateMutation } from '../graphql';

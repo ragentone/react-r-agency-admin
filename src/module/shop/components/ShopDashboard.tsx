@@ -1,8 +1,8 @@
 import { useNavigate } from '@tanstack/react-router';
+import { AdminPanel } from '@ui/admin-kit';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import { ADMIN_SHOP_ITEMS_ROUTE } from '../const';
 import { useShopDashboard } from '../hooks/use.shop.dashboard';
 import { formatPublishAt } from '../item.form';

@@ -1,9 +1,8 @@
+import { AdminPanel } from '@ui/admin-kit';
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@ui/shad-cn/components/empty.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPage } from '../../admin/ui/AdminPage';
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import type { IShopFieldSet } from '../field.types';
 import { useShopFields } from '../hooks/use.shop.fields';
 import { ShopFieldSetDrawer } from './ShopFieldSetDrawer';
@@ -24,7 +23,7 @@ export const ShopFieldArea: React.FC = () => {
   const sets = admin.sets;
 
   return (
-    <AdminPage slot="admin-shop-fields">
+    <>
       {sets && (
         <ShopSmartBar
           info={t('fields.count', { count: sets.length })}
@@ -58,6 +57,6 @@ export const ShopFieldArea: React.FC = () => {
         open={edit.open}
         onOpenChange={next => setEdit(previous => ({ ...previous, open: next }))}
       />
-    </AdminPage>
+    </>
   );
 };

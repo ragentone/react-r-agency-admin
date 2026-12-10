@@ -1,9 +1,9 @@
+import { AdminPanel } from '@ui/admin-kit';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Plus } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import { newField } from '../field.form';
 import { SHOP_FIELD_LIMITS } from '../field.types';
 import type { FieldSetForm } from '../hooks/use.field.set.form';

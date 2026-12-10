@@ -1,6 +1,6 @@
 import { useRoles } from '@core/auth/roles/use.roles.ts';
 import { AdminBanPanel } from '@core/security/components/AdminBanPanel.tsx';
-import type { AdminRoleUpdate, IAdminRoleResult, IAdminUser } from '@module/admin/types';
+import type { AdminRoleUpdate, IAdminRoleResult, IAdminUser } from '@module/admin-user/types';
 import { AdminDetailDrawer } from '@ui/admin-kit';
 import React from 'react';
 import { useTranslation } from 'react-i18next';

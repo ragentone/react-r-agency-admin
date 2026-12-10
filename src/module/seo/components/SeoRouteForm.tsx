@@ -1,11 +1,11 @@
 import { applyTemplate, siteOrigin } from '@core/seo/resolve';
 import type { ISeoSettings } from '@core/seo/types';
+import { AdminPanel } from '@ui/admin-kit';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Trash2 } from 'lucide-react';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import type { ISeoRoute } from '../types';
 import type { SeoAdmin } from '../use.seo.admin';
 import { useSeoRouteForm } from '../use.seo.route.form';

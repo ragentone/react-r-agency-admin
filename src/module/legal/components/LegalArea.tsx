@@ -1,3 +1,4 @@
+import { AdminPanel } from '@ui/admin-kit';
 import { Badge } from '@ui/shad-cn/components/badge.tsx';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import {
@@ -12,8 +13,6 @@ import { ChevronRight, FileText, Plus } from 'lucide-react';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPage } from '../../admin/ui/AdminPage';
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import { useLegalPages } from '../use.legal.pages';
 import { LegalPageDrawer } from './LegalPageDrawer';
 import { NewLegalPageDrawer } from './NewLegalPageDrawer';
@@ -36,17 +35,17 @@ export const LegalArea: React.FC = () => {
 
   if (admin.loading) {
     return (
-      <AdminPage slot="admin-legal">
+      <>
         <AdminPanel>
           <p className="text-body text-muted-foreground">{t('loading')}</p>
         </AdminPanel>
-      </AdminPage>
+      </>
     );
   }
 
   if (admin.error) {
     return (
-      <AdminPage slot="admin-legal">
+      <>
         <AdminPanel>
           <div role="alert" className="flex flex-col items-start gap-3">
             <p className="text-body text-muted-foreground">{t('error')}</p>
@@ -55,14 +54,14 @@ export const LegalArea: React.FC = () => {
             </Button>
           </div>
         </AdminPanel>
-      </AdminPage>
+      </>
     );
   }
 
   const page = edit ? admin.pages.find(item => item.slug === edit.slug) : undefined;
 
   return (
-    <AdminPage slot="admin-legal">
+    <>
       <AdminPanel>
         <Button className="w-full rounded-xl font-bold sm:w-auto" onClick={() => setCreating(true)}>
           <Plus className="size-4" aria-hidden />
@@ -127,6 +126,6 @@ export const LegalArea: React.FC = () => {
           onChanged={admin.reload}
         />
       )}
-    </AdminPage>
+    </>
   );
 };

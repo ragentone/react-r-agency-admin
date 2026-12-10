@@ -1,28 +1,23 @@
 import { RoleGate } from '@core/auth/roles/RoleGate.tsx';
 import { AdminNoAccess } from '@module/admin/components/AdminNoAccess';
-import { ADMIN_SCROLL, ADMIN_WIDTH, AdminPage } from '@module/admin/ui/AdminPage';
 import { RoutePage } from '@router/components';
-import { useParams } from '@tanstack/react-router';
+import { useNavigate, useParams } from '@tanstack/react-router';
+import { ADMIN_SCROLL, AdminPage } from '@ui/admin-kit';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { FlowBack } from '../components/FlowBack';
 import { FlowEditor } from '../components/FlowEditor';
-import { FLOW_ROLES } from '../const';
+import { FLOW_ROLES, FLOW_ROUTE } from '../const';
 
 /** `/admin/flows/<flowId>` (or `new`): one flow in the editor. */
 export const PageAdminFlow: React.FC = () => {
+  const navigate = useNavigate();
   const { t } = useTranslation('flow');
   const { flowId } = useParams({ strict: false }) as { flowId?: string };
   return (
-    <RoutePage
-      width={ADMIN_WIDTH.base}
-      scrollable={true}
-      classes={{ scroll: ADMIN_SCROLL }}
-      header={{ fullWidth: true, className: 'bg-background', title: t('edit'), leading: <FlowBack /> }}
-    >
+    <RoutePage width="100%" scrollable={false} classes={{ scroll: ADMIN_SCROLL }}>
       <RoleGate roles={FLOW_ROLES} fallback={<AdminNoAccess />}>
-        <AdminPage slot="admin-flow">
+        <AdminPage title={t('edit')} width="base" onBack={() => void navigate({ to: FLOW_ROUTE })}>
           {flowId && <FlowEditor key={flowId} flowId={flowId} />}
         </AdminPage>
       </RoleGate>

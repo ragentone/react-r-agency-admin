@@ -1,9 +1,8 @@
+import { AdminTabsBar } from '@ui/admin-kit';
 import { Tabs, TabsContent } from '@ui/shad-cn/components/tabs.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPage } from '../../admin/ui/AdminPage';
-import { AdminTabsBar } from '../../admin/ui/AdminTabsBar';
 import { MonitorAlertsArea } from './alerts/MonitorAlertsArea';
 import { MonitorAppArea } from './app/MonitorAppArea';
 import { MonitorHistoryArea } from './history/MonitorHistoryArea';
@@ -19,7 +18,7 @@ export const MonitorArea: React.FC = () => {
   const [tab, setTab] = useState<string>(TABS[0]);
 
   return (
-    <AdminPage>
+    <>
       <Tabs value={tab} onValueChange={setTab} className="flex flex-col gap-4">
         <AdminTabsBar
           label={t('title')}
@@ -36,6 +35,6 @@ export const MonitorArea: React.FC = () => {
           </TabsContent>
         ))}
       </Tabs>
-    </AdminPage>
+    </>
   );
 };

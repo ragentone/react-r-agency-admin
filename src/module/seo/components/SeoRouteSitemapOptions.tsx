@@ -1,9 +1,9 @@
+import { AdminSearchSelect } from '@ui/admin-kit';
 import { Separator } from '@ui/shad-cn/components/separator.tsx';
 import { Switch } from '@ui/shad-cn/components/switch.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminSearchSelect } from '../../admin/ui/AdminSearchSelect';
 import { SEO_CHANGEFREQS, SEO_PRIORITIES } from '../const';
 import type { SeoChangefreq } from '../types';
 import type { SeoRouteForm } from '../use.seo.route.form';

@@ -4,7 +4,6 @@ import { Skeleton } from '@ui/shad-cn/components/skeleton.tsx';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPage } from '../../admin/ui/AdminPage';
 import { ADMIN_SEO_ROUTE } from '../const';
 import { takePendingSeoPath } from '../seo.draft';
 import { useSeoAdmin } from '../use.seo.admin';
@@ -26,14 +25,14 @@ export const SeoRouteEditor: React.FC<{ routeId?: string }> = ({ routeId }) => {
 
   if (!data && admin.loading) {
     return (
-      <AdminPage slot="admin-seo-route">
+      <>
         <Skeleton className="h-96 rounded-xl" />
-      </AdminPage>
+      </>
     );
   }
   if (!data || (routeId && !route)) {
     return (
-      <AdminPage slot="admin-seo-route">
+      <>
         <div role="alert" className="flex flex-col items-center gap-4 px-8 py-16 text-center">
           <p className="text-body text-muted-foreground">
             {data ? t('routes.notFound') : t('error.load')}
@@ -42,12 +41,12 @@ export const SeoRouteEditor: React.FC<{ routeId?: string }> = ({ routeId }) => {
             {data ? t('form.back') : t('retry')}
           </Button>
         </div>
-      </AdminPage>
+      </>
     );
   }
 
   return (
-    <AdminPage slot="admin-seo-route">
+    <>
       <SeoRouteForm
         admin={admin}
         route={route}
@@ -56,6 +55,6 @@ export const SeoRouteEditor: React.FC<{ routeId?: string }> = ({ routeId }) => {
         settings={data.settings}
         onDone={back}
       />
-    </AdminPage>
+    </>
   );
 };

@@ -1,5 +1,5 @@
 import { useAuthStore } from '@core/auth/auth.store.tsx';
-import type { AdminRoleUpdate, IAdminRoleResult, IAdminUser } from '@module/admin/types';
+import type { AdminRoleUpdate, IAdminRoleResult, IAdminUser } from '@module/admin-user/types';
 import { AdminButton } from '@ui/admin-kit';
 import { Skeleton } from '@ui/shad-cn/components/skeleton.tsx';
 import { ShieldCheck } from 'lucide-react';

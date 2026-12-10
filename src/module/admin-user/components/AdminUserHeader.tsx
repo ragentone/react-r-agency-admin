@@ -1,4 +1,4 @@
-import type { IAdminUser } from '@module/admin/types';
+import type { IAdminUser } from '@module/admin-user/types';
 import React from 'react';
 
 import { AdminAvatar } from './AdminAvatar';

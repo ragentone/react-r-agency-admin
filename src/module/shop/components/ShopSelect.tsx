@@ -1,8 +1,7 @@
+import { AdminSearchSelect } from '@ui/admin-kit';
 import { Field, FieldError, FieldLabel } from '@ui/shad-cn/components/field.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-
-import { AdminSearchSelect } from '../../admin/ui/AdminSearchSelect';
 
 /** Labeled choice with search (max. 320 px list). Option values must not be empty. Without `label` it needs `aria-label`. */
 export const ShopSelect: React.FC<{
@@ -23,7 +22,6 @@ export const ShopSelect: React.FC<{
         value={value}
         options={options}
         onChange={onChange}
-        title={label ?? props['aria-label'] ?? ''}
         placeholder={t('select.pick')}
         searchPlaceholder={t('select.search')}
         emptyText={t('select.empty')}

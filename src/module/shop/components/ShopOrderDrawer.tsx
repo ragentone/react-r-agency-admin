@@ -1,10 +1,10 @@
+import { AdminTabsBar } from '@ui/admin-kit';
 import { AppFormDrawer } from '@ui/patterns/drawer';
 import { Tabs, TabsContent } from '@ui/shad-cn/components/tabs.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
-import { AdminTabsBar } from '../../admin/ui/AdminTabsBar';
 import { SHOP_DETAIL_DRAWER } from '../const';
 import { SHOP_PAYMENT_STATUSES } from '../offer.types';
 import { type IShopOrderRow, SHOP_ORDER_STATUSES } from '../order.types';

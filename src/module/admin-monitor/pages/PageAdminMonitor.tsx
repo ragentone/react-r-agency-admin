@@ -1,10 +1,10 @@
 import { RoleGate } from '@core/auth/roles/RoleGate.tsx';
 import { RoutePage } from '@router/components';
+import { ADMIN_SCROLL, AdminPage } from '@ui/admin-kit';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AdminNoAccess } from '../../admin/components/AdminNoAccess';
-import { ADMIN_SCROLL, ADMIN_WIDTH } from '../../admin/ui/AdminPage';
 import { MonitorArea } from '../components/MonitorArea';
 import { ADMIN_MONITOR_ROLES } from '../const';
 
@@ -12,19 +12,11 @@ import { ADMIN_MONITOR_ROLES } from '../const';
 export const PageAdminMonitor: React.FC = () => {
   const { t } = useTranslation('admin-monitor');
   return (
-    <RoutePage
-      width={ADMIN_WIDTH.base}
-      scrollable={true}
-      classes={{ scroll: ADMIN_SCROLL }}
-      header={{
-        fullWidth: true,
-        className: 'bg-background',
-        title: t('title'),
-        description: t('subtitle'),
-      }}
-    >
+    <RoutePage width="100%" scrollable={false} classes={{ scroll: ADMIN_SCROLL }}>
       <RoleGate roles={ADMIN_MONITOR_ROLES} fallback={<AdminNoAccess />}>
-        <MonitorArea />
+        <AdminPage title={t('title')} description={t('subtitle')} width="base">
+          <MonitorArea />
+        </AdminPage>
       </RoleGate>
     </RoutePage>
   );

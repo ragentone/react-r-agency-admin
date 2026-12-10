@@ -1,10 +1,9 @@
+import { AdminPanel } from '@ui/admin-kit';
 import { AppDrawer } from '@ui/patterns/drawer';
 import { ChevronRight } from 'lucide-react';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPage } from '../../admin/ui/AdminPage';
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import { useShopLibrary } from '../hooks/use.shop.library';
 import { folderTrail, type IShopMediaFolder } from '../library.types';
 import { ShopCropDrawer } from './ShopCropDrawer';
@@ -54,7 +53,7 @@ export const ShopLibraryArea: React.FC = () => {
   ];
 
   return (
-    <AdminPage slot="admin-shop-media">
+    <>
       <ShopLibraryToolbar
         lib={lib}
         onNewFolder={() => openNewFolder(null)}
@@ -141,6 +140,6 @@ export const ShopLibraryArea: React.FC = () => {
         onOpenChange={next => setFolder(previous => ({ ...previous, open: next }))}
         onChanged={lib.reload}
       />
-    </AdminPage>
+    </>
   );
 };

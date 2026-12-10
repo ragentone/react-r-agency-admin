@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPage } from '../../admin/ui/AdminPage';
 import { type IShopCustomerPaging, useShopCustomers } from '../hooks/use.shop.customers';
 import { useDebounced } from '../hooks/use.shop.debounce';
 import { ShopCustomerDrawer } from './ShopCustomerDrawer';
@@ -20,7 +19,7 @@ export const ShopCustomerArea: React.FC = () => {
 
   return (
     <>
-      <AdminPage slot="admin-shop-customers">
+      <>
         <div className="flex">
           <ShopSearchInput
             value={searchText}
@@ -50,7 +49,7 @@ export const ShopCustomerArea: React.FC = () => {
             onSize={size => setPaging({ page: 1, size })}
           />
         )}
-      </AdminPage>
+      </>
       <ShopCustomerDrawer
         key={open.id ?? ''}
         id={open.id}

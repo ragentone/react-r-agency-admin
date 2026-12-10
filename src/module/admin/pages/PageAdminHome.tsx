@@ -2,6 +2,7 @@ import { CmsContainer } from '@core/cms';
 import { PluginSlot } from '@core/plugin';
 import { SystemApi } from '@module/admin-system/api';
 import { RoutePage } from '@router/components';
+import { ADMIN_SCROLL, AdminPage } from '@ui/admin-kit';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -15,7 +16,6 @@ import { HomeWelcome } from '../home/components/HomeWelcome';
 import { useAdminAccess } from '../hooks';
 import { StatsUserDrawer } from '../stats/components/StatsUserDrawer';
 import { useStatsQuery } from '../stats/hooks/use.stats.query';
-import { ADMIN_SCROLL, ADMIN_WIDTH, AdminHeading, AdminPage } from '../ui/AdminPage';
 
 /**
  * Start page of the admin instance. Admins get a dashboard (mobile first: one column, from `lg`
@@ -38,7 +38,7 @@ export const PageAdminHome: React.FC = () => {
       </RoutePage>
     );
   return (
-    <RoutePage width={ADMIN_WIDTH.wide} scrollable={true} classes={{ scroll: ADMIN_SCROLL }}>
+    <RoutePage width="100%" scrollable={false} classes={{ scroll: ADMIN_SCROLL }}>
       <AdminHome />
     </RoutePage>
   );
@@ -61,12 +61,12 @@ const AdminHome: React.FC = () => {
   );
 
   return (
-    <AdminPage slot="admin-home">
-      <AdminHeading
-        title={t('home.title')}
-        description={t('home.subtitle')}
-        actions={<HomeUserSearch onUser={setUserId} />}
-      />
+    <AdminPage
+      title={t('home.title')}
+      description={t('home.subtitle')}
+      actions={<HomeUserSearch onUser={setUserId} />}
+      width="wide"
+    >
       <PluginSlot name="home.widget" scope="admin" />
       <HomeAttention deploys={deploys} storage={storage} />
 

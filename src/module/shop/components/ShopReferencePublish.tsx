@@ -1,7 +1,7 @@
+import { AdminPanel } from '@ui/admin-kit';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import type { ReferenceForm } from '../hooks/use.reference.form';
 import { SHOP_REFERENCE_LIMITS } from '../reference.types';
 import { ShopField } from './ShopField';

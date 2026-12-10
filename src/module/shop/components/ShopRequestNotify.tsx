@@ -1,7 +1,7 @@
+import { AdminPanel } from '@ui/admin-kit';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import { useShopRequestNotify } from '../hooks/use.shop.request.notify';
 import type { IShopRequestNotify } from '../request.types';
 import { ShopSwitchRow } from './ShopSwitchRow';

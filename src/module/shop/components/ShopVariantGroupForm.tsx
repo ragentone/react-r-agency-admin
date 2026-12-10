@@ -1,9 +1,9 @@
+import { AdminPanel } from '@ui/admin-kit';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Plus, X } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import { TextBlockPicker } from '../../text-blocks/components/TextBlockPicker';
 import { useTextBlocks } from '../../text-blocks/use.text.blocks';
 import type { VariantGroupForm } from '../hooks/use.variant.group.form';
@@ -47,7 +47,9 @@ export const ShopVariantGroupForm: React.FC<{ form: VariantGroupForm }> = ({ for
                   action={
                     <TextBlockPicker
                       blocks={textBlocks.blocks}
-                      onPick={token => form.changeOption(option.key, { label: option.label + token })}
+                      onPick={token =>
+                        form.changeOption(option.key, { label: option.label + token })
+                      }
                     />
                   }
                 />

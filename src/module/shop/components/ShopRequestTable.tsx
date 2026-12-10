@@ -1,3 +1,4 @@
+import { AdminPanel } from '@ui/admin-kit';
 import { Badge } from '@ui/shad-cn/components/badge.tsx';
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@ui/shad-cn/components/empty.tsx';
 import {
@@ -11,7 +12,6 @@ import {
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import type { IShopRequestRow } from '../request.types';
 import { ShopLoadState } from './ShopLoadState';
 

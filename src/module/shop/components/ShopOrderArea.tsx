@@ -1,9 +1,8 @@
+import { AdminTabsBar } from '@ui/admin-kit';
 import { Tabs, TabsContent } from '@ui/shad-cn/components/tabs.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPage } from '../../admin/ui/AdminPage';
-import { AdminTabsBar } from '../../admin/ui/AdminTabsBar';
 import { useDebounced } from '../hooks/use.shop.debounce';
 import { useShopOrders } from '../hooks/use.shop.orders';
 import { useShopSales } from '../hooks/use.shop.sales';
@@ -134,7 +133,7 @@ export const ShopOrderArea: React.FC = () => {
   };
 
   return (
-    <AdminPage slot="admin-shop-orders">
+    <>
       <Tabs
         value={tab}
         onValueChange={value => setTab(value as OrderTab)}
@@ -249,6 +248,6 @@ export const ShopOrderArea: React.FC = () => {
         onOpenChange={open => setOrder(previous => ({ ...previous, open }))}
         onSave={saveOrder}
       />
-    </AdminPage>
+    </>
   );
 };

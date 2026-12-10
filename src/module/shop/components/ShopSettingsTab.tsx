@@ -1,10 +1,10 @@
+import { AdminPanel } from '@ui/admin-kit';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Switch } from '@ui/shad-cn/components/switch.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import { SHOP_SETTING_LIMITS } from '../const';
 import type { ShopAdmin } from '../hooks/use.shop.admin';
 import type { IShopSettings, ShopSettingField } from '../types';

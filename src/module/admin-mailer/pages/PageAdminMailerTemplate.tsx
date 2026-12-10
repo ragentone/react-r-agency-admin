@@ -1,13 +1,13 @@
 import { RoleGate } from '@core/auth/roles/RoleGate.tsx';
 import { RoutePage } from '@router/components';
 import { Link, useParams } from '@tanstack/react-router';
+import { ADMIN_WIDTH } from '@ui/admin-kit';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { ChevronLeft } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AdminNoAccess } from '../../admin/components/AdminNoAccess';
-import { ADMIN_WIDTH, AdminPage } from '../../admin/ui/AdminPage';
 import { MailerTemplateEditor } from '../components/MailerTemplateEditor';
 import { ADMIN_MAILER_ROLES, ADMIN_MAILER_ROUTE } from '../const';
 
@@ -25,7 +25,14 @@ export const PageAdminMailerTemplate: React.FC = () => {
         className: 'bg-background',
         title: mailKey ?? '',
         leading: (
-          <Button asChild variant="ghost" size="icon-lg" aria-label={t('back')} title={t('back')} className="shrink-0">
+          <Button
+            asChild
+            variant="ghost"
+            size="icon-lg"
+            aria-label={t('back')}
+            title={t('back')}
+            className="shrink-0"
+          >
             <Link to={ADMIN_MAILER_ROUTE}>
               <ChevronLeft className="size-5" />
             </Link>
@@ -34,9 +41,12 @@ export const PageAdminMailerTemplate: React.FC = () => {
       }}
     >
       <RoleGate roles={ADMIN_MAILER_ROLES} fallback={<AdminNoAccess />}>
-        <AdminPage slot="admin-mailer-template" className="h-full min-h-0 overflow-hidden pb-0 pt-2 sm:pb-0 sm:pt-2 md:pb-0 md:pt-3">
+        <div
+          data-slot="admin-mailer-template"
+          className="mx-auto flex h-full min-h-0 w-full flex-col gap-4 overflow-hidden p-3 pt-2 pb-0 sm:p-4 sm:pt-2 sm:pb-0 md:gap-6 md:p-6 md:pt-3 md:pb-0"
+        >
           {mailKey && <MailerTemplateEditor key={mailKey} mailKey={mailKey} />}
-        </AdminPage>
+        </div>
       </RoleGate>
     </RoutePage>
   );

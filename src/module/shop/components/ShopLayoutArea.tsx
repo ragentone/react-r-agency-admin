@@ -1,10 +1,9 @@
+import { AdminPanel } from '@ui/admin-kit';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@ui/shad-cn/components/empty.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPage } from '../../admin/ui/AdminPage';
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import { templateBlocks } from '../block.defaults';
 import { SHOP_BLOCK_LIMITS } from '../block.types';
 import { useBlockActions } from '../hooks/use.block.actions';
@@ -26,7 +25,7 @@ export const ShopLayoutArea: React.FC<{ categoryId: string | null }> = ({ catego
   const full = (blocks?.length ?? 0) >= SHOP_BLOCK_LIMITS.blocks;
 
   return (
-    <AdminPage slot="admin-shop-home">
+    <>
       {blocks && (
         <ShopSmartBar
           info={[
@@ -98,6 +97,6 @@ export const ShopLayoutArea: React.FC<{ categoryId: string | null }> = ({ catego
           onOpenChange={actions.setOpen}
         />
       )}
-    </AdminPage>
+    </>
   );
 };

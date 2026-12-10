@@ -1,3 +1,4 @@
+import { AdminTabsBar } from '@ui/admin-kit';
 import { Alert, AlertDescription } from '@ui/shad-cn/components/alert.tsx';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Skeleton } from '@ui/shad-cn/components/skeleton.tsx';
@@ -5,7 +6,6 @@ import { Tabs, TabsContent } from '@ui/shad-cn/components/tabs.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminTabsBar } from '../../admin/ui/AdminTabsBar';
 import { useMailTemplateEditor } from '../hooks/use-mail-template-editor';
 import { MailerJsxErrors } from './MailerJsxErrors';
 import { MailerTemplateCode } from './MailerTemplateCode';
@@ -23,12 +23,21 @@ export const MailerTemplateEditor: React.FC<{ mailKey: string }> = ({ mailKey })
   const editor = useMailTemplateEditor(mailKey);
   const { detail, jsx, errors, busy, error, notice } = editor;
 
-  if (!detail) return error ? <p className="text-destructive">{error}</p> : <Skeleton className="h-40 w-full" />;
+  if (!detail)
+    return error ? (
+      <p className="text-destructive">{error}</p>
+    ) : (
+      <Skeleton className="h-40 w-full" />
+    );
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       {error && <p className="whitespace-pre-wrap text-destructive">{error}</p>}
-      <Tabs value={tab} onValueChange={value => setTab(value as EditorTab)} className="flex min-h-0 flex-1 flex-col">
+      <Tabs
+        value={tab}
+        onValueChange={value => setTab(value as EditorTab)}
+        className="flex min-h-0 flex-1 flex-col"
+      >
         <div className="shrink-0">
           <AdminTabsBar
             label={t('drawer.label')}
@@ -74,7 +83,12 @@ export const MailerTemplateEditor: React.FC<{ mailKey: string }> = ({ mailKey })
         <Button onClick={() => void editor.save()} disabled={busy}>
           {t('form.save')}
         </Button>
-        <Button variant="outline" className="border-border/50" onClick={() => void editor.reset()} disabled={busy}>
+        <Button
+          variant="outline"
+          className="border-border/50"
+          onClick={() => void editor.reset()}
+          disabled={busy}
+        >
           {t('form.reset')}
         </Button>
       </div>

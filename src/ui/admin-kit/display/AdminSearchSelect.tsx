@@ -28,6 +28,7 @@ export interface IAdminSearchSelectProps {
   invalid?: boolean;
   className?: string;
   'aria-label'?: string;
+  'aria-describedby'?: string;
 }
 
 /** Single choice with search. The list is at most 320 px high and scrolls. */
@@ -43,6 +44,7 @@ export const AdminSearchSelect: React.FC<IAdminSearchSelectProps> = ({
   invalid,
   className,
   'aria-label': ariaLabel,
+  'aria-describedby': describedBy,
 }) => {
   const { t } = useTranslation('base');
   const [open, setOpen] = useState(false);
@@ -58,6 +60,7 @@ export const AdminSearchSelect: React.FC<IAdminSearchSelectProps> = ({
           role="combobox"
           disabled={disabled}
           aria-label={ariaLabel}
+          aria-describedby={describedBy}
           aria-expanded={open}
           aria-invalid={invalid || undefined}
           className={cn(

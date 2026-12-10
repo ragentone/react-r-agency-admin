@@ -2,8 +2,8 @@ import { Switch } from '@ui/shad-cn/components/switch.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { TextField } from '../blocks/BlockFields';
-import { CropImageField } from '../blocks/CropImageField';
+import { TextField } from '../blocks/fields/BlockFields';
+import { CropImageField } from '../blocks/fields/CropImageField';
 import { SITE_PAGE_SEO_CANONICAL_MAX } from '../const';
 import type { ISitePageValues } from '../types';
 

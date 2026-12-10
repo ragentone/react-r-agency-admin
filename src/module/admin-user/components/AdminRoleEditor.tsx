@@ -1,5 +1,5 @@
 import { type IUserRoleDefinition, useUserRoleRegistry } from '@core/auth/roles/role.manager.ts';
-import type { AdminRoleUpdate, IAdminRoleResult, IAdminUser } from '@module/admin/types';
+import type { AdminRoleUpdate, IAdminRoleResult, IAdminUser } from '@module/admin-user/types';
 import { AdminButton, AdminConfirm } from '@ui/admin-kit';
 import { Loader2, Lock, Pencil, Plus, Trash2 } from 'lucide-react';
 import React, { useMemo, useState } from 'react';

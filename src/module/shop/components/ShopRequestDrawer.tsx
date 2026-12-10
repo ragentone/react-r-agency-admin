@@ -1,3 +1,4 @@
+import { AdminTabsBar } from '@ui/admin-kit';
 import { ConfirmPopoverButton } from '@ui/components/ConfirmPopoverButton.tsx';
 import { AppFormDrawer } from '@ui/patterns/drawer';
 import { Button } from '@ui/shad-cn/components/button.tsx';
@@ -6,7 +7,6 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
-import { AdminTabsBar } from '../../admin/ui/AdminTabsBar';
 import { SHOP_DETAIL_DRAWER } from '../const';
 import { useShopRequestDetail } from '../hooks/use.shop.request.detail';
 import { ShopRequestApi } from '../request.api';

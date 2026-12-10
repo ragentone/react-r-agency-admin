@@ -1,3 +1,4 @@
+import { AdminPanel } from '@ui/admin-kit';
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@ui/shad-cn/components/empty.tsx';
 import {
   Table,
@@ -10,7 +11,6 @@ import {
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import type { IShopOrderRow } from '../order.types';
 import { ShopLoadState } from './ShopLoadState';
 import { type IShopSort, ShopSortHead } from './ShopSortHead';

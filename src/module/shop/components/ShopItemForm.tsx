@@ -1,9 +1,8 @@
+import { AdminPanel, AdminTabsBar } from '@ui/admin-kit';
 import { Tabs, TabsContent } from '@ui/shad-cn/components/tabs.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPanel } from '../../admin/ui/AdminPanel';
-import { AdminTabsBar } from '../../admin/ui/AdminTabsBar';
 import type { ItemForm } from '../hooks/use.item.form';
 import type { IShopItemMeta } from '../hooks/use.item.meta';
 import type { ShopItemTab } from '../item.types';

@@ -1,4 +1,5 @@
 import { useNavigate } from '@tanstack/react-router';
+import { AdminPanel } from '@ui/admin-kit';
 import { Badge } from '@ui/shad-cn/components/badge.tsx';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Skeleton } from '@ui/shad-cn/components/skeleton.tsx';
@@ -13,7 +14,6 @@ import {
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import { ADMIN_MAILER_SCROLL_KEY, adminMailerTemplatePath } from '../const';
 import { useMailTemplates } from '../hooks/use-mail-templates';
 import { useScrollRestore } from '../hooks/use-scroll-restore';
@@ -41,40 +41,40 @@ export const MailerTemplates: React.FC = () => {
 
   return (
     <div ref={scrollRef}>
-    <AdminPanel>
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>{t('templates.columns.key')}</TableHead>
-            <TableHead>{t('templates.columns.from')}</TableHead>
-            <TableHead>{t('templates.columns.group')}</TableHead>
-            <TableHead>{t('templates.columns.state')}</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {data.map((row: IMailTemplateItem) => (
-            <TableRow
-              key={row.key}
-              className="cursor-pointer"
-              onClick={() => void navigate({ to: adminMailerTemplatePath(row.key) })}
-            >
-              <TableCell className="font-bold">{row.key}</TableCell>
-              <TableCell>
-                <Badge variant="outline" className="border-border/50">
-                  {t(`templates.from.${row.from}`)}
-                </Badge>
-              </TableCell>
-              <TableCell>{row.group}</TableCell>
-              <TableCell>
-                <Badge variant="outline" className="border-border/50">
-                  {row.customized ? t('templates.state.custom') : t('templates.state.default')}
-                </Badge>
-              </TableCell>
+      <AdminPanel>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>{t('templates.columns.key')}</TableHead>
+              <TableHead>{t('templates.columns.from')}</TableHead>
+              <TableHead>{t('templates.columns.group')}</TableHead>
+              <TableHead>{t('templates.columns.state')}</TableHead>
             </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </AdminPanel>
+          </TableHeader>
+          <TableBody>
+            {data.map((row: IMailTemplateItem) => (
+              <TableRow
+                key={row.key}
+                className="cursor-pointer"
+                onClick={() => void navigate({ to: adminMailerTemplatePath(row.key) })}
+              >
+                <TableCell className="font-bold">{row.key}</TableCell>
+                <TableCell>
+                  <Badge variant="outline" className="border-border/50">
+                    {t(`templates.from.${row.from}`)}
+                  </Badge>
+                </TableCell>
+                <TableCell>{row.group}</TableCell>
+                <TableCell>
+                  <Badge variant="outline" className="border-border/50">
+                    {row.customized ? t('templates.state.custom') : t('templates.state.default')}
+                  </Badge>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </AdminPanel>
     </div>
   );
 };

@@ -1,12 +1,10 @@
+import { AdminPanel, AdminTabsBar } from '@ui/admin-kit';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Skeleton } from '@ui/shad-cn/components/skeleton.tsx';
 import { Tabs, TabsContent } from '@ui/shad-cn/components/tabs.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPage } from '../../admin/ui/AdminPage';
-import { AdminPanel } from '../../admin/ui/AdminPanel';
-import { AdminTabsBar } from '../../admin/ui/AdminTabsBar';
 import type { SeoTab } from '../types';
 import { useSeoAdmin } from '../use.seo.admin';
 import { SeoRoutesTab } from './SeoRoutesTab';
@@ -88,7 +86,7 @@ export const SeoArea: React.FC = () => {
   }
 
   return (
-    <AdminPage slot="admin-seo">
+    <>
       <Tabs value={tab} onValueChange={change} className="flex flex-col gap-4">
         <AdminTabsBar
           label={t('tabsLabel')}
@@ -100,6 +98,6 @@ export const SeoArea: React.FC = () => {
         />
         <AdminPanel flush={true}>{content}</AdminPanel>
       </Tabs>
-    </AdminPage>
+    </>
   );
 };

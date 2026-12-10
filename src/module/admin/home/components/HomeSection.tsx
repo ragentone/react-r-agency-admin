@@ -1,9 +1,8 @@
 import { Link } from '@tanstack/react-router';
+import { AdminPanel } from '@ui/admin-kit';
 import { cn } from '@ui/lib/utils';
 import { ChevronRight } from 'lucide-react';
 import React from 'react';
-
-import { AdminPanel } from '../../ui/AdminPanel';
 
 /**
  * Block of the admin home: a panel with title, optional "show all" link and the content below.

@@ -1,7 +1,7 @@
+import { AdminPanel } from '@ui/admin-kit';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import type { ItemForm } from '../hooks/use.item.form';
 import type { IShopItemMeta } from '../hooks/use.item.meta';
 import { SHOP_ITEM_IMAGE_MAX } from '../image.types';
@@ -10,9 +10,9 @@ import { ShopImageField } from './ShopImageField';
 import { ShopItemAssign } from './ShopItemAssign';
 import { ShopItemDelivery } from './ShopItemDelivery';
 import { ShopItemFields } from './ShopItemFields';
-import { ShopItemLegal } from './ShopItemLegal';
 import { ShopItemFiles } from './ShopItemFiles';
 import { ShopItemGeneral } from './ShopItemGeneral';
+import { ShopItemLegal } from './ShopItemLegal';
 import { ShopItemPrice } from './ShopItemPrice';
 import { ShopItemSpecs } from './ShopItemSpecs';
 import { ShopItemStock } from './ShopItemStock';

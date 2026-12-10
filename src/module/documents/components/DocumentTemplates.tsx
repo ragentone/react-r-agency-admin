@@ -1,4 +1,5 @@
 import { useNavigate } from '@tanstack/react-router';
+import { AdminPanel } from '@ui/admin-kit';
 import { Badge } from '@ui/shad-cn/components/badge.tsx';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Skeleton } from '@ui/shad-cn/components/skeleton.tsx';
@@ -12,7 +13,6 @@ import {
 } from '@ui/shad-cn/components/table.tsx';
 import React from 'react';
 
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import { useScrollRestore } from '../../admin-mailer/hooks/use-scroll-restore';
 import { ADMIN_DOCUMENTS_SCROLL_KEY, documentTemplatePath } from '../const';
 import { useDocumentTemplates } from '../hooks/use-document-templates';

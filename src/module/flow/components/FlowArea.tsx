@@ -1,4 +1,3 @@
-import { AdminPage } from '@module/admin/ui/AdminPage';
 import { useNavigate } from '@tanstack/react-router';
 import { Badge } from '@ui/shad-cn/components/badge.tsx';
 import { Button } from '@ui/shad-cn/components/button.tsx';
@@ -31,7 +30,7 @@ export const FlowArea: React.FC = () => {
   if (!rows && !failed) return <Skeleton className="h-48 rounded-xl" />;
 
   return (
-    <AdminPage>
+    <>
       <div className="flex justify-end">
         <Button className="border-border/50" onClick={() => void navigate({ to: flowPath('new') })}>
           <Plus />
@@ -79,6 +78,6 @@ export const FlowArea: React.FC = () => {
           );
         })}
       </div>
-    </AdminPage>
+    </>
   );
 };

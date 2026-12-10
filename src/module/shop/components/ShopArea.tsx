@@ -1,10 +1,8 @@
+import { AdminPanel, AdminTabsBar } from '@ui/admin-kit';
 import { Tabs, TabsContent } from '@ui/shad-cn/components/tabs.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPage } from '../../admin/ui/AdminPage';
-import { AdminPanel } from '../../admin/ui/AdminPanel';
-import { AdminTabsBar } from '../../admin/ui/AdminTabsBar';
 import { useShopAdmin } from '../hooks/use.shop.admin';
 import type { ShopTab } from '../types';
 import { ShopLoadState } from './ShopLoadState';
@@ -47,7 +45,7 @@ export const ShopArea: React.FC = () => {
   }
 
   return (
-    <AdminPage slot="admin-shop">
+    <>
       <Tabs value={tab} onValueChange={v => setTab(v as ShopTab)} className="flex flex-col gap-4">
         <AdminTabsBar
           label={t('tabsLabel')}
@@ -55,6 +53,6 @@ export const ShopArea: React.FC = () => {
         />
         {content}
       </Tabs>
-    </AdminPage>
+    </>
   );
 };

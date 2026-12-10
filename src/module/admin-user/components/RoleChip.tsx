@@ -1,4 +1,4 @@
-import { splitRole } from '@module/admin/utils';
+import { splitRole } from '@module/admin-user/utils';
 import { cn } from '@ui/lib/utils';
 import { Lock } from 'lucide-react';
 import React from 'react';

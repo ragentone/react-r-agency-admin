@@ -1,5 +1,5 @@
 import { useLoadMoreSentinel } from '@core/notify/hooks/use.load.more.sentinel.ts';
-import type { AdminRoleUpdate, IAdminRoleResult, IAdminUser } from '@module/admin/types';
+import type { AdminRoleUpdate, IAdminRoleResult, IAdminUser } from '@module/admin-user/types';
 import { AdminButton, AdminDataTable } from '@ui/admin-kit';
 import { Loader2, RefreshCw, ShieldCheck } from 'lucide-react';
 import React, { useEffect, useMemo, useState } from 'react';

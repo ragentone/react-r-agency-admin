@@ -1,7 +1,6 @@
+import { AdminPanel } from '@ui/admin-kit';
 import React from 'react';
 
-import { AdminPage } from '../../admin/ui/AdminPage';
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import { useShopChannels } from '../hooks/use.shop.channels';
 import { ShopChannelList } from './ShopChannelList';
 import { ShopLoadState } from './ShopLoadState';
@@ -9,7 +8,7 @@ import { ShopLoadState } from './ShopLoadState';
 export const ShopChannelArea: React.FC = () => {
   const admin = useShopChannels();
   return (
-    <AdminPage slot="admin-shop-channels">
+    <>
       {admin.data ? (
         <ShopChannelList
           admin={admin}
@@ -21,6 +20,6 @@ export const ShopChannelArea: React.FC = () => {
           <ShopLoadState error={admin.error} onRetry={admin.retry} />
         </AdminPanel>
       )}
-    </AdminPage>
+    </>
   );
 };

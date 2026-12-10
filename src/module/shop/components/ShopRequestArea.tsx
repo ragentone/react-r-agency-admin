@@ -1,8 +1,8 @@
+import { AdminTabsBar } from '@ui/admin-kit';
 import { Tabs } from '@ui/shad-cn/components/tabs.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminTabsBar } from '../../admin/ui/AdminTabsBar';
 import { useDebounced } from '../hooks/use.shop.debounce';
 import { type IShopRequestPaging, useShopRequests } from '../hooks/use.shop.requests';
 import { SHOP_REQUEST_STATUSES, type ShopRequestFilter } from '../request.types';

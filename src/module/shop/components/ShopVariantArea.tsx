@@ -1,9 +1,8 @@
+import { AdminPanel } from '@ui/admin-kit';
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@ui/shad-cn/components/empty.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPage } from '../../admin/ui/AdminPage';
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import { useTextBlockText } from '../../text-blocks/text.block.resolve';
 import { useShopVariants } from '../hooks/use.shop.variants';
 import type { IShopVariantGroup } from '../variant.types';
@@ -29,7 +28,7 @@ export const ShopVariantArea: React.FC = () => {
   const groups = admin.groups;
 
   return (
-    <AdminPage slot="admin-shop-variants">
+    <>
       {groups && (
         <ShopSmartBar
           info={t('variants.count', { count: groups.length })}
@@ -65,6 +64,6 @@ export const ShopVariantArea: React.FC = () => {
         open={edit.open}
         onOpenChange={next => setEdit(previous => ({ ...previous, open: next }))}
       />
-    </AdminPage>
+    </>
   );
 };

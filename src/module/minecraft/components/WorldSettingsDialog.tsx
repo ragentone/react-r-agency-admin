@@ -1,3 +1,4 @@
+import { AdminSearchSelect } from '@ui/admin-kit';
 import { AppDialog } from '@ui/components';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Input } from '@ui/shad-cn/components/input.tsx';
@@ -7,7 +8,6 @@ import { Switch } from '@ui/shad-cn/components/switch.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminSearchSelect } from '../../admin/ui/AdminSearchSelect';
 import { useWorldSettings } from '../hooks/use-world-settings';
 import { MINECRAFT_DIFFICULTIES, MINECRAFT_PERMISSIONS } from '../types';
 

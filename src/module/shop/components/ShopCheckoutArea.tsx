@@ -1,9 +1,8 @@
+import { AdminPanel } from '@ui/admin-kit';
 import { Badge } from '@ui/shad-cn/components/badge.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPage } from '../../admin/ui/AdminPage';
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import type { IShopPayment, IShopShipping } from '../checkout.types';
 import { useShopCheckout } from '../hooks/use.shop.checkout';
 import { ShopLoadState } from './ShopLoadState';
@@ -41,7 +40,7 @@ export const ShopCheckoutArea: React.FC = () => {
   const nextPosition = (setup?.shippings.length ?? 0) * 10 + 10;
 
   return (
-    <AdminPage slot="admin-shop-checkout">
+    <>
       {!setup && <ShopLoadState error={error} onRetry={reload} />}
       {setup && (
         <>
@@ -105,6 +104,6 @@ export const ShopCheckoutArea: React.FC = () => {
         open={shipping.open}
         onOpenChange={open => setShipping(previous => ({ ...previous, open }))}
       />
-    </AdminPage>
+    </>
   );
 };

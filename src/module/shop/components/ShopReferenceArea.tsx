@@ -1,10 +1,9 @@
+import { AdminPanel } from '@ui/admin-kit';
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@ui/shad-cn/components/empty.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
-import { AdminPage } from '../../admin/ui/AdminPage';
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import type { ShopMoveDirection } from '../category.types';
 import { useShopReferences } from '../hooks/use.shop.references';
 import type { IShopReference } from '../reference.types';
@@ -30,7 +29,7 @@ export const ShopReferenceArea: React.FC = () => {
   const list = admin.data?.references;
 
   return (
-    <AdminPage slot="admin-shop-references">
+    <>
       {list && (
         <ShopSmartBar
           info={t('references.count', { count: list.length })}
@@ -68,6 +67,6 @@ export const ShopReferenceArea: React.FC = () => {
         open={edit.open}
         onOpenChange={next => setEdit(previous => ({ ...previous, open: next }))}
       />
-    </AdminPage>
+    </>
   );
 };

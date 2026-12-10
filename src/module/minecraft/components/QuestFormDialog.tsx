@@ -1,3 +1,4 @@
+import { AdminSearchSelect } from '@ui/admin-kit';
 import { AppDialog } from '@ui/components';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Input } from '@ui/shad-cn/components/input.tsx';
@@ -6,7 +7,6 @@ import { Textarea } from '@ui/shad-cn/components/textarea.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminSearchSelect } from '../../admin/ui/AdminSearchSelect';
 import { useQuestForm } from '../hooks/use-quest-form';
 import type { IMinecraftQuest, IMinecraftQuestItem, MinecraftQuestLang } from '../types.quest';
 import { QuestRewardFields } from './QuestRewardFields';

@@ -1,5 +1,5 @@
-import type { IAdminUser } from '@module/admin/types';
-import { initials } from '@module/admin/utils';
+import type { IAdminUser } from '@module/admin-user/types';
+import { initials } from '@module/admin-user/utils';
 import { cn } from '@ui/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from '@ui/shad-cn/components/avatar.tsx';
 import React from 'react';

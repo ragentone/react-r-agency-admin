@@ -1,8 +1,7 @@
+import { AdminPanel } from '@ui/admin-kit';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminPage } from '../../admin/ui/AdminPage';
-import { AdminPanel } from '../../admin/ui/AdminPanel';
 import { useItemMeta } from '../hooks/use.item.meta';
 import { useShopItems } from '../hooks/use.shop.items';
 import type { IShopItemSummary } from '../item.types';
@@ -42,7 +41,7 @@ export const ShopItemArea: React.FC = () => {
     setEdit(previous => ({ item, open: true, key: previous.key + 1 }));
 
   return (
-    <AdminPage slot="admin-shop-items">
+    <>
       <ShopSmartBar
         info={list.page ? t('items.count', { count: list.page.total }) : undefined}
         action={t('items.add')}
@@ -72,6 +71,6 @@ export const ShopItemArea: React.FC = () => {
           onDuplicated={open}
         />
       )}
-    </AdminPage>
+    </>
   );
 };

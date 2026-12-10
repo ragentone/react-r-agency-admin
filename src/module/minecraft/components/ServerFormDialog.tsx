@@ -1,3 +1,4 @@
+import { AdminSearchSelect } from '@ui/admin-kit';
 import { AppDialog } from '@ui/components';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Input } from '@ui/shad-cn/components/input.tsx';
@@ -7,7 +8,6 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
-import { AdminSearchSelect } from '../../admin/ui/AdminSearchSelect';
 import { AdminMinecraftApi } from '../api';
 import { type IMinecraftGamemode, type IMinecraftServer, MINECRAFT_GAMEMODES } from '../types';
 

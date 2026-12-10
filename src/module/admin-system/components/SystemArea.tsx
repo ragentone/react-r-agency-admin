@@ -1,7 +1,5 @@
 import { ADMIN_SYSTEM_VIEW_KEY } from '@module/admin/const';
-import { AdminPage } from '@module/admin/ui/AdminPage';
-import { AdminPanel } from '@module/admin/ui/AdminPanel';
-import { AdminTabsBar } from '@module/admin/ui/AdminTabsBar';
+import { AdminPanel, AdminTabsBar } from '@ui/admin-kit';
 import { Tabs, TabsContent } from '@ui/shad-cn/components/tabs.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -37,7 +35,7 @@ export const SystemArea: React.FC = () => {
   };
 
   return (
-    <AdminPage slot="admin-system">
+    <>
       <Tabs value={tab} onValueChange={change} className="flex flex-col gap-4">
         <AdminTabsBar
           label={t('system.tabsLabel')}
@@ -55,6 +53,6 @@ export const SystemArea: React.FC = () => {
           </TabsContent>
         </AdminPanel>
       </Tabs>
-    </AdminPage>
+    </>
   );
 };
