@@ -19,7 +19,7 @@ const cellClass = <T,>(column: IAdminColumn<T>) =>
     column.hideBelow && HIDE[column.hideBelow]
   );
 
-/** The table from `md` up. The first column grows, the others take what they need. */
+/** The table on every screen size. The first column grows, the others take what they need. */
 export const AdminTableGrid = <T,>({
   rows,
   columns,

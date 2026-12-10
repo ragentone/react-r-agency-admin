@@ -1,61 +1,32 @@
-import { AdminToolbar } from '@ui/admin-kit';
-import React, { useState } from 'react';
+import { AdminPager, AdminToolbar, useAdminList } from '@ui/admin-kit';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { type IShopCustomerPaging, useShopCustomers } from '../hooks/use.shop.customers';
-import { useDebounced } from '../hooks/use.shop.debounce';
+import { useShopCustomers } from '../hooks/use.shop.customers';
 import { ShopCustomerDrawer } from './ShopCustomerDrawer';
 import { ShopCustomerTable } from './ShopCustomerTable';
-import { ShopPagination } from './ShopPagination';
 
 /** Customer list: search by number, name or e-mail, paged table, a tap opens the drawer. */
 export const ShopCustomerArea: React.FC = () => {
   const { t } = useTranslation('shop');
-  const [searchText, setSearchText] = useState('');
-  const search = useDebounced(searchText);
-  const [paging, setPaging] = useState<Omit<IShopCustomerPaging, 'search'>>({ page: 1, size: 25 });
-  const [open, setOpen] = useState<{ id: string | null; open: boolean }>({ id: null, open: false });
-  const { rows, total, error, reload } = useShopCustomers({ ...paging, search });
+  const list = useAdminList();
+  const { rows, total, error, reload } = useShopCustomers(list.query);
 
   return (
     <>
-      <>
-        <AdminToolbar
-          query={searchText}
-          searchPlaceholder={t('orders.search.placeholder')}
-          onQuery={value => {
-            setSearchText(value);
-            setPaging(previous => ({ ...previous, page: 1 }));
-          }}
-        />
-        {rows && (
-          <p className="text-body text-muted-foreground tabular-nums">
-            {t('customers.count', { count: total })}
-          </p>
-        )}
-        <ShopCustomerTable
-          rows={rows}
-          error={error}
-          reload={reload}
-          onOpen={id => setOpen({ id, open: true })}
-        />
-        {rows && (
-          <ShopPagination
-            page={paging.page}
-            size={paging.size}
-            total={total}
-            onPage={page => setPaging(previous => ({ ...previous, page }))}
-            onSize={size => setPaging({ page: 1, size })}
-          />
-        )}
-      </>
-      <ShopCustomerDrawer
-        key={open.id ?? ''}
-        id={open.id}
-        open={open.open}
-        onOpenChange={value => setOpen(previous => ({ ...previous, open: value }))}
-        onChanged={reload}
+      <AdminToolbar
+        query={list.searchProps.value}
+        onQuery={list.searchProps.onChange}
+        searchPlaceholder={t('orders.search.placeholder')}
       />
+      {rows && (
+        <p className="text-body text-muted-foreground tabular-nums">
+          {t('customers.count', { count: total })}
+        </p>
+      )}
+      <ShopCustomerTable rows={rows} error={error} reload={reload} onOpen={list.open} />
+      {rows && <AdminPager {...list.pagerProps(total)} />}
+      <ShopCustomerDrawer key={list.drawerKey} {...list.drawerProps} onChanged={reload} />
     </>
   );
 };

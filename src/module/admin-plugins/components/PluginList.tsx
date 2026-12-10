@@ -35,24 +35,21 @@ export const PluginList: React.FC<IPluginListProps> = ({
 
   const columns = useMemo<IAdminColumn<IPluginListItem>[]>(
     () => [
-      { id: 'name', header: t('plugins.table.name'), role: 'title', cell: plugin => plugin.name },
+      { id: 'name', header: t('plugins.table.name'), cell: plugin => plugin.name },
       {
         id: 'version',
         header: t('plugins.table.version'),
-        role: 'meta',
         cell: plugin => plugin.version,
       },
       {
         id: 'development',
         header: t('plugins.table.development'),
-        role: 'meta',
         hideBelow: 'lg',
         cell: plugin => (plugin.development ? t('plugins.status.inDevelopment') : '—'),
       },
       {
         id: 'status',
         header: t('plugins.table.status'),
-        role: 'end',
         cell: plugin => (
           <AdminStatusBadge
             tone={TONE[plugin.status]}

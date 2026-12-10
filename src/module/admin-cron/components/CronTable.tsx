@@ -17,17 +17,15 @@ export const CronTable: React.FC<{
 
   const columns = useMemo<IAdminColumn<ICronJob>[]>(
     () => [
-      { id: 'name', header: t('table.name'), role: 'title', cell: job => job.name },
+      { id: 'name', header: t('table.name'), cell: job => job.name },
       {
         id: 'expression',
         header: t('table.expression'),
-        role: 'subtitle',
         cell: job => <span className="font-mono">{job.expression}</span>,
       },
       {
         id: 'status',
         header: t('table.status'),
-        role: 'end',
         cell: job => {
           const key = cronStatusKey(job);
           return (
@@ -41,7 +39,6 @@ export const CronTable: React.FC<{
       {
         id: 'next',
         header: t('table.next'),
-        role: 'meta',
         cell: job => (job.nextRun ? dateTime(job.nextRun) : t('noNextShort')),
       },
       {

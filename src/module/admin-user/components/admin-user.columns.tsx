@@ -14,7 +14,6 @@ export const useAdminUserColumns = (): IAdminColumn<IAdminUser>[] => {
       {
         id: 'user',
         header: t('users.col.user'),
-        role: 'title',
         cell: user => (
           <span className="flex min-w-0 items-center gap-3">
             <AdminAvatar user={user} className="size-9" />
@@ -30,7 +29,6 @@ export const useAdminUserColumns = (): IAdminColumn<IAdminUser>[] => {
       {
         id: 'email',
         header: t('users.col.email'),
-        role: 'subtitle',
         hideBelow: 'lg',
         cell: user => <span className="text-muted-foreground">{user.email}</span>,
       },

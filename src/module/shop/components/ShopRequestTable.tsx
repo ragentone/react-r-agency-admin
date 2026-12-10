@@ -1,23 +1,11 @@
-import { AdminPanel } from '@ui/admin-kit';
+import { AdminDataTable, type IAdminColumn } from '@ui/admin-kit';
 import { Badge } from '@ui/shad-cn/components/badge.tsx';
-import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@ui/shad-cn/components/empty.tsx';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@ui/shad-cn/components/table.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { IShopRequestRow } from '../request.types';
-import { ShopLoadState } from './ShopLoadState';
 
-const COLUMNS = ['request', 'created', 'wishDate', 'items', 'status'];
-
-/** Inbox as a data table. A tap on a row (or its name) opens the request in the drawer. */
+/** Inbox as a data table (cards on phones). A tap on a row opens the request in the drawer. */
 export const ShopRequestTable: React.FC<{
   rows: IShopRequestRow[] | null;
   error: string | null;
@@ -26,77 +14,65 @@ export const ShopRequestTable: React.FC<{
 }> = ({ rows, error, reload, onOpen }) => {
   const { t, i18n } = useTranslation('shop');
 
-  if (!rows) {
-    return (
-      <AdminPanel flush={true}>
-        <ShopLoadState error={error} onRetry={reload} />
-      </AdminPanel>
-    );
-  }
-  if (rows.length === 0) {
-    return (
-      <AdminPanel flush={true}>
-        <Empty className="border-0">
-          <EmptyHeader>
-            <EmptyTitle>{t('requests.emptyTitle')}</EmptyTitle>
-            <EmptyDescription>{t('requests.emptyText')}</EmptyDescription>
-          </EmptyHeader>
-        </Empty>
-      </AdminPanel>
-    );
-  }
+  const columns: IAdminColumn<IShopRequestRow>[] = [
+    {
+      id: 'request',
+      header: t('requests.columns.request'),
+      cell: request => (
+        <div className="flex min-w-0 flex-col">
+          <span className="truncate font-bold">{request.customer || request.number}</span>
+          <span className="text-caption text-muted-foreground tabular-nums">{request.number}</span>
+        </div>
+      ),
+    },
+    {
+      id: 'created',
+      header: t('requests.columns.created'),
+      cell: request => (
+        <span className="whitespace-nowrap tabular-nums">
+          {new Date(request.createdAt).toLocaleString(i18n.language, {
+            dateStyle: 'short',
+            timeStyle: 'short',
+          })}
+        </span>
+      ),
+    },
+    {
+      id: 'wishDate',
+      header: t('requests.columns.wishDate'),
+      hideBelow: 'lg',
+      cell: request =>
+        request.wishDate
+          ? new Date(`${request.wishDate}T00:00:00`).toLocaleDateString(i18n.language)
+          : '–',
+    },
+    {
+      id: 'items',
+      header: t('requests.columns.items'),
+      hideBelow: 'lg',
+      cell: request => <span className="tabular-nums">{request.count}</span>,
+    },
+    {
+      id: 'status',
+      header: t('requests.columns.status'),
+      cell: request => (
+        <Badge variant={request.status === 'new' ? 'default' : 'secondary'}>
+          {t(`requests.status.${request.status}`)}
+        </Badge>
+      ),
+    },
+  ];
 
   return (
-    <AdminPanel flush={true}>
-      <div className="overflow-x-auto">
-        <Table>
-          <TableHeader>
-            <TableRow className="border-border/50">
-              {COLUMNS.map(column => (
-                <TableHead key={column} className="px-4">
-                  {t(`requests.columns.${column}`)}
-                </TableHead>
-              ))}
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {rows.map(request => (
-              <TableRow
-                key={request.id}
-                className="cursor-pointer border-border/50"
-                onClick={() => onOpen(request.id)}
-              >
-                <TableCell className="px-4">
-                  {/* Plain button: keyboard activation bubbles up to the row's click handler. */}
-                  <button type="button" className="text-left">
-                    <span className="block font-bold">{request.customer || request.number}</span>
-                    <span className="block text-caption text-muted-foreground tabular-nums">
-                      {request.number}
-                    </span>
-                  </button>
-                </TableCell>
-                <TableCell className="px-4 whitespace-nowrap tabular-nums">
-                  {new Date(request.createdAt).toLocaleString(i18n.language, {
-                    dateStyle: 'short',
-                    timeStyle: 'short',
-                  })}
-                </TableCell>
-                <TableCell className="px-4 whitespace-nowrap tabular-nums">
-                  {request.wishDate
-                    ? new Date(`${request.wishDate}T00:00:00`).toLocaleDateString(i18n.language)
-                    : '–'}
-                </TableCell>
-                <TableCell className="px-4 tabular-nums">{request.count}</TableCell>
-                <TableCell className="px-4">
-                  <Badge variant={request.status === 'new' ? 'default' : 'secondary'}>
-                    {t(`requests.status.${request.status}`)}
-                  </Badge>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
-    </AdminPanel>
+    <AdminDataTable
+      rows={rows}
+      columns={columns}
+      rowKey={request => request.id}
+      rowLabel={request => request.customer || request.number}
+      onOpen={request => onOpen(request.id)}
+      error={error ? t(error) : null}
+      onRetry={reload}
+      empty={{ title: t('requests.emptyTitle'), text: t('requests.emptyText') }}
+    />
   );
 };

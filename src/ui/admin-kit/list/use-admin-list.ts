@@ -31,6 +31,7 @@ export const useAdminList = (initialSize = ADMIN_DEFAULT_PAGE_SIZE) => {
     setSize(value);
     setPage(1);
   }, []);
+  const resetPage = useCallback(() => setPage(1), []);
   const open = useCallback((id: string | null) => {
     setOpenId(id);
     setIsOpen(true);
@@ -45,6 +46,8 @@ export const useAdminList = (initialSize = ADMIN_DEFAULT_PAGE_SIZE) => {
     /** Props for the detail drawer. Give the drawer `key={drawerKey}` so its state is per row. */
     drawerProps: { id: openId, open: isOpen, onOpenChange: setIsOpen },
     drawerKey: openId ?? '',
+    /** Back to page 1, e.g. after a filter changed. */
+    resetPage,
     open,
   };
 };

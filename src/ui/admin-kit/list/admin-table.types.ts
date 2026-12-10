@@ -1,15 +1,11 @@
 import type React from 'react';
 
-/** Where a column shows on a phone card; columns without a role are table-only. */
-export type AdminColumnRole = 'title' | 'subtitle' | 'meta' | 'end';
-
 export interface IAdminColumn<T> {
   id: string;
   header: string;
   cell: (row: T) => React.ReactNode;
-  role?: AdminColumnRole;
   align?: 'right';
-  /** Table only: hide the column below this breakpoint (the table starts at `md`). */
+  /** Hide the column below this breakpoint (the table scrolls sideways on narrow screens). */
   hideBelow?: 'lg' | 'xl';
 }
 

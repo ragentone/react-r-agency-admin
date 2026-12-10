@@ -16,14 +16,13 @@ export const LocaleTable: React.FC<{
 
   const columns = useMemo<IAdminColumn<ILocaleItem>[]>(
     () => [
-      { id: 'language', header: t('column.language'), role: 'title', cell: locale => locale.name },
+      { id: 'language', header: t('column.language'), cell: locale => locale.name },
       {
         id: 'code',
         header: t('column.code'),
-        role: 'subtitle',
         cell: locale => <span className="font-mono">{locale.code}</span>,
       },
-      { id: 'zone', header: t('column.zone'), role: 'meta', cell: locale => locale.timezone },
+      { id: 'zone', header: t('column.zone'), cell: locale => locale.timezone },
       {
         id: 'base',
         header: t('column.base'),
@@ -33,7 +32,6 @@ export const LocaleTable: React.FC<{
       {
         id: 'status',
         header: t('column.status'),
-        role: 'end',
         cell: locale => (
           <AdminStatusBadge
             tone={locale.active ? 'success' : 'default'}

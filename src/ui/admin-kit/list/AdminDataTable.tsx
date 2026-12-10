@@ -3,7 +3,6 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@ui/shad-cn/co
 import { AdminPanel } from '../page/AdminPanel';
 import type { IAdminTableRows } from './admin-table.types';
 import { AdminLoadState } from './AdminLoadState';
-import { AdminTableCards } from './AdminTableCards';
 import { AdminTableGrid } from './AdminTableGrid';
 
 interface IAdminDataTableProps<T> extends Omit<IAdminTableRows<T>, 'rows'> {
@@ -16,7 +15,7 @@ interface IAdminDataTableProps<T> extends Omit<IAdminTableRows<T>, 'rows'> {
 }
 
 /**
- * List of records: table from `md`, cards on phones. Handles loading, error and empty.
+ * List of records: always a table (it scrolls sideways on phones). Handles loading, error and empty.
  * A tap or Enter on a row calls `onOpen`.
  */
 export const AdminDataTable = <T,>({
@@ -47,12 +46,7 @@ export const AdminDataTable = <T,>({
   }
   return (
     <AdminPanel flush>
-      <div className="hidden md:block">
-        <AdminTableGrid rows={rows} {...table} />
-      </div>
-      <div className="md:hidden">
-        <AdminTableCards rows={rows} {...table} />
-      </div>
+      <AdminTableGrid rows={rows} {...table} />
     </AdminPanel>
   );
 };

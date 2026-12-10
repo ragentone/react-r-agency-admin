@@ -1,6 +1,6 @@
 import type React from 'react';
 
-/** Props that make a row or card open on click, Enter and Space. */
+/** Props that make a table row open on click, Enter and Space. */
 export const rowOpenProps = (label: string, onOpen?: () => void) =>
   onOpen
     ? {

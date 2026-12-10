@@ -38,20 +38,17 @@ export const KitListDemo: React.FC = () => {
     {
       id: 'name',
       header: t('list.name'),
-      role: 'title',
       cell: row => <span className="block truncate font-bold">{row.name}</span>,
     },
     {
       id: 'email',
       header: t('list.email'),
-      role: 'subtitle',
       cell: row => row.email,
       hideBelow: 'lg',
     },
     {
       id: 'status',
       header: t('list.status'),
-      role: 'meta',
       cell: row => (
         <AdminStatusBadge tone={KIT_TONE[row.status]} label={t(`status.${row.status}`)} />
       ),
@@ -59,7 +56,6 @@ export const KitListDemo: React.FC = () => {
     {
       id: 'requests',
       header: t('list.requests'),
-      role: 'end',
       align: 'right',
       cell: row => row.requests,
     },
