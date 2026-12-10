@@ -7,7 +7,7 @@ import { useMenu } from '../hooks';
 import { MenuDrawer } from './MenuDrawer.tsx';
 
 /**
- * Opens the mobile menu drawer (burger icon). Rendered in the mobile dock,
+ * Opens the mobile menu drawer (burger icon). Rendered in the page header (`AdminPage`),
  * hidden from `md` (the sidebar takes over).
  */
 const MenuTrigger = ({ className }: { className?: string }) => {

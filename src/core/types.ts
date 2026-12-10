@@ -1,7 +1,6 @@
 import type { IUserRoleManager } from '@core/auth/roles/role.manager.ts';
 import type { IPageBlockManager } from '@core/blocks/types.ts';
 import type { ICmsManager } from '@core/cms';
-import type { IDockManager } from '@core/dock/types.ts';
 import type { IEvents } from '@core/event';
 import type { IExtensionManager } from '@core/extension';
 import type { ILinkManager } from '@core/links/types.ts';
@@ -37,7 +36,6 @@ export interface ICore {
   events: IEvents;
   provider: IProviderManager;
   menu: IMenuManager;
-  dock: IDockManager;
   /** Link manager: imprint, terms, privacy + custom links (src/core/links). */
   links: ILinkManager;
   /** User role registry: apps register roles, the admin area offers them (src/core/auth/roles). */

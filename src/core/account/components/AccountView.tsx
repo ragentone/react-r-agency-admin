@@ -18,10 +18,12 @@ export interface IAccountViewProps {
   onBack?: () => void;
   /** Scroll container of the surrounding dialog ("back to top"). */
   onScrollTop?: () => void;
+  /** Inside `CorePage`: the page brings header and scrolling, so no own header / scroll button. */
+  embedded?: boolean;
 }
 
 /** Content of the account page (header, profile card, sections) – rendered by `PageAccount` (regular page). */
-export const AccountView: React.FC<IAccountViewProps> = ({ onBack, onScrollTop }) => {
+export const AccountView: React.FC<IAccountViewProps> = ({ onBack, onScrollTop, embedded }) => {
   const { t } = useTranslation('account');
   const { logout, isLoggingOut } = useAuth();
   const { account, loading, error, loadAccount } = useAccount(true);
@@ -34,7 +36,7 @@ export const AccountView: React.FC<IAccountViewProps> = ({ onBack, onScrollTop }
       name="page-account"
       payload={{ account }}
     >
-      <AccountPageHeader onBack={onBack} onScrollTop={onScrollTop} />
+      {!embedded && <AccountPageHeader onBack={onBack} onScrollTop={onScrollTop} />}
 
       <div className="w-full grow">
         {isLoggingOut && (
@@ -68,7 +70,7 @@ export const AccountView: React.FC<IAccountViewProps> = ({ onBack, onScrollTop }
           </div>
         )}
       </div>
-      <PageScrollTopBlock smooth={true} onScrollTop={onScrollTop} />
+      {!embedded && <PageScrollTopBlock smooth={true} onScrollTop={onScrollTop} />}
     </CmsContainer>
   );
 };

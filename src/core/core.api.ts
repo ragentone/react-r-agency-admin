@@ -1,7 +1,6 @@
 import { UserRoleManager } from '@core/auth/roles/role.manager.ts';
 import { PageBlockManager } from '@core/blocks/manager.ts';
 import { CmsManager } from '@core/cms/cms.manager.ts';
-import { DockManager } from '@core/dock/manager.ts';
 import { Events } from '@core/event/events.ts';
 import { ExtensionManager } from '@core/extension/extension.manager.ts';
 import { LinkManager } from '@core/links/manager.ts';
@@ -22,7 +21,6 @@ import { BaseRouter } from '@router/index.ts';
  * @property {CmsManager} cms - Manages content management system features and operations.
  * @property {Events} events - Provides event handling and event-driven architecture support.
  * @property {MenuManager} menu - Registry of the main menu entries (apps register theirs in `app.tsx`).
- * @property {DockManager} dock - Buttons of the floating mobile bar (static or via `useDockButton`).
  * @property {LinkManager} links - Imprint, terms, privacy + custom links (links menu, content drawer).
  * @property {UserRoleManager} roles - Registry of user roles (apps register theirs, admin area offers them).
  * @property {PageBlockManager} blocks - App blocks for dynamic pages (see src/core/blocks/README.md).
@@ -35,7 +33,6 @@ export const Core: ICore = {
   events: Events,
   provider: ProviderManager,
   menu: MenuManager,
-  dock: DockManager,
   links: LinkManager,
   roles: UserRoleManager,
   blocks: PageBlockManager,

@@ -2,7 +2,7 @@ import { createContext, type ReactNode, useContext } from 'react';
 
 /**
  * What the app shell hands to `AdminPage`: global controls for the header (menu, avatar,
- * notifications …) and a way to take over the bottom edge (the app dock steps aside).
+ * notifications …).
  * The kit knows nothing about the app: the layout provides it, without it the header is plain.
  */
 export interface IAdminShell {
@@ -12,8 +12,6 @@ export interface IAdminShell {
   trailing?: ReactNode;
   /** Default for the back arrow: browser back, or home when there is no history. */
   back?: () => void;
-  /** Called while a page with its own fixed footer is open; returns the release function. */
-  claim?: () => () => void;
 }
 
 export const AdminShellContext = createContext<IAdminShell>({});

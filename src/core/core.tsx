@@ -1,29 +1,23 @@
 import { Core } from '@core/core.api.ts';
 import { CoreVariables } from '@core/core.variables.ts';
-import { DockMenu, DockScrollTopButton } from '@core/dock/components';
-import { DOCK_ORDER_FIRST, DOCK_ORDER_LAST } from '@core/dock/types.ts';
 import { LinkProvider } from '@core/links/components';
 import { LINK_ROUTE } from '@core/links/const.ts';
 import { openLinksMenu } from '@core/links/store.ts';
-import {
-  MenuDockButton,
-  MenuLocaleSwitch,
-  MenuSettingsDockButton,
-  MenuThemeSwitch,
-  MenuUserCard,
-  MenuUserDockButton,
-} from '@core/menu/components';
+import { MenuLocaleSwitch, MenuThemeSwitch, MenuUserCard } from '@core/menu/components';
+import { openMenuSettings } from '@core/menu/settings.store.ts';
 import { lazyPage } from '@core/page/lazy.page.ts';
 import { PageManager } from '@core/page/page.manager.tsx';
 import { Page404, PageIndex } from '@core/pages';
 import { ProfileProvider } from '@core/profile/components/ProfileDialogHost.tsx';
 import { getProfilePath, PROFILE_ROUTE } from '@core/profile/const.ts';
+import { usePwaUpdateAttention } from '@core/pwa/components/use.pwa.update.attention.ts';
 import {
   CircleUserRound,
   House,
   Link,
   LogIn,
   LogOut,
+  SlidersHorizontal,
   UserCog,
   UserRound,
 } from 'lucide-react';
@@ -95,59 +89,6 @@ Core.provider.add({
   target: 'route',
   sortOrder: 10,
   config: { provider: ProfileProvider },
-});
-
-// ---- Mobile dock (src/core/dock) – floating bar below `md`. Pages add buttons via `useDockButton`.
-// Left: main menu.
-Core.dock.register({
-  id: 'menu',
-  component: MenuDockButton,
-  align: 'left',
-  sortOrder: DOCK_ORDER_FIRST,
-});
-
-// Left, after the menu: avatar → user drawer (profile, account, administration, logout).
-// Hidden for guests.
-Core.dock.register({
-  id: 'user',
-  component: MenuUserDockButton,
-  align: 'left',
-  sortOrder: 0,
-});
-
-// Right, always first: dropdown menu – items via `Core.dock.registerMenuItem`
-// (none yet → hidden).
-Core.dock.register({
-  id: 'dock-menu',
-  component: DockMenu,
-  align: 'right',
-  sortOrder: DOCK_ORDER_FIRST,
-});
-
-// … scroll-top always last.
-Core.dock.register({
-  id: 'scroll-top',
-  component: DockScrollTopButton,
-  align: 'right',
-  sortOrder: DOCK_ORDER_LAST,
-});
-
-// Links menu (imprint, terms, privacy, app links) – always reachable on phones.
-Core.dock.register({
-  id: 'links',
-  label: 'links:menu.title',
-  icon: Link,
-  onClick: openLinksMenu,
-  align: 'right',
-  sortOrder: 5,
-});
-
-// Settings drawer (right side): language, theme … (`placement: 'settings'`).
-Core.dock.register({
-  id: 'settings',
-  component: MenuSettingsDockButton,
-  align: 'right',
-  sortOrder: 10,
 });
 
 // ---- Main menu (src/core/menu) – apps add their own entries from `app.tsx`.
@@ -222,7 +163,41 @@ Core.menu.register({
   sortOrder: 920,
 });
 
-// Settings drawer on the right (opened from the dock / sidebar).
+// Settings (language, theme, app update) and links (imprint, terms, privacy): rows of the user
+// group. Guests have no user group – they get the same rows next to "Sign in".
+const settingsRow = {
+  label: 'menu:settings.quick',
+  icon: SlidersHorizontal,
+  onSelect: openMenuSettings,
+  // A waiting app update shows a mark on the row (formerly the dot on the dock button).
+  useBadge: () => (usePwaUpdateAttention() ? '•' : null),
+};
+const linksRow = { label: 'links:menu.title', icon: Link, onSelect: openLinksMenu };
+
+Core.menu.register({
+  ...settingsRow,
+  id: 'settings',
+  parent: 'user',
+  audience: 'user',
+  sortOrder: 30,
+});
+Core.menu.register({ ...linksRow, id: 'links', parent: 'user', audience: 'user', sortOrder: 40 });
+Core.menu.register({
+  ...settingsRow,
+  id: 'settings-guest',
+  section: 'account',
+  audience: 'guest',
+  sortOrder: 930,
+});
+Core.menu.register({
+  ...linksRow,
+  id: 'links-guest',
+  section: 'account',
+  audience: 'guest',
+  sortOrder: 940,
+});
+
+// Content of the settings drawer (opened by the row "Settings").
 Core.menu.registerComponent({
   id: 'locale-switch',
   component: MenuLocaleSwitch,
@@ -237,7 +212,7 @@ Core.menu.registerComponent({
   sortOrder: 10,
 });
 
-// ---- Link manager (src/core/links): links menu via the dock button, content as a regular
+// ---- Link manager (src/core/links): links menu via the menu row, content as a regular
 // page (`/link/<id>`). Apps register their own links / groups with `Core.links.register(…)`.
 // Public route (target `index`) – imprint, terms and privacy must be readable without login.
 Core.router.register({
@@ -253,4 +228,3 @@ Core.provider.add({
   sortOrder: 20,
   config: { provider: LinkProvider },
 });
-

@@ -1,3 +1,4 @@
+import { AdminToolbar } from '@ui/admin-kit';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -6,7 +7,6 @@ import { useDebounced } from '../hooks/use.shop.debounce';
 import { ShopCustomerDrawer } from './ShopCustomerDrawer';
 import { ShopCustomerTable } from './ShopCustomerTable';
 import { ShopPagination } from './ShopPagination';
-import { ShopSearchInput } from './ShopSearchInput';
 
 /** Customer list: search by number, name or e-mail, paged table, a tap opens the drawer. */
 export const ShopCustomerArea: React.FC = () => {
@@ -20,15 +20,14 @@ export const ShopCustomerArea: React.FC = () => {
   return (
     <>
       <>
-        <div className="flex">
-          <ShopSearchInput
-            value={searchText}
-            onChange={value => {
-              setSearchText(value);
-              setPaging(previous => ({ ...previous, page: 1 }));
-            }}
-          />
-        </div>
+        <AdminToolbar
+          query={searchText}
+          searchPlaceholder={t('orders.search.placeholder')}
+          onQuery={value => {
+            setSearchText(value);
+            setPaging(previous => ({ ...previous, page: 1 }));
+          }}
+        />
         {rows && (
           <p className="text-body text-muted-foreground tabular-nums">
             {t('customers.count', { count: total })}

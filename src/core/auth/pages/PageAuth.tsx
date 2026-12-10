@@ -7,13 +7,11 @@ import { AuthProgressBar } from '@core/auth/components/AuthProgressBar.tsx';
 import { AuthFlow } from '@core/auth/components/flow/AuthFlow.tsx';
 import { useAuth } from '@core/auth/components/use.auth.ts';
 import { CoreVariables } from '@core/core.variables.ts';
-import { RoutePage } from '@router/components';
+import { CorePage } from '@core/page/CorePage.tsx';
 import { Link } from '@tanstack/react-router';
 import { cn } from '@ui/lib/utils';
 import { House, LogOut, Settings } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-
-import { PageScrollTopBlock } from '../../layout/components/PageScrollTopBlock.tsx';
 
 /**
  * Mobile first admin sign-in (X-style): logo + sign-in flow (no sign-up, no Google)
@@ -27,7 +25,7 @@ const PageAuth = () => {
   // Already logged in → no forms, greeting + shortcuts instead.
   if (signedIn && !isLoggingIn) {
     return (
-      <RoutePage width={'100%'} scrollable={true}>
+      <CorePage flush={true}>
         <div className="mx-auto flex w-full max-w-[440px] flex-col px-5 pt-8 pb-12 sm:pt-16">
           <div className="flex flex-col">
             <p className="mb-4 text-body text-muted-foreground">
@@ -54,21 +52,17 @@ const PageAuth = () => {
             </div>
           </div>
         </div>
-      </RoutePage>
+      </CorePage>
     );
   }
 
   // Auth state not known yet → don't flash the login form.
   if (!loaded) {
-    return (
-      <RoutePage width={'100%'} scrollable={true}>
-        {null}
-      </RoutePage>
-    );
+    return <CorePage flush={true}>{null}</CorePage>;
   }
 
   return (
-    <RoutePage width={'100%'} scrollable={true}>
+    <CorePage flush={true}>
       {isLoggingIn && (
         <AuthProgressBar
           active={isLoggingIn}
@@ -87,8 +81,7 @@ const PageAuth = () => {
         />
         <AuthFlow />
       </div>
-      <PageScrollTopBlock smooth={true} />
-    </RoutePage>
+    </CorePage>
   );
 };
 

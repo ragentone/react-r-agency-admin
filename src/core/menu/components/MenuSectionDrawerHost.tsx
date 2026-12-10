@@ -64,7 +64,7 @@ const AppTile = ({
   );
 };
 
-/** Bottom drawer for sections and groups with `display: 'drawer'` (desktop sidebar, mobile menu, dock avatar). */
+/** Bottom drawer for sections and groups with `display: 'drawer'` (desktop sidebar, mobile menu, header avatar). */
 export const MenuSectionDrawerHost = () => {
   const { t } = useTranslation('menu');
   const text = useMenuText();

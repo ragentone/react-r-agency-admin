@@ -1,5 +1,4 @@
-import { AdminPage, AdminSearchInput, AdminTabsBar } from '@ui/admin-kit';
-import { Tabs } from '@ui/shad-cn/components/tabs.tsx';
+import { AdminPage, AdminToolbar } from '@ui/admin-kit';
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -29,14 +28,17 @@ export const CronArea: React.FC = () => {
 
   return (
     <AdminPage title={t('title')} description={t('subtitle')} width="base">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <div className="sm:flex-1">
-          <AdminSearchInput value={query} onChange={setQuery} placeholder={t('search')} />
-        </div>
-        <Tabs value={filter} onValueChange={value => setFilter(value as CronFilter)}>
-          <AdminTabsBar tabs={tabs} label={t('filter.label')} />
-        </Tabs>
-      </div>
+      <AdminToolbar
+        query={query}
+        onQuery={setQuery}
+        searchPlaceholder={t('search')}
+        filter={{
+          tabs,
+          value: filter,
+          onChange: value => setFilter(value as CronFilter),
+          label: t('filter.label'),
+        }}
+      />
       <CronTable
         rows={rows}
         error={error && !data ? t('error.load') : null}

@@ -1,5 +1,5 @@
 import { CreatePasswordForm } from '@core/auth/components/forms/create-password/CreatePasswordForm.tsx';
-import { RoutePage } from '@router/components';
+import { CorePage } from '@core/page/CorePage.tsx';
 import type { IRouteProps } from '@router/types.ts';
 import { useRouter } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
@@ -13,7 +13,7 @@ const PagePasswordCreate = (
   const { t } = useTranslation('auth');
 
   return (
-    <RoutePage width={'100%'} scrollable={true}>
+    <CorePage flush={true}>
       <div className="mx-auto flex w-full max-w-[440px] flex-col px-5 pt-8 pb-12 sm:pt-16">
         <img
           src="/logo.png"
@@ -34,7 +34,7 @@ const PagePasswordCreate = (
           token={props.data?.token}
         />
       </div>
-    </RoutePage>
+    </CorePage>
   );
 };
 

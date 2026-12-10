@@ -1,29 +1,38 @@
 import { useAuth } from '@core/auth/components/use.auth.ts';
 import { CoreVariables } from '@core/core.variables.ts';
-import { DockEntries } from '@core/dock/components';
-import { DockManager } from '@core/dock/manager.ts';
 import { useEvents } from '@core/event';
 import { LayoutFooter, LayoutHeader } from '@core/layout';
-import { MenuSectionDrawerHost, MenuSidebar } from '@core/menu/components';
+import {
+  MenuDockButton,
+  MenuSectionDrawerHost,
+  MenuSettingsDrawerHost,
+  MenuSidebar,
+  MenuUserDockButton,
+} from '@core/menu/components';
 import { useMeshState } from '@core/mesh/components/use.mesh.ts';
+import { NotifyBellButton } from '@core/notify/components';
 import { Outlet, useRouter } from '@tanstack/react-router';
 import { AdminShellContext, type IAdminShell } from '@ui/admin-kit';
 import { cn } from '@ui/lib';
 import { Spinner } from '@ui/shad-cn/components/spinner.tsx';
 import { useEffect, useMemo } from 'react';
 
-/** Header controls of `AdminPage`: the dock entries move up, the dock itself steps aside. */
+/** Header controls of `AdminPage`: menu and avatar left, notifications right. */
 const useShellValue = (): IAdminShell => {
   const router = useRouter();
   return useMemo(
     () => ({
-      leading: <DockEntries aligns={['left']} />,
-      trailing: <DockEntries aligns={['right']} exclude={['scroll-top']} />,
+      leading: (
+        <>
+          <MenuDockButton />
+          <MenuUserDockButton />
+        </>
+      ),
+      trailing: <NotifyBellButton />,
       back: () => {
         if (window.history.length > 1) router.history.back();
         else void router.navigate({ to: CoreVariables.routePathHome });
       },
-      claim: () => DockManager.hide(),
     }),
     [router]
   );
@@ -31,8 +40,8 @@ const useShellValue = (): IAdminShell => {
 
 /**
  * Represents the main layout component for the application.
- * Mobile: content full height, floating dock at the bottom (menu + page actions, see core/dock).
- * From `md`: navigation sidebar left of the content. No page header / footer.
+ * Mobile: content full height, every page brings its own header (`AdminPage`: menu, avatar, bell).
+ * From `md`: navigation sidebar left of the content.
  * It is designed to occupy the full viewport dimensions and maintains a flexible column-oriented layout.
  * The content within the layout is rendered dynamically through the `Outlet` component.
  */
@@ -83,9 +92,9 @@ const Layout = () => {
         >
           {renderOutlet()}
         </div>
-        <LayoutFooter loading={!connected || !loaded} />
+        <LayoutFooter />
       </div>
-      {/* Dock with registered buttons (menu, search, page actions …) – skeleton until loaded. */}
+      <MenuSettingsDrawerHost />
       {/* Bottom drawer of menu sections with `display: 'drawer'` (apps). */}
       <MenuSectionDrawerHost />
     </div>

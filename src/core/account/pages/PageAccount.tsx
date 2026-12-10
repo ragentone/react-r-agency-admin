@@ -1,14 +1,16 @@
 import { AccountView } from '@core/account/components';
 import { CoreVariables } from '@core/core.variables.ts';
-import { RoutePage } from '@router/components';
+import { CorePage } from '@core/page/CorePage.tsx';
 import { useRouter } from '@tanstack/react-router';
 import React, { useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 
 /**
- * `/account` as a regular page inside the layout (menu / dock stay visible) – no fullscreen
+ * `/account` as a regular page inside the layout (menu stays visible) – no fullscreen
  * overlay. Back arrow: back in the history (opened inside the app) or to the start page.
  */
 export const PageAccount: React.FC = () => {
+  const { t } = useTranslation('account');
   const router = useRouter();
 
   const back = useCallback(() => {
@@ -20,9 +22,9 @@ export const PageAccount: React.FC = () => {
   }, [router]);
 
   return (
-    // Same 600px column as the profile; phones edge to edge (no page padding).
-    <RoutePage width={720} scrollable={true} classes={{ scroll: 'p-0 overscroll-contain' }}>
-      {() => <AccountView onBack={back} />}
-    </RoutePage>
+    // Same 720px column as the profile; the view brings its own padding.
+    <CorePage flush={true} width={720} title={t('title')} description={t('subtitle')} onBack={back}>
+      <AccountView embedded={true} />
+    </CorePage>
   );
 };

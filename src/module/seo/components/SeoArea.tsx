@@ -1,27 +1,15 @@
-import { AdminPanel, AdminTabsBar } from '@ui/admin-kit';
+import { AdminTabsPage } from '@ui/admin-kit';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Skeleton } from '@ui/shad-cn/components/skeleton.tsx';
-import { Tabs, TabsContent } from '@ui/shad-cn/components/tabs.tsx';
-import React, { useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import type { SeoTab } from '../types';
 import { useSeoAdmin } from '../use.seo.admin';
 import { SeoRoutesTab } from './SeoRoutesTab';
 import { SeoSettingsTab } from './SeoSettingsTab';
 import { SeoSitemapTab } from './SeoSitemapTab';
 
-const TABS: SeoTab[] = ['routes', 'settings', 'sitemap'];
 const STORE_KEY = 'admin-seo-view';
-
-const restore = (): SeoTab => {
-  try {
-    const value = localStorage.getItem(STORE_KEY) as SeoTab | null;
-    return value && TABS.includes(value) ? value : 'routes';
-  } catch {
-    return 'routes';
-  }
-};
 
 const Loading: React.FC = () => (
   <div className="space-y-5 px-4 py-4" aria-busy="true">
@@ -43,21 +31,12 @@ const Loading: React.FC = () => (
 export const SeoArea: React.FC = () => {
   const { t } = useTranslation('seo');
   const admin = useSeoAdmin();
-  const [tab, setTab] = useState(restore);
-  const change = (next: string) => {
-    setTab(next as SeoTab);
-    try {
-      localStorage.setItem(STORE_KEY, next);
-    } catch {
-      // per-device convenience only
-    }
-  };
-
   const data = admin.data;
-  let content: React.ReactNode;
-  if (!data && admin.loading) content = <Loading />;
+
+  let state: React.ReactNode = null;
+  if (!data && admin.loading) state = <Loading />;
   else if (!data) {
-    content = (
+    state = (
       <div role="alert" className="px-8 py-16 text-center">
         <p className="text-body text-muted-foreground">{t('error.load')}</p>
         <Button className="mt-4 font-bold" onClick={admin.retry}>
@@ -65,39 +44,34 @@ export const SeoArea: React.FC = () => {
         </Button>
       </div>
     );
-  } else {
-    content = (
-      <>
-        <TabsContent value="routes" className="mt-0 pb-10">
-          <SeoRoutesTab admin={admin} />
-        </TabsContent>
-        <TabsContent value="settings" className="mt-0 pb-10">
+  }
+
+  const content: Record<string, React.ReactNode> = data
+    ? {
+        routes: <SeoRoutesTab admin={admin} />,
+        settings: (
           <SeoSettingsTab
             key={JSON.stringify(data.settings)}
             admin={admin}
             settings={data.settings}
           />
-        </TabsContent>
-        <TabsContent value="sitemap" className="mt-0 pb-10">
+        ),
+        sitemap: (
           <SeoSitemapTab admin={admin} sitemap={data.sitemap} indexing={data.settings.indexing} />
-        </TabsContent>
-      </>
-    );
-  }
+        ),
+      }
+    : {};
 
   return (
-    <>
-      <Tabs value={tab} onValueChange={change} className="flex flex-col gap-4">
-        <AdminTabsBar
-          label={t('tabsLabel')}
-          tabs={TABS.map(item => ({
-            value: item,
-            label: t(`tabs.${item}`),
-            count: item === 'routes' ? data?.routes.length : undefined,
-          }))}
-        />
-        <AdminPanel flush={true}>{content}</AdminPanel>
-      </Tabs>
-    </>
+    <AdminTabsPage
+      label={t('tabsLabel')}
+      storageKey={STORE_KEY}
+      tabs={['routes', 'settings', 'sitemap'].map(item => ({
+        value: item,
+        label: t(`tabs.${item}`),
+        count: item === 'routes' ? data?.routes.length : undefined,
+        content: state ?? <div className="pb-10">{content[item]}</div>,
+      }))}
+    />
   );
 };

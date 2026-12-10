@@ -1,4 +1,5 @@
 import { CmsContainer } from '@core/cms';
+import { CorePage } from '@core/page/CorePage.tsx';
 import { PluginSlot } from '@core/plugin';
 import { SystemApi } from '@module/admin-system/api';
 import { RoutePage } from '@router/components';
@@ -26,7 +27,7 @@ export const PageAdminHome: React.FC = () => {
   const admin = useAdminAccess();
   if (!admin)
     return (
-      <RoutePage width={'100%'} scrollable={true} classes={{ scroll: 'p-0 border-none' }}>
+      <CorePage flush={true}>
         <HomeWelcome />
         <CmsContainer name={'page-index'}>
           <PluginSlot
@@ -35,7 +36,7 @@ export const PageAdminHome: React.FC = () => {
             className="border-b border-border/50 px-4 py-3"
           />
         </CmsContainer>
-      </RoutePage>
+      </CorePage>
     );
   return (
     <RoutePage width="100%" scrollable={false} classes={{ scroll: ADMIN_SCROLL }}>

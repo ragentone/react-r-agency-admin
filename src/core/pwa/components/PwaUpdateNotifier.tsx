@@ -11,7 +11,7 @@ const OFFLINE_READY_AUTO_CLOSE_MS = 6_000;
 
 /**
  * Bottom drawer, once "ready for offline use" (closes itself after a few seconds).
- * A new version does NOT open a drawer anymore: the settings button in the dock / sidebar
+ * A new version does NOT open a drawer anymore: the menu row "Settings"
  * gets a blinking dot and the update runs from the settings drawer (`PwaSettingsUpdate`).
  */
 export const PwaUpdateNotifier = () => {

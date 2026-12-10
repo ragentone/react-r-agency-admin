@@ -113,11 +113,6 @@ export interface IMenuComponentEntry {
   visible?: (ctx: IMenuContext) => boolean;
   /** Not rendered in these variants (e.g. `['rail']` when it needs a label). */
   hideIn?: MenuComponentVariant[];
-  /**
-   * `placement: 'settings'` only: React hook – truthy → blinking dot on the settings trigger
-   * (dock / rail / sidebar), e.g. "new app version available". Called while the trigger is mounted.
-   */
-  useAttention?: () => boolean | null | undefined;
 }
 
 export interface IMenuSectionConfig {

@@ -1,17 +1,14 @@
-import { useDockButton } from '@core/dock';
 import { useNotificationTap } from '@core/native';
 import i18n from 'i18next';
-import { Bell } from 'lucide-react';
 import { useMesh } from 'r-agency-mesh-client-v1/release';
 import { type ReactNode, useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
 import { useAuth } from '../../auth/components/use.auth.ts';
 import { useNotifyActivityStore } from '../activity';
 import { NOTIFY_EVENTS, NOTIFY_SCOPE, NOTIFY_STATE_INTERVAL_MS, NOTIFY_TOAST_MS } from '../const';
 import { playNotifySoundIfEnabled } from '../sound';
-import { useNotifyBadge, useNotifyStore } from '../store';
+import { useNotifyStore } from '../store';
 import { cancelSystemNotify, NOTIFY_SYSTEM_TYPE, setAppBadge, showSystemNotify } from '../system';
 import type { INotifyRaw, INotifyStateEvent } from '../types';
 import { notifyText } from '../utils';
@@ -19,18 +16,14 @@ import { NotifyDrawer } from './NotifyDrawer';
 import { NotifyToast } from './NotifyToast';
 
 /**
- * Notification center while signed in: counters (dock + menu badge), live events of the
+ * Notification center while signed in: counters (bell + menu badge), live events of the
  * runtime (new / removed / read on another device), popup for new notifications and the drawer.
  */
 export const NotifyCenterProvider = ({ children }: { children: ReactNode }) => {
   const { authorized, userMeta } = useAuth();
   const { onEvent } = useMesh();
-  const { t } = useTranslation('notify');
   const signedIn = Boolean(authorized && userMeta?.id);
   const unread = useNotifyStore(state => state.state.unread);
-  /** Bell: unread notifications + new / finished live activities. */
-  const badge = useNotifyBadge();
-  const drawerOpen = useNotifyStore(state => state.drawerOpen);
 
   // Counters: on sign-in, when the app comes back to the foreground and as a slow fallback.
   useEffect(() => {
@@ -134,20 +127,6 @@ export const NotifyCenterProvider = ({ children }: { children: ReactNode }) => {
     openDrawer();
     if (tap.notifyId) void markSeen(tap.notifyId);
   });
-
-  // Mobile dock: bell with the unread counter (right, after search).
-  useDockButton(
-    signedIn && {
-      id: 'notify',
-      label: t('title'),
-      icon: Bell,
-      badge: badge > 0 ? badge : undefined,
-      active: drawerOpen,
-      align: 'right',
-      sortOrder: 2,
-      onClick: () => useNotifyStore.getState().openDrawer(),
-    }
-  );
 
   return (
     <>

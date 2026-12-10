@@ -1,5 +1,5 @@
 import { cn } from '@ui/lib/utils';
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 
 import { adminMaxWidth, type AdminPageWidth } from '../const';
 import { useAdminShell } from './admin-shell.context';
@@ -21,6 +21,8 @@ interface IAdminPageProps extends Pick<
   width?: AdminPageWidth;
   /** Where a content narrower than the page sits: `left`, `center` (default) or `right`. */
   align?: keyof typeof ALIGN;
+  /** No padding and gap around the content: the content brings its own (auth forms, profile). */
+  flush?: boolean;
   /** Fixed bottom bar (main actions). Without it the page has no footer. */
   footer?: React.ReactNode;
   /** Where the footer buttons sit: `left`, `center` (default) or `right`. */
@@ -32,8 +34,7 @@ interface IAdminPageProps extends Pick<
 
 /**
  * Page of the admin: fixed header on top, fixed footer at the bottom (optional), only the
- * content between them scrolls. Full width, white. While it is open the app dock steps aside,
- * so there is exactly one bottom bar. Needs a parent with a height (`RoutePage` without padding).
+ * content between them scrolls. Full width, white. Needs a parent with a height (`RoutePage` without padding).
  */
 export const AdminPage: React.FC<IAdminPageProps> = ({
   title,
@@ -43,6 +44,7 @@ export const AdminPage: React.FC<IAdminPageProps> = ({
   actions,
   width = 'full',
   align = 'center',
+  flush = false,
   footer,
   footerAlign = 'center',
   className,
@@ -51,8 +53,6 @@ export const AdminPage: React.FC<IAdminPageProps> = ({
 }) => {
   const shell = useAdminShell();
   const scrollRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => shell.claim?.(), [shell]);
 
   const goBack = onBack ?? shell.back ?? (() => window.history.back());
 
@@ -78,7 +78,8 @@ export const AdminPage: React.FC<IAdminPageProps> = ({
           style={{ maxWidth: adminMaxWidth(width) }}
           className={cn(
             ALIGN[align],
-            'flex w-full flex-col gap-4 p-3 pb-10 sm:p-4 md:gap-6 md:p-6',
+            'flex w-full flex-col',
+            !flush && 'gap-4 p-3 pb-10 sm:p-4 md:gap-6 md:p-6',
             className
           )}
         >

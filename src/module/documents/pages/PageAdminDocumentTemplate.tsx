@@ -1,9 +1,6 @@
 import { RoleGate } from '@core/auth/roles/RoleGate.tsx';
-import { RoutePage } from '@router/components';
-import { Link, useParams } from '@tanstack/react-router';
-import { ADMIN_WIDTH } from '@ui/admin-kit';
-import { Button } from '@ui/shad-cn/components/button.tsx';
-import { ChevronLeft } from 'lucide-react';
+import { CorePage } from '@core/page/CorePage.tsx';
+import { useParams, useRouter } from '@tanstack/react-router';
 import React from 'react';
 
 import { AdminNoAccess } from '../../admin/components/AdminNoAccess';
@@ -12,31 +9,15 @@ import { ADMIN_DOCUMENTS_ROUTE, DOCUMENTS_ADMIN_ROLES } from '../const';
 
 /** `/admin/dokumente/vorlagen/<key>`: one document template in its editor page. */
 export const PageAdminDocumentTemplate: React.FC = () => {
+  const router = useRouter();
   const { key } = useParams({ strict: false }) as { key?: string };
   return (
-    <RoutePage
-      width={ADMIN_WIDTH.base}
-      scrollable={false}
-      classes={{ scroll: 'p-0 bg-background' }}
-      header={{
-        fullWidth: true,
-        className: 'bg-background',
-        title: key ?? '',
-        leading: (
-          <Button
-            asChild
-            variant="ghost"
-            size="icon-lg"
-            aria-label="Zurück"
-            title="Zurück"
-            className="shrink-0"
-          >
-            <Link to={ADMIN_DOCUMENTS_ROUTE}>
-              <ChevronLeft className="size-5" />
-            </Link>
-          </Button>
-        ),
-      }}
+    <CorePage
+      flush={true}
+      width="base"
+      title={key ?? ''}
+      onBack={() => void router.navigate({ to: ADMIN_DOCUMENTS_ROUTE })}
+      className="h-full"
     >
       <RoleGate roles={DOCUMENTS_ADMIN_ROLES} fallback={<AdminNoAccess />}>
         <div
@@ -46,6 +27,6 @@ export const PageAdminDocumentTemplate: React.FC = () => {
           {key && <DocumentTemplateEditor key={key} templateKey={key} />}
         </div>
       </RoleGate>
-    </RoutePage>
+    </CorePage>
   );
 };

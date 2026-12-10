@@ -1,5 +1,5 @@
 import { CoreVariables } from '@core/core.variables.ts';
-import { RoutePage } from '@router/components';
+import { CorePage } from '@core/page/CorePage.tsx';
 import type { IRouteProps } from '@router/types.ts';
 import { Link } from '@tanstack/react-router';
 import { cn } from '@ui/lib/utils';
@@ -72,7 +72,7 @@ const PageUserConfirm = (props: IRouteProps<{ token?: string }>) => {
   const done = state.status !== 'verifying';
 
   return (
-    <RoutePage width={'100%'} scrollable={true}>
+    <CorePage flush={true}>
       <div className="mx-auto flex w-full max-w-110 flex-col px-5 pt-8 pb-12 sm:pt-16">
         <img
           src="/logo.png"
@@ -172,7 +172,7 @@ const PageUserConfirm = (props: IRouteProps<{ token?: string }>) => {
           </AnimatePresence>
         </div>
       </div>
-    </RoutePage>
+    </CorePage>
   );
 };
 

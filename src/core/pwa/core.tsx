@@ -1,12 +1,6 @@
 import { Core } from '@core/core.api.ts';
 
-import {
-  PwaMenuInstall,
-  PwaProvider,
-  PwaSettingsUpdate,
-  PwaSettingsVersion,
-  usePwaUpdateAttention,
-} from './components';
+import { PwaMenuInstall, PwaProvider, PwaSettingsUpdate, PwaSettingsVersion } from './components';
 import { installPreloadErrorReload } from './preload.error.ts';
 
 // Missing lazy chunk after a deploy → reload once (see preload.error.ts).
@@ -28,14 +22,13 @@ Core.menu.registerComponent({
   sortOrder: 50,
 });
 
-// New version: no drawer – blinking dot on the settings button (dock / sidebar), the update
+// New version: no drawer – a mark on the menu row "Settings", the update
 // itself is started from the settings drawer (top entry, only while a version is waiting).
 Core.menu.registerComponent({
   id: 'pwa-update',
   component: PwaSettingsUpdate,
   placement: 'settings',
   sortOrder: -100,
-  useAttention: usePwaUpdateAttention,
 });
 
 // Bottom of the settings drawer: "Version 1.0.2" (internal version of the runtime).

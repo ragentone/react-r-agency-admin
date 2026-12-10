@@ -1,6 +1,5 @@
 import { useAdminAccess } from '@module/admin/hooks';
-import { AdminButton, AdminPage, AdminPanel, AdminTabsBar, type IAdminTab } from '@ui/admin-kit';
-import { Tabs, TabsContent } from '@ui/shad-cn/components/tabs.tsx';
+import { AdminButton, AdminPage, AdminTabsPage, type IAdminTabsPageTab } from '@ui/admin-kit';
 import { Plus, Upload } from 'lucide-react';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -45,9 +44,37 @@ export const PluginArea: React.FC = () => {
     }
   };
 
-  const tabs: IAdminTab[] = [
-    { value: 'installed', label: t('plugins.tabs.installed') },
-    { value: 'development', label: t('plugins.tabs.unknown'), count: unknown.plugins.length },
+  const tabs: IAdminTabsPageTab[] = [
+    {
+      value: 'installed',
+      label: t('plugins.tabs.installed'),
+      panel: false,
+      content: (
+        <PluginList
+          loading={installed.loading}
+          error={installed.error}
+          plugins={installed.plugins}
+          onRetry={() => void installed.reload()}
+          onCreate={() => setCreateOpen(true)}
+        />
+      ),
+    },
+    {
+      value: 'development',
+      label: t('plugins.tabs.unknown'),
+      count: unknown.plugins.length,
+      content: (
+        <PluginUnknownList
+          loading={unknown.loading}
+          error={unknown.error}
+          plugins={unknown.plugins}
+          busy={unknown.busy}
+          onRetry={() => void unknown.reload()}
+          onInstall={plugin => void adopt(plugin)}
+          onRemove={setRemoveTarget}
+        />
+      ),
+    },
   ];
 
   return (
@@ -77,31 +104,13 @@ export const PluginArea: React.FC = () => {
         ) : undefined
       }
     >
-      <Tabs value={tab} onValueChange={setTab} className="flex flex-col gap-4">
-        <AdminTabsBar label={t('plugins.title')} tabs={tabs} fill />
-        <TabsContent value="installed" className="mt-0">
-          <PluginList
-            loading={installed.loading}
-            error={installed.error}
-            plugins={installed.plugins}
-            onRetry={() => void installed.reload()}
-            onCreate={() => setCreateOpen(true)}
-          />
-        </TabsContent>
-        <TabsContent value="development" className="mt-0">
-          <AdminPanel flush>
-            <PluginUnknownList
-              loading={unknown.loading}
-              error={unknown.error}
-              plugins={unknown.plugins}
-              busy={unknown.busy}
-              onRetry={() => void unknown.reload()}
-              onInstall={plugin => void adopt(plugin)}
-              onRemove={setRemoveTarget}
-            />
-          </AdminPanel>
-        </TabsContent>
-      </Tabs>
+      <AdminTabsPage
+        label={t('plugins.title')}
+        fill={true}
+        value={tab}
+        onValueChange={setTab}
+        tabs={tabs}
+      />
 
       <PluginCreateDrawer
         open={createOpen}

@@ -1,4 +1,5 @@
 export * from './NotifyActivityList';
+export * from './NotifyBellButton';
 export * from './NotifyCenterProvider';
 export * from './NotifyDrawer';
 export * from './NotifyDrawerHeader';

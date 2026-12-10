@@ -1,4 +1,4 @@
-import { RoutePage } from '@router/components';
+import { CorePage } from '@core/page/CorePage.tsx';
 import { useRouter } from '@tanstack/react-router';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { motion } from 'framer-motion';
@@ -24,8 +24,8 @@ const Page404 = () => {
   };
 
   return (
-    <RoutePage scrollable={true} width="100%" classes={{ scroll: 'py-0' }}>
-      <div className="relative flex min-h-[calc(100dvh-4rem)] w-full flex-col items-center justify-center overflow-hidden px-4 py-12 sm:px-6 lg:px-8">
+    <CorePage flush={true}>
+      <div className="relative flex min-h-full w-full flex-col items-center justify-center overflow-hidden px-4 py-12 sm:px-6 lg:px-8">
         {/* Background ambient decorative glowing orbs */}
         <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center overflow-hidden">
           <motion.div
@@ -182,7 +182,7 @@ const Page404 = () => {
           </motion.div>
         </motion.div>
       </div>
-    </RoutePage>
+    </CorePage>
   );
 };
 

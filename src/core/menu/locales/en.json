@@ -38,14 +38,10 @@
       "system": "System"
     }
   },
-  "dock": "Quick actions",
   "group": {
     "back": "Back to the main menu",
     "expand": "Expand {{label}}",
     "collapse": "Collapse {{label}}"
-  },
-  "dockMenu": {
-    "label": "Quick menu"
   },
   "apps": {
     "description": "All applications",

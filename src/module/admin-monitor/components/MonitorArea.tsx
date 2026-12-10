@@ -1,6 +1,5 @@
-import { AdminTabsBar } from '@ui/admin-kit';
-import { Tabs, TabsContent } from '@ui/shad-cn/components/tabs.tsx';
-import React, { useState } from 'react';
+import { AdminTabsPage } from '@ui/admin-kit';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { MonitorAlertsArea } from './alerts/MonitorAlertsArea';
@@ -10,31 +9,23 @@ import { MonitorJobsArea } from './jobs/MonitorJobsArea';
 import { MonitorProcessesArea } from './system/MonitorProcessesArea';
 import { MonitorSystemArea } from './system/MonitorSystemArea';
 
-const TABS = ['system', 'app', 'jobs', 'processes', 'alerts', 'history'] as const;
+const TABS = [
+  { value: 'system', content: <MonitorSystemArea /> },
+  { value: 'app', content: <MonitorAppArea /> },
+  { value: 'jobs', content: <MonitorJobsArea /> },
+  { value: 'processes', content: <MonitorProcessesArea /> },
+  { value: 'alerts', content: <MonitorAlertsArea /> },
+  { value: 'history', content: <MonitorHistoryArea /> },
+];
 
 /** Composes the monitor page: tabs "System | App | Jobs | Processes | Alerts | History". */
 export const MonitorArea: React.FC = () => {
   const { t } = useTranslation('admin-monitor');
-  const [tab, setTab] = useState<string>(TABS[0]);
-
   return (
-    <>
-      <Tabs value={tab} onValueChange={setTab} className="flex flex-col gap-4">
-        <AdminTabsBar
-          label={t('title')}
-          tabs={TABS.map(value => ({ value, label: t(`tabs.${value}`) }))}
-        />
-        {TABS.map(value => (
-          <TabsContent key={value} value={value} className="mt-0">
-            {value === 'system' && <MonitorSystemArea />}
-            {value === 'app' && <MonitorAppArea />}
-            {value === 'jobs' && <MonitorJobsArea />}
-            {value === 'processes' && <MonitorProcessesArea />}
-            {value === 'alerts' && <MonitorAlertsArea />}
-            {value === 'history' && <MonitorHistoryArea />}
-          </TabsContent>
-        ))}
-      </Tabs>
-    </>
+    <AdminTabsPage
+      label={t('title')}
+      panel={false}
+      tabs={TABS.map(tab => ({ ...tab, label: t(`tabs.${tab.value}`) }))}
+    />
   );
 };

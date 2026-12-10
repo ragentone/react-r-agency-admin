@@ -1,5 +1,4 @@
-import { AdminButton, AdminSearchInput, AdminTabsBar } from '@ui/admin-kit';
-import { Tabs } from '@ui/shad-cn/components/tabs.tsx';
+import { AdminButton, AdminToolbar } from '@ui/admin-kit';
 import { Plus } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -29,28 +28,31 @@ export const AdminPagesToolbar: React.FC<IAdminPagesToolbarProps> = ({
   onCreate,
 }) => {
   const { t } = useTranslation('admin-site');
-  const tabs = FILTERS.map(value => ({
-    value,
-    label: t(`pages.filter.${value}`),
-    count: counts[value],
-  }));
   return (
-    <div className="space-y-2 border-b border-border/50 p-3">
-      <div className="flex items-center gap-2">
-        <AdminSearchInput
-          value={query}
-          onChange={onQuery}
-          placeholder={t('pages.searchPlaceholder')}
-        />
+    <AdminToolbar
+      inPanel={true}
+      query={query}
+      onQuery={onQuery}
+      searchPlaceholder={t('pages.searchPlaceholder')}
+      filter={
+        showFilter
+          ? {
+              label: t('pages.filterLabel'),
+              value: filter,
+              onChange: value => onFilter(value as PageFilter),
+              tabs: FILTERS.map(value => ({
+                value,
+                label: t(`pages.filter.${value}`),
+                count: counts[value],
+              })),
+            }
+          : undefined
+      }
+      actions={
         <AdminButton size="md" onClick={onCreate} aria-label={t('pages.create')} icon={<Plus />}>
           <span className="hidden min-[400px]:inline">{t('pages.new')}</span>
         </AdminButton>
-      </div>
-      {showFilter && (
-        <Tabs value={filter} onValueChange={value => onFilter(value as PageFilter)}>
-          <AdminTabsBar tabs={tabs} label={t('pages.filterLabel')} />
-        </Tabs>
-      )}
-    </div>
+      }
+    />
   );
 };

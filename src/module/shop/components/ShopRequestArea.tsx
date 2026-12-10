@@ -1,4 +1,4 @@
-import { AdminTabsBar } from '@ui/admin-kit';
+import { AdminTabsBar, AdminToolbar } from '@ui/admin-kit';
 import { Tabs } from '@ui/shad-cn/components/tabs.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -10,7 +10,6 @@ import { ShopPagination } from './ShopPagination';
 import { ShopRequestDrawer } from './ShopRequestDrawer';
 import { ShopRequestNotify } from './ShopRequestNotify';
 import { ShopRequestTable } from './ShopRequestTable';
-import { ShopSearchInput } from './ShopSearchInput';
 
 const FILTERS: ShopRequestFilter[] = ['all', ...SHOP_REQUEST_STATUSES];
 
@@ -42,9 +41,10 @@ export const ShopRequestArea: React.FC = () => {
           fill={true}
           tabs={FILTERS.map(value => ({ value, label: t(`requests.filter.${value}`) }))}
         />
-        <ShopSearchInput
-          value={searchText}
-          onChange={value => {
+        <AdminToolbar
+          query={searchText}
+          searchPlaceholder={t('orders.search.placeholder')}
+          onQuery={value => {
             setSearchText(value);
             setPaging(previous => ({ ...previous, page: 1 }));
           }}

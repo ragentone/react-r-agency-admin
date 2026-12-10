@@ -1,4 +1,4 @@
-import { type IRouterPageProps, RoutePage } from '@router/components';
+import { type IRouterPageProps } from '@router/components';
 import {
   Empty,
   EmptyDescription,
@@ -8,6 +8,8 @@ import {
 } from '@ui/shad-cn/components/empty';
 import { FileQuestion } from 'lucide-react';
 import type { ReactNode } from 'react';
+
+import { CorePage } from './CorePage.tsx';
 
 export interface IEmptyPageProps extends IRouterPageProps {
   title?: string;
@@ -19,10 +21,9 @@ const EmptyPage = ({
   title = 'Empty Page',
   description = 'No content available for this page.',
   children,
-  ...props
 }: IEmptyPageProps) => {
   return (
-    <RoutePage {...props}>
+    <CorePage flush={true} title={title}>
       <div className="flex h-full w-full items-center justify-center p-6">
         <Empty>
           <EmptyHeader>
@@ -35,7 +36,7 @@ const EmptyPage = ({
           {children}
         </Empty>
       </div>
-    </RoutePage>
+    </CorePage>
   );
 };
 

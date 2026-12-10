@@ -10,7 +10,7 @@ export * from './MenuRow.tsx';
 export * from './MenuSectionDrawer.tsx';
 export * from './MenuSectionDrawerHost.tsx';
 export * from './MenuSettingsDrawer.tsx';
-export * from './MenuSettingsTrigger.tsx';
+export * from './MenuSettingsDrawerHost.tsx';
 export * from './MenuSidebar.tsx';
 export * from './MenuSidebarItem.tsx';
 export * from './MenuSideRow.tsx';

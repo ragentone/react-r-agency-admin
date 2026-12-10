@@ -4,7 +4,7 @@ import { ProviderManager } from '@core/provider';
 import { NotifyCenterProvider } from './components/NotifyCenterProvider';
 import { NotifySoundSettingsSwitch } from './components/NotifySoundSettingsSwitch';
 
-// Notification center: counters (dock + menu badge), live events, drawer.
+// Notification center: counters (bell + menu badge), live events, drawer.
 ProviderManager.add({
   alias: 'notify-center',
   target: 'route',
