@@ -90,3 +90,7 @@ mv "$NEXT" "$LIVE"
 rm -rf "$PREV"
 
 echo "new build is live"
+
+# Aufräumen: nach erfolgreichem Deployment nur .git, dist und shell behalten.
+find . -mindepth 1 -maxdepth 1 ! -name .git ! -name dist ! -name shell -exec rm -rf {} +
+echo "cleanup done – only .git, dist and shell remain"
