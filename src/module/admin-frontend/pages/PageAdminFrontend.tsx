@@ -47,16 +47,14 @@ export const PageAdminFrontend: React.FC = () => {
         <AdminPage
           title={t('title')}
           description={t('instance.hint')}
-          width="base"
+          width="wide"
           actions={
             <AdminButton
-              variant="outline"
-              size="icon-md"
-              aria-label={t('instance.createTitle')}
-              title={t('instance.createTitle')}
+              icon={<Plus className="size-4" />}
+              size="md"
               onClick={() => setCreating(true)}
             >
-              <Plus className="size-4" />
+              {t('instance.createTitle')}
             </AdminButton>
           }
         >

@@ -1,8 +1,6 @@
 import { TextBlockPicker } from '@module/text-blocks/components/TextBlockPicker';
 import { useTextBlocks } from '@module/text-blocks/use.text.blocks';
-import { AdminSection } from '@ui/admin-kit';
-import { Field, FieldDescription, FieldLabel } from '@ui/shad-cn/components/field.tsx';
-import { Input } from '@ui/shad-cn/components/input.tsx';
+import { AdminField, AdminInput, AdminSection } from '@ui/admin-kit';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -19,24 +17,21 @@ const TextField: React.FC<{
 }> = ({ id, label, placeholder, hint, value, maxLength, onChange }) => {
   const { blocks } = useTextBlocks();
   return (
-    <Field className="gap-1.5">
-      <FieldLabel htmlFor={id}>{label}</FieldLabel>
+    <AdminField id={id} label={label} description={hint}>
       <div className="relative">
-        <Input
+        <AdminInput
           id={id}
-          size="xl"
           value={value}
           maxLength={maxLength}
           placeholder={placeholder}
           onChange={event => onChange(event.target.value)}
-          className="h-12 rounded-xl border-border/50 pr-12 text-base"
+          className="pr-12"
         />
         <div className="absolute inset-y-0 right-2 flex items-center">
           <TextBlockPicker blocks={blocks} onPick={token => onChange(value + token)} />
         </div>
       </div>
-      <FieldDescription>{hint}</FieldDescription>
-    </Field>
+    </AdminField>
   );
 };
 

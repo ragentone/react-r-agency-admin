@@ -12,7 +12,8 @@
     "hint": "PNG, JPG oder WebP. Rund zugeschnitten, wird beim Speichern hochgeladen.",
     "cropTitle": "Logo zuschneiden",
     "cropDescription": "Wähle den Ausschnitt für das runde Logo.",
-    "cropApply": "Zuschneiden & Hochladen"
+    "cropApply": "Zuschneiden & Hochladen",
+    "pending": "Logo wird beim Speichern hochgeladen."
   },
   "subtitle": {
     "label": "Untertitel",
@@ -56,7 +57,9 @@
     "back": "Zurück zu den Instanzen",
     "emptyTitle": "Noch keine Instanz",
     "emptyText": "Lege mit dem Plus eine Instanz für eine Domain an. Domains ohne Instanz zeigen die Standardwerte der App.",
-    "on": "An"
+    "on": "An",
+    "danger": "Gefahrenbereich",
+    "domainHint": "Die Domain ist der Schlüssel der Instanz und lässt sich nicht ändern."
   },
   "column": {
     "name": "Name",

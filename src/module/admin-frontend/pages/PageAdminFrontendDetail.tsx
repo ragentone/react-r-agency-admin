@@ -7,7 +7,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AdminBrandApi, type IAdminBrand } from '../api';
-import { InstanceEditor } from '../components/InstanceEditor';
+import { InstanceDetail } from '../components/InstanceDetail';
 import { ADMIN_FRONTEND_ROLES, ADMIN_FRONTEND_ROUTE } from '../const';
 
 /** `/admin/frontend/:instanceKey`: brand of one instance (logo, title, subtitle). */
@@ -43,19 +43,19 @@ export const PageAdminFrontendDetail: React.FC = () => {
   return (
     <RoutePage width="100%" scrollable={false} classes={{ scroll: ADMIN_SCROLL }}>
       <RoleGate roles={ADMIN_FRONTEND_ROLES} fallback={<AdminNoAccess />}>
-        <AdminPage
-          title={instance?.name ?? ''}
-          description={key}
-          width="base"
-          onBack={back}
-          backLabel={t('instance.back')}
-        >
-          {instance ? (
-            <InstanceEditor key={instance.key} instance={instance} onRemoved={back} />
-          ) : (
+        {instance ? (
+          <InstanceDetail key={instance.key} instance={instance} onBack={back} />
+        ) : (
+          <AdminPage
+            title=""
+            description={key}
+            width="narrow"
+            onBack={back}
+            backLabel={t('instance.back')}
+          >
             <AdminLoadState error={error} onRetry={retry} />
-          )}
-        </AdminPage>
+          </AdminPage>
+        )}
       </RoleGate>
     </RoutePage>
   );

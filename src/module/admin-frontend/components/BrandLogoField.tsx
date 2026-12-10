@@ -56,16 +56,16 @@ export const BrandLogoField: React.FC<{
   };
 
   return (
-    <AdminSection title={t('logo.label')}>
-      <div className="flex items-center gap-4">
+    <AdminSection title={t('logo.label')} description={pending ? t('logo.pending') : undefined}>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
         {shown ? (
-          <img src={shown} alt="" className="size-16 shrink-0 rounded-full object-cover" />
+          <img src={shown} alt="" className="size-20 shrink-0 rounded-full object-cover" />
         ) : (
-          <div className="flex size-16 shrink-0 items-center justify-center rounded-full bg-secondary text-center text-caption text-muted-foreground">
+          <div className="flex size-20 shrink-0 items-center justify-center rounded-full bg-secondary text-center text-caption text-muted-foreground">
             {t('logo.none')}
           </div>
         )}
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 w-full flex-1">
           <AdminFileUpload
             disabled={busy || preparing}
             maxFiles={1}

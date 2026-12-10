@@ -12,7 +12,8 @@
     "hint": "PNG, JPG or WebP. Cropped to a circle, uploaded when you save.",
     "cropTitle": "Crop logo",
     "cropDescription": "Choose the area for the round logo.",
-    "cropApply": "Crop & upload"
+    "cropApply": "Crop & upload",
+    "pending": "The logo is uploaded when you save."
   },
   "subtitle": {
     "label": "Subtitle",
@@ -56,7 +57,9 @@
     "back": "Back to instances",
     "emptyTitle": "No instance yet",
     "emptyText": "Use the plus to create an instance for a domain. Domains without an instance show the app defaults.",
-    "on": "On"
+    "on": "On",
+    "danger": "Danger zone",
+    "domainHint": "The domain is the key of the instance and cannot be changed."
   },
   "column": {
     "name": "Name",

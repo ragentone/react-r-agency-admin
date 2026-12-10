@@ -15,11 +15,30 @@ export const InstanceTable: React.FC<{
 
   const columns = useMemo<IAdminColumn<IAdminBrand>[]>(
     () => [
-      { id: 'name', header: t('column.name'), cell: instance => instance.name },
+      {
+        id: 'name',
+        header: t('column.name'),
+        cell: instance => (
+          <span className="flex items-center gap-3">
+            {instance.logoUrl ? (
+              <img
+                src={instance.logoUrl}
+                alt=""
+                className="size-8 shrink-0 rounded-full object-cover"
+              />
+            ) : (
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary text-caption font-semibold text-muted-foreground">
+                {instance.name.slice(0, 1).toUpperCase()}
+              </span>
+            )}
+            <span className="truncate font-medium">{instance.name}</span>
+          </span>
+        ),
+      },
       {
         id: 'domain',
         header: t('column.domain'),
-        cell: instance => <span className="font-mono">{instance.key}</span>,
+        cell: instance => <span className="font-mono text-muted-foreground">{instance.key}</span>,
       },
       {
         id: 'title',
