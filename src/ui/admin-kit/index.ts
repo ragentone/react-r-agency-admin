@@ -21,6 +21,8 @@ export * from './form/AdminChoice';
 export * from './form/AdminColorField';
 export * from './form/AdminDatePicker';
 export * from './form/AdminField';
+export * from './form/AdminHtmlEditor';
+export * from './form/AdminHtmlEditorDrawer';
 export * from './form/AdminInput';
 export * from './form/AdminMultiSelect';
 export * from './form/AdminSelect';

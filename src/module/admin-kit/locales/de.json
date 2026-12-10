@@ -8,7 +8,9 @@
   "tabs": {
     "fields": "Felder",
     "list": "Liste",
-    "display": "Anzeige"
+    "display": "Anzeige",
+    "actions": "Aktionen",
+    "page": "Seite"
   },
   "status": {
     "active": "Aktiv",
@@ -38,7 +40,20 @@
     "message": "Nachricht",
     "switch": "Benachrichtigungen",
     "switchHint": "Eine kurze Erklärung unter dem Titel",
-    "checkbox": "Ich habe die Bedingungen gelesen"
+    "checkbox": "Ich habe die Bedingungen gelesen",
+    "more": "Weitere Felder",
+    "multi": "Kategorien",
+    "multiHint": "Mehrere Werte möglich",
+    "multiPick": "Kategorien wählen",
+    "color": "Farbe",
+    "date": "Termin",
+    "datePick": "Datum wählen",
+    "dateTitle": "Termin wählen",
+    "choice": "Ansicht",
+    "choiceList": "Liste",
+    "choiceGrid": "Raster",
+    "choiceCards": "Karten",
+    "html": "Formatierter Text"
   },
   "list": {
     "title": "Eintrag",
@@ -82,5 +97,49 @@
     "phone": "Telefon",
     "number": "Nummer",
     "empty": "Leer"
+  },
+  "page": {
+    "section": "Abschnitt",
+    "sectionText": "Kurzer Text unter der Überschrift",
+    "action": "Aktion",
+    "tree": "Baum",
+    "notices": "Hinweise",
+    "noticeInfo": "Neu erstellt",
+    "noticeInfoText": "Der Eintrag ist angelegt.",
+    "noticeSuccess": "Gespeichert",
+    "noticeWarning": "Ungespeicherte Änderungen",
+    "noticeWarningText": "Bitte vor dem Verlassen speichern.",
+    "noticeError": "Speichern fehlgeschlagen",
+    "noticeErrorText": "Die Verbindung wurde unterbrochen.",
+    "retry": "Erneut versuchen",
+    "rows": "Zeilen ohne Tabelle",
+    "rowMeta": "Letzte Änderung vor 2 Tagen",
+    "open": "Öffnen",
+    "skeleton": "Ladezustand",
+    "toggleLoading": "Ladezustand umschalten",
+    "loaded": "Inhalt geladen."
+  },
+  "actions": {
+    "rows": "Zeilen mit Menü und Auswahl",
+    "rowMeta": "Zuletzt geändert vor 2 Tagen",
+    "rowMenu": "Menü für {{name}}",
+    "select": "Auswählen",
+    "edit": "Bearbeiten",
+    "duplicate": "Duplizieren",
+    "delete": "Löschen",
+    "deleteTitle": "{{name}} löschen?",
+    "deleteText": "Das lässt sich nicht rückgängig machen.",
+    "done": "Erledigt",
+    "export": "Exportieren",
+    "filter": "Filter",
+    "filterText": "Aktiv: {{value}}",
+    "filterDesc": "Nur Einträge mit diesem Status zeigen",
+    "openFilter": "Filter öffnen",
+    "statusLabel": "Status",
+    "status": {
+      "all": "Alle",
+      "active": "Aktiv",
+      "blocked": "Gesperrt"
+    }
   }
 }

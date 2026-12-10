@@ -8,7 +8,9 @@
   "tabs": {
     "fields": "Fields",
     "list": "List",
-    "display": "Display"
+    "display": "Display",
+    "actions": "Actions",
+    "page": "Page"
   },
   "status": {
     "active": "Active",
@@ -38,7 +40,20 @@
     "message": "Message",
     "switch": "Notifications",
     "switchHint": "A short explanation under the title",
-    "checkbox": "I have read the terms"
+    "checkbox": "I have read the terms",
+    "more": "More fields",
+    "multi": "Categories",
+    "multiHint": "Several values possible",
+    "multiPick": "Pick categories",
+    "color": "Colour",
+    "date": "Date",
+    "datePick": "Pick a date",
+    "dateTitle": "Pick a date",
+    "choice": "View",
+    "choiceList": "List",
+    "choiceGrid": "Grid",
+    "choiceCards": "Cards",
+    "html": "Formatted text"
   },
   "list": {
     "title": "Entry",
@@ -82,5 +97,49 @@
     "phone": "Phone",
     "number": "Number",
     "empty": "Empty"
+  },
+  "page": {
+    "section": "Section",
+    "sectionText": "Short text under the heading",
+    "action": "Action",
+    "tree": "Tree",
+    "notices": "Notices",
+    "noticeInfo": "Newly created",
+    "noticeInfoText": "The entry has been created.",
+    "noticeSuccess": "Saved",
+    "noticeWarning": "Unsaved changes",
+    "noticeWarningText": "Please save before you leave.",
+    "noticeError": "Saving failed",
+    "noticeErrorText": "The connection was interrupted.",
+    "retry": "Try again",
+    "rows": "Rows without table",
+    "rowMeta": "Last changed 2 days ago",
+    "open": "Open",
+    "skeleton": "Loading state",
+    "toggleLoading": "Toggle loading state",
+    "loaded": "Content loaded."
+  },
+  "actions": {
+    "rows": "Rows with menu and selection",
+    "rowMeta": "Last changed 2 days ago",
+    "rowMenu": "Menu for {{name}}",
+    "select": "Select",
+    "edit": "Edit",
+    "duplicate": "Duplicate",
+    "delete": "Delete",
+    "deleteTitle": "Delete {{name}}?",
+    "deleteText": "This cannot be undone.",
+    "done": "Done",
+    "export": "Export",
+    "filter": "Filter",
+    "filterText": "Active: {{value}}",
+    "filterDesc": "Show only entries with this status",
+    "openFilter": "Open filter",
+    "statusLabel": "Status",
+    "status": {
+      "all": "All",
+      "active": "Active",
+      "blocked": "Blocked"
+    }
   }
 }

@@ -69,6 +69,10 @@
       "expand": "Expand",
       "collapse": "Collapse"
     },
-    "loading": "Loading"
+    "loading": "Loading",
+    "html": {
+      "edit": "Edit",
+      "empty": "No content"
+    }
   }
 }

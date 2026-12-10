@@ -1,43 +1,15 @@
-import { type Editor, useEditorState } from '@tiptap/react';
+import { useEditorState } from '@tiptap/react';
 import { cn } from '@ui/lib/utils';
 import { Separator } from '@ui/shad-cn/components/separator';
-import {
-  BoldIcon,
-  CodeIcon,
-  CodeXmlIcon,
-  HighlighterIcon,
-  ItalicIcon,
-  ListIcon,
-  ListOrderedIcon,
-  type LucideIcon,
-  MinusIcon,
-  QuoteIcon,
-  Redo2Icon,
-  RemoveFormattingIcon,
-  SquareCodeIcon,
-  StrikethroughIcon,
-  Trash,
-  UnderlineIcon,
-  Undo2Icon,
-} from 'lucide-react';
+import { CodeXmlIcon } from 'lucide-react';
 import { Fragment, type ReactNode, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { normalizeColor } from '../../color';
 import { scrollFadeMask, useScrollFade } from '../hooks/use.scroll.fade';
-import type {
-  HtmlEditorColorOptions,
-  HtmlEditorDateTimeOptions,
-  HtmlEditorEmojiOptions,
-  HtmlEditorFeatureFlags,
-  HtmlEditorHeadingLevel,
-  HtmlEditorMode,
-} from '../types';
 import {
   alignLabelKey,
-  HTML_EDITOR_ALIGN_ICONS,
-  HTML_EDITOR_ALIGN_SHORTCUTS,
   HTML_EDITOR_ALIGNMENTS,
+  type HtmlEditorAlignment,
 } from './html-editor-align.const.ts';
 import { HtmlEditorAlignMenu } from './HtmlEditorAlignMenu';
 import { HtmlEditorColorPopover } from './HtmlEditorColorPopover';
@@ -47,54 +19,11 @@ import { HtmlEditorHeadingMenu } from './HtmlEditorHeadingMenu';
 import { HtmlEditorImagePopover } from './HtmlEditorImagePopover';
 import { HtmlEditorLinkPopover } from './HtmlEditorLinkPopover';
 import { HtmlEditorToolbarButton } from './HtmlEditorToolbarButton';
+import { buildToolbarActions } from './toolbar.actions';
+import { readToolbarState } from './toolbar.state';
+import type { HtmlEditorToolbarProps, ToolbarAction } from './toolbar.types';
 
-interface ToolbarAction {
-  key: string;
-  icon: LucideIcon;
-  enabled: boolean;
-  shortcut?: string;
-  active?: boolean;
-  disabled?: boolean;
-  run: () => void;
-  confirm?: boolean;
-}
-
-export interface HtmlEditorToolbarProps {
-  editor: Editor;
-  features: HtmlEditorFeatureFlags;
-  headingLevels: HtmlEditorHeadingLevel[];
-  mode?: HtmlEditorMode;
-  onModeChange?: (mode: HtmlEditorMode) => void;
-  emojiPicker?: HtmlEditorEmojiOptions;
-  colorPicker?: HtmlEditorColorOptions;
-  dateTimePicker?: HtmlEditorDateTimeOptions;
-  /** Extra buttons at the end of the insert group (see `toolbarExtras`). */
-  extras?: ReactNode;
-  className?: string;
-  inert?: boolean;
-}
-
-/** Toolbar state while the editor is being replaced (nothing active, nothing to undo). */
-const INACTIVE_TOOLBAR_STATE = {
-  bold: false,
-  italic: false,
-  underline: false,
-  strike: false,
-  code: false,
-  highlight: false,
-  link: false,
-  dateTime: false,
-  textColor: null,
-  backgroundColor: null,
-  bulletList: false,
-  orderedList: false,
-  blockquote: false,
-  codeBlock: false,
-  heading: 0,
-  align: 'left',
-  canUndo: false,
-  canRedo: false,
-} as const;
+export type { HtmlEditorToolbarProps } from './toolbar.types';
 
 export function HtmlEditorToolbar({
   editor,
@@ -115,197 +44,37 @@ export function HtmlEditorToolbar({
   const fade = useScrollFade(scrollRef);
   const mask = scrollFadeMask(fade);
 
+  // A replaced (destroyed) editor has no view / schema anymore – see getEditorHtml().
   const s = useEditorState({
     editor,
-    // A replaced (destroyed) editor has no view / schema anymore – see getEditorHtml().
-    selector: ({ editor: e }) =>
-      e.isDestroyed
-        ? INACTIVE_TOOLBAR_STATE
-        : {
-            bold: e.isActive('bold'),
-            italic: e.isActive('italic'),
-            underline: e.isActive('underline'),
-            strike: e.isActive('strike'),
-            code: e.isActive('code'),
-            highlight: e.isActive('highlight'),
-            link: e.isActive('link'),
-            dateTime: e.isActive('dateTime'),
-            textColor: f.textColor ? normalizeColor(e.getAttributes('textStyle').color) : null,
-            backgroundColor: f.backgroundColor
-              ? normalizeColor(e.getAttributes('textStyle').backgroundColor)
-              : null,
-            bulletList: e.isActive('bulletList'),
-            orderedList: e.isActive('orderedList'),
-            blockquote: e.isActive('blockquote'),
-            codeBlock: e.isActive('codeBlock'),
-            heading: headingLevels.find(level => e.isActive('heading', { level })) ?? 0,
-            align: HTML_EDITOR_ALIGNMENTS.find(align => e.isActive({ textAlign: align })) ?? 'left',
-            // Commands only exist when their extension is loaded.
-            canUndo: f.history && e.can().undo(),
-            canRedo: f.history && e.can().redo(),
-          },
+    selector: ({ editor: e }) => readToolbarState(e, f, headingLevels),
   });
 
-  const chain = () => editor.chain().focus();
   // Marks can't be applied inside code blocks.
   const markDisabled = source || s.codeBlock;
+  const actions = buildToolbarActions({ editor, features: f, state: s, source, markDisabled });
 
-  const actionGroups: ToolbarAction[][] = [
-    [
-      {
-        key: 'undo',
-        icon: Undo2Icon,
-        enabled: f.history,
-        shortcut: 'Mod-Z',
-        disabled: source || !s.canUndo,
-        run: () => chain().undo().run(),
-      },
-      {
-        key: 'redo',
-        icon: Redo2Icon,
-        enabled: f.history,
-        shortcut: 'Mod-Shift-Z',
-        disabled: source || !s.canRedo,
-        run: () => chain().redo().run(),
-      },
-    ],
-    [
-      {
-        key: 'bold',
-        icon: BoldIcon,
-        enabled: f.bold,
-        shortcut: 'Mod-B',
-        active: s.bold,
-        disabled: markDisabled,
-        run: () => chain().toggleBold().run(),
-      },
-      {
-        key: 'italic',
-        icon: ItalicIcon,
-        enabled: f.italic,
-        shortcut: 'Mod-I',
-        active: s.italic,
-        disabled: markDisabled,
-        run: () => chain().toggleItalic().run(),
-      },
-      {
-        key: 'underline',
-        icon: UnderlineIcon,
-        enabled: f.underline,
-        shortcut: 'Mod-U',
-        active: s.underline,
-        disabled: markDisabled,
-        run: () => chain().toggleUnderline().run(),
-      },
-      {
-        key: 'strike',
-        icon: StrikethroughIcon,
-        enabled: f.strike,
-        shortcut: 'Mod-Shift-S',
-        active: s.strike,
-        disabled: markDisabled,
-        run: () => chain().toggleStrike().run(),
-      },
-      {
-        key: 'code',
-        icon: CodeIcon,
-        enabled: f.code,
-        shortcut: 'Mod-E',
-        active: s.code,
-        disabled: markDisabled,
-        run: () => chain().toggleCode().run(),
-      },
-      {
-        key: 'highlight',
-        icon: HighlighterIcon,
-        enabled: f.highlight,
-        shortcut: 'Mod-Shift-H',
-        active: s.highlight,
-        disabled: markDisabled,
-        run: () => chain().toggleHighlight().run(),
-      },
-    ],
-    [
-      {
-        key: 'bulletList',
-        icon: ListIcon,
-        enabled: f.bulletList,
-        shortcut: 'Mod-Shift-8',
-        active: s.bulletList,
-        disabled: source,
-        run: () => chain().toggleBulletList().run(),
-      },
-      {
-        key: 'orderedList',
-        icon: ListOrderedIcon,
-        enabled: f.orderedList,
-        shortcut: 'Mod-Shift-7',
-        active: s.orderedList,
-        disabled: source,
-        run: () => chain().toggleOrderedList().run(),
-      },
-      {
-        key: 'blockquote',
-        icon: QuoteIcon,
-        enabled: f.blockquote,
-        shortcut: 'Mod-Shift-B',
-        active: s.blockquote,
-        disabled: source,
-        run: () => chain().toggleBlockquote().run(),
-      },
-      {
-        key: 'codeBlock',
-        icon: SquareCodeIcon,
-        enabled: f.codeBlock,
-        shortcut: 'Mod-Alt-C',
-        active: s.codeBlock,
-        disabled: source,
-        run: () => chain().toggleCodeBlock().run(),
-      },
-      {
-        key: 'clear',
-        icon: Trash,
-        enabled: f.clear,
-        run: () => editor.commands.clearContent(true),
-        confirm: true,
-        shortcut: 'Mod-C',
-      },
-    ],
-  ];
+  const renderAction = ({ key, confirm = false, icon: Icon, ...action }: ToolbarAction) => (
+    <HtmlEditorToolbarButton
+      key={key}
+      label={t(
+        (HTML_EDITOR_ALIGNMENTS as readonly string[]).includes(key)
+          ? alignLabelKey(key as HtmlEditorAlignment)
+          : `html.toolbar.${key}`
+      )}
+      shortcut={action.shortcut}
+      active={action.active}
+      disabled={action.disabled}
+      onClick={action.run}
+      confirm={confirm}
+      preserveFocus
+    >
+      <Icon />
+    </HtmlEditorToolbarButton>
+  );
 
-  const alignActions: ToolbarAction[] = HTML_EDITOR_ALIGNMENTS.map(align => ({
-    key: align,
-    icon: HTML_EDITOR_ALIGN_ICONS[align],
-    enabled: f.textAlign,
-    shortcut: HTML_EDITOR_ALIGN_SHORTCUTS[align],
-    active: s.align === align,
-    disabled: source,
-    run: () => chain().setTextAlign(align).run(),
-  }));
-
-  const renderAction = ({ key, confirm = false, icon: Icon, ...action }: ToolbarAction) => {
-    return (
-      <HtmlEditorToolbarButton
-        key={key}
-        label={t(
-          HTML_EDITOR_ALIGNMENTS.includes(key as never)
-            ? alignLabelKey(key as (typeof HTML_EDITOR_ALIGNMENTS)[number])
-            : `html.toolbar.${key}`
-        )}
-        shortcut={action.shortcut}
-        active={action.active}
-        disabled={action.disabled}
-        onClick={action.run}
-        confirm={confirm}
-        preserveFocus
-      >
-        <Icon />
-      </HtmlEditorToolbarButton>
-    );
-  };
-
-  const renderGroup = (actions: ToolbarAction[]) =>
-    actions.filter(action => action.enabled).map(renderAction);
+  const renderGroup = (list: ToolbarAction[]) =>
+    list.filter(action => action.enabled).map(renderAction);
 
   const insertGroup: ReactNode[] = [
     f.link && (
@@ -324,27 +93,12 @@ export function HtmlEditorToolbar({
     f.emoji && (
       <HtmlEditorEmojiPopover key="emoji" editor={editor} disabled={source} options={emojiPicker} />
     ),
-    ...renderGroup([
-      {
-        key: 'horizontalRule',
-        icon: MinusIcon,
-        enabled: f.horizontalRule,
-        disabled: source,
-        run: () => chain().setHorizontalRule().run(),
-      },
-      {
-        key: 'clearFormatting',
-        icon: RemoveFormattingIcon,
-        enabled: f.clearFormatting,
-        disabled: source,
-        run: () => chain().unsetAllMarks().clearNodes().run(),
-      },
-    ]),
+    ...renderGroup(actions.extra),
     extras,
   ].filter(Boolean);
 
   const groups: ReactNode[][] = [
-    renderGroup(actionGroups[0]),
+    renderGroup(actions.history),
     f.heading && headingLevels.length > 0
       ? [
           <HtmlEditorHeadingMenu
@@ -356,7 +110,7 @@ export function HtmlEditorToolbar({
           />,
         ]
       : [],
-    renderGroup(actionGroups[1]),
+    renderGroup(actions.marks),
     f.textColor || f.backgroundColor
       ? [
           <HtmlEditorColorPopover
@@ -371,12 +125,12 @@ export function HtmlEditorToolbar({
           />,
         ]
       : [],
-    ...actionGroups.slice(2).map(renderGroup),
+    renderGroup(actions.blocks),
     f.textAlign
       ? [
           // Wide: four buttons. Narrow: one dropdown.
           <div key="align" className="hidden items-center gap-0.5 @xl/html-editor:flex">
-            {alignActions.map(renderAction)}
+            {actions.align.map(renderAction)}
           </div>,
           <HtmlEditorAlignMenu
             key="align-menu"
