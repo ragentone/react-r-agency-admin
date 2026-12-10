@@ -47,6 +47,60 @@ export interface IAdminAdminListReturn {
   users: Maybe<ScalarJSON>;
 }
 
+/** GraphQL: `adminBrandGetReturn` */
+export interface IAdminBrandGetReturn {
+  brand: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  field: Maybe<string>;
+  instances: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminBrandInstanceCreateReturn` */
+export interface IAdminBrandInstanceCreateReturn {
+  brand: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  field: Maybe<string>;
+  instances: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminBrandInstanceRemoveReturn` */
+export interface IAdminBrandInstanceRemoveReturn {
+  brand: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  field: Maybe<string>;
+  instances: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminBrandInstancesReturn` */
+export interface IAdminBrandInstancesReturn {
+  brand: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  field: Maybe<string>;
+  instances: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminBrandLogoUploadReturn` */
+export interface IAdminBrandLogoUploadReturn {
+  brand: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  field: Maybe<string>;
+  instances: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminBrandSaveReturn` */
+export interface IAdminBrandSaveReturn {
+  brand: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  field: Maybe<string>;
+  instances: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
 /** GraphQL: `adminCronListReturn` */
 export interface IAdminCronListReturn {
   error: Maybe<string>;
@@ -2121,6 +2175,13 @@ export interface IAuthTotpSetupReturn {
   uri: Maybe<string>;
 }
 
+/** GraphQL: `brandGetReturn` */
+export interface IBrandGetReturn {
+  brand: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
 /** GraphQL: `chatEndReturn` */
 export interface IChatEndReturn {
   success: Maybe<boolean>;
@@ -2707,6 +2768,10 @@ export interface IMutation {
   adminAddRole: Maybe<IAdminAddRoleReturn>;
   adminAddUserRole: Maybe<IAdminAddUserRoleReturn>;
   adminAdminDelete: Maybe<IAdminAdminDeleteReturn>;
+  adminBrandInstanceCreate: Maybe<IAdminBrandInstanceCreateReturn>;
+  adminBrandInstanceRemove: Maybe<IAdminBrandInstanceRemoveReturn>;
+  adminBrandLogoUpload: Maybe<IAdminBrandLogoUploadReturn>;
+  adminBrandSave: Maybe<IAdminBrandSaveReturn>;
   adminCronRun: Maybe<IAdminCronRunReturn>;
   adminDocumentTemplateReset: Maybe<IAdminDocumentTemplateResetReturn>;
   adminDocumentTemplateSaveJsx: Maybe<IAdminDocumentTemplateSaveJsxReturn>;
@@ -2990,6 +3055,7 @@ export interface IMutation {
   userRelationRequest: Maybe<IUserRelationRequestReturn>;
   userRelationUnblock: Maybe<IUserRelationUnblockReturn>;
   userResetTeaser: Maybe<IUserResetTeaserReturn>;
+  userSetTeaserPosition: Maybe<IUserSetTeaserPositionReturn>;
   userTablesAnalysis: Maybe<IUserTablesAnalysisReturn>;
   userTablesCellStyle: Maybe<IUserTablesCellStyleReturn>;
   userTablesColumnAdd: Maybe<IUserTablesColumnAddReturn>;
@@ -3319,6 +3385,8 @@ export interface IQuery {
   DbResourceRead: Maybe<IDbResourceReadResult>;
   accountSelfLoad: Maybe<IAccountSelfLoad>;
   adminAdminList: Maybe<IAdminAdminListReturn>;
+  adminBrandGet: Maybe<IAdminBrandGetReturn>;
+  adminBrandInstances: Maybe<IAdminBrandInstancesReturn>;
   adminCronList: Maybe<IAdminCronListReturn>;
   adminCronRuns: Maybe<IAdminCronRunsReturn>;
   adminDbUsageEntities: Maybe<IAdminDbUsageEntitiesReturn>;
@@ -3413,6 +3481,7 @@ export interface IQuery {
   authInviteInfo: Maybe<IAuthInviteInfoReturn>;
   authSecurity: Maybe<IAuthSecurityReturn>;
   authSessions: Maybe<IAuthSessionsReturn>;
+  brandGet: Maybe<IBrandGetReturn>;
   chatList: Maybe<IChatListReturn>;
   chatMessages: Maybe<IChatMessagesReturn>;
   clientReadData: Maybe<IClientReadDataReturn>;
@@ -4623,6 +4692,7 @@ export interface IUserMetaData {
   role: Maybe<ScalarJSON>;
   settings: Maybe<IUserSettings>;
   superUser: Maybe<boolean>;
+  teaserPosition: Maybe<ScalarJSON>;
   teaserUrl: Maybe<string>;
   userType: Maybe<string>;
 }
@@ -4772,6 +4842,7 @@ export interface IUserProfileData {
   isAdmin: Maybe<boolean>;
   lastLogin: Maybe<string>;
   online: Maybe<boolean>;
+  teaserPosition: Maybe<ScalarJSON>;
   teaserUrl: Maybe<string>;
   userId: Maybe<string>;
   userType: Maybe<string>;
@@ -4871,6 +4942,11 @@ export interface IUserRelationUnblockReturn {
 
 /** GraphQL: `userResetTeaserReturn` */
 export interface IUserResetTeaserReturn {
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userSetTeaserPositionReturn` */
+export interface IUserSetTeaserPositionReturn {
   success: Maybe<boolean>;
 }
 

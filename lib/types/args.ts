@@ -74,6 +74,32 @@ export interface IMutationAdminAdminDeleteArgs {
   userId: ScalarID;
 }
 
+/** Arguments of `Mutation.adminBrandInstanceCreate` */
+export interface IMutationAdminBrandInstanceCreateArgs {
+  key: string;
+  name?: InputMaybe<string>;
+}
+
+/** Arguments of `Mutation.adminBrandInstanceRemove` */
+export interface IMutationAdminBrandInstanceRemoveArgs {
+  key: string;
+}
+
+/** Arguments of `Mutation.adminBrandLogoUpload` */
+export interface IMutationAdminBrandLogoUploadArgs {
+  file: Array<InputMaybe<ScalarUpload>>;
+  key: string;
+}
+
+/** Arguments of `Mutation.adminBrandSave` */
+export interface IMutationAdminBrandSaveArgs {
+  active?: InputMaybe<boolean>;
+  key: string;
+  name?: InputMaybe<string>;
+  subtitle?: InputMaybe<string>;
+  title?: InputMaybe<string>;
+}
+
 /** Arguments of `Mutation.adminCronRun` */
 export interface IMutationAdminCronRunArgs {
   name: string;
@@ -1671,6 +1697,12 @@ export interface IMutationUserRelationUnblockArgs {
   targetId: ScalarID;
 }
 
+/** Arguments of `Mutation.userSetTeaserPosition` */
+export interface IMutationUserSetTeaserPositionArgs {
+  x: number;
+  y: number;
+}
+
 /** Arguments of `Mutation.userTablesAnalysis` */
 export interface IMutationUserTablesAnalysisArgs {
   input?: InputMaybe<ScalarJSON>;
@@ -1859,6 +1891,11 @@ export interface IQueryAdminAdminListArgs {
   limit?: InputMaybe<number>;
   offset?: InputMaybe<number>;
   term?: InputMaybe<string>;
+}
+
+/** Arguments of `Query.adminBrandGet` */
+export interface IQueryAdminBrandGetArgs {
+  key: string;
 }
 
 /** Arguments of `Query.adminCronRuns` */

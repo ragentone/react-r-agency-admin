@@ -7,9 +7,9 @@
 
 | Bereich               | Anzahl |
 | --------------------- | -----: |
-| [Query](#query)       |    224 |
-| [Mutation](#mutation) |    327 |
-| Object-Types          |    606 |
+| [Query](#query)       |    227 |
+| [Mutation](#mutation) |    332 |
+| Object-Types          |    614 |
 | Interfaces            |      0 |
 | Unions                |      0 |
 | [Inputs](#inputs)     |     21 |
@@ -51,6 +51,19 @@ Query  ‹IQuery›
 │   ├── success: Boolean
 │   ├── total: Int
 │   └── users: JSON
+├── adminBrandGet: adminBrandGetReturn  ‹IAdminBrandGetReturn›
+│   ├── $key: String!
+│   ├── brand: JSON
+│   ├── error: String
+│   ├── field: String
+│   ├── instances: JSON
+│   └── success: Boolean
+├── adminBrandInstances: adminBrandInstancesReturn  ‹IAdminBrandInstancesReturn›
+│   ├── brand: JSON
+│   ├── error: String
+│   ├── field: String
+│   ├── instances: JSON
+│   └── success: Boolean
 ├── adminCronList: adminCronListReturn  ‹IAdminCronListReturn›
 │   ├── error: String
 │   ├── list: JSON
@@ -621,6 +634,10 @@ Query  ‹IQuery›
 │   ├── field: String
 │   ├── retryAfter: Int
 │   ├── sessions: JSON
+│   └── success: Boolean
+├── brandGet: brandGetReturn  ‹IBrandGetReturn›
+│   ├── brand: JSON
+│   ├── error: String
 │   └── success: Boolean
 ├── chatList: chatListReturn  ‹IChatListReturn›
 │   ├── list: JSON
@@ -1356,6 +1373,7 @@ Query  ‹IQuery›
 │       │   ├── showLastSeen: Boolean
 │       │   └── showReadReceipts: Boolean
 │       ├── superUser: Boolean
+│       ├── teaserPosition: JSON
 │       ├── teaserUrl: String
 │       └── userType: String
 ├── userHasAccess: userHasAccessReturn  ‹IUserHasAccessReturn›
@@ -1404,6 +1422,7 @@ Query  ‹IQuery›
 │   │   │   ├── showLastSeen: Boolean
 │   │   │   └── showReadReceipts: Boolean
 │   │   ├── superUser: Boolean
+│   │   ├── teaserPosition: JSON
 │   │   ├── teaserUrl: String
 │   │   └── userType: String
 │   ├── refreshToken: String
@@ -1490,6 +1509,7 @@ Query  ‹IQuery›
 │   │   ├── isAdmin: Boolean
 │   │   ├── lastLogin: String
 │   │   ├── online: Boolean
+│   │   ├── teaserPosition: JSON
 │   │   ├── teaserUrl: String
 │   │   ├── userId: String
 │   │   └── userType: String
@@ -1664,6 +1684,40 @@ Mutation  ‹IMutation›
 │   └── success: Boolean
 ├── adminAdminDelete: adminAdminDeleteReturn  ‹IAdminAdminDeleteReturn›
 │   ├── $userId: ID!
+│   └── success: Boolean
+├── adminBrandInstanceCreate: adminBrandInstanceCreateReturn  ‹IAdminBrandInstanceCreateReturn›
+│   ├── $key: String!
+│   ├── $name: String
+│   ├── brand: JSON
+│   ├── error: String
+│   ├── field: String
+│   ├── instances: JSON
+│   └── success: Boolean
+├── adminBrandInstanceRemove: adminBrandInstanceRemoveReturn  ‹IAdminBrandInstanceRemoveReturn›
+│   ├── $key: String!
+│   ├── brand: JSON
+│   ├── error: String
+│   ├── field: String
+│   ├── instances: JSON
+│   └── success: Boolean
+├── adminBrandLogoUpload: adminBrandLogoUploadReturn  ‹IAdminBrandLogoUploadReturn›
+│   ├── $file: [Upload]!
+│   ├── $key: String!
+│   ├── brand: JSON
+│   ├── error: String
+│   ├── field: String
+│   ├── instances: JSON
+│   └── success: Boolean
+├── adminBrandSave: adminBrandSaveReturn  ‹IAdminBrandSaveReturn›
+│   ├── $active: Boolean
+│   ├── $key: String!
+│   ├── $name: String
+│   ├── $subtitle: String
+│   ├── $title: String
+│   ├── brand: JSON
+│   ├── error: String
+│   ├── field: String
+│   ├── instances: JSON
 │   └── success: Boolean
 ├── adminCronRun: adminCronRunReturn  ‹IAdminCronRunReturn›
 │   ├── $name: String!
@@ -3475,6 +3529,7 @@ Mutation  ‹IMutation›
 │   │   │   ├── showLastSeen: Boolean
 │   │   │   └── showReadReceipts: Boolean
 │   │   ├── superUser: Boolean
+│   │   ├── teaserPosition: JSON
 │   │   ├── teaserUrl: String
 │   │   └── userType: String
 │   ├── success: Boolean
@@ -3588,6 +3643,10 @@ Mutation  ‹IMutation›
 │   │   └── targetId: String
 │   └── success: Boolean
 ├── userResetTeaser: userResetTeaserReturn  ‹IUserResetTeaserReturn›
+│   └── success: Boolean
+├── userSetTeaserPosition: userSetTeaserPositionReturn  ‹IUserSetTeaserPositionReturn›
+│   ├── $x: Float!
+│   ├── $y: Float!
 │   └── success: Boolean
 ├── userTablesAnalysis: userTablesAnalysisReturn  ‹IUserTablesAnalysisReturn›
 │   ├── $input: JSON
@@ -3891,6 +3950,12 @@ Inputs
 | `adminAddUserRoleReturn`                  | Object | `IAdminAddUserRoleReturn`                  | `objects.ts` |                                                                                  |
 | `adminAdminDeleteReturn`                  | Object | `IAdminAdminDeleteReturn`                  | `objects.ts` |                                                                                  |
 | `adminAdminListReturn`                    | Object | `IAdminAdminListReturn`                    | `objects.ts` |                                                                                  |
+| `adminBrandGetReturn`                     | Object | `IAdminBrandGetReturn`                     | `objects.ts` |                                                                                  |
+| `adminBrandInstanceCreateReturn`          | Object | `IAdminBrandInstanceCreateReturn`          | `objects.ts` |                                                                                  |
+| `adminBrandInstanceRemoveReturn`          | Object | `IAdminBrandInstanceRemoveReturn`          | `objects.ts` |                                                                                  |
+| `adminBrandInstancesReturn`               | Object | `IAdminBrandInstancesReturn`               | `objects.ts` |                                                                                  |
+| `adminBrandLogoUploadReturn`              | Object | `IAdminBrandLogoUploadReturn`              | `objects.ts` |                                                                                  |
+| `adminBrandSaveReturn`                    | Object | `IAdminBrandSaveReturn`                    | `objects.ts` |                                                                                  |
 | `adminCronListReturn`                     | Object | `IAdminCronListReturn`                     | `objects.ts` |                                                                                  |
 | `adminCronRunReturn`                      | Object | `IAdminCronRunReturn`                      | `objects.ts` |                                                                                  |
 | `adminCronRunsReturn`                     | Object | `IAdminCronRunsReturn`                     | `objects.ts` |                                                                                  |
@@ -4150,6 +4215,7 @@ Inputs
 | `authTotpReturn`                          | Object | `IAuthTotpReturn`                          | `objects.ts` |                                                                                  |
 | `authTotpSetupReturn`                     | Object | `IAuthTotpSetupReturn`                     | `objects.ts` |                                                                                  |
 | `Boolean`                                 | Scalar | –                                          | built-in     | The `Boolean` scalar type represents `true` or `false`.                          |
+| `brandGetReturn`                          | Object | `IBrandGetReturn`                          | `objects.ts` |                                                                                  |
 | `chatEndReturn`                           | Object | `IChatEndReturn`                           | `objects.ts` |                                                                                  |
 | `chatListReturn`                          | Object | `IChatListReturn`                          | `objects.ts` |                                                                                  |
 | `chatMessagesReturn`                      | Object | `IChatMessagesReturn`                      | `objects.ts` |                                                                                  |
@@ -4472,6 +4538,7 @@ Inputs
 | `userRelationSuggestionsReturn`           | Object | `IUserRelationSuggestionsReturn`           | `objects.ts` |                                                                                  |
 | `userRelationUnblockReturn`               | Object | `IUserRelationUnblockReturn`               | `objects.ts` |                                                                                  |
 | `userResetTeaserReturn`                   | Object | `IUserResetTeaserReturn`                   | `objects.ts` |                                                                                  |
+| `userSetTeaserPositionReturn`             | Object | `IUserSetTeaserPositionReturn`             | `objects.ts` |                                                                                  |
 | `userSettings`                            | Object | `IUserSettings`                            | `objects.ts` |                                                                                  |
 | `userSettingsInput`                       | Input  | `IUserSettingsInput`                       | `inputs.ts`  |                                                                                  |
 | `userTablesAnalysisReturn`                | Object | `IUserTablesAnalysisReturn`                | `objects.ts` |                                                                                  |

@@ -26,7 +26,11 @@
     "network": "No connection to the runtime.",
     "brand_logo_invalid": "The file is not a valid logo.",
     "brand_logo_too_large": "The logo is too large.",
-    "logo_prepare": "The logo could not be prepared."
+    "logo_prepare": "The logo could not be prepared.",
+    "instance_invalid": "The domain is not valid, e.g. customer.example.com.",
+    "instance_exists": "This domain already has an instance.",
+    "instance_limit": "The instance limit is reached.",
+    "instance_not_found": "The instance no longer exists."
   },
   "texts": {
     "section": "Title and subtitle"
@@ -35,5 +39,29 @@
     "label": "Title",
     "placeholder": "r-agency",
     "hint": "Text or a text block with { }. Empty: default title."
+  },
+  "instance": {
+    "section": "Instance",
+    "name": "Name",
+    "active": "Active",
+    "activeHint": "Inactive: the domain shows the app defaults.",
+    "remove": "Delete",
+    "removeTitle": "Delete instance {{key}}?",
+    "removeText": "The logo link, title and subtitle of this instance are lost. This cannot be undone.",
+    "createTitle": "New instance",
+    "create": "Create",
+    "domain": "Domain",
+    "off": "Off",
+    "hint": "Each domain has its own instance. Domains without an instance show the app defaults.",
+    "back": "Back to instances",
+    "emptyTitle": "No instance yet",
+    "emptyText": "Use the plus to create an instance for a domain. Domains without an instance show the app defaults.",
+    "on": "On"
+  },
+  "column": {
+    "name": "Name",
+    "domain": "Domain",
+    "title": "Title",
+    "status": "Status"
   }
 }

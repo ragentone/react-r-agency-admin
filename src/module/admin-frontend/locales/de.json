@@ -26,7 +26,11 @@
     "network": "Keine Verbindung zur Runtime.",
     "brand_logo_invalid": "Die Datei ist kein gültiges Logo.",
     "brand_logo_too_large": "Das Logo ist zu groß.",
-    "logo_prepare": "Das Logo konnte nicht vorbereitet werden."
+    "logo_prepare": "Das Logo konnte nicht vorbereitet werden.",
+    "instance_invalid": "Die Domain ist ungültig, z. B. kunde.example.com.",
+    "instance_exists": "Für diese Domain gibt es schon eine Instanz.",
+    "instance_limit": "Das Limit an Instanzen ist erreicht.",
+    "instance_not_found": "Die Instanz gibt es nicht mehr."
   },
   "texts": {
     "section": "Titel und Untertitel"
@@ -35,5 +39,29 @@
     "label": "Titel",
     "placeholder": "r-agency",
     "hint": "Text oder Textbaustein mit { }. Leer: Standardtitel."
+  },
+  "instance": {
+    "section": "Instanz",
+    "name": "Name",
+    "active": "Aktiv",
+    "activeHint": "Inaktiv: Die Domain zeigt die Standardwerte der App.",
+    "remove": "Löschen",
+    "removeTitle": "Instanz {{key}} löschen?",
+    "removeText": "Logo-Verweis, Titel und Untertitel dieser Instanz gehen verloren. Das lässt sich nicht rückgängig machen.",
+    "createTitle": "Neue Instanz",
+    "create": "Anlegen",
+    "domain": "Domain",
+    "off": "Aus",
+    "hint": "Jede Domain hat ihre eigene Instanz. Domains ohne Instanz zeigen die Standardwerte der App.",
+    "back": "Zurück zu den Instanzen",
+    "emptyTitle": "Noch keine Instanz",
+    "emptyText": "Lege mit dem Plus eine Instanz für eine Domain an. Domains ohne Instanz zeigen die Standardwerte der App.",
+    "on": "An"
+  },
+  "column": {
+    "name": "Name",
+    "domain": "Domain",
+    "title": "Titel",
+    "status": "Status"
   }
 }
