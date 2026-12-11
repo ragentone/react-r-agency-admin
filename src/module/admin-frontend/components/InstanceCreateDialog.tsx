@@ -17,6 +17,7 @@ export const InstanceCreateDialog: React.FC<{
   const [key, setKey] = useState('');
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
+  const valid = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(key.trim());
 
   const create = async () => {
     setBusy(true);
@@ -37,7 +38,7 @@ export const InstanceCreateDialog: React.FC<{
       onOpenChange={onOpenChange}
       title={t('instance.createTitle')}
       footer={
-        <AdminButton loading={busy} disabled={!key.trim()} onClick={create}>
+        <AdminButton loading={busy} disabled={!valid} onClick={create}>
           {t('instance.create')}
         </AdminButton>
       }
@@ -46,6 +47,7 @@ export const InstanceCreateDialog: React.FC<{
         <AdminInput
           id="instance-key"
           label={t('instance.domain')}
+          description={key && !valid ? t('errors.instance_invalid') : t('instance.domainHint')}
           placeholder="kunde.example.com"
           value={key}
           maxLength={190}

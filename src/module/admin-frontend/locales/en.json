@@ -60,7 +60,10 @@
     "emptyText": "Use the plus to create an instance for a domain. Domains without an instance show the app defaults.",
     "on": "On",
     "danger": "Danger zone",
-    "domainHint": "The domain is the key of the instance and cannot be changed."
+    "domainHint": "The domain is the key of the instance and cannot be changed.",
+    "deactivateTitle": "Deactivate instance {{key}}?",
+    "deactivateText": "After saving, the domain shows the app's default values.",
+    "deactivate": "Deactivate"
   },
   "column": {
     "name": "Name",
@@ -79,6 +82,15 @@
     "textPlaceholder": "We'll be right back.",
     "until": "Expected end",
     "untilHint": "Optional. Shown on the maintenance page.",
-    "badge": "Maintenance"
+    "badge": "Maintenance",
+    "untilPast": "The end lies in the past. Set a new date or leave it empty.",
+    "untilDate": "Choose date",
+    "untilTime": "Time",
+    "untilClear": "Remove end"
+  },
+  "unsaved": {
+    "title": "Unsaved changes",
+    "text": "Discard your changes and go back to the overview?",
+    "discard": "Discard"
   }
 }

@@ -60,7 +60,10 @@
     "emptyText": "Lege mit dem Plus eine Instanz für eine Domain an. Domains ohne Instanz zeigen die Standardwerte der App.",
     "on": "An",
     "danger": "Gefahrenbereich",
-    "domainHint": "Die Domain ist der Schlüssel der Instanz und lässt sich nicht ändern."
+    "domainHint": "Die Domain ist der Schlüssel der Instanz und lässt sich nicht ändern.",
+    "deactivateTitle": "Instanz {{key}} deaktivieren?",
+    "deactivateText": "Nach dem Speichern zeigt die Domain die Standardwerte der App.",
+    "deactivate": "Deaktivieren"
   },
   "column": {
     "name": "Name",
@@ -79,6 +82,15 @@
     "textPlaceholder": "Wir sind gleich wieder da.",
     "until": "Voraussichtliches Ende",
     "untilHint": "Optional. Wird auf der Wartungsseite angezeigt.",
-    "badge": "Wartung"
+    "badge": "Wartung",
+    "untilPast": "Das Ende liegt in der Vergangenheit. Neues Datum setzen oder leer lassen.",
+    "untilDate": "Datum wählen",
+    "untilTime": "Uhrzeit",
+    "untilClear": "Ende entfernen"
+  },
+  "unsaved": {
+    "title": "Ungespeicherte Änderungen",
+    "text": "Änderungen verwerfen und zurück zur Übersicht?",
+    "discard": "Verwerfen"
   }
 }

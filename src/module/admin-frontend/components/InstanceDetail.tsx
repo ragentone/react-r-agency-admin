@@ -1,5 +1,5 @@
-import { AdminButton, AdminPage } from '@ui/admin-kit';
-import React from 'react';
+import { AdminButton, AdminConfirm, AdminPage } from '@ui/admin-kit';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { IAdminBrand } from '../api';
@@ -13,13 +13,15 @@ export const InstanceDetail: React.FC<{ instance: IAdminBrand; onBack: () => voi
 }) => {
   const { t } = useTranslation('admin-frontend');
   const editor = useInstanceEditor(instance, onBack);
+  const [leaving, setLeaving] = useState(false);
+  const back = () => (editor.dirty ? setLeaving(true) : onBack());
 
   return (
     <AdminPage
       title={editor.saved.name || instance.key}
       description={instance.key}
       width="narrow"
-      onBack={onBack}
+      onBack={back}
       backLabel={t('instance.back')}
       footerAlign="right"
       footer={
@@ -34,6 +36,15 @@ export const InstanceDetail: React.FC<{ instance: IAdminBrand; onBack: () => voi
       }
     >
       <InstanceEditor editor={editor} />
+      <AdminConfirm
+        open={leaving}
+        onOpenChange={setLeaving}
+        title={t('unsaved.title')}
+        description={t('unsaved.text')}
+        confirmLabel={t('unsaved.discard')}
+        destructive
+        onConfirm={() => onBack()}
+      />
     </AdminPage>
   );
 };

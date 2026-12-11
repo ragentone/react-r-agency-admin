@@ -15,6 +15,7 @@ export const InstanceEditor: React.FC<{ editor: IInstanceEditor }> = ({ editor }
   const { t } = useTranslation('admin-frontend');
   const { brand, patch } = editor;
   const [confirm, setConfirm] = useState(false);
+  const [deactivate, setDeactivate] = useState(false);
 
   return (
     <div className="flex flex-col divide-y divide-border/50 [&>section]:py-6 [&>section:first-child]:pt-0 [&>section:last-child]:pb-0">
@@ -38,7 +39,7 @@ export const InstanceEditor: React.FC<{ editor: IInstanceEditor }> = ({ editor }
           checked={brand.active}
           label={t('instance.active')}
           description={t('instance.activeHint')}
-          onChange={active => patch({ active })}
+          onChange={active => (active ? patch({ active }) : setDeactivate(true))}
         />
       </AdminSection>
       <BrandLogoField
@@ -83,6 +84,18 @@ export const InstanceEditor: React.FC<{ editor: IInstanceEditor }> = ({ editor }
         confirmLabel={t('instance.remove')}
         destructive
         onConfirm={editor.remove}
+      />
+      <AdminConfirm
+        open={deactivate}
+        onOpenChange={setDeactivate}
+        title={t('instance.deactivateTitle', { key: brand.key })}
+        description={t('instance.deactivateText')}
+        confirmLabel={t('instance.deactivate')}
+        destructive
+        onConfirm={() => {
+          patch({ active: false });
+          setDeactivate(false);
+        }}
       />
     </div>
   );
