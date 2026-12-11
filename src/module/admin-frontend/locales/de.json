@@ -31,7 +31,8 @@
     "instance_invalid": "Die Domain ist ungültig, z. B. kunde.example.com.",
     "instance_exists": "Für diese Domain gibt es schon eine Instanz.",
     "instance_limit": "Das Limit an Instanzen ist erreicht.",
-    "instance_not_found": "Die Instanz gibt es nicht mehr."
+    "instance_not_found": "Die Instanz gibt es nicht mehr.",
+    "maintenance_until_invalid": "Das Datum für das Ende ist ungültig."
   },
   "texts": {
     "section": "Titel und Untertitel"
@@ -66,5 +67,18 @@
     "domain": "Domain",
     "title": "Titel",
     "status": "Status"
+  },
+  "maintenance": {
+    "section": "Wartungsmodus",
+    "hint": "Besucher sehen eine Wartungsseite statt der App. Angemeldete Admins kommen weiter durch.",
+    "enabled": "Wartungsmodus",
+    "enabledHint": "Wirkt nur, wenn die Instanz aktiv ist, sobald du speicherst.",
+    "activeNotice": "Aktiv: Besucher dieser Domain sehen nach dem Speichern die Wartungsseite.",
+    "text": "Meldung",
+    "textHint": "Text oder Textbaustein mit { }. Leer: Standardtext.",
+    "textPlaceholder": "Wir sind gleich wieder da.",
+    "until": "Voraussichtliches Ende",
+    "untilHint": "Optional. Wird auf der Wartungsseite angezeigt.",
+    "badge": "Wartung"
   }
 }

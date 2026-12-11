@@ -49,12 +49,15 @@ export const InstanceTable: React.FC<{
       {
         id: 'status',
         header: t('column.status'),
-        cell: instance => (
-          <AdminStatusBadge
-            tone={instance.active ? 'success' : 'default'}
-            label={t(instance.active ? 'instance.on' : 'instance.off')}
-          />
-        ),
+        cell: instance =>
+          instance.active && instance.maintenance ? (
+            <AdminStatusBadge tone="warning" label={t('maintenance.badge')} />
+          ) : (
+            <AdminStatusBadge
+              tone={instance.active ? 'success' : 'default'}
+              label={t(instance.active ? 'instance.on' : 'instance.off')}
+            />
+          ),
       },
     ],
     [t]

@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import { BRAND_NAME_MAX } from '../const';
 import { BrandLogoField } from './BrandLogoField';
 import { BrandTextField } from './BrandTextField';
+import { MaintenanceSection } from './MaintenanceSection';
 import type { IInstanceEditor } from './use-instance-editor';
 
 /** Form of one instance: sections divided by thin lines, danger zone last. Save sits in the page footer. */
@@ -52,6 +53,14 @@ export const InstanceEditor: React.FC<{ editor: IInstanceEditor }> = ({ editor }
         subtitle={brand.subtitle}
         onTitle={title => patch({ title })}
         onSubtitle={subtitle => patch({ subtitle })}
+      />
+      <MaintenanceSection
+        enabled={brand.maintenance}
+        text={brand.maintenanceText}
+        until={brand.maintenanceUntil}
+        onEnabled={maintenance => patch({ maintenance })}
+        onText={maintenanceText => patch({ maintenanceText })}
+        onUntil={maintenanceUntil => patch({ maintenanceUntil })}
       />
       <AdminSection title={t('instance.danger')} description={t('instance.removeText')}>
         <div>

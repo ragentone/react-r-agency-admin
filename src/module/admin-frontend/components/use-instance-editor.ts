@@ -4,7 +4,15 @@ import { toast } from 'sonner';
 
 import { AdminBrandApi, type IAdminBrand } from '../api';
 
-const EDITABLE = ['name', 'active', 'title', 'subtitle'] as const;
+const EDITABLE = [
+  'name',
+  'active',
+  'title',
+  'subtitle',
+  'maintenance',
+  'maintenanceText',
+  'maintenanceUntil',
+] as const;
 
 /** Draft of one instance: edits, pending logo, save (logo first, then fields) and remove. */
 export const useInstanceEditor = (instance: IAdminBrand, onRemoved: () => void) => {
@@ -37,6 +45,9 @@ export const useInstanceEditor = (instance: IAdminBrand, onRemoved: () => void) 
         active: brand.active,
         title: brand.title,
         subtitle: brand.subtitle,
+        maintenance: brand.maintenance,
+        maintenanceText: brand.maintenanceText,
+        maintenanceUntil: brand.maintenanceUntil ?? '',
       });
       if (result.ok) next = result.brand;
       else error = result.error;

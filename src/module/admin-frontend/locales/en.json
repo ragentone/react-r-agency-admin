@@ -31,7 +31,8 @@
     "instance_invalid": "The domain is not valid, e.g. customer.example.com.",
     "instance_exists": "This domain already has an instance.",
     "instance_limit": "The instance limit is reached.",
-    "instance_not_found": "The instance no longer exists."
+    "instance_not_found": "The instance no longer exists.",
+    "maintenance_until_invalid": "The end date is invalid."
   },
   "texts": {
     "section": "Title and subtitle"
@@ -66,5 +67,18 @@
     "domain": "Domain",
     "title": "Title",
     "status": "Status"
+  },
+  "maintenance": {
+    "section": "Maintenance mode",
+    "hint": "Visitors see a maintenance page instead of the app. Signed-in admins can still get through.",
+    "enabled": "Maintenance mode",
+    "enabledHint": "Only applies while the instance is active, as soon as you save.",
+    "activeNotice": "Active: visitors of this domain see the maintenance page after saving.",
+    "text": "Message",
+    "textHint": "Text or text block with { }. Empty: default text.",
+    "textPlaceholder": "We'll be right back.",
+    "until": "Expected end",
+    "untilHint": "Optional. Shown on the maintenance page.",
+    "badge": "Maintenance"
   }
 }

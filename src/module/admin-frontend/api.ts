@@ -10,6 +10,11 @@ export interface IAdminBrand {
   /** Text with `{{i18n:key}}` tokens; empty = the frontend default. */
   title: string;
   subtitle: string;
+  maintenance: boolean;
+  /** Text with `{{i18n:key}}` tokens; empty = the frontend default text. */
+  maintenanceText: string;
+  /** Expected end (ISO 8601), null = unknown. */
+  maintenanceUntil: string | null;
 }
 
 export type BrandResult = { ok: true; brand: IAdminBrand } | { ok: false; error: string };
@@ -30,8 +35,14 @@ const GetQuery = parse(`
   query AdminBrandGet($key: String!) { adminBrandGet(key: $key) { ${FIELDS} } }
 `);
 const SaveMutation = parse(`
-  mutation AdminBrandSave($key: String!, $name: String, $active: Boolean, $title: String, $subtitle: String) {
-    adminBrandSave(key: $key, name: $name, active: $active, title: $title, subtitle: $subtitle) { ${FIELDS} }
+  mutation AdminBrandSave(
+    $key: String!, $name: String, $active: Boolean, $title: String, $subtitle: String,
+    $maintenance: Boolean, $maintenanceText: String, $maintenanceUntil: String
+  ) {
+    adminBrandSave(
+      key: $key, name: $name, active: $active, title: $title, subtitle: $subtitle,
+      maintenance: $maintenance, maintenanceText: $maintenanceText, maintenanceUntil: $maintenanceUntil
+    ) { ${FIELDS} }
   }
 `);
 const LogoMutation = parse(`
@@ -90,7 +101,10 @@ export const AdminBrandApi = {
   get: (key: string) => one('query', GetQuery, 'adminBrandGet', { key }),
   save: (
     key: string,
-    values: { name?: string; active?: boolean; title?: string; subtitle?: string }
+    values: Partial<Omit<IAdminBrand, 'key' | 'logoUrl' | 'maintenanceUntil'>> & {
+      /** ISO 8601, empty string = no end. */
+      maintenanceUntil?: string;
+    }
   ) => one('mutate', SaveMutation, 'adminBrandSave', { key, ...values }),
   uploadLogo: (key: string, file: File) =>
     one('mutate', LogoMutation, 'adminBrandLogoUpload', { key, file: [file] }),
