@@ -1,20 +1,22 @@
+import { AppDrawer } from '@ui/patterns/drawer';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@ui/shad-cn/components/dropdown-menu.tsx';
-import { ArrowDown, ArrowUp, Copy, Ellipsis, Eye, EyeOff } from 'lucide-react';
-import React from 'react';
+import { ArrowDown, ArrowUp, Copy, Ellipsis, Eye, EyeOff, Trash2 } from 'lucide-react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { SHOP_BLOCK_ICONS } from '../block.icons';
 import type { IShopBlock } from '../block.types';
 
-export type ShopBlockAction = 'up' | 'down' | 'copy' | 'toggle';
+export type ShopBlockAction = 'up' | 'down' | 'copy' | 'toggle' | 'delete';
 
-/** Tap to edit (and delete there); order and visibility in the "…" menu. */
+/** Tap to edit; order, visibility and delete in the "…" menu. */
 export const ShopBlockRow: React.FC<{
   block: IShopBlock;
   first: boolean;
@@ -25,6 +27,8 @@ export const ShopBlockRow: React.FC<{
   onAction: (action: ShopBlockAction) => void;
 }> = ({ block, first, last, full, disabled, onEdit, onAction }) => {
   const { t } = useTranslation('shop');
+  const { t: tBase } = useTranslation('base');
+  const [confirming, setConfirming] = useState(false);
   const Icon = SHOP_BLOCK_ICONS[block.type];
   const name = block.title || t(`home.types.${block.type}`);
   // The article list can only be moved.
@@ -43,6 +47,7 @@ export const ShopBlockRow: React.FC<{
     },
   ] as const;
   const actions = fixed ? order : [...order, ...others];
+  const select = (key: ShopBlockAction) => (key === 'delete' ? setConfirming(true) : onAction(key));
 
   return (
     <div className="flex items-center border-b border-border/50 pr-2">
@@ -80,14 +85,53 @@ export const ShopBlockRow: React.FC<{
               key={key}
               className="min-h-11"
               disabled={off}
-              onSelect={() => onAction(key)}
+              onSelect={() => select(key)}
             >
               <ActionIcon />
               {t(label)}
             </DropdownMenuItem>
           ))}
+          {!fixed && (
+            <>
+              <DropdownMenuSeparator className="bg-border/50" />
+              <DropdownMenuItem
+                variant="destructive"
+                className="min-h-11"
+                onSelect={() => select('delete')}
+              >
+                <Trash2 />
+                {t('delete')}
+              </DropdownMenuItem>
+            </>
+          )}
         </DropdownMenuContent>
       </DropdownMenu>
+      <AppDrawer
+        open={confirming}
+        onOpenChange={setConfirming}
+        size="auto"
+        title={t('home.deleteTitle')}
+        footer={
+          <div className="grid grid-cols-2 gap-2">
+            <Button type="button" variant="outline" size="xl" onClick={() => setConfirming(false)}>
+              {tBase('confirm.cancel')}
+            </Button>
+            <Button
+              type="button"
+              variant="destructive"
+              size="xl"
+              onClick={() => {
+                setConfirming(false);
+                onAction('delete');
+              }}
+            >
+              {t('delete')}
+            </Button>
+          </div>
+        }
+      >
+        <p className="px-4 py-2 text-body text-muted-foreground">{name}</p>
+      </AppDrawer>
     </div>
   );
 };

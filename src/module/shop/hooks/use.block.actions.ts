@@ -23,7 +23,8 @@ export const useBlockActions = (admin: ShopLayoutAdmin) => {
     const next = [...(admin.layout?.blocks ?? [])];
     const block = next[index];
     if (!block) return;
-    if (action === 'copy') next.splice(index + 1, 0, { ...block, id: crypto.randomUUID() });
+    if (action === 'delete') next.splice(index, 1);
+    else if (action === 'copy') next.splice(index + 1, 0, { ...block, id: crypto.randomUUID() });
     else if (action === 'toggle') next[index] = { ...block, active: !block.active };
     else {
       next.splice(index, 1);
