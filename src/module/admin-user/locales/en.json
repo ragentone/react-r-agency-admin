@@ -41,6 +41,19 @@
     "open": "Edit roles of {{user}}",
     "idleTitle": "Search users",
     "idle": "Type at least {{count}} characters – name, e-mail or ID.",
+    "testPush": {
+      "title": "Test notification",
+      "message": "This is a test message.",
+      "action": "Send test push",
+      "sent": "Delivered: {{app}} app · {{web}} browser",
+      "failed": "Sending failed.",
+      "reason": {
+        "disabled": "App push is not set up on the server.",
+        "no_device": "No phone registered.",
+        "signed_out": "Nobody is signed in on the registered phones.",
+        "rejected": "Google rejected the message (see server log)."
+      }
+    },
     "forceDelete": {
       "hint": "Permanently deletes the account and its data. The user is signed out everywhere.",
       "action": "Force delete user",

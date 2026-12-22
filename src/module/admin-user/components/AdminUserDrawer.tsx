@@ -9,6 +9,7 @@ import { AdminRoleEditor } from './AdminRoleEditor';
 import { AdminUserDeletePanel } from './AdminUserDeletePanel';
 import { AdminUserForceDeletePanel } from './AdminUserForceDeletePanel';
 import { AdminUserHeader } from './AdminUserHeader';
+import { AdminUserTestPushPanel } from './AdminUserTestPushPanel';
 
 export interface IAdminUserDrawerProps {
   open: boolean;
@@ -23,7 +24,7 @@ export interface IAdminUserDrawerProps {
   onForceDeleted?: (user: IAdminUser) => void;
 }
 
-/** Right drawer: one user – roles, ban and deletion. Closing is blocked while saving. */
+/** Right drawer: one user – roles, test push, ban and deletion. Closing is blocked while saving. */
 export const AdminUserDrawer: React.FC<IAdminUserDrawerProps> = ({
   open,
   onOpenChange,
@@ -57,6 +58,7 @@ export const AdminUserDrawer: React.FC<IAdminUserDrawerProps> = ({
         <div className="flex flex-col gap-6">
           <AdminUserHeader user={user} />
           <AdminRoleEditor user={user} saving={saving} onUpdate={onUpdate} onChanged={onChanged} />
+          <AdminUserTestPushPanel key={`push-${user.id}`} user={user} />
           {canDelete && onDeleted && <AdminUserDeletePanel user={user} onDeleted={onDeleted} />}
           {canForceDelete && onForceDeleted && (
             <AdminUserForceDeletePanel user={user} onDeleted={onForceDeleted} />

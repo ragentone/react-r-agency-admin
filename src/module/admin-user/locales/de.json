@@ -41,6 +41,19 @@
     "open": "Rollen von {{user}} bearbeiten",
     "idleTitle": "Benutzer suchen",
     "idle": "Gib mindestens {{count}} Zeichen ein – Name, E-Mail oder ID.",
+    "testPush": {
+      "title": "Test-Benachrichtigung",
+      "message": "Dies ist eine Test-Nachricht.",
+      "action": "Test-Push senden",
+      "sent": "Zugestellt: {{app}} App · {{web}} Browser",
+      "failed": "Senden hat nicht geklappt.",
+      "reason": {
+        "disabled": "App-Push ist auf dem Server nicht eingerichtet.",
+        "no_device": "Kein Handy registriert.",
+        "signed_out": "Auf den registrierten Handys ist niemand angemeldet.",
+        "rejected": "Google hat die Nachricht abgelehnt (siehe Server-Log)."
+      }
+    },
     "forceDelete": {
       "hint": "Löscht das Konto samt Daten endgültig. Der Benutzer wird überall abgemeldet.",
       "action": "Benutzer endgültig löschen",
