@@ -13,26 +13,35 @@ export const AdminUserTestPushPanel: React.FC<{ user: IAdminUser }> = ({ user })
   const [message, setMessage] = useState(() => t('users.testPush.message'));
   const [result, setResult] = useState<ITestPushResult | string | null>(null);
 
-  const submit = async (event: React.FormEvent) => {
-    event.preventDefault();
+  const disabled = sending || !message.trim();
+
+  const submit = async () => {
+    if (disabled) return;
     setResult(null);
     setResult(await send(user.id, message.trim()));
   };
 
+  // No own <form>: the drawer already is one, and forms must not be nested.
   return (
-    <form className="flex flex-col gap-3 border-t border-border/50 pt-4" onSubmit={submit}>
+    <div className="flex flex-col gap-3 border-t border-border/50 pt-4">
       <AdminInput
         label={t('users.testPush.title')}
         value={message}
         maxLength={200}
         enterKeyHint="send"
         onChange={event => setMessage(event.target.value)}
+        onKeyDown={event => {
+          if (event.key !== 'Enter') return;
+          event.preventDefault();
+          void submit();
+        }}
       />
       <AdminButton
-        type="submit"
+        type="button"
+        onClick={() => void submit()}
         variant="outline"
         fullWidth
-        disabled={sending || !message.trim()}
+        disabled={disabled}
         icon={<Bell className="size-4" aria-hidden="true" />}
       >
         {t('users.testPush.action')}
@@ -46,6 +55,6 @@ export const AdminUserTestPushPanel: React.FC<{ user: IAdminUser }> = ({ user })
           </>
         )}
       </div>
-    </form>
+    </div>
   );
 };
