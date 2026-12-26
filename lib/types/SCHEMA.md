@@ -7,12 +7,12 @@
 
 | Bereich               | Anzahl |
 | --------------------- | -----: |
-| [Query](#query)       |    227 |
-| [Mutation](#mutation) |    332 |
-| Object-Types          |    614 |
+| [Query](#query)       |    180 |
+| [Mutation](#mutation) |    275 |
+| Object-Types          |    513 |
 | Interfaces            |      0 |
 | Unions                |      0 |
-| [Inputs](#inputs)     |     21 |
+| [Inputs](#inputs)     |     23 |
 | Enums                 |      5 |
 | Scalars               |     10 |
 
@@ -22,16 +22,28 @@
 Query  ‹IQuery›
 ├── accountSelfLoad: accountSelfLoad  ‹IAccountSelfLoad›
 │   └── account: userAccount  ‹IUserAccount›
+│       ├── addresses: JSON
 │       ├── age: Int
 │       ├── alias: String!
 │       ├── avatarUrl: String
 │       ├── birthday: String
+│       ├── career: JSON
 │       ├── description: userDescription  ‹IUserDescription›
 │       │   └── html: String
 │       ├── details: userDetails  ‹IUserDetails›
 │       │   ├── firstname: String
 │       │   └── lastname: String
 │       ├── email: String!
+│       ├── extra: userExtra  ‹IUserExtra›
+│       │   ├── contactRequests: String
+│       │   ├── headline: String
+│       │   ├── location: String
+│       │   ├── phone: String
+│       │   ├── status: String
+│       │   ├── statusUntil: String
+│       │   ├── visibility: userExtraVisibility  ‹IUserExtraVisibility›
+│       │   │   └── …
+│       │   └── website: String
 │       ├── gender: String
 │       ├── id: String!
 │       ├── lastLogin: DateTime
@@ -334,181 +346,6 @@ Query  ‹IQuery›
 │   ├── settings: JSON
 │   ├── sitemap: JSON
 │   └── success: Boolean
-├── adminShopCategoryList: adminShopCategoryListReturn  ‹IAdminShopCategoryListReturn›
-│   ├── categories: JSON
-│   ├── error: String
-│   ├── field: String
-│   └── success: Boolean
-├── adminShopChannelList: adminShopChannelListReturn  ‹IAdminShopChannelListReturn›
-│   ├── channels: JSON
-│   ├── error: String
-│   ├── field: String
-│   └── success: Boolean
-├── adminShopCheckoutList: adminShopCheckoutListReturn  ‹IAdminShopCheckoutListReturn›
-│   ├── error: String
-│   ├── field: String
-│   ├── payments: JSON
-│   ├── shippings: JSON
-│   └── success: Boolean
-├── adminShopCustomerGet: adminShopCustomerGetReturn  ‹IAdminShopCustomerGetReturn›
-│   ├── $id: ID!
-│   ├── customer: JSON
-│   ├── error: String
-│   ├── field: String
-│   └── success: Boolean
-├── adminShopCustomerList: adminShopCustomerListReturn  ‹IAdminShopCustomerListReturn›
-│   ├── $page: Int
-│   ├── $pageSize: Int
-│   ├── $search: String
-│   ├── customers: JSON
-│   ├── error: String
-│   ├── field: String
-│   ├── success: Boolean
-│   └── total: Int
-├── adminShopDashboardGet: adminShopDashboardGetReturn  ‹IAdminShopDashboardGetReturn›
-│   ├── $values: JSON
-│   ├── error: String
-│   ├── field: String
-│   ├── schedule: JSON
-│   ├── success: Boolean
-│   └── tasks: JSON
-├── adminShopFieldList: adminShopFieldListReturn  ‹IAdminShopFieldListReturn›
-│   ├── error: String
-│   ├── field: String
-│   ├── sets: JSON
-│   └── success: Boolean
-├── adminShopItemGet: adminShopItemGetReturn  ‹IAdminShopItemGetReturn›
-│   ├── $id: ID!
-│   ├── error: String
-│   ├── field: String
-│   ├── item: JSON
-│   └── success: Boolean
-├── adminShopItemList: adminShopItemListReturn  ‹IAdminShopItemListReturn›
-│   ├── $values: JSON!
-│   ├── error: String
-│   ├── field: String
-│   ├── items: JSON
-│   ├── success: Boolean
-│   └── total: Int
-├── adminShopItemVariantList: adminShopItemVariantListReturn  ‹IAdminShopItemVariantListReturn›
-│   ├── $itemId: ID!
-│   ├── error: String
-│   ├── optionIds: JSON
-│   ├── success: Boolean
-│   └── variants: JSON
-├── adminShopLayoutGet: adminShopLayoutGetReturn  ‹IAdminShopLayoutGetReturn›
-│   ├── $category: ID
-│   ├── error: String
-│   ├── field: String
-│   ├── layout: JSON
-│   └── success: Boolean
-├── adminShopLibraryList: adminShopLibraryListReturn  ‹IAdminShopLibraryListReturn›
-│   ├── $anyFolder: Boolean
-│   ├── $folderId: ID
-│   ├── $kind: String
-│   ├── $search: String
-│   ├── error: String
-│   ├── field: String
-│   ├── folder: JSON
-│   ├── folders: JSON
-│   ├── item: JSON
-│   ├── items: JSON
-│   └── success: Boolean
-├── adminShopOfferGet: adminShopOfferGetReturn  ‹IAdminShopOfferGetReturn›
-│   ├── $requestId: ID!
-│   ├── error: String
-│   ├── field: String
-│   ├── offer: JSON
-│   └── success: Boolean
-├── adminShopOfferOrders: adminShopOfferOrdersReturn  ‹IAdminShopOfferOrdersReturn›
-│   ├── $page: Int
-│   ├── $pageSize: Int
-│   ├── $payment: String
-│   ├── $search: String
-│   ├── $sortBy: String
-│   ├── $sortDir: String
-│   ├── $status: String
-│   ├── error: String
-│   ├── field: String
-│   ├── orders: JSON
-│   ├── success: Boolean
-│   └── total: Int
-├── adminShopOverview: adminShopOverviewReturn  ‹IAdminShopOverviewReturn›
-│   ├── error: String
-│   ├── field: String
-│   ├── numberRanges: JSON
-│   ├── settings: JSON
-│   ├── success: Boolean
-│   └── taxRates: JSON
-├── adminShopPageList: adminShopPageListReturn  ‹IAdminShopPageListReturn›
-│   ├── error: String
-│   ├── field: String
-│   ├── indexing: Boolean
-│   ├── pages: JSON
-│   └── success: Boolean
-├── adminShopReferenceList: adminShopReferenceListReturn  ‹IAdminShopReferenceListReturn›
-│   ├── error: String
-│   ├── field: String
-│   ├── references: JSON
-│   └── success: Boolean
-├── adminShopRequestFileLink: adminShopRequestFileLinkReturn  ‹IAdminShopRequestFileLinkReturn›
-│   ├── $id: ID!
-│   ├── error: String
-│   ├── field: String
-│   ├── success: Boolean
-│   └── token: String
-├── adminShopRequestGet: adminShopRequestGetReturn  ‹IAdminShopRequestGetReturn›
-│   ├── $id: ID!
-│   ├── error: String
-│   ├── field: String
-│   ├── request: JSON
-│   └── success: Boolean
-├── adminShopRequestList: adminShopRequestListReturn  ‹IAdminShopRequestListReturn›
-│   ├── $page: Int
-│   ├── $pageSize: Int
-│   ├── $search: String
-│   ├── $status: String
-│   ├── error: String
-│   ├── field: String
-│   ├── requests: JSON
-│   ├── success: Boolean
-│   └── total: Int
-├── adminShopRequestNotifyGet: adminShopRequestNotifyGetReturn  ‹IAdminShopRequestNotifyGetReturn›
-│   ├── error: String
-│   ├── field: String
-│   ├── notify: JSON
-│   └── success: Boolean
-├── adminShopSaleInvoice: adminShopSaleInvoiceReturn  ‹IAdminShopSaleInvoiceReturn›
-│   ├── $id: String!
-│   ├── error: String
-│   ├── field: String
-│   ├── invoice: JSON
-│   └── success: Boolean
-├── adminShopSaleList: adminShopSaleListReturn  ‹IAdminShopSaleListReturn›
-│   ├── $delivery: String
-│   ├── $page: Int
-│   ├── $pageSize: Int
-│   ├── $payment: String
-│   ├── $search: String
-│   ├── $sortBy: String
-│   ├── $sortDir: String
-│   ├── $status: String
-│   ├── error: String
-│   ├── field: String
-│   ├── sales: JSON
-│   ├── success: Boolean
-│   └── total: Int
-├── adminShopSearchFind: adminShopSearchFindReturn  ‹IAdminShopSearchFindReturn›
-│   ├── $values: JSON!
-│   ├── categories: JSON
-│   ├── error: String
-│   ├── field: String
-│   ├── items: JSON
-│   └── success: Boolean
-├── adminShopVariantGroupList: adminShopVariantGroupListReturn  ‹IAdminShopVariantGroupListReturn›
-│   ├── error: String
-│   ├── groups: JSON
-│   └── success: Boolean
 ├── adminStatsLive: adminStatsLiveReturn  ‹IAdminStatsLiveReturn›
 │   ├── error: String
 │   ├── field: String
@@ -554,6 +391,11 @@ Query  ‹IQuery›
 │   ├── docs: JSON
 │   ├── error: String
 │   ├── field: String
+│   └── success: Boolean
+├── adminSystemRuntimeStatus: adminSystemRuntimeStatusReturn  ‹IAdminSystemRuntimeStatusReturn›
+│   ├── error: String
+│   ├── field: String
+│   ├── status: JSON
 │   └── success: Boolean
 ├── adminSystemStorage: adminSystemStorageReturn  ‹IAdminSystemStorageReturn›
 │   ├── $refresh: Boolean
@@ -712,6 +554,12 @@ Query  ‹IQuery›
 ├── developerTestSource: developerTestSourceReturn  ‹IDeveloperTestSourceReturn›
 │   ├── news: JSON
 │   └── success: Boolean
+├── financeLoad: financeLoadReturn  ‹IFinanceLoadReturn›
+│   ├── account: JSON
+│   ├── entries: JSON
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
 ├── getLocationByCoords: getLocationByCoords  ‹IGetLocationByCoords›
 │   ├── $lat: String!
 │   ├── $lon: String!
@@ -749,6 +597,39 @@ Query  ‹IQuery›
 │   └── success: Boolean
 ├── legalPageList: legalPageListReturn  ‹ILegalPageListReturn›
 │   ├── pages: JSON
+│   └── success: Boolean
+├── listsLoad: listsLoadReturn  ‹IListsLoadReturn›
+│   ├── error: String
+│   ├── field: String
+│   ├── lists: JSON
+│   └── success: Boolean
+├── listsOpen: listsOpenReturn  ‹IListsOpenReturn›
+│   ├── $id: ID!
+│   ├── error: String
+│   ├── field: String
+│   ├── items: JSON
+│   ├── list: JSON
+│   └── success: Boolean
+├── listsShareInfo: listsShareInfoReturn  ‹IListsShareInfoReturn›
+│   ├── $listId: ID!
+│   ├── error: String
+│   ├── field: String
+│   ├── members: JSON
+│   ├── success: Boolean
+│   └── token: String
+├── listsSharePublicGet: listsSharePublicGetReturn  ‹IListsSharePublicGetReturn›
+│   ├── $token: String!
+│   ├── error: String
+│   ├── field: String
+│   ├── items: JSON
+│   ├── list: JSON
+│   └── success: Boolean
+├── llmModels: llmModelsReturn  ‹ILlmModelsReturn›
+│   ├── info: JSON
+│   ├── models: JSON
+│   └── success: Boolean
+├── llmStatus: llmStatusReturn  ‹ILlmStatusReturn›
+│   ├── status: JSON
 │   └── success: Boolean
 ├── loadNews: loadNews  ‹ILoadNews›
 │   ├── articles: [loadNewsArticles]  ‹ILoadNewsArticles›
@@ -792,6 +673,12 @@ Query  ‹IQuery›
 │   └── success: Boolean
 ├── menuOpen: menuOpenReturn  ‹IMenuOpenReturn›
 │   └── entries: JSON
+├── musicAnalysisLoad: musicAnalysisLoadReturn  ‹IMusicAnalysisLoadReturn›
+│   ├── $id: ID!
+│   ├── analysis: JSON
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
 ├── musicArtist: musicArtistReturn  ‹IMusicArtistReturn›
 │   ├── $cursor: String
 │   ├── $id: ID!
@@ -850,12 +737,6 @@ Query  ‹IQuery›
 │   ├── status: String
 │   ├── success: Boolean
 │   └── track: JSON
-├── musicTrackReactions: musicTrackReactionsReturn  ‹IMusicTrackReactionsReturn›
-│   ├── $id: ID!
-│   ├── error: String
-│   ├── field: String
-│   ├── reactions: JSON
-│   └── success: Boolean
 ├── musicTrackSearch: musicTrackSearchReturn  ‹IMusicTrackSearchReturn›
 │   ├── $artistId: String
 │   ├── $scope: String
@@ -872,6 +753,16 @@ Query  ‹IQuery›
 │   ├── field: String
 │   ├── stats: JSON
 │   └── success: Boolean
+├── musicVersionList: musicVersionListReturn  ‹IMusicVersionListReturn›
+│   ├── $id: ID!
+│   ├── bpm: Int
+│   ├── details: JSON
+│   ├── error: String
+│   ├── field: String
+│   ├── originalUrl: String
+│   ├── peaks: JSON
+│   ├── success: Boolean
+│   └── versions: JSON
 ├── myEventsCalendarList: myEventsCalendarListReturn  ‹IMyEventsCalendarListReturn›
 │   ├── calendars: JSON
 │   ├── error: String
@@ -936,13 +827,11 @@ Query  ‹IQuery›
 │   ├── event: JSON
 │   ├── field: String
 │   └── success: Boolean
-├── resumeList: resumeListReturn  ‹IResumeListReturn›
-│   ├── list: JSON
-│   └── success: Boolean
-├── resumeLoad: resumeLoadReturn  ‹IResumeLoadReturn›
-│   ├── $resumeId: String!
-│   ├── data: JSON
-│   ├── params: JSON
+├── myEventsVacationLoad: myEventsVacationLoadReturn  ‹IMyEventsVacationLoadReturn›
+│   ├── $year: Int!
+│   ├── days: Int
+│   ├── error: String
+│   ├── field: String
 │   └── success: Boolean
 ├── search: search  ‹ISearch›
 │   ├── $active: JSON!
@@ -979,121 +868,6 @@ Query  ‹IQuery›
 │   ├── error: String
 │   ├── routes: JSON
 │   ├── settings: JSON
-│   └── success: Boolean
-├── shopAccountAddresses: shopAccountAddressesReturn  ‹IShopAccountAddressesReturn›
-│   ├── addresses: JSON
-│   ├── error: String
-│   ├── field: String
-│   └── success: Boolean
-├── shopAccountCartGet: shopAccountCartGetReturn  ‹IShopAccountCartGetReturn›
-│   ├── error: String
-│   ├── field: String
-│   ├── lines: JSON
-│   └── success: Boolean
-├── shopAccountOrder: shopAccountOrderReturn  ‹IShopAccountOrderReturn›
-│   ├── $id: String!
-│   ├── error: String
-│   ├── field: String
-│   ├── sale: JSON
-│   └── success: Boolean
-├── shopAccountOrderDocument: shopAccountOrderDocumentReturn  ‹IShopAccountOrderDocumentReturn›
-│   ├── $id: String!
-│   ├── $kind: String!
-│   ├── error: String
-│   ├── field: String
-│   ├── file: JSON
-│   └── success: Boolean
-├── shopAccountOrders: shopAccountOrdersReturn  ‹IShopAccountOrdersReturn›
-│   ├── error: String
-│   ├── field: String
-│   ├── orders: JSON
-│   └── success: Boolean
-├── shopAccountRequest: shopAccountRequestReturn  ‹IShopAccountRequestReturn›
-│   ├── $id: String!
-│   ├── error: String
-│   ├── field: String
-│   ├── request: JSON
-│   └── success: Boolean
-├── shopAccountRequests: shopAccountRequestsReturn  ‹IShopAccountRequestsReturn›
-│   ├── error: String
-│   ├── field: String
-│   ├── requests: JSON
-│   └── success: Boolean
-├── shopAccountWishlistGet: shopAccountWishlistGetReturn  ‹IShopAccountWishlistGetReturn›
-│   ├── error: String
-│   ├── field: String
-│   ├── items: JSON
-│   ├── slugs: JSON
-│   └── success: Boolean
-├── shopCaptchaChallenge: shopCaptchaChallengeReturn  ‹IShopCaptchaChallengeReturn›
-│   ├── challenge: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── shopCartCheck: shopCartCheckReturn  ‹IShopCartCheckReturn›
-│   ├── $lines: JSON!
-│   ├── $shippingId: String
-│   ├── cart: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── shopCatalog: shopCatalogReturn  ‹IShopCatalogReturn›
-│   ├── catalog: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── shopCategoryPage: shopCategoryPageReturn  ‹IShopCategoryPageReturn›
-│   ├── $slug: String!
-│   ├── blocks: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── shopHome: shopHomeReturn  ‹IShopHomeReturn›
-│   ├── blocks: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── shopInvoice: shopInvoiceReturn  ‹IShopInvoiceReturn›
-│   ├── $token: String!
-│   ├── error: String
-│   ├── invoice: JSON
-│   └── success: Boolean
-├── shopItem: shopItemReturn  ‹IShopItemReturn›
-│   ├── $slug: String!
-│   ├── error: String
-│   ├── item: JSON
-│   └── success: Boolean
-├── shopItems: shopItemsReturn  ‹IShopItemsReturn›
-│   ├── $category: String
-│   ├── $filter: JSON
-│   ├── $offset: Int
-│   ├── $search: String
-│   ├── $sort: String
-│   ├── category: String
-│   ├── error: String
-│   ├── facets: JSON
-│   ├── items: JSON
-│   ├── success: Boolean
-│   └── total: Int
-├── shopPage: shopPageReturn  ‹IShopPageReturn›
-│   ├── $key: String!
-│   ├── content: String
-│   ├── error: String
-│   └── success: Boolean
-├── shopReference: shopReferenceReturn  ‹IShopReferenceReturn›
-│   ├── $slug: String!
-│   ├── error: String
-│   ├── reference: JSON
-│   └── success: Boolean
-├── shopReferences: shopReferencesReturn  ‹IShopReferencesReturn›
-│   ├── error: String
-│   ├── references: JSON
-│   └── success: Boolean
-├── shopRequestStatus: shopRequestStatusReturn  ‹IShopRequestStatusReturn›
-│   ├── $token: String!
-│   ├── error: String
-│   ├── field: String
-│   ├── request: JSON
-│   └── success: Boolean
-├── shopSaleStatus: shopSaleStatusReturn  ‹IShopSaleStatusReturn›
-│   ├── $token: String!
-│   ├── error: String
-│   ├── sale: JSON
 │   └── success: Boolean
 ├── singleSearch: singleSearch  ‹ISingleSearch›
 │   ├── $alias: String!
@@ -1178,6 +952,7 @@ Query  ‹IQuery›
 │   ├── $entryId: ID!
 │   ├── allowComments: Boolean
 │   ├── anonymize: Boolean
+│   ├── audience: String
 │   ├── background: String
 │   ├── category: JSON
 │   ├── chart: JSON
@@ -1192,12 +967,14 @@ Query  ‹IQuery›
 │   ├── public: Boolean
 │   ├── searchDescription: String
 │   ├── searchTitle: String
+│   ├── searchable: Boolean
 │   ├── story: String
 │   ├── storyBlocks: JSON
 │   ├── success: Boolean
 │   ├── tags: JSON
 │   ├── video: JSON
-│   └── videoAllowed: Boolean
+│   ├── videoAllowed: Boolean
+│   └── viewerIds: JSON
 ├── timelineEntryInfo: timelineEntryInfo  ‹ITimelineEntryInfo›
 │   ├── $entryId: ID!
 │   ├── info: timelineEntryInfoInfo  ‹ITimelineEntryInfoInfo›
@@ -1318,6 +1095,14 @@ Query  ‹IQuery›
 │   ├── pending: JSON
 │   ├── success: Boolean
 │   └── total: Int
+├── timelineSearchEntries: timelineSearchEntries  ‹ITimelineSearchEntries›
+│   ├── $term: String!
+│   ├── entries: [timelineSearchEntriesEntries]  ‹ITimelineSearchEntriesEntries›
+│   │   ├── createdAt: DateTime!
+│   │   ├── generated: Boolean
+│   │   ├── id: String!
+│   │   └── userId: ID!
+│   └── success: Boolean
 ├── timelineTrendsTags: timelineTrendsTagsReturn  ‹ITimelineTrendsTagsReturn›
 │   ├── $limit: Int
 │   ├── $period: String
@@ -1337,6 +1122,23 @@ Query  ‹IQuery›
 │   └── hasPromission: Boolean
 ├── userComparePassword: userComparePasswordReturn  ‹IUserComparePasswordReturn›
 │   ├── $pwd: String!
+│   └── success: Boolean
+├── userContactList: userContactListReturn  ‹IUserContactListReturn›
+│   ├── error: String
+│   ├── field: String
+│   ├── open: Int
+│   ├── requests: JSON
+│   └── success: Boolean
+├── userContactSetting: userContactSettingReturn  ‹IUserContactSettingReturn›
+│   ├── error: String
+│   ├── field: String
+│   ├── success: Boolean
+│   └── value: String
+├── userContactStatus: userContactStatusReturn  ‹IUserContactStatusReturn›
+│   ├── $userId: ID!
+│   ├── allowed: Boolean
+│   ├── error: String
+│   ├── field: String
 │   └── success: Boolean
 ├── userEmailExists: userEmailExists  ‹IUserEmailExists›
 │   ├── $email: String!
@@ -1485,6 +1287,9 @@ Query  ‹IQuery›
 │   │   └── unread: Int
 │   ├── success: Boolean
 │   └── total: Int
+├── userNotifyPrefs: userNotifyPrefs  ‹IUserNotifyPrefs›
+│   ├── prefs: JSON
+│   └── success: Boolean
 ├── userNotifyState: userNotifyState  ‹IUserNotifyState›
 │   ├── $scope: String
 │   ├── hasNew: Boolean
@@ -1501,18 +1306,25 @@ Query  ‹IQuery›
 │   │   ├── alias: String
 │   │   ├── avatarUrl: String
 │   │   ├── birthday: String
+│   │   ├── career: JSON
 │   │   ├── createdAt: String
 │   │   ├── description: String
 │   │   ├── email: String
 │   │   ├── fullName: String
 │   │   ├── gender: String
+│   │   ├── headline: String
 │   │   ├── isAdmin: Boolean
 │   │   ├── lastLogin: String
+│   │   ├── location: String
 │   │   ├── online: Boolean
+│   │   ├── phone: String
+│   │   ├── status: String
+│   │   ├── statusUntil: String
 │   │   ├── teaserPosition: JSON
 │   │   ├── teaserUrl: String
 │   │   ├── userId: String
-│   │   └── userType: String
+│   │   ├── userType: String
+│   │   └── website: String
 │   ├── relation: userRelation  ‹IUserRelation›
 │   │   ├── blockedBy: String
 │   │   ├── id: String
@@ -1523,6 +1335,17 @@ Query  ‹IQuery›
 │   │   └── targetId: String
 │   ├── success: Boolean
 │   └── userId: String
+├── userProfileShareList: userProfileShareListReturn  ‹IUserProfileShareListReturn›
+│   ├── error: String
+│   ├── field: String
+│   ├── shares: JSON
+│   └── success: Boolean
+├── userProfileSharePublicGet: userProfileSharePublicGetReturn  ‹IUserProfileSharePublicGetReturn›
+│   ├── $code: String!
+│   ├── error: String
+│   ├── field: String
+│   ├── profile: JSON
+│   └── success: Boolean
 ├── userRelationCounts: userRelationCountsReturn  ‹IUserRelationCountsReturn›
 │   ├── accepted: Int
 │   ├── blocked: Int
@@ -1550,89 +1373,9 @@ Query  ‹IQuery›
 │   │   ├── status: String
 │   │   └── targetId: String
 │   └── success: Boolean
-├── userRelationSuggestions: userRelationSuggestionsReturn  ‹IUserRelationSuggestionsReturn›
-│   ├── $limit: Int
-│   ├── list: JSON
-│   └── success: Boolean
-├── userTablesCommentCounts: userTablesCommentCountsReturn  ‹IUserTablesCommentCountsReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesCommentList: userTablesCommentListReturn  ‹IUserTablesCommentListReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesGet: userTablesGetReturn  ‹IUserTablesGetReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesList: userTablesListReturn  ‹IUserTablesListReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesMemberList: userTablesMemberListReturn  ‹IUserTablesMemberListReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesNotifyGet: userTablesNotifyGetReturn  ‹IUserTablesNotifyGetReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesRowGet: userTablesRowGetReturn  ‹IUserTablesRowGetReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesRowHistory: userTablesRowHistoryReturn  ‹IUserTablesRowHistoryReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesRowList: userTablesRowListReturn  ‹IUserTablesRowListReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesRuleList: userTablesRuleListReturn  ‹IUserTablesRuleListReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesSettingsGet: userTablesSettingsGetReturn  ‹IUserTablesSettingsGetReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesShareList: userTablesShareListReturn  ‹IUserTablesShareListReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesSharePublicGet: userTablesSharePublicGetReturn  ‹IUserTablesSharePublicGetReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesSharePublicRows: userTablesSharePublicRowsReturn  ‹IUserTablesSharePublicRowsReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesStats: userTablesStatsReturn  ‹IUserTablesStatsReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-└── userTablesTrashList: userTablesTrashListReturn  ‹IUserTablesTrashListReturn›
-    ├── $input: JSON
-    ├── data: JSON
-    ├── error: String
+└── userRelationSuggestions: userRelationSuggestionsReturn  ‹IUserRelationSuggestionsReturn›
+    ├── $limit: Int
+    ├── list: JSON
     └── success: Boolean
 ```
 
@@ -1640,8 +1383,11 @@ Query  ‹IQuery›
 
 ```text
 Mutation  ‹IMutation›
-├── accountSelfDelete: accountSelfDeleteReturn  ‹IAccountSelfDeleteReturn›
-│   ├── $userId: String!
+├── accountSelfResume: accountSelfResumeReturn  ‹IAccountSelfResumeReturn›
+│   ├── $locale: String
+│   ├── $options: JSON
+│   ├── name: String
+│   ├── pdf: String
 │   └── success: Boolean
 ├── accountSelfUpdate: accountSelfUpdateReturn  ‹IAccountSelfUpdateReturn›
 │   ├── $accountData: accountUpdateData!  ‹IAccountUpdateData›
@@ -1652,6 +1398,20 @@ Mutation  ‹IMutation›
 │   │   ├── details: userDetailsInput  ‹IUserDetailsInput›
 │   │   │   ├── firstname: String
 │   │   │   └── lastname: String
+│   │   ├── extra: userExtraInput  ‹IUserExtraInput›
+│   │   │   ├── contactRequests: String
+│   │   │   ├── headline: String
+│   │   │   ├── location: String
+│   │   │   ├── phone: String
+│   │   │   ├── status: String
+│   │   │   ├── statusUntil: String
+│   │   │   ├── visibility: userExtraVisibilityInput  ‹IUserExtraVisibilityInput›
+│   │   │   │   ├── headline: String
+│   │   │   │   ├── location: String
+│   │   │   │   ├── phone: String
+│   │   │   │   ├── status: String
+│   │   │   │   └── website: String
+│   │   │   └── website: String
 │   │   ├── gender: String!
 │   │   ├── id: ID!
 │   │   └── settings: userSettingsInput!  ‹IUserSettingsInput›
@@ -1661,6 +1421,12 @@ Mutation  ‹IMutation›
 │   │       ├── showFullName: Boolean!
 │   │       ├── showLastSeen: Boolean
 │   │       └── showReadReceipts: Boolean
+│   └── success: Boolean
+├── accountSelfUpdateAddresses: accountSelfUpdateAddressesReturn  ‹IAccountSelfUpdateAddressesReturn›
+│   ├── $addresses: JSON!
+│   └── success: Boolean
+├── accountSelfUpdateCareer: accountSelfUpdateCareerReturn  ‹IAccountSelfUpdateCareerReturn›
+│   ├── $career: JSON!
 │   └── success: Boolean
 ├── accountSelfUpdateSettings: accountSelfUpdateSettingsReturn  ‹IAccountSelfUpdateSettingsReturn›
 │   ├── $settings: userSettingsInput!  ‹IUserSettingsInput›
@@ -1711,6 +1477,9 @@ Mutation  ‹IMutation›
 ├── adminBrandSave: adminBrandSaveReturn  ‹IAdminBrandSaveReturn›
 │   ├── $active: Boolean
 │   ├── $key: String!
+│   ├── $maintenance: Boolean
+│   ├── $maintenanceText: String
+│   ├── $maintenanceUntil: String
 │   ├── $name: String
 │   ├── $subtitle: String
 │   ├── $title: String
@@ -1723,6 +1492,13 @@ Mutation  ‹IMutation›
 │   ├── $name: String!
 │   ├── error: String
 │   ├── run: JSON
+│   └── success: Boolean
+├── adminDbUsageDrop: adminDbUsageDropReturn  ‹IAdminDbUsageDropReturn›
+│   ├── $confirm: String!
+│   ├── $tables: JSON!
+│   ├── error: String
+│   ├── report: JSON
+│   ├── results: JSON
 │   └── success: Boolean
 ├── adminDocumentTemplateReset: adminDocumentTemplateResetReturn  ‹IAdminDocumentTemplateResetReturn›
 │   ├── $key: String!
@@ -2161,336 +1937,6 @@ Mutation  ‹IMutation›
 │   ├── field: String
 │   ├── sitemap: JSON
 │   └── success: Boolean
-├── adminShopCategoryDelete: adminShopCategoryDeleteReturn  ‹IAdminShopCategoryDeleteReturn›
-│   ├── $id: ID!
-│   ├── categories: JSON
-│   ├── error: String
-│   ├── field: String
-│   └── success: Boolean
-├── adminShopCategoryMove: adminShopCategoryMoveReturn  ‹IAdminShopCategoryMoveReturn›
-│   ├── $direction: String!
-│   ├── $id: ID!
-│   ├── categories: JSON
-│   ├── error: String
-│   ├── field: String
-│   └── success: Boolean
-├── adminShopCategoryPlace: adminShopCategoryPlaceReturn  ‹IAdminShopCategoryPlaceReturn›
-│   ├── $id: ID!
-│   ├── $index: Int!
-│   ├── $parentId: ID
-│   ├── categories: JSON
-│   ├── error: String
-│   ├── field: String
-│   └── success: Boolean
-├── adminShopCategorySave: adminShopCategorySaveReturn  ‹IAdminShopCategorySaveReturn›
-│   ├── $id: ID
-│   ├── $values: JSON!
-│   ├── categories: JSON
-│   ├── error: String
-│   ├── field: String
-│   └── success: Boolean
-├── adminShopChannelDelete: adminShopChannelDeleteReturn  ‹IAdminShopChannelDeleteReturn›
-│   ├── $id: ID!
-│   ├── channels: JSON
-│   ├── error: String
-│   ├── field: String
-│   └── success: Boolean
-├── adminShopChannelSave: adminShopChannelSaveReturn  ‹IAdminShopChannelSaveReturn›
-│   ├── $id: ID
-│   ├── $values: JSON!
-│   ├── channels: JSON
-│   ├── error: String
-│   ├── field: String
-│   └── success: Boolean
-├── adminShopCheckoutPaymentSave: adminShopCheckoutPaymentSaveReturn  ‹IAdminShopCheckoutPaymentSaveReturn›
-│   ├── $id: ID!
-│   ├── $values: JSON!
-│   ├── error: String
-│   ├── field: String
-│   ├── payments: JSON
-│   ├── shippings: JSON
-│   └── success: Boolean
-├── adminShopCheckoutShippingSave: adminShopCheckoutShippingSaveReturn  ‹IAdminShopCheckoutShippingSaveReturn›
-│   ├── $id: ID
-│   ├── $values: JSON!
-│   ├── error: String
-│   ├── field: String
-│   ├── payments: JSON
-│   ├── shippings: JSON
-│   └── success: Boolean
-├── adminShopCustomerSave: adminShopCustomerSaveReturn  ‹IAdminShopCustomerSaveReturn›
-│   ├── $id: ID!
-│   ├── $values: JSON!
-│   ├── error: String
-│   ├── field: String
-│   └── success: Boolean
-├── adminShopFieldDelete: adminShopFieldDeleteReturn  ‹IAdminShopFieldDeleteReturn›
-│   ├── $id: ID!
-│   ├── error: String
-│   ├── field: String
-│   ├── sets: JSON
-│   └── success: Boolean
-├── adminShopFieldSave: adminShopFieldSaveReturn  ‹IAdminShopFieldSaveReturn›
-│   ├── $id: ID
-│   ├── $values: JSON!
-│   ├── error: String
-│   ├── field: String
-│   ├── sets: JSON
-│   └── success: Boolean
-├── adminShopFolderRemove: adminShopFolderRemoveReturn  ‹IAdminShopFolderRemoveReturn›
-│   ├── $id: ID!
-│   ├── error: String
-│   ├── field: String
-│   ├── folder: JSON
-│   ├── folders: JSON
-│   ├── item: JSON
-│   ├── items: JSON
-│   └── success: Boolean
-├── adminShopFolderSave: adminShopFolderSaveReturn  ‹IAdminShopFolderSaveReturn›
-│   ├── $id: ID
-│   ├── $values: JSON!
-│   ├── error: String
-│   ├── field: String
-│   ├── folder: JSON
-│   ├── folders: JSON
-│   ├── item: JSON
-│   ├── items: JSON
-│   └── success: Boolean
-├── adminShopImageDiscard: adminShopImageDiscardReturn  ‹IAdminShopImageDiscardReturn›
-│   ├── $ids: JSON!
-│   ├── error: String
-│   ├── field: String
-│   └── success: Boolean
-├── adminShopImageUpload: adminShopImageUploadReturn  ‹IAdminShopImageUploadReturn›
-│   ├── $file: [Upload]!
-│   ├── $refType: String!
-│   ├── error: String
-│   ├── field: String
-│   ├── image: JSON
-│   └── success: Boolean
-├── adminShopItemBulk: adminShopItemBulkReturn  ‹IAdminShopItemBulkReturn›
-│   ├── $values: JSON!
-│   ├── changed: Int
-│   ├── error: String
-│   ├── field: String
-│   ├── skipped: Int
-│   └── success: Boolean
-├── adminShopItemDelete: adminShopItemDeleteReturn  ‹IAdminShopItemDeleteReturn›
-│   ├── $id: ID!
-│   ├── error: String
-│   ├── field: String
-│   └── success: Boolean
-├── adminShopItemDuplicate: adminShopItemDuplicateReturn  ‹IAdminShopItemDuplicateReturn›
-│   ├── $id: ID!
-│   ├── error: String
-│   ├── field: String
-│   ├── item: JSON
-│   └── success: Boolean
-├── adminShopItemSave: adminShopItemSaveReturn  ‹IAdminShopItemSaveReturn›
-│   ├── $id: ID
-│   ├── $values: JSON!
-│   ├── error: String
-│   ├── field: String
-│   ├── item: JSON
-│   └── success: Boolean
-├── adminShopItemVariantSave: adminShopItemVariantSaveReturn  ‹IAdminShopItemVariantSaveReturn›
-│   ├── $itemId: ID!
-│   ├── $optionIds: JSON!
-│   ├── error: String
-│   ├── optionIds: JSON
-│   ├── success: Boolean
-│   └── variants: JSON
-├── adminShopItemVariantUpdate: adminShopItemVariantUpdateReturn  ‹IAdminShopItemVariantUpdateReturn›
-│   ├── $itemId: ID!
-│   ├── $values: JSON!
-│   ├── $variantId: ID!
-│   ├── error: String
-│   ├── optionIds: JSON
-│   ├── success: Boolean
-│   └── variants: JSON
-├── adminShopLayoutDiscard: adminShopLayoutDiscardReturn  ‹IAdminShopLayoutDiscardReturn›
-│   ├── $category: ID
-│   ├── error: String
-│   ├── field: String
-│   ├── layout: JSON
-│   └── success: Boolean
-├── adminShopLayoutPublish: adminShopLayoutPublishReturn  ‹IAdminShopLayoutPublishReturn›
-│   ├── $category: ID
-│   ├── error: String
-│   ├── field: String
-│   ├── layout: JSON
-│   └── success: Boolean
-├── adminShopLayoutSave: adminShopLayoutSaveReturn  ‹IAdminShopLayoutSaveReturn›
-│   ├── $blocks: JSON!
-│   ├── $category: ID
-│   ├── error: String
-│   ├── field: String
-│   ├── layout: JSON
-│   └── success: Boolean
-├── adminShopLibraryCopy: adminShopLibraryCopyReturn  ‹IAdminShopLibraryCopyReturn›
-│   ├── $ids: JSON!
-│   ├── $refType: String!
-│   ├── error: String
-│   ├── field: String
-│   ├── folder: JSON
-│   ├── folders: JSON
-│   ├── item: JSON
-│   ├── items: JSON
-│   └── success: Boolean
-├── adminShopLibraryRemove: adminShopLibraryRemoveReturn  ‹IAdminShopLibraryRemoveReturn›
-│   ├── $ids: JSON!
-│   ├── error: String
-│   ├── field: String
-│   ├── folder: JSON
-│   ├── folders: JSON
-│   ├── item: JSON
-│   ├── items: JSON
-│   └── success: Boolean
-├── adminShopLibrarySave: adminShopLibrarySaveReturn  ‹IAdminShopLibrarySaveReturn›
-│   ├── $id: ID!
-│   ├── $values: JSON!
-│   ├── error: String
-│   ├── field: String
-│   ├── folder: JSON
-│   ├── folders: JSON
-│   ├── item: JSON
-│   ├── items: JSON
-│   └── success: Boolean
-├── adminShopLibraryUpload: adminShopLibraryUploadReturn  ‹IAdminShopLibraryUploadReturn›
-│   ├── $file: [Upload]!
-│   ├── $folderId: ID
-│   ├── error: String
-│   ├── field: String
-│   ├── folder: JSON
-│   ├── folders: JSON
-│   ├── item: JSON
-│   ├── items: JSON
-│   └── success: Boolean
-├── adminShopNumberSave: adminShopNumberSaveReturn  ‹IAdminShopNumberSaveReturn›
-│   ├── $key: String!
-│   ├── $values: JSON!
-│   ├── error: String
-│   ├── field: String
-│   ├── numberRange: JSON
-│   └── success: Boolean
-├── adminShopOfferOrderStatus: adminShopOfferOrderStatusReturn  ‹IAdminShopOfferOrderStatusReturn›
-│   ├── $orderId: ID!
-│   ├── $status: String!
-│   ├── error: String
-│   ├── field: String
-│   └── success: Boolean
-├── adminShopOfferPayment: adminShopOfferPaymentReturn  ‹IAdminShopOfferPaymentReturn›
-│   ├── $orderId: ID!
-│   ├── $status: String!
-│   ├── error: String
-│   ├── field: String
-│   └── success: Boolean
-├── adminShopOfferSave: adminShopOfferSaveReturn  ‹IAdminShopOfferSaveReturn›
-│   ├── $requestId: ID!
-│   ├── $values: JSON!
-│   ├── error: String
-│   ├── field: String
-│   └── success: Boolean
-├── adminShopOfferSend: adminShopOfferSendReturn  ‹IAdminShopOfferSendReturn›
-│   ├── $requestId: ID!
-│   ├── error: String
-│   ├── field: String
-│   └── success: Boolean
-├── adminShopOfferWithdraw: adminShopOfferWithdrawReturn  ‹IAdminShopOfferWithdrawReturn›
-│   ├── $requestId: ID!
-│   ├── error: String
-│   ├── field: String
-│   └── success: Boolean
-├── adminShopPageIndexing: adminShopPageIndexingReturn  ‹IAdminShopPageIndexingReturn›
-│   ├── $indexing: Boolean!
-│   ├── error: String
-│   ├── field: String
-│   ├── indexing: Boolean
-│   ├── pages: JSON
-│   └── success: Boolean
-├── adminShopPageSave: adminShopPageSaveReturn  ‹IAdminShopPageSaveReturn›
-│   ├── $content: String!
-│   ├── $key: String!
-│   ├── error: String
-│   ├── field: String
-│   ├── indexing: Boolean
-│   ├── pages: JSON
-│   └── success: Boolean
-├── adminShopReferenceDelete: adminShopReferenceDeleteReturn  ‹IAdminShopReferenceDeleteReturn›
-│   ├── $id: ID!
-│   ├── error: String
-│   ├── field: String
-│   ├── references: JSON
-│   └── success: Boolean
-├── adminShopReferenceMove: adminShopReferenceMoveReturn  ‹IAdminShopReferenceMoveReturn›
-│   ├── $direction: String!
-│   ├── $id: ID!
-│   ├── error: String
-│   ├── field: String
-│   ├── references: JSON
-│   └── success: Boolean
-├── adminShopReferenceSave: adminShopReferenceSaveReturn  ‹IAdminShopReferenceSaveReturn›
-│   ├── $id: ID
-│   ├── $values: JSON!
-│   ├── error: String
-│   ├── field: String
-│   ├── references: JSON
-│   └── success: Boolean
-├── adminShopRequestDelete: adminShopRequestDeleteReturn  ‹IAdminShopRequestDeleteReturn›
-│   ├── $id: ID!
-│   ├── error: String
-│   ├── field: String
-│   └── success: Boolean
-├── adminShopRequestNotifySave: adminShopRequestNotifySaveReturn  ‹IAdminShopRequestNotifySaveReturn›
-│   ├── $values: JSON!
-│   ├── error: String
-│   ├── field: String
-│   ├── notify: JSON
-│   └── success: Boolean
-├── adminShopRequestStatus: adminShopRequestStatusReturn  ‹IAdminShopRequestStatusReturn›
-│   ├── $id: ID!
-│   ├── $status: String!
-│   ├── error: String
-│   ├── field: String
-│   └── success: Boolean
-├── adminShopSaleUpdate: adminShopSaleUpdateReturn  ‹IAdminShopSaleUpdateReturn›
-│   ├── $field: String!
-│   ├── $id: ID!
-│   ├── $value: String!
-│   ├── error: String
-│   ├── field: String
-│   ├── sales: JSON
-│   └── success: Boolean
-├── adminShopSettingsSave: adminShopSettingsSaveReturn  ‹IAdminShopSettingsSaveReturn›
-│   ├── $values: JSON!
-│   ├── error: String
-│   ├── field: String
-│   ├── settings: JSON
-│   └── success: Boolean
-├── adminShopTaxDelete: adminShopTaxDeleteReturn  ‹IAdminShopTaxDeleteReturn›
-│   ├── $id: ID!
-│   ├── error: String
-│   ├── field: String
-│   ├── success: Boolean
-│   └── taxRates: JSON
-├── adminShopTaxSave: adminShopTaxSaveReturn  ‹IAdminShopTaxSaveReturn›
-│   ├── $id: ID
-│   ├── $values: JSON!
-│   ├── error: String
-│   ├── field: String
-│   ├── success: Boolean
-│   └── taxRates: JSON
-├── adminShopVariantGroupDelete: adminShopVariantGroupDeleteReturn  ‹IAdminShopVariantGroupDeleteReturn›
-│   ├── $id: ID!
-│   ├── error: String
-│   ├── groups: JSON
-│   └── success: Boolean
-├── adminShopVariantGroupSave: adminShopVariantGroupSaveReturn  ‹IAdminShopVariantGroupSaveReturn›
-│   ├── $id: ID
-│   ├── $values: JSON!
-│   ├── error: String
-│   ├── groups: JSON
-│   └── success: Boolean
 ├── adminSystemBuildDeploy: adminSystemBuildDeployReturn  ‹IAdminSystemBuildDeployReturn›
 │   ├── $app: String
 │   ├── error: String
@@ -2511,6 +1957,10 @@ Mutation  ‹IMutation›
 │   ├── error: String
 │   ├── field: String
 │   ├── started: Boolean
+│   └── success: Boolean
+├── adminSystemRuntimeRestart: adminSystemRuntimeRestartReturn  ‹IAdminSystemRuntimeRestartReturn›
+│   ├── error: String
+│   ├── field: String
 │   └── success: Boolean
 ├── adminTextBlockCacheSet: adminTextBlockCacheSetReturn  ‹IAdminTextBlockCacheSetReturn›
 │   ├── $enabled: Boolean!
@@ -2557,6 +2007,13 @@ Mutation  ‹IMutation›
 ├── adminUserForceDelete: adminUserForceDeleteReturn  ‹IAdminUserForceDeleteReturn›
 │   ├── $userId: ID!
 │   └── success: Boolean
+├── adminUserTestPush: adminUserTestPushReturn  ‹IAdminUserTestPushReturn›
+│   ├── $message: String!
+│   ├── $userId: ID!
+│   ├── app: Int
+│   ├── reason: String
+│   ├── success: Boolean
+│   └── web: Int
 ├── authAdminBan: authAdminBanReturn  ‹IAuthAdminBanReturn›
 │   ├── $reason: String
 │   ├── $until: String
@@ -2895,6 +2352,26 @@ Mutation  ‹IMutation›
 ├── developerTest: developerTestReturn  ‹IDeveloperTestReturn›
 │   ├── $delay: Int
 │   └── success: Boolean
+├── financeBalanceSet: financeBalanceSetReturn  ‹IFinanceBalanceSetReturn›
+│   ├── $balance: Int!
+│   ├── $balanceAt: String!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── financeEntryDelete: financeEntryDeleteReturn  ‹IFinanceEntryDeleteReturn›
+│   ├── $id: ID!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── financeEntrySave: financeEntrySaveReturn  ‹IFinanceEntrySaveReturn›
+│   ├── $amount: Int!
+│   ├── $date: String!
+│   ├── $id: ID
+│   ├── $rhythm: String!
+│   ├── $title: String!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
 ├── googleAuthAfter: googleAuthAfterReturn  ‹IGoogleAuthAfterReturn›
 │   ├── $accessToken: String!
 │   ├── $idToken: String!
@@ -2917,6 +2394,128 @@ Mutation  ‹IMutation›
 │   ├── success: Boolean
 │   ├── target: String
 │   └── view: String
+├── listsCreate: listsCreateReturn  ‹IListsCreateReturn›
+│   ├── $description: String
+│   ├── $template: String!
+│   ├── $title: String!
+│   ├── error: String
+│   ├── field: String
+│   ├── list: JSON
+│   └── success: Boolean
+├── listsDelete: listsDeleteReturn  ‹IListsDeleteReturn›
+│   ├── $id: ID!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── listsItemAdd: listsItemAddReturn  ‹IListsItemAddReturn›
+│   ├── $category: String
+│   ├── $dueDate: String
+│   ├── $listId: ID!
+│   ├── $note: String
+│   ├── $price: Int
+│   ├── $quantity: String
+│   ├── $store: String
+│   ├── $text: String!
+│   ├── error: String
+│   ├── field: String
+│   ├── item: JSON
+│   └── success: Boolean
+├── listsItemClearDone: listsItemClearDoneReturn  ‹IListsItemClearDoneReturn›
+│   ├── $listId: ID!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── listsItemDelete: listsItemDeleteReturn  ‹IListsItemDeleteReturn›
+│   ├── $id: ID!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── listsItemUpdate: listsItemUpdateReturn  ‹IListsItemUpdateReturn›
+│   ├── $category: String
+│   ├── $done: Boolean
+│   ├── $dueDate: String
+│   ├── $id: ID!
+│   ├── $note: String
+│   ├── $price: Int
+│   ├── $quantity: String
+│   ├── $store: String
+│   ├── $text: String
+│   ├── error: String
+│   ├── field: String
+│   ├── item: JSON
+│   └── success: Boolean
+├── listsShareLinkCreate: listsShareLinkCreateReturn  ‹IListsShareLinkCreateReturn›
+│   ├── $listId: ID!
+│   ├── error: String
+│   ├── field: String
+│   ├── success: Boolean
+│   └── token: String
+├── listsShareLinkRevoke: listsShareLinkRevokeReturn  ‹IListsShareLinkRevokeReturn›
+│   ├── $listId: ID!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── listsShareMemberAdd: listsShareMemberAddReturn  ‹IListsShareMemberAddReturn›
+│   ├── $listId: ID!
+│   ├── $userId: ID!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── listsShareMemberRemove: listsShareMemberRemoveReturn  ‹IListsShareMemberRemoveReturn›
+│   ├── $listId: ID!
+│   ├── $userId: ID
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── listsStoreAdd: listsStoreAddReturn  ‹IListsStoreAddReturn›
+│   ├── $listId: ID!
+│   ├── $values: JSON!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── listsStoreRemove: listsStoreRemoveReturn  ‹IListsStoreRemoveReturn›
+│   ├── $listId: ID!
+│   ├── $name: String!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── listsUpdate: listsUpdateReturn  ‹IListsUpdateReturn›
+│   ├── $description: String
+│   ├── $id: ID!
+│   ├── $title: String!
+│   ├── error: String
+│   ├── field: String
+│   ├── list: JSON
+│   └── success: Boolean
+├── llmCancel: llmCancelReturn  ‹ILlmCancelReturn›
+│   ├── $requestId: ID!
+│   └── success: Boolean
+├── llmComplete: llmCompleteReturn  ‹ILlmCompleteReturn›
+│   ├── $history: String
+│   ├── $length: String
+│   ├── $model: String
+│   ├── $profile: Boolean
+│   ├── $prompt: String!
+│   ├── $system: String
+│   ├── $timezone: String
+│   ├── $tools: Boolean
+│   ├── error: String
+│   ├── model: String
+│   ├── success: Boolean
+│   └── text: String
+├── llmStream: llmStreamReturn  ‹ILlmStreamReturn›
+│   ├── $history: String
+│   ├── $length: String
+│   ├── $model: String
+│   ├── $profile: Boolean
+│   ├── $prompt: String!
+│   ├── $system: String
+│   ├── $timezone: String
+│   ├── $tools: Boolean
+│   ├── error: String
+│   ├── model: String
+│   ├── requestId: String
+│   └── success: Boolean
 ├── musicArtistBanner: musicArtistBannerReturn  ‹IMusicArtistBannerReturn›
 │   ├── $bannerFile: [Upload]
 │   ├── $remove: Boolean
@@ -3017,14 +2616,6 @@ Mutation  ‹IMutation›
 │   ├── error: String
 │   ├── field: String
 │   └── success: Boolean
-├── musicTrackReact: musicTrackReactReturn  ‹IMusicTrackReactReturn›
-│   ├── $id: ID!
-│   ├── $kind: String!
-│   ├── $second: Int!
-│   ├── error: String
-│   ├── field: String
-│   ├── success: Boolean
-│   └── total: Int
 ├── musicTrackUpdate: musicTrackUpdateReturn  ‹IMusicTrackUpdateReturn›
 │   ├── $coverFile: [Upload]
 │   ├── $id: ID!
@@ -3036,6 +2627,7 @@ Mutation  ‹IMutation›
 │   ├── success: Boolean
 │   └── track: JSON
 ├── musicTrackVideo: musicTrackVideoReturn  ‹IMusicTrackVideoReturn›
+│   ├── $edit: JSON
 │   ├── $fadeIn: Float
 │   ├── $fadeOut: Float
 │   ├── $id: ID!
@@ -3049,6 +2641,50 @@ Mutation  ‹IMutation›
 │   ├── status: String
 │   ├── success: Boolean
 │   └── track: JSON
+├── musicVersionCreate: musicVersionCreateReturn  ‹IMusicVersionCreateReturn›
+│   ├── $edit: JSON!
+│   ├── $id: ID!
+│   ├── $name: String!
+│   ├── $versionId: ID
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── musicVersionDetails: musicVersionDetailsReturn  ‹IMusicVersionDetailsReturn›
+│   ├── $exclude: String!
+│   ├── $id: ID!
+│   ├── $lyrics: String!
+│   ├── $style: String!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── musicVersionRelease: musicVersionReleaseReturn  ‹IMusicVersionReleaseReturn›
+│   ├── $id: ID!
+│   ├── $title: String!
+│   ├── $versionId: ID!
+│   ├── $visibility: String!
+│   ├── error: String
+│   ├── field: String
+│   ├── success: Boolean
+│   └── track: JSON
+├── musicVersionRemove: musicVersionRemoveReturn  ‹IMusicVersionRemoveReturn›
+│   ├── $id: ID!
+│   ├── $versionId: ID!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── musicVersionRename: musicVersionRenameReturn  ‹IMusicVersionRenameReturn›
+│   ├── $id: ID!
+│   ├── $name: String!
+│   ├── $versionId: ID!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── musicVersionTempo: musicVersionTempoReturn  ‹IMusicVersionTempoReturn›
+│   ├── $bpm: Int!
+│   ├── $id: ID!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
 ├── myEventsCalendarCreate: myEventsCalendarCreateReturn  ‹IMyEventsCalendarCreateReturn›
 │   ├── $values: JSON!
 │   ├── calendar: JSON
@@ -3159,6 +2795,11 @@ Mutation  ‹IMutation›
 │   ├── event: JSON
 │   ├── field: String
 │   └── success: Boolean
+├── myEventsEventTrashEmpty: myEventsEventTrashEmptyReturn  ‹IMyEventsEventTrashEmptyReturn›
+│   ├── error: String
+│   ├── field: String
+│   ├── removed: Int
+│   └── success: Boolean
 ├── myEventsEventUpdate: myEventsEventUpdateReturn  ‹IMyEventsEventUpdateReturn›
 │   ├── $id: ID!
 │   ├── $occurrenceStart: String
@@ -3232,27 +2873,12 @@ Mutation  ‹IMutation›
 │   ├── error: String
 │   ├── field: String
 │   └── success: Boolean
-├── resumeCreate: resumeCreateReturn  ‹IResumeCreateReturn›
-│   ├── $values: JSON!
-│   ├── data: JSON
-│   └── success: Boolean
-├── resumeDelete: resumeDeleteReturn  ‹IResumeDeleteReturn›
-│   ├── $id: String!
-│   └── success: Boolean
-├── resumeImportJson: resumeImportJsonReturn  ‹IResumeImportJsonReturn›
-│   ├── $resume: JSON!
-│   ├── data: JSON
-│   └── success: Boolean
-├── resumeUpdate: resumeUpdateReturn  ‹IResumeUpdateReturn›
-│   ├── $id: String!
-│   ├── $values: JSON!
-│   ├── data: JSON
-│   └── success: Boolean
-├── resumeUpdateContent: resumeUpdateContentReturn  ‹IResumeUpdateContentReturn›
-│   ├── $avatarFile: [Upload]
-│   ├── $content: JSON!
-│   ├── $id: String!
-│   ├── data: JSON
+├── myEventsVacationSet: myEventsVacationSetReturn  ‹IMyEventsVacationSetReturn›
+│   ├── $days: Int!
+│   ├── $year: Int!
+│   ├── days: Int
+│   ├── error: String
+│   ├── field: String
 │   └── success: Boolean
 ├── sendMail: sendMailReturn  ‹ISendMailReturn›
 │   ├── $context: sendMailContext  ‹ISendMailContext›
@@ -3261,79 +2887,6 @@ Mutation  ‹IMutation›
 │   ├── $template: String!
 │   ├── $to: String!
 │   └── sent: Boolean
-├── shopAccountAddressRemove: shopAccountAddressRemoveReturn  ‹IShopAccountAddressRemoveReturn›
-│   ├── $id: String!
-│   ├── addresses: JSON
-│   ├── error: String
-│   ├── field: String
-│   └── success: Boolean
-├── shopAccountAddressSave: shopAccountAddressSaveReturn  ‹IShopAccountAddressSaveReturn›
-│   ├── $id: String
-│   ├── $values: JSON!
-│   ├── addresses: JSON
-│   ├── error: String
-│   ├── field: String
-│   └── success: Boolean
-├── shopAccountCartMerge: shopAccountCartMergeReturn  ‹IShopAccountCartMergeReturn›
-│   ├── $lines: JSON!
-│   ├── error: String
-│   ├── field: String
-│   ├── lines: JSON
-│   └── success: Boolean
-├── shopAccountCartSave: shopAccountCartSaveReturn  ‹IShopAccountCartSaveReturn›
-│   ├── $lines: JSON!
-│   ├── error: String
-│   ├── field: String
-│   ├── lines: JSON
-│   └── success: Boolean
-├── shopAccountOrderCancel: shopAccountOrderCancelReturn  ‹IShopAccountOrderCancelReturn›
-│   ├── $id: String!
-│   ├── error: String
-│   ├── field: String
-│   └── success: Boolean
-├── shopAccountRequestCancel: shopAccountRequestCancelReturn  ‹IShopAccountRequestCancelReturn›
-│   ├── $id: String!
-│   ├── error: String
-│   ├── field: String
-│   └── success: Boolean
-├── shopAccountWishlistSet: shopAccountWishlistSetReturn  ‹IShopAccountWishlistSetReturn›
-│   ├── $on: Boolean!
-│   ├── $slug: String!
-│   ├── error: String
-│   ├── field: String
-│   ├── slugs: JSON
-│   └── success: Boolean
-├── shopCheckoutSend: shopCheckoutSendReturn  ‹IShopCheckoutSendReturn›
-│   ├── $lines: JSON!
-│   ├── $shippingId: String
-│   ├── $values: JSON!
-│   ├── error: String
-│   ├── field: String
-│   ├── sale: JSON
-│   └── success: Boolean
-├── shopOfferAccept: shopOfferAcceptReturn  ‹IShopOfferAcceptReturn›
-│   ├── $agb: Boolean!
-│   ├── $token: String!
-│   ├── error: String
-│   ├── orderNumber: String
-│   └── success: Boolean
-├── shopOfferDecline: shopOfferDeclineReturn  ‹IShopOfferDeclineReturn›
-│   ├── $reason: String
-│   ├── $token: String!
-│   ├── error: String
-│   └── success: Boolean
-├── shopRequestFileUpload: shopRequestFileUploadReturn  ‹IShopRequestFileUploadReturn›
-│   ├── $files: [Upload]!
-│   ├── error: String
-│   ├── files: JSON
-│   └── success: Boolean
-├── shopRequestSend: shopRequestSendReturn  ‹IShopRequestSendReturn›
-│   ├── $values: JSON!
-│   ├── error: String
-│   ├── field: String
-│   ├── number: String
-│   ├── success: Boolean
-│   └── token: String
 ├── statsTrack: statsTrackReturn  ‹IStatsTrackReturn›
 │   ├── $data: JSON!
 │   ├── error: String
@@ -3375,6 +2928,7 @@ Mutation  ‹IMutation›
 │   ├── $allowComments: Boolean!
 │   ├── $anonymize: Boolean!
 │   ├── $asPage: Boolean
+│   ├── $audience: String
 │   ├── $background: String
 │   ├── $chart: JSON
 │   ├── $choice: JSON
@@ -3402,9 +2956,11 @@ Mutation  ‹IMutation›
 │   ├── $search: timelineSearchInput  ‹ITimelineSearchInput›
 │   │   ├── description: String!
 │   │   └── title: String!
+│   ├── $searchable: Boolean
 │   ├── $story: JSON
 │   ├── $version: String
 │   ├── $videoTrim: JSON
+│   ├── $viewerIds: [String]
 │   └── success: Boolean
 ├── timelineDeleteEntry: timelineDeleteEntryReturn  ‹ITimelineDeleteEntryReturn›
 │   ├── $entryId: String!
@@ -3493,6 +3049,31 @@ Mutation  ‹IMutation›
 │   ├── $token: String
 │   ├── success: Boolean
 │   └── userId: String
+├── userContactConfirm: userContactConfirmReturn  ‹IUserContactConfirmReturn›
+│   ├── $token: String!
+│   ├── error: String
+│   ├── field: String
+│   ├── status: String
+│   └── success: Boolean
+├── userContactDecide: userContactDecideReturn  ‹IUserContactDecideReturn›
+│   ├── $action: String!
+│   ├── $id: ID!
+│   ├── deleted: Boolean
+│   ├── error: String
+│   ├── field: String
+│   ├── request: JSON
+│   └── success: Boolean
+├── userContactSend: userContactSendReturn  ‹IUserContactSendReturn›
+│   ├── $values: JSON!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── userContactSetSetting: userContactSetSettingReturn  ‹IUserContactSetSettingReturn›
+│   ├── $value: String!
+│   ├── error: String
+│   ├── field: String
+│   ├── success: Boolean
+│   └── value: String
 ├── userCreate: userCreateReturn  ‹IUserCreateReturn›
 │   ├── $params: userCreateParams!  ‹IUserCreateParams›
 │   │   ├── alias: String!
@@ -3500,11 +3081,6 @@ Mutation  ‹IMutation›
 │   │   └── password: String!
 │   ├── success: Boolean
 │   └── userId: String
-├── userCreateToken: userCreateTokenReturn  ‹IUserCreateTokenReturn›
-│   ├── $expiresIn: String
-│   ├── $payload: JSON
-│   ├── success: Boolean
-│   └── token: String
 ├── userDelete: userDeleteReturn  ‹IUserDeleteReturn›
 │   ├── $pwd: String!
 │   └── success: Boolean
@@ -3562,6 +3138,12 @@ Mutation  ‹IMutation›
 │   │   ├── total: Int
 │   │   └── unread: Int
 │   └── success: Boolean
+├── userNotifyPrefsSet: userNotifyPrefsSetReturn  ‹IUserNotifyPrefsSetReturn›
+│   ├── $channel: String!
+│   ├── $kind: String!
+│   ├── $value: Boolean!
+│   ├── prefs: JSON
+│   └── success: Boolean
 ├── userNotifySeen: userNotifySeenReturn  ‹IUserNotifySeenReturn›
 │   ├── $notifyId: String!
 │   ├── state: userNotifySeenReturnState  ‹IUserNotifySeenReturnState›
@@ -3587,6 +3169,22 @@ Mutation  ‹IMutation›
 │   └── success: Boolean
 ├── userPasswordReset: userPasswordResetReturn  ‹IUserPasswordResetReturn›
 │   ├── $email: String
+│   └── success: Boolean
+├── userProfileShareCreate: userProfileShareCreateReturn  ‹IUserProfileShareCreateReturn›
+│   ├── $values: JSON!
+│   ├── error: String
+│   ├── field: String
+│   ├── share: JSON
+│   └── success: Boolean
+├── userProfileShareRevoke: userProfileShareRevokeReturn  ‹IUserProfileShareRevokeReturn›
+│   ├── $id: ID!
+│   ├── error: String
+│   ├── field: String
+│   └── success: Boolean
+├── userPushRegister: userPushRegisterReturn  ‹IUserPushRegisterReturn›
+│   ├── $token: String!
+│   └── success: Boolean
+├── userPushUnregister: userPushUnregisterReturn  ‹IUserPushUnregisterReturn›
 │   └── success: Boolean
 ├── userRelationAccept: userRelationAcceptReturn  ‹IUserRelationAcceptReturn›
 │   ├── $id: ID!
@@ -3648,165 +3246,12 @@ Mutation  ‹IMutation›
 │   ├── $x: Float!
 │   ├── $y: Float!
 │   └── success: Boolean
-├── userTablesAnalysis: userTablesAnalysisReturn  ‹IUserTablesAnalysisReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesCellStyle: userTablesCellStyleReturn  ‹IUserTablesCellStyleReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesColumnAdd: userTablesColumnAddReturn  ‹IUserTablesColumnAddReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesColumnRemove: userTablesColumnRemoveReturn  ‹IUserTablesColumnRemoveReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesColumnUpdate: userTablesColumnUpdateReturn  ‹IUserTablesColumnUpdateReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesCommentAdd: userTablesCommentAddReturn  ‹IUserTablesCommentAddReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesCommentRemove: userTablesCommentRemoveReturn  ‹IUserTablesCommentRemoveReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesCreate: userTablesCreateReturn  ‹IUserTablesCreateReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesDelete: userTablesDeleteReturn  ‹IUserTablesDeleteReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesDuplicate: userTablesDuplicateReturn  ‹IUserTablesDuplicateReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesImageUpload: userTablesImageUploadReturn  ‹IUserTablesImageUploadReturn›
-│   ├── $file: [Upload]!
-│   ├── error: String
-│   ├── success: Boolean
-│   └── url: String
-├── userTablesMemberRemove: userTablesMemberRemoveReturn  ‹IUserTablesMemberRemoveReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesMemberSet: userTablesMemberSetReturn  ‹IUserTablesMemberSetReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesNotifySet: userTablesNotifySetReturn  ‹IUserTablesNotifySetReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesPresence: userTablesPresenceReturn  ‹IUserTablesPresenceReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesRowCreate: userTablesRowCreateReturn  ‹IUserTablesRowCreateReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesRowDelete: userTablesRowDeleteReturn  ‹IUserTablesRowDeleteReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesRowDeleteMany: userTablesRowDeleteManyReturn  ‹IUserTablesRowDeleteManyReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesRowEnabled: userTablesRowEnabledReturn  ‹IUserTablesRowEnabledReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesRowUpdate: userTablesRowUpdateReturn  ‹IUserTablesRowUpdateReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesRuleAdd: userTablesRuleAddReturn  ‹IUserTablesRuleAddReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesRuleRemove: userTablesRuleRemoveReturn  ‹IUserTablesRuleRemoveReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesSettingsSet: userTablesSettingsSetReturn  ‹IUserTablesSettingsSetReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesShareCreate: userTablesShareCreateReturn  ‹IUserTablesShareCreateReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesSharePublicCreate: userTablesSharePublicCreateReturn  ‹IUserTablesSharePublicCreateReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesSharePublicDelete: userTablesSharePublicDeleteReturn  ‹IUserTablesSharePublicDeleteReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesSharePublicUpdate: userTablesSharePublicUpdateReturn  ‹IUserTablesSharePublicUpdateReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesShareRevoke: userTablesShareRevokeReturn  ‹IUserTablesShareRevokeReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesTrashDiscard: userTablesTrashDiscardReturn  ‹IUserTablesTrashDiscardReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesTrashEmpty: userTablesTrashEmptyReturn  ‹IUserTablesTrashEmptyReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesTrashRestore: userTablesTrashRestoreReturn  ‹IUserTablesTrashRestoreReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
-│   └── success: Boolean
-├── userTablesUpdate: userTablesUpdateReturn  ‹IUserTablesUpdateReturn›
-│   ├── $input: JSON
-│   ├── data: JSON
-│   ├── error: String
+├── userSkillEndorse: userSkillEndorseReturn  ‹IUserSkillEndorseReturn›
+│   ├── $endorse: Boolean!
+│   ├── $skill: String!
+│   ├── $userId: String!
+│   ├── count: Int
+│   ├── endorsed: Boolean
 │   └── success: Boolean
 ├── userUpdateSettings: userUpdateSettingsReturn  ‹IUserUpdateSettingsReturn›
 │   ├── $settings: JSON!
@@ -3833,6 +3278,20 @@ Inputs
 │   ├── details: userDetailsInput  ‹IUserDetailsInput›
 │   │   ├── firstname: String
 │   │   └── lastname: String
+│   ├── extra: userExtraInput  ‹IUserExtraInput›
+│   │   ├── contactRequests: String
+│   │   ├── headline: String
+│   │   ├── location: String
+│   │   ├── phone: String
+│   │   ├── status: String
+│   │   ├── statusUntil: String
+│   │   ├── visibility: userExtraVisibilityInput  ‹IUserExtraVisibilityInput›
+│   │   │   ├── headline: String
+│   │   │   ├── location: String
+│   │   │   ├── phone: String
+│   │   │   ├── status: String
+│   │   │   └── website: String
+│   │   └── website: String
 │   ├── gender: String!
 │   ├── id: ID!
 │   └── settings: userSettingsInput!  ‹IUserSettingsInput›
@@ -3924,6 +3383,26 @@ Inputs
 ├── userDetailsInput  ‹IUserDetailsInput›
 │   ├── firstname: String
 │   └── lastname: String
+├── userExtraInput  ‹IUserExtraInput›
+│   ├── contactRequests: String
+│   ├── headline: String
+│   ├── location: String
+│   ├── phone: String
+│   ├── status: String
+│   ├── statusUntil: String
+│   ├── visibility: userExtraVisibilityInput  ‹IUserExtraVisibilityInput›
+│   │   ├── headline: String
+│   │   ├── location: String
+│   │   ├── phone: String
+│   │   ├── status: String
+│   │   └── website: String
+│   └── website: String
+├── userExtraVisibilityInput  ‹IUserExtraVisibilityInput›
+│   ├── headline: String
+│   ├── location: String
+│   ├── phone: String
+│   ├── status: String
+│   └── website: String
 ├── userLoginParams  ‹IUserLoginParams›
 │   ├── email: String!
 │   ├── password: String!
@@ -3941,8 +3420,10 @@ Inputs
 
 | GraphQL                                   | Art    | TypeScript                                 | Datei        | Beschreibung                                                                     |
 | ----------------------------------------- | ------ | ------------------------------------------ | ------------ | -------------------------------------------------------------------------------- |
-| `accountSelfDeleteReturn`                 | Object | `IAccountSelfDeleteReturn`                 | `objects.ts` |                                                                                  |
 | `accountSelfLoad`                         | Object | `IAccountSelfLoad`                         | `objects.ts` |                                                                                  |
+| `accountSelfResumeReturn`                 | Object | `IAccountSelfResumeReturn`                 | `objects.ts` |                                                                                  |
+| `accountSelfUpdateAddressesReturn`        | Object | `IAccountSelfUpdateAddressesReturn`        | `objects.ts` |                                                                                  |
+| `accountSelfUpdateCareerReturn`           | Object | `IAccountSelfUpdateCareerReturn`           | `objects.ts` |                                                                                  |
 | `accountSelfUpdateReturn`                 | Object | `IAccountSelfUpdateReturn`                 | `objects.ts` |                                                                                  |
 | `accountSelfUpdateSettingsReturn`         | Object | `IAccountSelfUpdateSettingsReturn`         | `objects.ts` |                                                                                  |
 | `accountUpdateData`                       | Input  | `IAccountUpdateData`                       | `inputs.ts`  |                                                                                  |
@@ -3959,6 +3440,7 @@ Inputs
 | `adminCronListReturn`                     | Object | `IAdminCronListReturn`                     | `objects.ts` |                                                                                  |
 | `adminCronRunReturn`                      | Object | `IAdminCronRunReturn`                      | `objects.ts` |                                                                                  |
 | `adminCronRunsReturn`                     | Object | `IAdminCronRunsReturn`                     | `objects.ts` |                                                                                  |
+| `adminDbUsageDropReturn`                  | Object | `IAdminDbUsageDropReturn`                  | `objects.ts` |                                                                                  |
 | `adminDbUsageEntitiesReturn`              | Object | `IAdminDbUsageEntitiesReturn`              | `objects.ts` |                                                                                  |
 | `adminDbUsageReportReturn`                | Object | `IAdminDbUsageReportReturn`                | `objects.ts` |                                                                                  |
 | `adminDocumentTemplateCheckJsxReturn`     | Object | `IAdminDocumentTemplateCheckJsxReturn`     | `objects.ts` |                                                                                  |
@@ -4081,79 +3563,6 @@ Inputs
 | `adminSeoRouteSaveReturn`                 | Object | `IAdminSeoRouteSaveReturn`                 | `objects.ts` |                                                                                  |
 | `adminSeoSettingsSaveReturn`              | Object | `IAdminSeoSettingsSaveReturn`              | `objects.ts` |                                                                                  |
 | `adminSeoSitemapReturn`                   | Object | `IAdminSeoSitemapReturn`                   | `objects.ts` |                                                                                  |
-| `adminShopCategoryDeleteReturn`           | Object | `IAdminShopCategoryDeleteReturn`           | `objects.ts` |                                                                                  |
-| `adminShopCategoryListReturn`             | Object | `IAdminShopCategoryListReturn`             | `objects.ts` |                                                                                  |
-| `adminShopCategoryMoveReturn`             | Object | `IAdminShopCategoryMoveReturn`             | `objects.ts` |                                                                                  |
-| `adminShopCategoryPlaceReturn`            | Object | `IAdminShopCategoryPlaceReturn`            | `objects.ts` |                                                                                  |
-| `adminShopCategorySaveReturn`             | Object | `IAdminShopCategorySaveReturn`             | `objects.ts` |                                                                                  |
-| `adminShopChannelDeleteReturn`            | Object | `IAdminShopChannelDeleteReturn`            | `objects.ts` |                                                                                  |
-| `adminShopChannelListReturn`              | Object | `IAdminShopChannelListReturn`              | `objects.ts` |                                                                                  |
-| `adminShopChannelSaveReturn`              | Object | `IAdminShopChannelSaveReturn`              | `objects.ts` |                                                                                  |
-| `adminShopCheckoutListReturn`             | Object | `IAdminShopCheckoutListReturn`             | `objects.ts` |                                                                                  |
-| `adminShopCheckoutPaymentSaveReturn`      | Object | `IAdminShopCheckoutPaymentSaveReturn`      | `objects.ts` |                                                                                  |
-| `adminShopCheckoutShippingSaveReturn`     | Object | `IAdminShopCheckoutShippingSaveReturn`     | `objects.ts` |                                                                                  |
-| `adminShopCustomerGetReturn`              | Object | `IAdminShopCustomerGetReturn`              | `objects.ts` |                                                                                  |
-| `adminShopCustomerListReturn`             | Object | `IAdminShopCustomerListReturn`             | `objects.ts` |                                                                                  |
-| `adminShopCustomerSaveReturn`             | Object | `IAdminShopCustomerSaveReturn`             | `objects.ts` |                                                                                  |
-| `adminShopDashboardGetReturn`             | Object | `IAdminShopDashboardGetReturn`             | `objects.ts` |                                                                                  |
-| `adminShopFieldDeleteReturn`              | Object | `IAdminShopFieldDeleteReturn`              | `objects.ts` |                                                                                  |
-| `adminShopFieldListReturn`                | Object | `IAdminShopFieldListReturn`                | `objects.ts` |                                                                                  |
-| `adminShopFieldSaveReturn`                | Object | `IAdminShopFieldSaveReturn`                | `objects.ts` |                                                                                  |
-| `adminShopFolderRemoveReturn`             | Object | `IAdminShopFolderRemoveReturn`             | `objects.ts` |                                                                                  |
-| `adminShopFolderSaveReturn`               | Object | `IAdminShopFolderSaveReturn`               | `objects.ts` |                                                                                  |
-| `adminShopImageDiscardReturn`             | Object | `IAdminShopImageDiscardReturn`             | `objects.ts` |                                                                                  |
-| `adminShopImageUploadReturn`              | Object | `IAdminShopImageUploadReturn`              | `objects.ts` |                                                                                  |
-| `adminShopItemBulkReturn`                 | Object | `IAdminShopItemBulkReturn`                 | `objects.ts` |                                                                                  |
-| `adminShopItemDeleteReturn`               | Object | `IAdminShopItemDeleteReturn`               | `objects.ts` |                                                                                  |
-| `adminShopItemDuplicateReturn`            | Object | `IAdminShopItemDuplicateReturn`            | `objects.ts` |                                                                                  |
-| `adminShopItemGetReturn`                  | Object | `IAdminShopItemGetReturn`                  | `objects.ts` |                                                                                  |
-| `adminShopItemListReturn`                 | Object | `IAdminShopItemListReturn`                 | `objects.ts` |                                                                                  |
-| `adminShopItemSaveReturn`                 | Object | `IAdminShopItemSaveReturn`                 | `objects.ts` |                                                                                  |
-| `adminShopItemVariantListReturn`          | Object | `IAdminShopItemVariantListReturn`          | `objects.ts` |                                                                                  |
-| `adminShopItemVariantSaveReturn`          | Object | `IAdminShopItemVariantSaveReturn`          | `objects.ts` |                                                                                  |
-| `adminShopItemVariantUpdateReturn`        | Object | `IAdminShopItemVariantUpdateReturn`        | `objects.ts` |                                                                                  |
-| `adminShopLayoutDiscardReturn`            | Object | `IAdminShopLayoutDiscardReturn`            | `objects.ts` |                                                                                  |
-| `adminShopLayoutGetReturn`                | Object | `IAdminShopLayoutGetReturn`                | `objects.ts` |                                                                                  |
-| `adminShopLayoutPublishReturn`            | Object | `IAdminShopLayoutPublishReturn`            | `objects.ts` |                                                                                  |
-| `adminShopLayoutSaveReturn`               | Object | `IAdminShopLayoutSaveReturn`               | `objects.ts` |                                                                                  |
-| `adminShopLibraryCopyReturn`              | Object | `IAdminShopLibraryCopyReturn`              | `objects.ts` |                                                                                  |
-| `adminShopLibraryListReturn`              | Object | `IAdminShopLibraryListReturn`              | `objects.ts` |                                                                                  |
-| `adminShopLibraryRemoveReturn`            | Object | `IAdminShopLibraryRemoveReturn`            | `objects.ts` |                                                                                  |
-| `adminShopLibrarySaveReturn`              | Object | `IAdminShopLibrarySaveReturn`              | `objects.ts` |                                                                                  |
-| `adminShopLibraryUploadReturn`            | Object | `IAdminShopLibraryUploadReturn`            | `objects.ts` |                                                                                  |
-| `adminShopNumberSaveReturn`               | Object | `IAdminShopNumberSaveReturn`               | `objects.ts` |                                                                                  |
-| `adminShopOfferGetReturn`                 | Object | `IAdminShopOfferGetReturn`                 | `objects.ts` |                                                                                  |
-| `adminShopOfferOrdersReturn`              | Object | `IAdminShopOfferOrdersReturn`              | `objects.ts` |                                                                                  |
-| `adminShopOfferOrderStatusReturn`         | Object | `IAdminShopOfferOrderStatusReturn`         | `objects.ts` |                                                                                  |
-| `adminShopOfferPaymentReturn`             | Object | `IAdminShopOfferPaymentReturn`             | `objects.ts` |                                                                                  |
-| `adminShopOfferSaveReturn`                | Object | `IAdminShopOfferSaveReturn`                | `objects.ts` |                                                                                  |
-| `adminShopOfferSendReturn`                | Object | `IAdminShopOfferSendReturn`                | `objects.ts` |                                                                                  |
-| `adminShopOfferWithdrawReturn`            | Object | `IAdminShopOfferWithdrawReturn`            | `objects.ts` |                                                                                  |
-| `adminShopOverviewReturn`                 | Object | `IAdminShopOverviewReturn`                 | `objects.ts` |                                                                                  |
-| `adminShopPageIndexingReturn`             | Object | `IAdminShopPageIndexingReturn`             | `objects.ts` |                                                                                  |
-| `adminShopPageListReturn`                 | Object | `IAdminShopPageListReturn`                 | `objects.ts` |                                                                                  |
-| `adminShopPageSaveReturn`                 | Object | `IAdminShopPageSaveReturn`                 | `objects.ts` |                                                                                  |
-| `adminShopReferenceDeleteReturn`          | Object | `IAdminShopReferenceDeleteReturn`          | `objects.ts` |                                                                                  |
-| `adminShopReferenceListReturn`            | Object | `IAdminShopReferenceListReturn`            | `objects.ts` |                                                                                  |
-| `adminShopReferenceMoveReturn`            | Object | `IAdminShopReferenceMoveReturn`            | `objects.ts` |                                                                                  |
-| `adminShopReferenceSaveReturn`            | Object | `IAdminShopReferenceSaveReturn`            | `objects.ts` |                                                                                  |
-| `adminShopRequestDeleteReturn`            | Object | `IAdminShopRequestDeleteReturn`            | `objects.ts` |                                                                                  |
-| `adminShopRequestFileLinkReturn`          | Object | `IAdminShopRequestFileLinkReturn`          | `objects.ts` |                                                                                  |
-| `adminShopRequestGetReturn`               | Object | `IAdminShopRequestGetReturn`               | `objects.ts` |                                                                                  |
-| `adminShopRequestListReturn`              | Object | `IAdminShopRequestListReturn`              | `objects.ts` |                                                                                  |
-| `adminShopRequestNotifyGetReturn`         | Object | `IAdminShopRequestNotifyGetReturn`         | `objects.ts` |                                                                                  |
-| `adminShopRequestNotifySaveReturn`        | Object | `IAdminShopRequestNotifySaveReturn`        | `objects.ts` |                                                                                  |
-| `adminShopRequestStatusReturn`            | Object | `IAdminShopRequestStatusReturn`            | `objects.ts` |                                                                                  |
-| `adminShopSaleInvoiceReturn`              | Object | `IAdminShopSaleInvoiceReturn`              | `objects.ts` |                                                                                  |
-| `adminShopSaleListReturn`                 | Object | `IAdminShopSaleListReturn`                 | `objects.ts` |                                                                                  |
-| `adminShopSaleUpdateReturn`               | Object | `IAdminShopSaleUpdateReturn`               | `objects.ts` |                                                                                  |
-| `adminShopSearchFindReturn`               | Object | `IAdminShopSearchFindReturn`               | `objects.ts` |                                                                                  |
-| `adminShopSettingsSaveReturn`             | Object | `IAdminShopSettingsSaveReturn`             | `objects.ts` |                                                                                  |
-| `adminShopTaxDeleteReturn`                | Object | `IAdminShopTaxDeleteReturn`                | `objects.ts` |                                                                                  |
-| `adminShopTaxSaveReturn`                  | Object | `IAdminShopTaxSaveReturn`                  | `objects.ts` |                                                                                  |
-| `adminShopVariantGroupDeleteReturn`       | Object | `IAdminShopVariantGroupDeleteReturn`       | `objects.ts` |                                                                                  |
-| `adminShopVariantGroupListReturn`         | Object | `IAdminShopVariantGroupListReturn`         | `objects.ts` |                                                                                  |
-| `adminShopVariantGroupSaveReturn`         | Object | `IAdminShopVariantGroupSaveReturn`         | `objects.ts` |                                                                                  |
 | `adminStatsLiveReturn`                    | Object | `IAdminStatsLiveReturn`                    | `objects.ts` |                                                                                  |
 | `adminStatsNewUsersReturn`                | Object | `IAdminStatsNewUsersReturn`                | `objects.ts` |                                                                                  |
 | `adminStatsOverviewReturn`                | Object | `IAdminStatsOverviewReturn`                | `objects.ts` |                                                                                  |
@@ -4164,6 +3573,8 @@ Inputs
 | `adminSystemDocsListReturn`               | Object | `IAdminSystemDocsListReturn`               | `objects.ts` |                                                                                  |
 | `adminSystemReleasePlanReturn`            | Object | `IAdminSystemReleasePlanReturn`            | `objects.ts` |                                                                                  |
 | `adminSystemRuntimeDeployReturn`          | Object | `IAdminSystemRuntimeDeployReturn`          | `objects.ts` |                                                                                  |
+| `adminSystemRuntimeRestartReturn`         | Object | `IAdminSystemRuntimeRestartReturn`         | `objects.ts` |                                                                                  |
+| `adminSystemRuntimeStatusReturn`          | Object | `IAdminSystemRuntimeStatusReturn`          | `objects.ts` |                                                                                  |
 | `adminSystemStorageReturn`                | Object | `IAdminSystemStorageReturn`                | `objects.ts` |                                                                                  |
 | `adminTextBlockCacheGetReturn`            | Object | `IAdminTextBlockCacheGetReturn`            | `objects.ts` |                                                                                  |
 | `adminTextBlockCacheSetReturn`            | Object | `IAdminTextBlockCacheSetReturn`            | `objects.ts` |                                                                                  |
@@ -4176,6 +3587,7 @@ Inputs
 | `adminUserForceDeleteReturn`              | Object | `IAdminUserForceDeleteReturn`              | `objects.ts` |                                                                                  |
 | `adminUserGetReturn`                      | Object | `IAdminUserGetReturn`                      | `objects.ts` |                                                                                  |
 | `adminUserSearchReturn`                   | Object | `IAdminUserSearchReturn`                   | `objects.ts` |                                                                                  |
+| `adminUserTestPushReturn`                 | Object | `IAdminUserTestPushReturn`                 | `objects.ts` |                                                                                  |
 | `authAdminBanInfoReturn`                  | Object | `IAuthAdminBanInfoReturn`                  | `objects.ts` |                                                                                  |
 | `authAdminBanReturn`                      | Object | `IAuthAdminBanReturn`                      | `objects.ts` |                                                                                  |
 | `authAdminUnbanReturn`                    | Object | `IAuthAdminUnbanReturn`                    | `objects.ts` |                                                                                  |
@@ -4254,6 +3666,10 @@ Inputs
 | `developerTestReturn`                     | Object | `IDeveloperTestReturn`                     | `objects.ts` |                                                                                  |
 | `developerTestSourceReturn`               | Object | `IDeveloperTestSourceReturn`               | `objects.ts` |                                                                                  |
 | `Email`                                   | Scalar | `ScalarEmail`                              | `scalars.ts` |                                                                                  |
+| `financeBalanceSetReturn`                 | Object | `IFinanceBalanceSetReturn`                 | `objects.ts` |                                                                                  |
+| `financeEntryDeleteReturn`                | Object | `IFinanceEntryDeleteReturn`                | `objects.ts` |                                                                                  |
+| `financeEntrySaveReturn`                  | Object | `IFinanceEntrySaveReturn`                  | `objects.ts` |                                                                                  |
+| `financeLoadReturn`                       | Object | `IFinanceLoadReturn`                       | `objects.ts` |                                                                                  |
 | `findOptions`                             | Input  | `IFindOptions`                             | `inputs.ts`  |                                                                                  |
 | `Float`                                   | Scalar | –                                          | built-in     | The `Float` scalar type represents signed double-precision fractional values as… |
 | `getLocationByCoords`                     | Object | `IGetLocationByCoords`                     | `objects.ts` |                                                                                  |
@@ -4269,6 +3685,28 @@ Inputs
 | `legalPageListReturn`                     | Object | `ILegalPageListReturn`                     | `objects.ts` |                                                                                  |
 | `linkCreateReturn`                        | Object | `ILinkCreateReturn`                        | `objects.ts` |                                                                                  |
 | `linkParseReturn`                         | Object | `ILinkParseReturn`                         | `objects.ts` |                                                                                  |
+| `listsCreateReturn`                       | Object | `IListsCreateReturn`                       | `objects.ts` |                                                                                  |
+| `listsDeleteReturn`                       | Object | `IListsDeleteReturn`                       | `objects.ts` |                                                                                  |
+| `listsItemAddReturn`                      | Object | `IListsItemAddReturn`                      | `objects.ts` |                                                                                  |
+| `listsItemClearDoneReturn`                | Object | `IListsItemClearDoneReturn`                | `objects.ts` |                                                                                  |
+| `listsItemDeleteReturn`                   | Object | `IListsItemDeleteReturn`                   | `objects.ts` |                                                                                  |
+| `listsItemUpdateReturn`                   | Object | `IListsItemUpdateReturn`                   | `objects.ts` |                                                                                  |
+| `listsLoadReturn`                         | Object | `IListsLoadReturn`                         | `objects.ts` |                                                                                  |
+| `listsOpenReturn`                         | Object | `IListsOpenReturn`                         | `objects.ts` |                                                                                  |
+| `listsShareInfoReturn`                    | Object | `IListsShareInfoReturn`                    | `objects.ts` |                                                                                  |
+| `listsShareLinkCreateReturn`              | Object | `IListsShareLinkCreateReturn`              | `objects.ts` |                                                                                  |
+| `listsShareLinkRevokeReturn`              | Object | `IListsShareLinkRevokeReturn`              | `objects.ts` |                                                                                  |
+| `listsShareMemberAddReturn`               | Object | `IListsShareMemberAddReturn`               | `objects.ts` |                                                                                  |
+| `listsShareMemberRemoveReturn`            | Object | `IListsShareMemberRemoveReturn`            | `objects.ts` |                                                                                  |
+| `listsSharePublicGetReturn`               | Object | `IListsSharePublicGetReturn`               | `objects.ts` |                                                                                  |
+| `listsStoreAddReturn`                     | Object | `IListsStoreAddReturn`                     | `objects.ts` |                                                                                  |
+| `listsStoreRemoveReturn`                  | Object | `IListsStoreRemoveReturn`                  | `objects.ts` |                                                                                  |
+| `listsUpdateReturn`                       | Object | `IListsUpdateReturn`                       | `objects.ts` |                                                                                  |
+| `llmCancelReturn`                         | Object | `ILlmCancelReturn`                         | `objects.ts` |                                                                                  |
+| `llmCompleteReturn`                       | Object | `ILlmCompleteReturn`                       | `objects.ts` |                                                                                  |
+| `llmModelsReturn`                         | Object | `ILlmModelsReturn`                         | `objects.ts` |                                                                                  |
+| `llmStatusReturn`                         | Object | `ILlmStatusReturn`                         | `objects.ts` |                                                                                  |
+| `llmStreamReturn`                         | Object | `ILlmStreamReturn`                         | `objects.ts` |                                                                                  |
 | `loadNews`                                | Object | `ILoadNews`                                | `objects.ts` |                                                                                  |
 | `loadNewsArticles`                        | Object | `ILoadNewsArticles`                        | `objects.ts` |                                                                                  |
 | `loadNewsArticlesStreams`                 | Object | `ILoadNewsArticlesStreams`                 | `objects.ts` |                                                                                  |
@@ -4279,6 +3717,7 @@ Inputs
 | `locationReverseReturn`                   | Object | `ILocationReverseReturn`                   | `objects.ts` |                                                                                  |
 | `mailerSendReturn`                        | Object | `IMailerSendReturn`                        | `objects.ts` |                                                                                  |
 | `menuOpenReturn`                          | Object | `IMenuOpenReturn`                          | `objects.ts` |                                                                                  |
+| `musicAnalysisLoadReturn`                 | Object | `IMusicAnalysisLoadReturn`                 | `objects.ts` |                                                                                  |
 | `musicArtistBannerReturn`                 | Object | `IMusicArtistBannerReturn`                 | `objects.ts` |                                                                                  |
 | `musicArtistListReturn`                   | Object | `IMusicArtistListReturn`                   | `objects.ts` |                                                                                  |
 | `musicArtistReturn`                       | Object | `IMusicArtistReturn`                       | `objects.ts` |                                                                                  |
@@ -4301,12 +3740,17 @@ Inputs
 | `musicTrackListReturn`                    | Object | `IMusicTrackListReturn`                    | `objects.ts` |                                                                                  |
 | `musicTrackLoadReturn`                    | Object | `IMusicTrackLoadReturn`                    | `objects.ts` |                                                                                  |
 | `musicTrackPlayReturn`                    | Object | `IMusicTrackPlayReturn`                    | `objects.ts` |                                                                                  |
-| `musicTrackReactionsReturn`               | Object | `IMusicTrackReactionsReturn`               | `objects.ts` |                                                                                  |
-| `musicTrackReactReturn`                   | Object | `IMusicTrackReactReturn`                   | `objects.ts` |                                                                                  |
 | `musicTrackSearchReturn`                  | Object | `IMusicTrackSearchReturn`                  | `objects.ts` |                                                                                  |
 | `musicTrackStatsReturn`                   | Object | `IMusicTrackStatsReturn`                   | `objects.ts` |                                                                                  |
 | `musicTrackUpdateReturn`                  | Object | `IMusicTrackUpdateReturn`                  | `objects.ts` |                                                                                  |
 | `musicTrackVideoReturn`                   | Object | `IMusicTrackVideoReturn`                   | `objects.ts` |                                                                                  |
+| `musicVersionCreateReturn`                | Object | `IMusicVersionCreateReturn`                | `objects.ts` |                                                                                  |
+| `musicVersionDetailsReturn`               | Object | `IMusicVersionDetailsReturn`               | `objects.ts` |                                                                                  |
+| `musicVersionListReturn`                  | Object | `IMusicVersionListReturn`                  | `objects.ts` |                                                                                  |
+| `musicVersionReleaseReturn`               | Object | `IMusicVersionReleaseReturn`               | `objects.ts` |                                                                                  |
+| `musicVersionRemoveReturn`                | Object | `IMusicVersionRemoveReturn`                | `objects.ts` |                                                                                  |
+| `musicVersionRenameReturn`                | Object | `IMusicVersionRenameReturn`                | `objects.ts` |                                                                                  |
+| `musicVersionTempoReturn`                 | Object | `IMusicVersionTempoReturn`                 | `objects.ts` |                                                                                  |
 | `Mutation`                                | Object | `IMutation`                                | `objects.ts` |                                                                                  |
 | `myEventsCalendarCreateReturn`            | Object | `IMyEventsCalendarCreateReturn`            | `objects.ts` |                                                                                  |
 | `myEventsCalendarDeleteReturn`            | Object | `IMyEventsCalendarDeleteReturn`            | `objects.ts` |                                                                                  |
@@ -4331,6 +3775,7 @@ Inputs
 | `myEventsEventLoadReturn`                 | Object | `IMyEventsEventLoadReturn`                 | `objects.ts` |                                                                                  |
 | `myEventsEventRestoreReturn`              | Object | `IMyEventsEventRestoreReturn`              | `objects.ts` |                                                                                  |
 | `myEventsEventRsvpReturn`                 | Object | `IMyEventsEventRsvpReturn`                 | `objects.ts` |                                                                                  |
+| `myEventsEventTrashEmptyReturn`           | Object | `IMyEventsEventTrashEmptyReturn`           | `objects.ts` |                                                                                  |
 | `myEventsEventTrashReturn`                | Object | `IMyEventsEventTrashReturn`                | `objects.ts` |                                                                                  |
 | `myEventsEventUpdateReturn`               | Object | `IMyEventsEventUpdateReturn`               | `objects.ts` |                                                                                  |
 | `myEventsMemberAcceptReturn`              | Object | `IMyEventsMemberAcceptReturn`              | `objects.ts` |                                                                                  |
@@ -4345,17 +3790,12 @@ Inputs
 | `myEventsSharePublicGetReturn`            | Object | `IMyEventsSharePublicGetReturn`            | `objects.ts` |                                                                                  |
 | `myEventsSharePublicRsvpReturn`           | Object | `IMyEventsSharePublicRsvpReturn`           | `objects.ts` |                                                                                  |
 | `myEventsShareRevokeReturn`               | Object | `IMyEventsShareRevokeReturn`               | `objects.ts` |                                                                                  |
+| `myEventsVacationLoadReturn`              | Object | `IMyEventsVacationLoadReturn`              | `objects.ts` |                                                                                  |
+| `myEventsVacationSetReturn`               | Object | `IMyEventsVacationSetReturn`               | `objects.ts` |                                                                                  |
 | `newsTypes_enum`                          | Enum   | `NewsTypesEnum`                            | `enums.ts`   |                                                                                  |
 | `pagination`                              | Input  | `IPagination`                              | `inputs.ts`  |                                                                                  |
 | `Password`                                | Scalar | `ScalarPassword`                           | `scalars.ts` |                                                                                  |
 | `Query`                                   | Object | `IQuery`                                   | `objects.ts` |                                                                                  |
-| `resumeCreateReturn`                      | Object | `IResumeCreateReturn`                      | `objects.ts` |                                                                                  |
-| `resumeDeleteReturn`                      | Object | `IResumeDeleteReturn`                      | `objects.ts` |                                                                                  |
-| `resumeImportJsonReturn`                  | Object | `IResumeImportJsonReturn`                  | `objects.ts` |                                                                                  |
-| `resumeListReturn`                        | Object | `IResumeListReturn`                        | `objects.ts` |                                                                                  |
-| `resumeLoadReturn`                        | Object | `IResumeLoadReturn`                        | `objects.ts` |                                                                                  |
-| `resumeUpdateContentReturn`               | Object | `IResumeUpdateContentReturn`               | `objects.ts` |                                                                                  |
-| `resumeUpdateReturn`                      | Object | `IResumeUpdateReturn`                      | `objects.ts` |                                                                                  |
 | `search`                                  | Object | `ISearch`                                  | `objects.ts` |                                                                                  |
 | `searchConfig`                            | Object | `ISearchConfig`                            | `objects.ts` |                                                                                  |
 | `searchConfigConfig`                      | Object | `ISearchConfigConfig`                      | `objects.ts` |                                                                                  |
@@ -4366,39 +3806,6 @@ Inputs
 | `sendMailContext`                         | Input  | `ISendMailContext`                         | `inputs.ts`  |                                                                                  |
 | `sendMailReturn`                          | Object | `ISendMailReturn`                          | `objects.ts` |                                                                                  |
 | `seoConfigReturn`                         | Object | `ISeoConfigReturn`                         | `objects.ts` |                                                                                  |
-| `shopAccountAddressesReturn`              | Object | `IShopAccountAddressesReturn`              | `objects.ts` |                                                                                  |
-| `shopAccountAddressRemoveReturn`          | Object | `IShopAccountAddressRemoveReturn`          | `objects.ts` |                                                                                  |
-| `shopAccountAddressSaveReturn`            | Object | `IShopAccountAddressSaveReturn`            | `objects.ts` |                                                                                  |
-| `shopAccountCartGetReturn`                | Object | `IShopAccountCartGetReturn`                | `objects.ts` |                                                                                  |
-| `shopAccountCartMergeReturn`              | Object | `IShopAccountCartMergeReturn`              | `objects.ts` |                                                                                  |
-| `shopAccountCartSaveReturn`               | Object | `IShopAccountCartSaveReturn`               | `objects.ts` |                                                                                  |
-| `shopAccountOrderCancelReturn`            | Object | `IShopAccountOrderCancelReturn`            | `objects.ts` |                                                                                  |
-| `shopAccountOrderDocumentReturn`          | Object | `IShopAccountOrderDocumentReturn`          | `objects.ts` |                                                                                  |
-| `shopAccountOrderReturn`                  | Object | `IShopAccountOrderReturn`                  | `objects.ts` |                                                                                  |
-| `shopAccountOrdersReturn`                 | Object | `IShopAccountOrdersReturn`                 | `objects.ts` |                                                                                  |
-| `shopAccountRequestCancelReturn`          | Object | `IShopAccountRequestCancelReturn`          | `objects.ts` |                                                                                  |
-| `shopAccountRequestReturn`                | Object | `IShopAccountRequestReturn`                | `objects.ts` |                                                                                  |
-| `shopAccountRequestsReturn`               | Object | `IShopAccountRequestsReturn`               | `objects.ts` |                                                                                  |
-| `shopAccountWishlistGetReturn`            | Object | `IShopAccountWishlistGetReturn`            | `objects.ts` |                                                                                  |
-| `shopAccountWishlistSetReturn`            | Object | `IShopAccountWishlistSetReturn`            | `objects.ts` |                                                                                  |
-| `shopCaptchaChallengeReturn`              | Object | `IShopCaptchaChallengeReturn`              | `objects.ts` |                                                                                  |
-| `shopCartCheckReturn`                     | Object | `IShopCartCheckReturn`                     | `objects.ts` |                                                                                  |
-| `shopCatalogReturn`                       | Object | `IShopCatalogReturn`                       | `objects.ts` |                                                                                  |
-| `shopCategoryPageReturn`                  | Object | `IShopCategoryPageReturn`                  | `objects.ts` |                                                                                  |
-| `shopCheckoutSendReturn`                  | Object | `IShopCheckoutSendReturn`                  | `objects.ts` |                                                                                  |
-| `shopHomeReturn`                          | Object | `IShopHomeReturn`                          | `objects.ts` |                                                                                  |
-| `shopInvoiceReturn`                       | Object | `IShopInvoiceReturn`                       | `objects.ts` |                                                                                  |
-| `shopItemReturn`                          | Object | `IShopItemReturn`                          | `objects.ts` |                                                                                  |
-| `shopItemsReturn`                         | Object | `IShopItemsReturn`                         | `objects.ts` |                                                                                  |
-| `shopOfferAcceptReturn`                   | Object | `IShopOfferAcceptReturn`                   | `objects.ts` |                                                                                  |
-| `shopOfferDeclineReturn`                  | Object | `IShopOfferDeclineReturn`                  | `objects.ts` |                                                                                  |
-| `shopPageReturn`                          | Object | `IShopPageReturn`                          | `objects.ts` |                                                                                  |
-| `shopReferenceReturn`                     | Object | `IShopReferenceReturn`                     | `objects.ts` |                                                                                  |
-| `shopReferencesReturn`                    | Object | `IShopReferencesReturn`                    | `objects.ts` |                                                                                  |
-| `shopRequestFileUploadReturn`             | Object | `IShopRequestFileUploadReturn`             | `objects.ts` |                                                                                  |
-| `shopRequestSendReturn`                   | Object | `IShopRequestSendReturn`                   | `objects.ts` |                                                                                  |
-| `shopRequestStatusReturn`                 | Object | `IShopRequestStatusReturn`                 | `objects.ts` |                                                                                  |
-| `shopSaleStatusReturn`                    | Object | `IShopSaleStatusReturn`                    | `objects.ts` |                                                                                  |
 | `singleSearch`                            | Object | `ISingleSearch`                            | `objects.ts` |                                                                                  |
 | `sitePageDisplayModeReturn`               | Object | `ISitePageDisplayModeReturn`               | `objects.ts` |                                                                                  |
 | `sitePageGetReturn`                       | Object | `ISitePageGetReturn`                       | `objects.ts` |                                                                                  |
@@ -4462,6 +3869,8 @@ Inputs
 | `timelinePageShareReturn`                 | Object | `ITimelinePageShareReturn`                 | `objects.ts` |                                                                                  |
 | `timelinePollVoteReturn`                  | Object | `ITimelinePollVoteReturn`                  | `objects.ts` |                                                                                  |
 | `timelineReactReturn`                     | Object | `ITimelineReactReturn`                     | `objects.ts` |                                                                                  |
+| `timelineSearchEntries`                   | Object | `ITimelineSearchEntries`                   | `objects.ts` |                                                                                  |
+| `timelineSearchEntriesEntries`            | Object | `ITimelineSearchEntriesEntries`            | `objects.ts` |                                                                                  |
 | `timelineSearchInput`                     | Input  | `ITimelineSearchInput`                     | `inputs.ts`  |                                                                                  |
 | `timelineTrendsTagsReturn`                | Object | `ITimelineTrendsTagsReturn`                | `objects.ts` |                                                                                  |
 | `timelineUpdateEntryImagesReturn`         | Object | `ITimelineUpdateEntryImagesReturn`         | `objects.ts` |                                                                                  |
@@ -4479,15 +3888,25 @@ Inputs
 | `userCheckAuth`                           | Object | `IUserCheckAuth`                           | `objects.ts` |                                                                                  |
 | `userComparePasswordReturn`               | Object | `IUserComparePasswordReturn`               | `objects.ts` |                                                                                  |
 | `userConfirmReturn`                       | Object | `IUserConfirmReturn`                       | `objects.ts` |                                                                                  |
+| `userContactConfirmReturn`                | Object | `IUserContactConfirmReturn`                | `objects.ts` |                                                                                  |
+| `userContactDecideReturn`                 | Object | `IUserContactDecideReturn`                 | `objects.ts` |                                                                                  |
+| `userContactListReturn`                   | Object | `IUserContactListReturn`                   | `objects.ts` |                                                                                  |
+| `userContactSendReturn`                   | Object | `IUserContactSendReturn`                   | `objects.ts` |                                                                                  |
+| `userContactSetSettingReturn`             | Object | `IUserContactSetSettingReturn`             | `objects.ts` |                                                                                  |
+| `userContactSettingReturn`                | Object | `IUserContactSettingReturn`                | `objects.ts` |                                                                                  |
+| `userContactStatusReturn`                 | Object | `IUserContactStatusReturn`                 | `objects.ts` |                                                                                  |
 | `userCreateParams`                        | Input  | `IUserCreateParams`                        | `inputs.ts`  |                                                                                  |
 | `userCreateReturn`                        | Object | `IUserCreateReturn`                        | `objects.ts` |                                                                                  |
-| `userCreateTokenReturn`                   | Object | `IUserCreateTokenReturn`                   | `objects.ts` |                                                                                  |
 | `userDeleteReturn`                        | Object | `IUserDeleteReturn`                        | `objects.ts` |                                                                                  |
 | `userDescription`                         | Object | `IUserDescription`                         | `objects.ts` |                                                                                  |
 | `userDescriptionInput`                    | Input  | `IUserDescriptionInput`                    | `inputs.ts`  |                                                                                  |
 | `userDetails`                             | Object | `IUserDetails`                             | `objects.ts` |                                                                                  |
 | `userDetailsInput`                        | Input  | `IUserDetailsInput`                        | `inputs.ts`  |                                                                                  |
 | `userEmailExists`                         | Object | `IUserEmailExists`                         | `objects.ts` |                                                                                  |
+| `userExtra`                               | Object | `IUserExtra`                               | `objects.ts` |                                                                                  |
+| `userExtraInput`                          | Input  | `IUserExtraInput`                          | `inputs.ts`  |                                                                                  |
+| `userExtraVisibility`                     | Object | `IUserExtraVisibility`                     | `objects.ts` |                                                                                  |
+| `userExtraVisibilityInput`                | Input  | `IUserExtraVisibilityInput`                | `inputs.ts`  |                                                                                  |
 | `userGetById`                             | Object | `IUserGetById`                             | `objects.ts` |                                                                                  |
 | `userGetByIdUser`                         | Object | `IUserGetByIdUser`                         | `objects.ts` |                                                                                  |
 | `userGetInfo`                             | Object | `IUserGetInfo`                             | `objects.ts` |                                                                                  |
@@ -4514,6 +3933,8 @@ Inputs
 | `userNotifyListingRecordsActions`         | Object | `IUserNotifyListingRecordsActions`         | `objects.ts` |                                                                                  |
 | `userNotifyListingRecordsFrom`            | Object | `IUserNotifyListingRecordsFrom`            | `objects.ts` |                                                                                  |
 | `userNotifyListingState`                  | Object | `IUserNotifyListingState`                  | `objects.ts` |                                                                                  |
+| `userNotifyPrefs`                         | Object | `IUserNotifyPrefs`                         | `objects.ts` |                                                                                  |
+| `userNotifyPrefsSetReturn`                | Object | `IUserNotifyPrefsSetReturn`                | `objects.ts` |                                                                                  |
 | `userNotifyReturn`                        | Object | `IUserNotifyReturn`                        | `objects.ts` |                                                                                  |
 | `userNotifySeenAllReturn`                 | Object | `IUserNotifySeenAllReturn`                 | `objects.ts` |                                                                                  |
 | `userNotifySeenAllReturnState`            | Object | `IUserNotifySeenAllReturnState`            | `objects.ts` |                                                                                  |
@@ -4526,6 +3947,12 @@ Inputs
 | `userProfileData`                         | Object | `IUserProfileData`                         | `objects.ts` |                                                                                  |
 | `userProfileLoad`                         | Object | `IUserProfileLoad`                         | `objects.ts` |                                                                                  |
 | `userProfileParams`                       | Object | `IUserProfileParams`                       | `objects.ts` |                                                                                  |
+| `userProfileShareCreateReturn`            | Object | `IUserProfileShareCreateReturn`            | `objects.ts` |                                                                                  |
+| `userProfileShareListReturn`              | Object | `IUserProfileShareListReturn`              | `objects.ts` |                                                                                  |
+| `userProfileSharePublicGetReturn`         | Object | `IUserProfileSharePublicGetReturn`         | `objects.ts` |                                                                                  |
+| `userProfileShareRevokeReturn`            | Object | `IUserProfileShareRevokeReturn`            | `objects.ts` |                                                                                  |
+| `userPushRegisterReturn`                  | Object | `IUserPushRegisterReturn`                  | `objects.ts` |                                                                                  |
+| `userPushUnregisterReturn`                | Object | `IUserPushUnregisterReturn`                | `objects.ts` |                                                                                  |
 | `userRelation`                            | Object | `IUserRelation`                            | `objects.ts` |                                                                                  |
 | `userRelationAcceptReturn`                | Object | `IUserRelationAcceptReturn`                | `objects.ts` |                                                                                  |
 | `userRelationBlockReturn`                 | Object | `IUserRelationBlockReturn`                 | `objects.ts` |                                                                                  |
@@ -4541,54 +3968,7 @@ Inputs
 | `userSetTeaserPositionReturn`             | Object | `IUserSetTeaserPositionReturn`             | `objects.ts` |                                                                                  |
 | `userSettings`                            | Object | `IUserSettings`                            | `objects.ts` |                                                                                  |
 | `userSettingsInput`                       | Input  | `IUserSettingsInput`                       | `inputs.ts`  |                                                                                  |
-| `userTablesAnalysisReturn`                | Object | `IUserTablesAnalysisReturn`                | `objects.ts` |                                                                                  |
-| `userTablesCellStyleReturn`               | Object | `IUserTablesCellStyleReturn`               | `objects.ts` |                                                                                  |
-| `userTablesColumnAddReturn`               | Object | `IUserTablesColumnAddReturn`               | `objects.ts` |                                                                                  |
-| `userTablesColumnRemoveReturn`            | Object | `IUserTablesColumnRemoveReturn`            | `objects.ts` |                                                                                  |
-| `userTablesColumnUpdateReturn`            | Object | `IUserTablesColumnUpdateReturn`            | `objects.ts` |                                                                                  |
-| `userTablesCommentAddReturn`              | Object | `IUserTablesCommentAddReturn`              | `objects.ts` |                                                                                  |
-| `userTablesCommentCountsReturn`           | Object | `IUserTablesCommentCountsReturn`           | `objects.ts` |                                                                                  |
-| `userTablesCommentListReturn`             | Object | `IUserTablesCommentListReturn`             | `objects.ts` |                                                                                  |
-| `userTablesCommentRemoveReturn`           | Object | `IUserTablesCommentRemoveReturn`           | `objects.ts` |                                                                                  |
-| `userTablesCreateReturn`                  | Object | `IUserTablesCreateReturn`                  | `objects.ts` |                                                                                  |
-| `userTablesDeleteReturn`                  | Object | `IUserTablesDeleteReturn`                  | `objects.ts` |                                                                                  |
-| `userTablesDuplicateReturn`               | Object | `IUserTablesDuplicateReturn`               | `objects.ts` |                                                                                  |
-| `userTablesGetReturn`                     | Object | `IUserTablesGetReturn`                     | `objects.ts` |                                                                                  |
-| `userTablesImageUploadReturn`             | Object | `IUserTablesImageUploadReturn`             | `objects.ts` |                                                                                  |
-| `userTablesListReturn`                    | Object | `IUserTablesListReturn`                    | `objects.ts` |                                                                                  |
-| `userTablesMemberListReturn`              | Object | `IUserTablesMemberListReturn`              | `objects.ts` |                                                                                  |
-| `userTablesMemberRemoveReturn`            | Object | `IUserTablesMemberRemoveReturn`            | `objects.ts` |                                                                                  |
-| `userTablesMemberSetReturn`               | Object | `IUserTablesMemberSetReturn`               | `objects.ts` |                                                                                  |
-| `userTablesNotifyGetReturn`               | Object | `IUserTablesNotifyGetReturn`               | `objects.ts` |                                                                                  |
-| `userTablesNotifySetReturn`               | Object | `IUserTablesNotifySetReturn`               | `objects.ts` |                                                                                  |
-| `userTablesPresenceReturn`                | Object | `IUserTablesPresenceReturn`                | `objects.ts` |                                                                                  |
-| `userTablesRowCreateReturn`               | Object | `IUserTablesRowCreateReturn`               | `objects.ts` |                                                                                  |
-| `userTablesRowDeleteManyReturn`           | Object | `IUserTablesRowDeleteManyReturn`           | `objects.ts` |                                                                                  |
-| `userTablesRowDeleteReturn`               | Object | `IUserTablesRowDeleteReturn`               | `objects.ts` |                                                                                  |
-| `userTablesRowEnabledReturn`              | Object | `IUserTablesRowEnabledReturn`              | `objects.ts` |                                                                                  |
-| `userTablesRowGetReturn`                  | Object | `IUserTablesRowGetReturn`                  | `objects.ts` |                                                                                  |
-| `userTablesRowHistoryReturn`              | Object | `IUserTablesRowHistoryReturn`              | `objects.ts` |                                                                                  |
-| `userTablesRowListReturn`                 | Object | `IUserTablesRowListReturn`                 | `objects.ts` |                                                                                  |
-| `userTablesRowUpdateReturn`               | Object | `IUserTablesRowUpdateReturn`               | `objects.ts` |                                                                                  |
-| `userTablesRuleAddReturn`                 | Object | `IUserTablesRuleAddReturn`                 | `objects.ts` |                                                                                  |
-| `userTablesRuleListReturn`                | Object | `IUserTablesRuleListReturn`                | `objects.ts` |                                                                                  |
-| `userTablesRuleRemoveReturn`              | Object | `IUserTablesRuleRemoveReturn`              | `objects.ts` |                                                                                  |
-| `userTablesSettingsGetReturn`             | Object | `IUserTablesSettingsGetReturn`             | `objects.ts` |                                                                                  |
-| `userTablesSettingsSetReturn`             | Object | `IUserTablesSettingsSetReturn`             | `objects.ts` |                                                                                  |
-| `userTablesShareCreateReturn`             | Object | `IUserTablesShareCreateReturn`             | `objects.ts` |                                                                                  |
-| `userTablesShareListReturn`               | Object | `IUserTablesShareListReturn`               | `objects.ts` |                                                                                  |
-| `userTablesSharePublicCreateReturn`       | Object | `IUserTablesSharePublicCreateReturn`       | `objects.ts` |                                                                                  |
-| `userTablesSharePublicDeleteReturn`       | Object | `IUserTablesSharePublicDeleteReturn`       | `objects.ts` |                                                                                  |
-| `userTablesSharePublicGetReturn`          | Object | `IUserTablesSharePublicGetReturn`          | `objects.ts` |                                                                                  |
-| `userTablesSharePublicRowsReturn`         | Object | `IUserTablesSharePublicRowsReturn`         | `objects.ts` |                                                                                  |
-| `userTablesSharePublicUpdateReturn`       | Object | `IUserTablesSharePublicUpdateReturn`       | `objects.ts` |                                                                                  |
-| `userTablesShareRevokeReturn`             | Object | `IUserTablesShareRevokeReturn`             | `objects.ts` |                                                                                  |
-| `userTablesStatsReturn`                   | Object | `IUserTablesStatsReturn`                   | `objects.ts` |                                                                                  |
-| `userTablesTrashDiscardReturn`            | Object | `IUserTablesTrashDiscardReturn`            | `objects.ts` |                                                                                  |
-| `userTablesTrashEmptyReturn`              | Object | `IUserTablesTrashEmptyReturn`              | `objects.ts` |                                                                                  |
-| `userTablesTrashListReturn`               | Object | `IUserTablesTrashListReturn`               | `objects.ts` |                                                                                  |
-| `userTablesTrashRestoreReturn`            | Object | `IUserTablesTrashRestoreReturn`            | `objects.ts` |                                                                                  |
-| `userTablesUpdateReturn`                  | Object | `IUserTablesUpdateReturn`                  | `objects.ts` |                                                                                  |
+| `userSkillEndorseReturn`                  | Object | `IUserSkillEndorseReturn`                  | `objects.ts` |                                                                                  |
 | `userUpdateSettingsReturn`                | Object | `IUserUpdateSettingsReturn`                | `objects.ts` |                                                                                  |
 | `userUploadAvatarReturn`                  | Object | `IUserUploadAvatarReturn`                  | `objects.ts` |                                                                                  |
 | `userUploadTeaserReturn`                  | Object | `IUserUploadTeaserReturn`                  | `objects.ts` |                                                                                  |

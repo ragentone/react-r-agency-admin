@@ -22,6 +22,7 @@ import {
   Server,
   ShieldCheck,
   UsersRound,
+  Waypoints,
   Workflow,
   PanelTop,
 } from 'lucide-react';
@@ -33,6 +34,7 @@ import { ADMIN_LOCALES_ROUTE, LOCALES_ADMIN_ROLES } from '../admin-locales/const
 import { ADMIN_MAILER_ROLES, ADMIN_MAILER_ROUTE } from '../admin-mailer/const';
 import { ADMIN_MONITOR_ROLES, ADMIN_MONITOR_ROUTE } from '../admin-monitor/const';
 import { ADMIN_PAGES_ROUTE } from '../admin-site/const';
+import { ADMIN_TURN_ROLES, ADMIN_TURN_ROUTE } from '../admin-turn/const';
 import { ADMIN_DOCUMENTS_ROUTE, DOCUMENTS_ADMIN_ROLES } from '../documents/const';
 import { FLOW_ROLES, FLOW_ROUTE } from '../flow/const';
 import { ADMIN_LEGAL_ROUTE, LEGAL_ADMIN_ROLES } from '../legal/const';
@@ -185,6 +187,15 @@ Core.menu.register({
       to: ADMIN_MONITOR_ROUTE,
       roles: ADMIN_MONITOR_ROLES,
       sortOrder: 41,
+    },
+    {
+      id: 'admin-turn',
+      label: 'admin-turn:menu.label',
+      description: 'admin-turn:menu.description',
+      icon: Waypoints,
+      to: ADMIN_TURN_ROUTE,
+      roles: ADMIN_TURN_ROLES,
+      sortOrder: 41.5,
     },
     {
       id: 'admin-locales',

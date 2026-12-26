@@ -39,14 +39,25 @@ export interface IMutationDbResourceWriteArgs {
   records: Array<ScalarJSON>;
 }
 
-/** Arguments of `Mutation.accountSelfDelete` */
-export interface IMutationAccountSelfDeleteArgs {
-  userId: string;
+/** Arguments of `Mutation.accountSelfResume` */
+export interface IMutationAccountSelfResumeArgs {
+  locale?: InputMaybe<string>;
+  options?: InputMaybe<ScalarJSON>;
 }
 
 /** Arguments of `Mutation.accountSelfUpdate` */
 export interface IMutationAccountSelfUpdateArgs {
   accountData: IAccountUpdateData;
+}
+
+/** Arguments of `Mutation.accountSelfUpdateAddresses` */
+export interface IMutationAccountSelfUpdateAddressesArgs {
+  addresses: ScalarJSON;
+}
+
+/** Arguments of `Mutation.accountSelfUpdateCareer` */
+export interface IMutationAccountSelfUpdateCareerArgs {
+  career: ScalarJSON;
 }
 
 /** Arguments of `Mutation.accountSelfUpdateSettings` */
@@ -95,6 +106,9 @@ export interface IMutationAdminBrandLogoUploadArgs {
 export interface IMutationAdminBrandSaveArgs {
   active?: InputMaybe<boolean>;
   key: string;
+  maintenance?: InputMaybe<boolean>;
+  maintenanceText?: InputMaybe<string>;
+  maintenanceUntil?: InputMaybe<string>;
   name?: InputMaybe<string>;
   subtitle?: InputMaybe<string>;
   title?: InputMaybe<string>;
@@ -103,6 +117,12 @@ export interface IMutationAdminBrandSaveArgs {
 /** Arguments of `Mutation.adminCronRun` */
 export interface IMutationAdminCronRunArgs {
   name: string;
+}
+
+/** Arguments of `Mutation.adminDbUsageDrop` */
+export interface IMutationAdminDbUsageDropArgs {
+  confirm: string;
+  tables: ScalarJSON;
 }
 
 /** Arguments of `Mutation.adminDocumentTemplateReset` */
@@ -538,277 +558,6 @@ export interface IMutationAdminSeoSettingsSaveArgs {
   values: ScalarJSON;
 }
 
-/** Arguments of `Mutation.adminShopCategoryDelete` */
-export interface IMutationAdminShopCategoryDeleteArgs {
-  id: ScalarID;
-}
-
-/** Arguments of `Mutation.adminShopCategoryMove` */
-export interface IMutationAdminShopCategoryMoveArgs {
-  direction: string;
-  id: ScalarID;
-}
-
-/** Arguments of `Mutation.adminShopCategoryPlace` */
-export interface IMutationAdminShopCategoryPlaceArgs {
-  id: ScalarID;
-  index: number;
-  parentId?: InputMaybe<ScalarID>;
-}
-
-/** Arguments of `Mutation.adminShopCategorySave` */
-export interface IMutationAdminShopCategorySaveArgs {
-  id?: InputMaybe<ScalarID>;
-  values: ScalarJSON;
-}
-
-/** Arguments of `Mutation.adminShopChannelDelete` */
-export interface IMutationAdminShopChannelDeleteArgs {
-  id: ScalarID;
-}
-
-/** Arguments of `Mutation.adminShopChannelSave` */
-export interface IMutationAdminShopChannelSaveArgs {
-  id?: InputMaybe<ScalarID>;
-  values: ScalarJSON;
-}
-
-/** Arguments of `Mutation.adminShopCheckoutPaymentSave` */
-export interface IMutationAdminShopCheckoutPaymentSaveArgs {
-  id: ScalarID;
-  values: ScalarJSON;
-}
-
-/** Arguments of `Mutation.adminShopCheckoutShippingSave` */
-export interface IMutationAdminShopCheckoutShippingSaveArgs {
-  id?: InputMaybe<ScalarID>;
-  values: ScalarJSON;
-}
-
-/** Arguments of `Mutation.adminShopCustomerSave` */
-export interface IMutationAdminShopCustomerSaveArgs {
-  id: ScalarID;
-  values: ScalarJSON;
-}
-
-/** Arguments of `Mutation.adminShopFieldDelete` */
-export interface IMutationAdminShopFieldDeleteArgs {
-  id: ScalarID;
-}
-
-/** Arguments of `Mutation.adminShopFieldSave` */
-export interface IMutationAdminShopFieldSaveArgs {
-  id?: InputMaybe<ScalarID>;
-  values: ScalarJSON;
-}
-
-/** Arguments of `Mutation.adminShopFolderRemove` */
-export interface IMutationAdminShopFolderRemoveArgs {
-  id: ScalarID;
-}
-
-/** Arguments of `Mutation.adminShopFolderSave` */
-export interface IMutationAdminShopFolderSaveArgs {
-  id?: InputMaybe<ScalarID>;
-  values: ScalarJSON;
-}
-
-/** Arguments of `Mutation.adminShopImageDiscard` */
-export interface IMutationAdminShopImageDiscardArgs {
-  ids: ScalarJSON;
-}
-
-/** Arguments of `Mutation.adminShopImageUpload` */
-export interface IMutationAdminShopImageUploadArgs {
-  file: Array<InputMaybe<ScalarUpload>>;
-  refType: string;
-}
-
-/** Arguments of `Mutation.adminShopItemBulk` */
-export interface IMutationAdminShopItemBulkArgs {
-  values: ScalarJSON;
-}
-
-/** Arguments of `Mutation.adminShopItemDelete` */
-export interface IMutationAdminShopItemDeleteArgs {
-  id: ScalarID;
-}
-
-/** Arguments of `Mutation.adminShopItemDuplicate` */
-export interface IMutationAdminShopItemDuplicateArgs {
-  id: ScalarID;
-}
-
-/** Arguments of `Mutation.adminShopItemSave` */
-export interface IMutationAdminShopItemSaveArgs {
-  id?: InputMaybe<ScalarID>;
-  values: ScalarJSON;
-}
-
-/** Arguments of `Mutation.adminShopItemVariantSave` */
-export interface IMutationAdminShopItemVariantSaveArgs {
-  itemId: ScalarID;
-  optionIds: ScalarJSON;
-}
-
-/** Arguments of `Mutation.adminShopItemVariantUpdate` */
-export interface IMutationAdminShopItemVariantUpdateArgs {
-  itemId: ScalarID;
-  values: ScalarJSON;
-  variantId: ScalarID;
-}
-
-/** Arguments of `Mutation.adminShopLayoutDiscard` */
-export interface IMutationAdminShopLayoutDiscardArgs {
-  category?: InputMaybe<ScalarID>;
-}
-
-/** Arguments of `Mutation.adminShopLayoutPublish` */
-export interface IMutationAdminShopLayoutPublishArgs {
-  category?: InputMaybe<ScalarID>;
-}
-
-/** Arguments of `Mutation.adminShopLayoutSave` */
-export interface IMutationAdminShopLayoutSaveArgs {
-  blocks: ScalarJSON;
-  category?: InputMaybe<ScalarID>;
-}
-
-/** Arguments of `Mutation.adminShopLibraryCopy` */
-export interface IMutationAdminShopLibraryCopyArgs {
-  ids: ScalarJSON;
-  refType: string;
-}
-
-/** Arguments of `Mutation.adminShopLibraryRemove` */
-export interface IMutationAdminShopLibraryRemoveArgs {
-  ids: ScalarJSON;
-}
-
-/** Arguments of `Mutation.adminShopLibrarySave` */
-export interface IMutationAdminShopLibrarySaveArgs {
-  id: ScalarID;
-  values: ScalarJSON;
-}
-
-/** Arguments of `Mutation.adminShopLibraryUpload` */
-export interface IMutationAdminShopLibraryUploadArgs {
-  file: Array<InputMaybe<ScalarUpload>>;
-  folderId?: InputMaybe<ScalarID>;
-}
-
-/** Arguments of `Mutation.adminShopNumberSave` */
-export interface IMutationAdminShopNumberSaveArgs {
-  key: string;
-  values: ScalarJSON;
-}
-
-/** Arguments of `Mutation.adminShopOfferOrderStatus` */
-export interface IMutationAdminShopOfferOrderStatusArgs {
-  orderId: ScalarID;
-  status: string;
-}
-
-/** Arguments of `Mutation.adminShopOfferPayment` */
-export interface IMutationAdminShopOfferPaymentArgs {
-  orderId: ScalarID;
-  status: string;
-}
-
-/** Arguments of `Mutation.adminShopOfferSave` */
-export interface IMutationAdminShopOfferSaveArgs {
-  requestId: ScalarID;
-  values: ScalarJSON;
-}
-
-/** Arguments of `Mutation.adminShopOfferSend` */
-export interface IMutationAdminShopOfferSendArgs {
-  requestId: ScalarID;
-}
-
-/** Arguments of `Mutation.adminShopOfferWithdraw` */
-export interface IMutationAdminShopOfferWithdrawArgs {
-  requestId: ScalarID;
-}
-
-/** Arguments of `Mutation.adminShopPageIndexing` */
-export interface IMutationAdminShopPageIndexingArgs {
-  indexing: boolean;
-}
-
-/** Arguments of `Mutation.adminShopPageSave` */
-export interface IMutationAdminShopPageSaveArgs {
-  content: string;
-  key: string;
-}
-
-/** Arguments of `Mutation.adminShopReferenceDelete` */
-export interface IMutationAdminShopReferenceDeleteArgs {
-  id: ScalarID;
-}
-
-/** Arguments of `Mutation.adminShopReferenceMove` */
-export interface IMutationAdminShopReferenceMoveArgs {
-  direction: string;
-  id: ScalarID;
-}
-
-/** Arguments of `Mutation.adminShopReferenceSave` */
-export interface IMutationAdminShopReferenceSaveArgs {
-  id?: InputMaybe<ScalarID>;
-  values: ScalarJSON;
-}
-
-/** Arguments of `Mutation.adminShopRequestDelete` */
-export interface IMutationAdminShopRequestDeleteArgs {
-  id: ScalarID;
-}
-
-/** Arguments of `Mutation.adminShopRequestNotifySave` */
-export interface IMutationAdminShopRequestNotifySaveArgs {
-  values: ScalarJSON;
-}
-
-/** Arguments of `Mutation.adminShopRequestStatus` */
-export interface IMutationAdminShopRequestStatusArgs {
-  id: ScalarID;
-  status: string;
-}
-
-/** Arguments of `Mutation.adminShopSaleUpdate` */
-export interface IMutationAdminShopSaleUpdateArgs {
-  field: string;
-  id: ScalarID;
-  value: string;
-}
-
-/** Arguments of `Mutation.adminShopSettingsSave` */
-export interface IMutationAdminShopSettingsSaveArgs {
-  values: ScalarJSON;
-}
-
-/** Arguments of `Mutation.adminShopTaxDelete` */
-export interface IMutationAdminShopTaxDeleteArgs {
-  id: ScalarID;
-}
-
-/** Arguments of `Mutation.adminShopTaxSave` */
-export interface IMutationAdminShopTaxSaveArgs {
-  id?: InputMaybe<ScalarID>;
-  values: ScalarJSON;
-}
-
-/** Arguments of `Mutation.adminShopVariantGroupDelete` */
-export interface IMutationAdminShopVariantGroupDeleteArgs {
-  id: ScalarID;
-}
-
-/** Arguments of `Mutation.adminShopVariantGroupSave` */
-export interface IMutationAdminShopVariantGroupSaveArgs {
-  id?: InputMaybe<ScalarID>;
-  values: ScalarJSON;
-}
-
 /** Arguments of `Mutation.adminSystemBuildDeploy` */
 export interface IMutationAdminSystemBuildDeployArgs {
   app?: InputMaybe<string>;
@@ -859,6 +608,12 @@ export interface IMutationAdminUserCreateArgs {
 
 /** Arguments of `Mutation.adminUserForceDelete` */
 export interface IMutationAdminUserForceDeleteArgs {
+  userId: ScalarID;
+}
+
+/** Arguments of `Mutation.adminUserTestPush` */
+export interface IMutationAdminUserTestPushArgs {
+  message: string;
   userId: ScalarID;
 }
 
@@ -1044,6 +799,26 @@ export interface IMutationDeveloperTestArgs {
   delay?: InputMaybe<number>;
 }
 
+/** Arguments of `Mutation.financeBalanceSet` */
+export interface IMutationFinanceBalanceSetArgs {
+  balance: number;
+  balanceAt: string;
+}
+
+/** Arguments of `Mutation.financeEntryDelete` */
+export interface IMutationFinanceEntryDeleteArgs {
+  id: ScalarID;
+}
+
+/** Arguments of `Mutation.financeEntrySave` */
+export interface IMutationFinanceEntrySaveArgs {
+  amount: number;
+  date: string;
+  id?: InputMaybe<ScalarID>;
+  rhythm: string;
+  title: string;
+}
+
 /** Arguments of `Mutation.googleAuthAfter` */
 export interface IMutationGoogleAuthAfterArgs {
   accessToken: string;
@@ -1059,6 +834,123 @@ export interface IMutationLinkCreateArgs {
 /** Arguments of `Mutation.linkParse` */
 export interface IMutationLinkParseArgs {
   token: string;
+}
+
+/** Arguments of `Mutation.listsCreate` */
+export interface IMutationListsCreateArgs {
+  description?: InputMaybe<string>;
+  template: string;
+  title: string;
+}
+
+/** Arguments of `Mutation.listsDelete` */
+export interface IMutationListsDeleteArgs {
+  id: ScalarID;
+}
+
+/** Arguments of `Mutation.listsItemAdd` */
+export interface IMutationListsItemAddArgs {
+  category?: InputMaybe<string>;
+  dueDate?: InputMaybe<string>;
+  listId: ScalarID;
+  note?: InputMaybe<string>;
+  price?: InputMaybe<number>;
+  quantity?: InputMaybe<string>;
+  store?: InputMaybe<string>;
+  text: string;
+}
+
+/** Arguments of `Mutation.listsItemClearDone` */
+export interface IMutationListsItemClearDoneArgs {
+  listId: ScalarID;
+}
+
+/** Arguments of `Mutation.listsItemDelete` */
+export interface IMutationListsItemDeleteArgs {
+  id: ScalarID;
+}
+
+/** Arguments of `Mutation.listsItemUpdate` */
+export interface IMutationListsItemUpdateArgs {
+  category?: InputMaybe<string>;
+  done?: InputMaybe<boolean>;
+  dueDate?: InputMaybe<string>;
+  id: ScalarID;
+  note?: InputMaybe<string>;
+  price?: InputMaybe<number>;
+  quantity?: InputMaybe<string>;
+  store?: InputMaybe<string>;
+  text?: InputMaybe<string>;
+}
+
+/** Arguments of `Mutation.listsShareLinkCreate` */
+export interface IMutationListsShareLinkCreateArgs {
+  listId: ScalarID;
+}
+
+/** Arguments of `Mutation.listsShareLinkRevoke` */
+export interface IMutationListsShareLinkRevokeArgs {
+  listId: ScalarID;
+}
+
+/** Arguments of `Mutation.listsShareMemberAdd` */
+export interface IMutationListsShareMemberAddArgs {
+  listId: ScalarID;
+  userId: ScalarID;
+}
+
+/** Arguments of `Mutation.listsShareMemberRemove` */
+export interface IMutationListsShareMemberRemoveArgs {
+  listId: ScalarID;
+  userId?: InputMaybe<ScalarID>;
+}
+
+/** Arguments of `Mutation.listsStoreAdd` */
+export interface IMutationListsStoreAddArgs {
+  listId: ScalarID;
+  values: ScalarJSON;
+}
+
+/** Arguments of `Mutation.listsStoreRemove` */
+export interface IMutationListsStoreRemoveArgs {
+  listId: ScalarID;
+  name: string;
+}
+
+/** Arguments of `Mutation.listsUpdate` */
+export interface IMutationListsUpdateArgs {
+  description?: InputMaybe<string>;
+  id: ScalarID;
+  title: string;
+}
+
+/** Arguments of `Mutation.llmCancel` */
+export interface IMutationLlmCancelArgs {
+  requestId: ScalarID;
+}
+
+/** Arguments of `Mutation.llmComplete` */
+export interface IMutationLlmCompleteArgs {
+  history?: InputMaybe<string>;
+  length?: InputMaybe<string>;
+  model?: InputMaybe<string>;
+  profile?: InputMaybe<boolean>;
+  prompt: string;
+  system?: InputMaybe<string>;
+  timezone?: InputMaybe<string>;
+  tools?: InputMaybe<boolean>;
+}
+
+/** Arguments of `Mutation.llmStream` */
+export interface IMutationLlmStreamArgs {
+  history?: InputMaybe<string>;
+  length?: InputMaybe<string>;
+  model?: InputMaybe<string>;
+  profile?: InputMaybe<boolean>;
+  prompt: string;
+  system?: InputMaybe<string>;
+  timezone?: InputMaybe<string>;
+  tools?: InputMaybe<boolean>;
 }
 
 /** Arguments of `Mutation.musicArtistBanner` */
@@ -1149,13 +1041,6 @@ export interface IMutationMusicTrackPlayArgs {
   source?: InputMaybe<string>;
 }
 
-/** Arguments of `Mutation.musicTrackReact` */
-export interface IMutationMusicTrackReactArgs {
-  id: ScalarID;
-  kind: string;
-  second: number;
-}
-
 /** Arguments of `Mutation.musicTrackUpdate` */
 export interface IMutationMusicTrackUpdateArgs {
   coverFile?: InputMaybe<Array<InputMaybe<ScalarUpload>>>;
@@ -1165,6 +1050,7 @@ export interface IMutationMusicTrackUpdateArgs {
 
 /** Arguments of `Mutation.musicTrackVideo` */
 export interface IMutationMusicTrackVideoArgs {
+  edit?: InputMaybe<ScalarJSON>;
   fadeIn?: InputMaybe<number>;
   fadeOut?: InputMaybe<number>;
   id: ScalarID;
@@ -1172,6 +1058,49 @@ export interface IMutationMusicTrackVideoArgs {
   locale?: InputMaybe<string>;
   preset?: InputMaybe<string>;
   start?: InputMaybe<number>;
+}
+
+/** Arguments of `Mutation.musicVersionCreate` */
+export interface IMutationMusicVersionCreateArgs {
+  edit: ScalarJSON;
+  id: ScalarID;
+  name: string;
+  versionId?: InputMaybe<ScalarID>;
+}
+
+/** Arguments of `Mutation.musicVersionDetails` */
+export interface IMutationMusicVersionDetailsArgs {
+  exclude: string;
+  id: ScalarID;
+  lyrics: string;
+  style: string;
+}
+
+/** Arguments of `Mutation.musicVersionRelease` */
+export interface IMutationMusicVersionReleaseArgs {
+  id: ScalarID;
+  title: string;
+  versionId: ScalarID;
+  visibility: string;
+}
+
+/** Arguments of `Mutation.musicVersionRemove` */
+export interface IMutationMusicVersionRemoveArgs {
+  id: ScalarID;
+  versionId: ScalarID;
+}
+
+/** Arguments of `Mutation.musicVersionRename` */
+export interface IMutationMusicVersionRenameArgs {
+  id: ScalarID;
+  name: string;
+  versionId: ScalarID;
+}
+
+/** Arguments of `Mutation.musicVersionTempo` */
+export interface IMutationMusicVersionTempoArgs {
+  bpm: number;
+  id: ScalarID;
 }
 
 /** Arguments of `Mutation.myEventsCalendarCreate` */
@@ -1342,32 +1271,10 @@ export interface IMutationMyEventsShareRevokeArgs {
   id: ScalarID;
 }
 
-/** Arguments of `Mutation.resumeCreate` */
-export interface IMutationResumeCreateArgs {
-  values: ScalarJSON;
-}
-
-/** Arguments of `Mutation.resumeDelete` */
-export interface IMutationResumeDeleteArgs {
-  id: string;
-}
-
-/** Arguments of `Mutation.resumeImportJson` */
-export interface IMutationResumeImportJsonArgs {
-  resume: ScalarJSON;
-}
-
-/** Arguments of `Mutation.resumeUpdate` */
-export interface IMutationResumeUpdateArgs {
-  id: string;
-  values: ScalarJSON;
-}
-
-/** Arguments of `Mutation.resumeUpdateContent` */
-export interface IMutationResumeUpdateContentArgs {
-  avatarFile?: InputMaybe<Array<InputMaybe<ScalarUpload>>>;
-  content: ScalarJSON;
-  id: string;
+/** Arguments of `Mutation.myEventsVacationSet` */
+export interface IMutationMyEventsVacationSetArgs {
+  days: number;
+  year: number;
 }
 
 /** Arguments of `Mutation.sendMail` */
@@ -1376,72 +1283,6 @@ export interface IMutationSendMailArgs {
   subject?: InputMaybe<string>;
   template: string;
   to: string;
-}
-
-/** Arguments of `Mutation.shopAccountAddressRemove` */
-export interface IMutationShopAccountAddressRemoveArgs {
-  id: string;
-}
-
-/** Arguments of `Mutation.shopAccountAddressSave` */
-export interface IMutationShopAccountAddressSaveArgs {
-  id?: InputMaybe<string>;
-  values: ScalarJSON;
-}
-
-/** Arguments of `Mutation.shopAccountCartMerge` */
-export interface IMutationShopAccountCartMergeArgs {
-  lines: ScalarJSON;
-}
-
-/** Arguments of `Mutation.shopAccountCartSave` */
-export interface IMutationShopAccountCartSaveArgs {
-  lines: ScalarJSON;
-}
-
-/** Arguments of `Mutation.shopAccountOrderCancel` */
-export interface IMutationShopAccountOrderCancelArgs {
-  id: string;
-}
-
-/** Arguments of `Mutation.shopAccountRequestCancel` */
-export interface IMutationShopAccountRequestCancelArgs {
-  id: string;
-}
-
-/** Arguments of `Mutation.shopAccountWishlistSet` */
-export interface IMutationShopAccountWishlistSetArgs {
-  on: boolean;
-  slug: string;
-}
-
-/** Arguments of `Mutation.shopCheckoutSend` */
-export interface IMutationShopCheckoutSendArgs {
-  lines: ScalarJSON;
-  shippingId?: InputMaybe<string>;
-  values: ScalarJSON;
-}
-
-/** Arguments of `Mutation.shopOfferAccept` */
-export interface IMutationShopOfferAcceptArgs {
-  agb: boolean;
-  token: string;
-}
-
-/** Arguments of `Mutation.shopOfferDecline` */
-export interface IMutationShopOfferDeclineArgs {
-  reason?: InputMaybe<string>;
-  token: string;
-}
-
-/** Arguments of `Mutation.shopRequestFileUpload` */
-export interface IMutationShopRequestFileUploadArgs {
-  files: Array<InputMaybe<ScalarUpload>>;
-}
-
-/** Arguments of `Mutation.shopRequestSend` */
-export interface IMutationShopRequestSendArgs {
-  values: ScalarJSON;
 }
 
 /** Arguments of `Mutation.statsTrack` */
@@ -1475,6 +1316,7 @@ export interface IMutationTimelineCreateEntryArgs {
   allowComments: boolean;
   anonymize: boolean;
   asPage?: InputMaybe<boolean>;
+  audience?: InputMaybe<string>;
   background?: InputMaybe<string>;
   chart?: InputMaybe<ScalarJSON>;
   choice?: InputMaybe<ScalarJSON>;
@@ -1490,9 +1332,11 @@ export interface IMutationTimelineCreateEntryArgs {
   pageId?: InputMaybe<ScalarID>;
   public: boolean;
   search?: InputMaybe<ITimelineSearchInput>;
+  searchable?: InputMaybe<boolean>;
   story?: InputMaybe<ScalarJSON>;
   version?: InputMaybe<string>;
   videoTrim?: InputMaybe<ScalarJSON>;
+  viewerIds?: InputMaybe<Array<InputMaybe<string>>>;
 }
 
 /** Arguments of `Mutation.timelineDeleteEntry` */
@@ -1590,15 +1434,30 @@ export interface IMutationUserConfirmArgs {
   token?: InputMaybe<string>;
 }
 
+/** Arguments of `Mutation.userContactConfirm` */
+export interface IMutationUserContactConfirmArgs {
+  token: string;
+}
+
+/** Arguments of `Mutation.userContactDecide` */
+export interface IMutationUserContactDecideArgs {
+  action: string;
+  id: ScalarID;
+}
+
+/** Arguments of `Mutation.userContactSend` */
+export interface IMutationUserContactSendArgs {
+  values: ScalarJSON;
+}
+
+/** Arguments of `Mutation.userContactSetSetting` */
+export interface IMutationUserContactSetSettingArgs {
+  value: string;
+}
+
 /** Arguments of `Mutation.userCreate` */
 export interface IMutationUserCreateArgs {
   params: IUserCreateParams;
-}
-
-/** Arguments of `Mutation.userCreateToken` */
-export interface IMutationUserCreateTokenArgs {
-  expiresIn?: InputMaybe<string>;
-  payload?: InputMaybe<ScalarJSON>;
 }
 
 /** Arguments of `Mutation.userDelete` */
@@ -1637,6 +1496,13 @@ export interface IMutationUserNotifyDeleteArgs {
   notifyId: string;
 }
 
+/** Arguments of `Mutation.userNotifyPrefsSet` */
+export interface IMutationUserNotifyPrefsSetArgs {
+  channel: string;
+  kind: string;
+  value: boolean;
+}
+
 /** Arguments of `Mutation.userNotifySeen` */
 export interface IMutationUserNotifySeenArgs {
   notifyId: string;
@@ -1663,6 +1529,21 @@ export interface IMutationUserPasswordCreateArgs {
 /** Arguments of `Mutation.userPasswordReset` */
 export interface IMutationUserPasswordResetArgs {
   email?: InputMaybe<string>;
+}
+
+/** Arguments of `Mutation.userProfileShareCreate` */
+export interface IMutationUserProfileShareCreateArgs {
+  values: ScalarJSON;
+}
+
+/** Arguments of `Mutation.userProfileShareRevoke` */
+export interface IMutationUserProfileShareRevokeArgs {
+  id: ScalarID;
+}
+
+/** Arguments of `Mutation.userPushRegister` */
+export interface IMutationUserPushRegisterArgs {
+  token: string;
 }
 
 /** Arguments of `Mutation.userRelationAccept` */
@@ -1703,164 +1584,11 @@ export interface IMutationUserSetTeaserPositionArgs {
   y: number;
 }
 
-/** Arguments of `Mutation.userTablesAnalysis` */
-export interface IMutationUserTablesAnalysisArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesCellStyle` */
-export interface IMutationUserTablesCellStyleArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesColumnAdd` */
-export interface IMutationUserTablesColumnAddArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesColumnRemove` */
-export interface IMutationUserTablesColumnRemoveArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesColumnUpdate` */
-export interface IMutationUserTablesColumnUpdateArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesCommentAdd` */
-export interface IMutationUserTablesCommentAddArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesCommentRemove` */
-export interface IMutationUserTablesCommentRemoveArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesCreate` */
-export interface IMutationUserTablesCreateArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesDelete` */
-export interface IMutationUserTablesDeleteArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesDuplicate` */
-export interface IMutationUserTablesDuplicateArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesImageUpload` */
-export interface IMutationUserTablesImageUploadArgs {
-  file: Array<InputMaybe<ScalarUpload>>;
-}
-
-/** Arguments of `Mutation.userTablesMemberRemove` */
-export interface IMutationUserTablesMemberRemoveArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesMemberSet` */
-export interface IMutationUserTablesMemberSetArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesNotifySet` */
-export interface IMutationUserTablesNotifySetArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesPresence` */
-export interface IMutationUserTablesPresenceArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesRowCreate` */
-export interface IMutationUserTablesRowCreateArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesRowDelete` */
-export interface IMutationUserTablesRowDeleteArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesRowDeleteMany` */
-export interface IMutationUserTablesRowDeleteManyArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesRowEnabled` */
-export interface IMutationUserTablesRowEnabledArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesRowUpdate` */
-export interface IMutationUserTablesRowUpdateArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesRuleAdd` */
-export interface IMutationUserTablesRuleAddArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesRuleRemove` */
-export interface IMutationUserTablesRuleRemoveArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesSettingsSet` */
-export interface IMutationUserTablesSettingsSetArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesShareCreate` */
-export interface IMutationUserTablesShareCreateArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesSharePublicCreate` */
-export interface IMutationUserTablesSharePublicCreateArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesSharePublicDelete` */
-export interface IMutationUserTablesSharePublicDeleteArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesSharePublicUpdate` */
-export interface IMutationUserTablesSharePublicUpdateArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesShareRevoke` */
-export interface IMutationUserTablesShareRevokeArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesTrashDiscard` */
-export interface IMutationUserTablesTrashDiscardArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesTrashEmpty` */
-export interface IMutationUserTablesTrashEmptyArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesTrashRestore` */
-export interface IMutationUserTablesTrashRestoreArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Mutation.userTablesUpdate` */
-export interface IMutationUserTablesUpdateArgs {
-  input?: InputMaybe<ScalarJSON>;
+/** Arguments of `Mutation.userSkillEndorse` */
+export interface IMutationUserSkillEndorseArgs {
+  endorse: boolean;
+  skill: string;
+  userId: string;
 }
 
 /** Arguments of `Mutation.userUpdateSettings` */
@@ -2051,107 +1779,6 @@ export interface IQueryAdminPluginTablesArgs {
   pluginId: string;
 }
 
-/** Arguments of `Query.adminShopCustomerGet` */
-export interface IQueryAdminShopCustomerGetArgs {
-  id: ScalarID;
-}
-
-/** Arguments of `Query.adminShopCustomerList` */
-export interface IQueryAdminShopCustomerListArgs {
-  page?: InputMaybe<number>;
-  pageSize?: InputMaybe<number>;
-  search?: InputMaybe<string>;
-}
-
-/** Arguments of `Query.adminShopDashboardGet` */
-export interface IQueryAdminShopDashboardGetArgs {
-  values?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Query.adminShopItemGet` */
-export interface IQueryAdminShopItemGetArgs {
-  id: ScalarID;
-}
-
-/** Arguments of `Query.adminShopItemList` */
-export interface IQueryAdminShopItemListArgs {
-  values: ScalarJSON;
-}
-
-/** Arguments of `Query.adminShopItemVariantList` */
-export interface IQueryAdminShopItemVariantListArgs {
-  itemId: ScalarID;
-}
-
-/** Arguments of `Query.adminShopLayoutGet` */
-export interface IQueryAdminShopLayoutGetArgs {
-  category?: InputMaybe<ScalarID>;
-}
-
-/** Arguments of `Query.adminShopLibraryList` */
-export interface IQueryAdminShopLibraryListArgs {
-  anyFolder?: InputMaybe<boolean>;
-  folderId?: InputMaybe<ScalarID>;
-  kind?: InputMaybe<string>;
-  search?: InputMaybe<string>;
-}
-
-/** Arguments of `Query.adminShopOfferGet` */
-export interface IQueryAdminShopOfferGetArgs {
-  requestId: ScalarID;
-}
-
-/** Arguments of `Query.adminShopOfferOrders` */
-export interface IQueryAdminShopOfferOrdersArgs {
-  page?: InputMaybe<number>;
-  pageSize?: InputMaybe<number>;
-  payment?: InputMaybe<string>;
-  search?: InputMaybe<string>;
-  sortBy?: InputMaybe<string>;
-  sortDir?: InputMaybe<string>;
-  status?: InputMaybe<string>;
-}
-
-/** Arguments of `Query.adminShopRequestFileLink` */
-export interface IQueryAdminShopRequestFileLinkArgs {
-  id: ScalarID;
-}
-
-/** Arguments of `Query.adminShopRequestGet` */
-export interface IQueryAdminShopRequestGetArgs {
-  id: ScalarID;
-}
-
-/** Arguments of `Query.adminShopRequestList` */
-export interface IQueryAdminShopRequestListArgs {
-  page?: InputMaybe<number>;
-  pageSize?: InputMaybe<number>;
-  search?: InputMaybe<string>;
-  status?: InputMaybe<string>;
-}
-
-/** Arguments of `Query.adminShopSaleInvoice` */
-export interface IQueryAdminShopSaleInvoiceArgs {
-  id: string;
-}
-
-/** Arguments of `Query.adminShopSaleList` */
-export interface IQueryAdminShopSaleListArgs {
-  delivery?: InputMaybe<string>;
-  page?: InputMaybe<number>;
-  pageSize?: InputMaybe<number>;
-  payment?: InputMaybe<string>;
-  search?: InputMaybe<string>;
-  sortBy?: InputMaybe<string>;
-  sortDir?: InputMaybe<string>;
-  status?: InputMaybe<string>;
-}
-
-/** Arguments of `Query.adminShopSearchFind` */
-export interface IQueryAdminShopSearchFindArgs {
-  values: ScalarJSON;
-}
-
 /** Arguments of `Query.adminStatsNewUsers` */
 export interface IQueryAdminStatsNewUsersArgs {
   range?: InputMaybe<number>;
@@ -2273,6 +1900,21 @@ export interface IQueryLegalPageGetArgs {
   slug: string;
 }
 
+/** Arguments of `Query.listsOpen` */
+export interface IQueryListsOpenArgs {
+  id: ScalarID;
+}
+
+/** Arguments of `Query.listsShareInfo` */
+export interface IQueryListsShareInfoArgs {
+  listId: ScalarID;
+}
+
+/** Arguments of `Query.listsSharePublicGet` */
+export interface IQueryListsSharePublicGetArgs {
+  token: string;
+}
+
 /** Arguments of `Query.localePackResolverPack` */
 export interface IQueryLocalePackResolverPackArgs {
   lang: string;
@@ -2291,6 +1933,11 @@ export interface IQueryMailerSendArgs {
   subject?: InputMaybe<string>;
   template: string;
   to: string;
+}
+
+/** Arguments of `Query.musicAnalysisLoad` */
+export interface IQueryMusicAnalysisLoadArgs {
+  id: ScalarID;
 }
 
 /** Arguments of `Query.musicArtist` */
@@ -2328,11 +1975,6 @@ export interface IQueryMusicTrackLoadArgs {
   id: ScalarID;
 }
 
-/** Arguments of `Query.musicTrackReactions` */
-export interface IQueryMusicTrackReactionsArgs {
-  id: ScalarID;
-}
-
 /** Arguments of `Query.musicTrackSearch` */
 export interface IQueryMusicTrackSearchArgs {
   artistId?: InputMaybe<string>;
@@ -2343,6 +1985,11 @@ export interface IQueryMusicTrackSearchArgs {
 /** Arguments of `Query.musicTrackStats` */
 export interface IQueryMusicTrackStatsArgs {
   days?: InputMaybe<number>;
+  id: ScalarID;
+}
+
+/** Arguments of `Query.musicVersionList` */
+export interface IQueryMusicVersionListArgs {
   id: ScalarID;
 }
 
@@ -2389,9 +2036,9 @@ export interface IQueryMyEventsSharePublicGetArgs {
   token: string;
 }
 
-/** Arguments of `Query.resumeLoad` */
-export interface IQueryResumeLoadArgs {
-  resumeId: string;
+/** Arguments of `Query.myEventsVacationLoad` */
+export interface IQueryMyEventsVacationLoadArgs {
+  year: number;
 }
 
 /** Arguments of `Query.search` */
@@ -2399,72 +2046,6 @@ export interface IQuerySearchArgs {
   active: ScalarJSON;
   options: ISearchOptions;
   searchTerm: string;
-}
-
-/** Arguments of `Query.shopAccountOrder` */
-export interface IQueryShopAccountOrderArgs {
-  id: string;
-}
-
-/** Arguments of `Query.shopAccountOrderDocument` */
-export interface IQueryShopAccountOrderDocumentArgs {
-  id: string;
-  kind: string;
-}
-
-/** Arguments of `Query.shopAccountRequest` */
-export interface IQueryShopAccountRequestArgs {
-  id: string;
-}
-
-/** Arguments of `Query.shopCartCheck` */
-export interface IQueryShopCartCheckArgs {
-  lines: ScalarJSON;
-  shippingId?: InputMaybe<string>;
-}
-
-/** Arguments of `Query.shopCategoryPage` */
-export interface IQueryShopCategoryPageArgs {
-  slug: string;
-}
-
-/** Arguments of `Query.shopInvoice` */
-export interface IQueryShopInvoiceArgs {
-  token: string;
-}
-
-/** Arguments of `Query.shopItem` */
-export interface IQueryShopItemArgs {
-  slug: string;
-}
-
-/** Arguments of `Query.shopItems` */
-export interface IQueryShopItemsArgs {
-  category?: InputMaybe<string>;
-  filter?: InputMaybe<ScalarJSON>;
-  offset?: InputMaybe<number>;
-  search?: InputMaybe<string>;
-  sort?: InputMaybe<string>;
-}
-
-/** Arguments of `Query.shopPage` */
-export interface IQueryShopPageArgs {
-  key: string;
-}
-
-/** Arguments of `Query.shopReference` */
-export interface IQueryShopReferenceArgs {
-  slug: string;
-}
-
-/** Arguments of `Query.shopRequestStatus` */
-export interface IQueryShopRequestStatusArgs {
-  token: string;
-}
-
-/** Arguments of `Query.shopSaleStatus` */
-export interface IQueryShopSaleStatusArgs {
-  token: string;
 }
 
 /** Arguments of `Query.singleSearch` */
@@ -2563,6 +2144,11 @@ export interface IQueryTimelinePageMembersArgs {
   shareToken?: InputMaybe<string>;
 }
 
+/** Arguments of `Query.timelineSearchEntries` */
+export interface IQueryTimelineSearchEntriesArgs {
+  term: string;
+}
+
 /** Arguments of `Query.timelineTrendsTags` */
 export interface IQueryTimelineTrendsTagsArgs {
   limit?: InputMaybe<number>;
@@ -2587,6 +2173,11 @@ export interface IQueryUserCheckAuthArgs {
 /** Arguments of `Query.userComparePassword` */
 export interface IQueryUserComparePasswordArgs {
   pwd: string;
+}
+
+/** Arguments of `Query.userContactStatus` */
+export interface IQueryUserContactStatusArgs {
+  userId: ScalarID;
 }
 
 /** Arguments of `Query.userEmailExists` */
@@ -2654,6 +2245,11 @@ export interface IQueryUserProfileLoadArgs {
   userId: string;
 }
 
+/** Arguments of `Query.userProfileSharePublicGet` */
+export interface IQueryUserProfileSharePublicGetArgs {
+  code: string;
+}
+
 /** Arguments of `Query.userRelationList` */
 export interface IQueryUserRelationListArgs {
   limit: number;
@@ -2672,84 +2268,4 @@ export interface IQueryUserRelationStateArgs {
 /** Arguments of `Query.userRelationSuggestions` */
 export interface IQueryUserRelationSuggestionsArgs {
   limit?: InputMaybe<number>;
-}
-
-/** Arguments of `Query.userTablesCommentCounts` */
-export interface IQueryUserTablesCommentCountsArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Query.userTablesCommentList` */
-export interface IQueryUserTablesCommentListArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Query.userTablesGet` */
-export interface IQueryUserTablesGetArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Query.userTablesList` */
-export interface IQueryUserTablesListArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Query.userTablesMemberList` */
-export interface IQueryUserTablesMemberListArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Query.userTablesNotifyGet` */
-export interface IQueryUserTablesNotifyGetArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Query.userTablesRowGet` */
-export interface IQueryUserTablesRowGetArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Query.userTablesRowHistory` */
-export interface IQueryUserTablesRowHistoryArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Query.userTablesRowList` */
-export interface IQueryUserTablesRowListArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Query.userTablesRuleList` */
-export interface IQueryUserTablesRuleListArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Query.userTablesSettingsGet` */
-export interface IQueryUserTablesSettingsGetArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Query.userTablesShareList` */
-export interface IQueryUserTablesShareListArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Query.userTablesSharePublicGet` */
-export interface IQueryUserTablesSharePublicGetArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Query.userTablesSharePublicRows` */
-export interface IQueryUserTablesSharePublicRowsArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Query.userTablesStats` */
-export interface IQueryUserTablesStatsArgs {
-  input?: InputMaybe<ScalarJSON>;
-}
-
-/** Arguments of `Query.userTablesTrashList` */
-export interface IQueryUserTablesTrashListArgs {
-  input?: InputMaybe<ScalarJSON>;
 }

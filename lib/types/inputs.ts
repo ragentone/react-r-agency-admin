@@ -12,6 +12,7 @@ export interface IAccountUpdateData {
   birthday?: InputMaybe<string>;
   description: IUserDescriptionInput;
   details?: InputMaybe<IUserDetailsInput>;
+  extra?: InputMaybe<IUserExtraInput>;
   gender: string;
   id: ScalarID;
   settings: IUserSettingsInput;
@@ -142,6 +143,27 @@ export interface IUserDescriptionInput {
 export interface IUserDetailsInput {
   firstname?: InputMaybe<string>;
   lastname?: InputMaybe<string>;
+}
+
+/** GraphQL: `userExtraInput` */
+export interface IUserExtraInput {
+  contactRequests?: InputMaybe<string>;
+  headline?: InputMaybe<string>;
+  location?: InputMaybe<string>;
+  phone?: InputMaybe<string>;
+  status?: InputMaybe<string>;
+  statusUntil?: InputMaybe<string>;
+  visibility?: InputMaybe<IUserExtraVisibilityInput>;
+  website?: InputMaybe<string>;
+}
+
+/** GraphQL: `userExtraVisibilityInput` */
+export interface IUserExtraVisibilityInput {
+  headline?: InputMaybe<string>;
+  location?: InputMaybe<string>;
+  phone?: InputMaybe<string>;
+  status?: InputMaybe<string>;
+  website?: InputMaybe<string>;
 }
 
 /** GraphQL: `userLoginParams` */

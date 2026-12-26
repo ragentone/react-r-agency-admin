@@ -1,4 +1,4 @@
-export type RelayTestError = 'auth' | 'unreachable' | 'no_connection' | 'failed';
+export type RelayTestError = 'no_turn' | 'auth' | 'unreachable' | 'no_connection' | 'failed';
 
 export interface IRelayTestResult {
   ok: boolean;
@@ -8,6 +8,9 @@ export interface IRelayTestResult {
   /** Way there and back over the TURN server. */
   roundTrip: number | null;
 }
+
+const hasTurn = (servers: RTCIceServer[]): boolean =>
+  servers.some(({ urls }) => [urls].flat().some(url => /^turns?:/i.test(url)));
 
 /**
  * Connects two peers of this browser with each other, only over TURN (`relay`), and sends a
@@ -59,6 +62,7 @@ export const testRelay = (
     };
 
     const run = async () => {
+      if (!hasTurn(iceServers)) return finish('no_turn');
       const caller = new RTCPeerConnection(options);
       const callee = new RTCPeerConnection(options);
       peers = [caller, callee];

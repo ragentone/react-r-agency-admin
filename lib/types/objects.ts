@@ -5,14 +5,26 @@
 
 import type { Maybe, ScalarDateTime, ScalarID, ScalarJSON } from './scalars';
 
-/** GraphQL: `accountSelfDeleteReturn` */
-export interface IAccountSelfDeleteReturn {
-  success: Maybe<boolean>;
-}
-
 /** GraphQL: `accountSelfLoad` */
 export interface IAccountSelfLoad {
   account: Maybe<IUserAccount>;
+}
+
+/** GraphQL: `accountSelfResumeReturn` */
+export interface IAccountSelfResumeReturn {
+  name: Maybe<string>;
+  pdf: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `accountSelfUpdateAddressesReturn` */
+export interface IAccountSelfUpdateAddressesReturn {
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `accountSelfUpdateCareerReturn` */
+export interface IAccountSelfUpdateCareerReturn {
+  success: Maybe<boolean>;
 }
 
 /** GraphQL: `accountSelfUpdateReturn` */
@@ -119,6 +131,14 @@ export interface IAdminCronRunReturn {
 export interface IAdminCronRunsReturn {
   error: Maybe<string>;
   list: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminDbUsageDropReturn` */
+export interface IAdminDbUsageDropReturn {
+  error: Maybe<string>;
+  report: Maybe<ScalarJSON>;
+  results: Maybe<ScalarJSON>;
   success: Maybe<boolean>;
 }
 
@@ -1005,614 +1025,6 @@ export interface IAdminSeoSitemapReturn {
   success: Maybe<boolean>;
 }
 
-/** GraphQL: `adminShopCategoryDeleteReturn` */
-export interface IAdminShopCategoryDeleteReturn {
-  categories: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopCategoryListReturn` */
-export interface IAdminShopCategoryListReturn {
-  categories: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopCategoryMoveReturn` */
-export interface IAdminShopCategoryMoveReturn {
-  categories: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopCategoryPlaceReturn` */
-export interface IAdminShopCategoryPlaceReturn {
-  categories: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopCategorySaveReturn` */
-export interface IAdminShopCategorySaveReturn {
-  categories: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopChannelDeleteReturn` */
-export interface IAdminShopChannelDeleteReturn {
-  channels: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopChannelListReturn` */
-export interface IAdminShopChannelListReturn {
-  channels: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopChannelSaveReturn` */
-export interface IAdminShopChannelSaveReturn {
-  channels: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopCheckoutListReturn` */
-export interface IAdminShopCheckoutListReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  payments: Maybe<ScalarJSON>;
-  shippings: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopCheckoutPaymentSaveReturn` */
-export interface IAdminShopCheckoutPaymentSaveReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  payments: Maybe<ScalarJSON>;
-  shippings: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopCheckoutShippingSaveReturn` */
-export interface IAdminShopCheckoutShippingSaveReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  payments: Maybe<ScalarJSON>;
-  shippings: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopCustomerGetReturn` */
-export interface IAdminShopCustomerGetReturn {
-  customer: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopCustomerListReturn` */
-export interface IAdminShopCustomerListReturn {
-  customers: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-  total: Maybe<number>;
-}
-
-/** GraphQL: `adminShopCustomerSaveReturn` */
-export interface IAdminShopCustomerSaveReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopDashboardGetReturn` */
-export interface IAdminShopDashboardGetReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  schedule: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-  tasks: Maybe<ScalarJSON>;
-}
-
-/** GraphQL: `adminShopFieldDeleteReturn` */
-export interface IAdminShopFieldDeleteReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  sets: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopFieldListReturn` */
-export interface IAdminShopFieldListReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  sets: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopFieldSaveReturn` */
-export interface IAdminShopFieldSaveReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  sets: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopFolderRemoveReturn` */
-export interface IAdminShopFolderRemoveReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  folder: Maybe<ScalarJSON>;
-  folders: Maybe<ScalarJSON>;
-  item: Maybe<ScalarJSON>;
-  items: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopFolderSaveReturn` */
-export interface IAdminShopFolderSaveReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  folder: Maybe<ScalarJSON>;
-  folders: Maybe<ScalarJSON>;
-  item: Maybe<ScalarJSON>;
-  items: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopImageDiscardReturn` */
-export interface IAdminShopImageDiscardReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopImageUploadReturn` */
-export interface IAdminShopImageUploadReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  image: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopItemBulkReturn` */
-export interface IAdminShopItemBulkReturn {
-  changed: Maybe<number>;
-  error: Maybe<string>;
-  field: Maybe<string>;
-  skipped: Maybe<number>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopItemDeleteReturn` */
-export interface IAdminShopItemDeleteReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopItemDuplicateReturn` */
-export interface IAdminShopItemDuplicateReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  item: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopItemGetReturn` */
-export interface IAdminShopItemGetReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  item: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopItemListReturn` */
-export interface IAdminShopItemListReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  items: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-  total: Maybe<number>;
-}
-
-/** GraphQL: `adminShopItemSaveReturn` */
-export interface IAdminShopItemSaveReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  item: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopItemVariantListReturn` */
-export interface IAdminShopItemVariantListReturn {
-  error: Maybe<string>;
-  optionIds: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-  variants: Maybe<ScalarJSON>;
-}
-
-/** GraphQL: `adminShopItemVariantSaveReturn` */
-export interface IAdminShopItemVariantSaveReturn {
-  error: Maybe<string>;
-  optionIds: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-  variants: Maybe<ScalarJSON>;
-}
-
-/** GraphQL: `adminShopItemVariantUpdateReturn` */
-export interface IAdminShopItemVariantUpdateReturn {
-  error: Maybe<string>;
-  optionIds: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-  variants: Maybe<ScalarJSON>;
-}
-
-/** GraphQL: `adminShopLayoutDiscardReturn` */
-export interface IAdminShopLayoutDiscardReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  layout: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopLayoutGetReturn` */
-export interface IAdminShopLayoutGetReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  layout: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopLayoutPublishReturn` */
-export interface IAdminShopLayoutPublishReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  layout: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopLayoutSaveReturn` */
-export interface IAdminShopLayoutSaveReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  layout: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopLibraryCopyReturn` */
-export interface IAdminShopLibraryCopyReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  folder: Maybe<ScalarJSON>;
-  folders: Maybe<ScalarJSON>;
-  item: Maybe<ScalarJSON>;
-  items: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopLibraryListReturn` */
-export interface IAdminShopLibraryListReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  folder: Maybe<ScalarJSON>;
-  folders: Maybe<ScalarJSON>;
-  item: Maybe<ScalarJSON>;
-  items: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopLibraryRemoveReturn` */
-export interface IAdminShopLibraryRemoveReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  folder: Maybe<ScalarJSON>;
-  folders: Maybe<ScalarJSON>;
-  item: Maybe<ScalarJSON>;
-  items: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopLibrarySaveReturn` */
-export interface IAdminShopLibrarySaveReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  folder: Maybe<ScalarJSON>;
-  folders: Maybe<ScalarJSON>;
-  item: Maybe<ScalarJSON>;
-  items: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopLibraryUploadReturn` */
-export interface IAdminShopLibraryUploadReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  folder: Maybe<ScalarJSON>;
-  folders: Maybe<ScalarJSON>;
-  item: Maybe<ScalarJSON>;
-  items: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopNumberSaveReturn` */
-export interface IAdminShopNumberSaveReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  numberRange: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopOfferGetReturn` */
-export interface IAdminShopOfferGetReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  offer: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopOfferOrdersReturn` */
-export interface IAdminShopOfferOrdersReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  orders: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-  total: Maybe<number>;
-}
-
-/** GraphQL: `adminShopOfferOrderStatusReturn` */
-export interface IAdminShopOfferOrderStatusReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopOfferPaymentReturn` */
-export interface IAdminShopOfferPaymentReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopOfferSaveReturn` */
-export interface IAdminShopOfferSaveReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopOfferSendReturn` */
-export interface IAdminShopOfferSendReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopOfferWithdrawReturn` */
-export interface IAdminShopOfferWithdrawReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopOverviewReturn` */
-export interface IAdminShopOverviewReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  numberRanges: Maybe<ScalarJSON>;
-  settings: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-  taxRates: Maybe<ScalarJSON>;
-}
-
-/** GraphQL: `adminShopPageIndexingReturn` */
-export interface IAdminShopPageIndexingReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  indexing: Maybe<boolean>;
-  pages: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopPageListReturn` */
-export interface IAdminShopPageListReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  indexing: Maybe<boolean>;
-  pages: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopPageSaveReturn` */
-export interface IAdminShopPageSaveReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  indexing: Maybe<boolean>;
-  pages: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopReferenceDeleteReturn` */
-export interface IAdminShopReferenceDeleteReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  references: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopReferenceListReturn` */
-export interface IAdminShopReferenceListReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  references: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopReferenceMoveReturn` */
-export interface IAdminShopReferenceMoveReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  references: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopReferenceSaveReturn` */
-export interface IAdminShopReferenceSaveReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  references: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopRequestDeleteReturn` */
-export interface IAdminShopRequestDeleteReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopRequestFileLinkReturn` */
-export interface IAdminShopRequestFileLinkReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-  token: Maybe<string>;
-}
-
-/** GraphQL: `adminShopRequestGetReturn` */
-export interface IAdminShopRequestGetReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  request: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopRequestListReturn` */
-export interface IAdminShopRequestListReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  requests: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-  total: Maybe<number>;
-}
-
-/** GraphQL: `adminShopRequestNotifyGetReturn` */
-export interface IAdminShopRequestNotifyGetReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  notify: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopRequestNotifySaveReturn` */
-export interface IAdminShopRequestNotifySaveReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  notify: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopRequestStatusReturn` */
-export interface IAdminShopRequestStatusReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopSaleInvoiceReturn` */
-export interface IAdminShopSaleInvoiceReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  invoice: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopSaleListReturn` */
-export interface IAdminShopSaleListReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  sales: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-  total: Maybe<number>;
-}
-
-/** GraphQL: `adminShopSaleUpdateReturn` */
-export interface IAdminShopSaleUpdateReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  sales: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopSearchFindReturn` */
-export interface IAdminShopSearchFindReturn {
-  categories: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  field: Maybe<string>;
-  items: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopSettingsSaveReturn` */
-export interface IAdminShopSettingsSaveReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  settings: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopTaxDeleteReturn` */
-export interface IAdminShopTaxDeleteReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-  taxRates: Maybe<ScalarJSON>;
-}
-
-/** GraphQL: `adminShopTaxSaveReturn` */
-export interface IAdminShopTaxSaveReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-  taxRates: Maybe<ScalarJSON>;
-}
-
-/** GraphQL: `adminShopVariantGroupDeleteReturn` */
-export interface IAdminShopVariantGroupDeleteReturn {
-  error: Maybe<string>;
-  groups: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopVariantGroupListReturn` */
-export interface IAdminShopVariantGroupListReturn {
-  error: Maybe<string>;
-  groups: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `adminShopVariantGroupSaveReturn` */
-export interface IAdminShopVariantGroupSaveReturn {
-  error: Maybe<string>;
-  groups: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
 /** GraphQL: `adminStatsLiveReturn` */
 export interface IAdminStatsLiveReturn {
   error: Maybe<string>;
@@ -1694,6 +1106,21 @@ export interface IAdminSystemRuntimeDeployReturn {
   error: Maybe<string>;
   field: Maybe<string>;
   started: Maybe<boolean>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminSystemRuntimeRestartReturn` */
+export interface IAdminSystemRuntimeRestartReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminSystemRuntimeStatusReturn` */
+export interface IAdminSystemRuntimeStatusReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  status: Maybe<ScalarJSON>;
   success: Maybe<boolean>;
 }
 
@@ -1781,6 +1208,14 @@ export interface IAdminUserSearchReturn {
   success: Maybe<boolean>;
   total: Maybe<number>;
   users: Maybe<ScalarJSON>;
+}
+
+/** GraphQL: `adminUserTestPushReturn` */
+export interface IAdminUserTestPushReturn {
+  app: Maybe<number>;
+  reason: Maybe<string>;
+  success: Maybe<boolean>;
+  web: Maybe<number>;
 }
 
 /** GraphQL: `authAdminBanInfoReturn` */
@@ -2370,6 +1805,36 @@ export interface IDeveloperTestSourceReturn {
   success: Maybe<boolean>;
 }
 
+/** GraphQL: `financeBalanceSetReturn` */
+export interface IFinanceBalanceSetReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `financeEntryDeleteReturn` */
+export interface IFinanceEntryDeleteReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `financeEntrySaveReturn` */
+export interface IFinanceEntrySaveReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `financeLoadReturn` */
+export interface IFinanceLoadReturn {
+  account: Maybe<ScalarJSON>;
+  entries: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
 /** GraphQL: `getLocationByCoords` */
 export interface IGetLocationByCoords {
   address: Maybe<IGetLocationByCoordsAddress>;
@@ -2451,6 +1916,171 @@ export interface ILinkParseReturn {
   view: Maybe<string>;
 }
 
+/** GraphQL: `listsCreateReturn` */
+export interface IListsCreateReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  list: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `listsDeleteReturn` */
+export interface IListsDeleteReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `listsItemAddReturn` */
+export interface IListsItemAddReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  item: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `listsItemClearDoneReturn` */
+export interface IListsItemClearDoneReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `listsItemDeleteReturn` */
+export interface IListsItemDeleteReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `listsItemUpdateReturn` */
+export interface IListsItemUpdateReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  item: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `listsLoadReturn` */
+export interface IListsLoadReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  lists: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `listsOpenReturn` */
+export interface IListsOpenReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  items: Maybe<ScalarJSON>;
+  list: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `listsShareInfoReturn` */
+export interface IListsShareInfoReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  members: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+  token: Maybe<string>;
+}
+
+/** GraphQL: `listsShareLinkCreateReturn` */
+export interface IListsShareLinkCreateReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+  token: Maybe<string>;
+}
+
+/** GraphQL: `listsShareLinkRevokeReturn` */
+export interface IListsShareLinkRevokeReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `listsShareMemberAddReturn` */
+export interface IListsShareMemberAddReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `listsShareMemberRemoveReturn` */
+export interface IListsShareMemberRemoveReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `listsSharePublicGetReturn` */
+export interface IListsSharePublicGetReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  items: Maybe<ScalarJSON>;
+  list: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `listsStoreAddReturn` */
+export interface IListsStoreAddReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `listsStoreRemoveReturn` */
+export interface IListsStoreRemoveReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `listsUpdateReturn` */
+export interface IListsUpdateReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  list: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `llmCancelReturn` */
+export interface ILlmCancelReturn {
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `llmCompleteReturn` */
+export interface ILlmCompleteReturn {
+  error: Maybe<string>;
+  model: Maybe<string>;
+  success: Maybe<boolean>;
+  text: Maybe<string>;
+}
+
+/** GraphQL: `llmModelsReturn` */
+export interface ILlmModelsReturn {
+  info: Maybe<ScalarJSON>;
+  models: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `llmStatusReturn` */
+export interface ILlmStatusReturn {
+  status: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `llmStreamReturn` */
+export interface ILlmStreamReturn {
+  error: Maybe<string>;
+  model: Maybe<string>;
+  requestId: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
 /** GraphQL: `loadNews` */
 export interface ILoadNews {
   articles: Maybe<Array<Maybe<ILoadNewsArticles>>>;
@@ -2517,6 +2147,14 @@ export interface IMailerSendReturn {
 /** GraphQL: `menuOpenReturn` */
 export interface IMenuOpenReturn {
   entries: Maybe<ScalarJSON>;
+}
+
+/** GraphQL: `musicAnalysisLoadReturn` */
+export interface IMusicAnalysisLoadReturn {
+  analysis: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
 }
 
 /** GraphQL: `musicArtistBannerReturn` */
@@ -2704,22 +2342,6 @@ export interface IMusicTrackPlayReturn {
   success: Maybe<boolean>;
 }
 
-/** GraphQL: `musicTrackReactionsReturn` */
-export interface IMusicTrackReactionsReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  reactions: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `musicTrackReactReturn` */
-export interface IMusicTrackReactReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-  total: Maybe<number>;
-}
-
 /** GraphQL: `musicTrackSearchReturn` */
 export interface IMusicTrackSearchReturn {
   artists: Maybe<ScalarJSON>;
@@ -2757,13 +2379,70 @@ export interface IMusicTrackVideoReturn {
   track: Maybe<ScalarJSON>;
 }
 
+/** GraphQL: `musicVersionCreateReturn` */
+export interface IMusicVersionCreateReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `musicVersionDetailsReturn` */
+export interface IMusicVersionDetailsReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `musicVersionListReturn` */
+export interface IMusicVersionListReturn {
+  bpm: Maybe<number>;
+  details: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  field: Maybe<string>;
+  originalUrl: Maybe<string>;
+  peaks: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+  versions: Maybe<ScalarJSON>;
+}
+
+/** GraphQL: `musicVersionReleaseReturn` */
+export interface IMusicVersionReleaseReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+  track: Maybe<ScalarJSON>;
+}
+
+/** GraphQL: `musicVersionRemoveReturn` */
+export interface IMusicVersionRemoveReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `musicVersionRenameReturn` */
+export interface IMusicVersionRenameReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `musicVersionTempoReturn` */
+export interface IMusicVersionTempoReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
 /** GraphQL: `Mutation` */
 export interface IMutation {
   DbResourceCreate: Maybe<IDbResourceCreateResult>;
   DbResourceDelete: Maybe<IDbResourceDeleteResult>;
   DbResourceWrite: Maybe<IDbResourceWriteResult>;
-  accountSelfDelete: Maybe<IAccountSelfDeleteReturn>;
+  accountSelfResume: Maybe<IAccountSelfResumeReturn>;
   accountSelfUpdate: Maybe<IAccountSelfUpdateReturn>;
+  accountSelfUpdateAddresses: Maybe<IAccountSelfUpdateAddressesReturn>;
+  accountSelfUpdateCareer: Maybe<IAccountSelfUpdateCareerReturn>;
   accountSelfUpdateSettings: Maybe<IAccountSelfUpdateSettingsReturn>;
   adminAddRole: Maybe<IAdminAddRoleReturn>;
   adminAddUserRole: Maybe<IAdminAddUserRoleReturn>;
@@ -2773,6 +2452,7 @@ export interface IMutation {
   adminBrandLogoUpload: Maybe<IAdminBrandLogoUploadReturn>;
   adminBrandSave: Maybe<IAdminBrandSaveReturn>;
   adminCronRun: Maybe<IAdminCronRunReturn>;
+  adminDbUsageDrop: Maybe<IAdminDbUsageDropReturn>;
   adminDocumentTemplateReset: Maybe<IAdminDocumentTemplateResetReturn>;
   adminDocumentTemplateSaveJsx: Maybe<IAdminDocumentTemplateSaveJsxReturn>;
   adminDocumentTemplateSaveSettings: Maybe<IAdminDocumentTemplateSaveSettingsReturn>;
@@ -2848,57 +2528,10 @@ export interface IMutation {
   adminSeoRouteSave: Maybe<IAdminSeoRouteSaveReturn>;
   adminSeoSettingsSave: Maybe<IAdminSeoSettingsSaveReturn>;
   adminSeoSitemap: Maybe<IAdminSeoSitemapReturn>;
-  adminShopCategoryDelete: Maybe<IAdminShopCategoryDeleteReturn>;
-  adminShopCategoryMove: Maybe<IAdminShopCategoryMoveReturn>;
-  adminShopCategoryPlace: Maybe<IAdminShopCategoryPlaceReturn>;
-  adminShopCategorySave: Maybe<IAdminShopCategorySaveReturn>;
-  adminShopChannelDelete: Maybe<IAdminShopChannelDeleteReturn>;
-  adminShopChannelSave: Maybe<IAdminShopChannelSaveReturn>;
-  adminShopCheckoutPaymentSave: Maybe<IAdminShopCheckoutPaymentSaveReturn>;
-  adminShopCheckoutShippingSave: Maybe<IAdminShopCheckoutShippingSaveReturn>;
-  adminShopCustomerSave: Maybe<IAdminShopCustomerSaveReturn>;
-  adminShopFieldDelete: Maybe<IAdminShopFieldDeleteReturn>;
-  adminShopFieldSave: Maybe<IAdminShopFieldSaveReturn>;
-  adminShopFolderRemove: Maybe<IAdminShopFolderRemoveReturn>;
-  adminShopFolderSave: Maybe<IAdminShopFolderSaveReturn>;
-  adminShopImageDiscard: Maybe<IAdminShopImageDiscardReturn>;
-  adminShopImageUpload: Maybe<IAdminShopImageUploadReturn>;
-  adminShopItemBulk: Maybe<IAdminShopItemBulkReturn>;
-  adminShopItemDelete: Maybe<IAdminShopItemDeleteReturn>;
-  adminShopItemDuplicate: Maybe<IAdminShopItemDuplicateReturn>;
-  adminShopItemSave: Maybe<IAdminShopItemSaveReturn>;
-  adminShopItemVariantSave: Maybe<IAdminShopItemVariantSaveReturn>;
-  adminShopItemVariantUpdate: Maybe<IAdminShopItemVariantUpdateReturn>;
-  adminShopLayoutDiscard: Maybe<IAdminShopLayoutDiscardReturn>;
-  adminShopLayoutPublish: Maybe<IAdminShopLayoutPublishReturn>;
-  adminShopLayoutSave: Maybe<IAdminShopLayoutSaveReturn>;
-  adminShopLibraryCopy: Maybe<IAdminShopLibraryCopyReturn>;
-  adminShopLibraryRemove: Maybe<IAdminShopLibraryRemoveReturn>;
-  adminShopLibrarySave: Maybe<IAdminShopLibrarySaveReturn>;
-  adminShopLibraryUpload: Maybe<IAdminShopLibraryUploadReturn>;
-  adminShopNumberSave: Maybe<IAdminShopNumberSaveReturn>;
-  adminShopOfferOrderStatus: Maybe<IAdminShopOfferOrderStatusReturn>;
-  adminShopOfferPayment: Maybe<IAdminShopOfferPaymentReturn>;
-  adminShopOfferSave: Maybe<IAdminShopOfferSaveReturn>;
-  adminShopOfferSend: Maybe<IAdminShopOfferSendReturn>;
-  adminShopOfferWithdraw: Maybe<IAdminShopOfferWithdrawReturn>;
-  adminShopPageIndexing: Maybe<IAdminShopPageIndexingReturn>;
-  adminShopPageSave: Maybe<IAdminShopPageSaveReturn>;
-  adminShopReferenceDelete: Maybe<IAdminShopReferenceDeleteReturn>;
-  adminShopReferenceMove: Maybe<IAdminShopReferenceMoveReturn>;
-  adminShopReferenceSave: Maybe<IAdminShopReferenceSaveReturn>;
-  adminShopRequestDelete: Maybe<IAdminShopRequestDeleteReturn>;
-  adminShopRequestNotifySave: Maybe<IAdminShopRequestNotifySaveReturn>;
-  adminShopRequestStatus: Maybe<IAdminShopRequestStatusReturn>;
-  adminShopSaleUpdate: Maybe<IAdminShopSaleUpdateReturn>;
-  adminShopSettingsSave: Maybe<IAdminShopSettingsSaveReturn>;
-  adminShopTaxDelete: Maybe<IAdminShopTaxDeleteReturn>;
-  adminShopTaxSave: Maybe<IAdminShopTaxSaveReturn>;
-  adminShopVariantGroupDelete: Maybe<IAdminShopVariantGroupDeleteReturn>;
-  adminShopVariantGroupSave: Maybe<IAdminShopVariantGroupSaveReturn>;
   adminSystemBuildDeploy: Maybe<IAdminSystemBuildDeployReturn>;
   adminSystemReleasePlan: Maybe<IAdminSystemReleasePlanReturn>;
   adminSystemRuntimeDeploy: Maybe<IAdminSystemRuntimeDeployReturn>;
+  adminSystemRuntimeRestart: Maybe<IAdminSystemRuntimeRestartReturn>;
   adminTextBlockCacheSet: Maybe<IAdminTextBlockCacheSetReturn>;
   adminTextBlockCacheWarm: Maybe<IAdminTextBlockCacheWarmReturn>;
   adminTextBlockImportJson: Maybe<IAdminTextBlockImportJsonReturn>;
@@ -2906,6 +2539,7 @@ export interface IMutation {
   adminTextBlockSave: Maybe<IAdminTextBlockSaveReturn>;
   adminUserCreate: Maybe<IAdminUserCreateReturn>;
   adminUserForceDelete: Maybe<IAdminUserForceDeleteReturn>;
+  adminUserTestPush: Maybe<IAdminUserTestPushReturn>;
   authAdminBan: Maybe<IAuthAdminBanReturn>;
   authAdminUnban: Maybe<IAuthAdminUnbanReturn>;
   authCodeSend: Maybe<IAuthCodeSendReturn>;
@@ -2950,9 +2584,28 @@ export interface IMutation {
   deleteAllDummyUsers: Maybe<IDeleteAllDummyUsersReturn>;
   deleteMedia: Maybe<IDeleteMediaReturn>;
   developerTest: Maybe<IDeveloperTestReturn>;
+  financeBalanceSet: Maybe<IFinanceBalanceSetReturn>;
+  financeEntryDelete: Maybe<IFinanceEntryDeleteReturn>;
+  financeEntrySave: Maybe<IFinanceEntrySaveReturn>;
   googleAuthAfter: Maybe<IGoogleAuthAfterReturn>;
   linkCreate: Maybe<ILinkCreateReturn>;
   linkParse: Maybe<ILinkParseReturn>;
+  listsCreate: Maybe<IListsCreateReturn>;
+  listsDelete: Maybe<IListsDeleteReturn>;
+  listsItemAdd: Maybe<IListsItemAddReturn>;
+  listsItemClearDone: Maybe<IListsItemClearDoneReturn>;
+  listsItemDelete: Maybe<IListsItemDeleteReturn>;
+  listsItemUpdate: Maybe<IListsItemUpdateReturn>;
+  listsShareLinkCreate: Maybe<IListsShareLinkCreateReturn>;
+  listsShareLinkRevoke: Maybe<IListsShareLinkRevokeReturn>;
+  listsShareMemberAdd: Maybe<IListsShareMemberAddReturn>;
+  listsShareMemberRemove: Maybe<IListsShareMemberRemoveReturn>;
+  listsStoreAdd: Maybe<IListsStoreAddReturn>;
+  listsStoreRemove: Maybe<IListsStoreRemoveReturn>;
+  listsUpdate: Maybe<IListsUpdateReturn>;
+  llmCancel: Maybe<ILlmCancelReturn>;
+  llmComplete: Maybe<ILlmCompleteReturn>;
+  llmStream: Maybe<ILlmStreamReturn>;
   musicArtistBanner: Maybe<IMusicArtistBannerReturn>;
   musicArtistUpdate: Maybe<IMusicArtistUpdateReturn>;
   musicDebugLogCreate: Maybe<IMusicDebugLogCreateReturn>;
@@ -2968,9 +2621,14 @@ export interface IMutation {
   musicTrackLike: Maybe<IMusicTrackLikeReturn>;
   musicTrackListen: Maybe<IMusicTrackListenReturn>;
   musicTrackPlay: Maybe<IMusicTrackPlayReturn>;
-  musicTrackReact: Maybe<IMusicTrackReactReturn>;
   musicTrackUpdate: Maybe<IMusicTrackUpdateReturn>;
   musicTrackVideo: Maybe<IMusicTrackVideoReturn>;
+  musicVersionCreate: Maybe<IMusicVersionCreateReturn>;
+  musicVersionDetails: Maybe<IMusicVersionDetailsReturn>;
+  musicVersionRelease: Maybe<IMusicVersionReleaseReturn>;
+  musicVersionRemove: Maybe<IMusicVersionRemoveReturn>;
+  musicVersionRename: Maybe<IMusicVersionRenameReturn>;
+  musicVersionTempo: Maybe<IMusicVersionTempoReturn>;
   myEventsCalendarCreate: Maybe<IMyEventsCalendarCreateReturn>;
   myEventsCalendarDelete: Maybe<IMyEventsCalendarDeleteReturn>;
   myEventsCalendarUpdate: Maybe<IMyEventsCalendarUpdateReturn>;
@@ -2987,6 +2645,7 @@ export interface IMutation {
   myEventsEventDelete: Maybe<IMyEventsEventDeleteReturn>;
   myEventsEventRestore: Maybe<IMyEventsEventRestoreReturn>;
   myEventsEventRsvp: Maybe<IMyEventsEventRsvpReturn>;
+  myEventsEventTrashEmpty: Maybe<IMyEventsEventTrashEmptyReturn>;
   myEventsEventUpdate: Maybe<IMyEventsEventUpdateReturn>;
   myEventsMemberAccept: Maybe<IMyEventsMemberAcceptReturn>;
   myEventsMemberDecline: Maybe<IMyEventsMemberDeclineReturn>;
@@ -2998,24 +2657,8 @@ export interface IMutation {
   myEventsShareGuestRemove: Maybe<IMyEventsShareGuestRemoveReturn>;
   myEventsSharePublicRsvp: Maybe<IMyEventsSharePublicRsvpReturn>;
   myEventsShareRevoke: Maybe<IMyEventsShareRevokeReturn>;
-  resumeCreate: Maybe<IResumeCreateReturn>;
-  resumeDelete: Maybe<IResumeDeleteReturn>;
-  resumeImportJson: Maybe<IResumeImportJsonReturn>;
-  resumeUpdate: Maybe<IResumeUpdateReturn>;
-  resumeUpdateContent: Maybe<IResumeUpdateContentReturn>;
+  myEventsVacationSet: Maybe<IMyEventsVacationSetReturn>;
   sendMail: Maybe<ISendMailReturn>;
-  shopAccountAddressRemove: Maybe<IShopAccountAddressRemoveReturn>;
-  shopAccountAddressSave: Maybe<IShopAccountAddressSaveReturn>;
-  shopAccountCartMerge: Maybe<IShopAccountCartMergeReturn>;
-  shopAccountCartSave: Maybe<IShopAccountCartSaveReturn>;
-  shopAccountOrderCancel: Maybe<IShopAccountOrderCancelReturn>;
-  shopAccountRequestCancel: Maybe<IShopAccountRequestCancelReturn>;
-  shopAccountWishlistSet: Maybe<IShopAccountWishlistSetReturn>;
-  shopCheckoutSend: Maybe<IShopCheckoutSendReturn>;
-  shopOfferAccept: Maybe<IShopOfferAcceptReturn>;
-  shopOfferDecline: Maybe<IShopOfferDeclineReturn>;
-  shopRequestFileUpload: Maybe<IShopRequestFileUploadReturn>;
-  shopRequestSend: Maybe<IShopRequestSendReturn>;
   statsTrack: Maybe<IStatsTrackReturn>;
   storageWrite: Maybe<IStorageWriteReturn>;
   timelineCommentDelete: Maybe<ITimelineCommentDeleteReturn>;
@@ -3036,18 +2679,26 @@ export interface IMutation {
   timelineUpdateEntryVideo: Maybe<ITimelineUpdateEntryVideoReturn>;
   uploadFile: Maybe<IUploadFileReturn>;
   userConfirm: Maybe<IUserConfirmReturn>;
+  userContactConfirm: Maybe<IUserContactConfirmReturn>;
+  userContactDecide: Maybe<IUserContactDecideReturn>;
+  userContactSend: Maybe<IUserContactSendReturn>;
+  userContactSetSetting: Maybe<IUserContactSetSettingReturn>;
   userCreate: Maybe<IUserCreateReturn>;
-  userCreateToken: Maybe<IUserCreateTokenReturn>;
   userDelete: Maybe<IUserDeleteReturn>;
   userLogin: Maybe<IUserLoginReturn>;
   userNotify: Maybe<IUserNotifyReturn>;
   userNotifyClear: Maybe<IUserNotifyClearReturn>;
   userNotifyDelete: Maybe<IUserNotifyDeleteReturn>;
+  userNotifyPrefsSet: Maybe<IUserNotifyPrefsSetReturn>;
   userNotifySeen: Maybe<IUserNotifySeenReturn>;
   userNotifySeenAll: Maybe<IUserNotifySeenAllReturn>;
   userPasswordChange: Maybe<IUserPasswordChangeReturn>;
   userPasswordCreate: Maybe<IUserPasswordCreateReturn>;
   userPasswordReset: Maybe<IUserPasswordResetReturn>;
+  userProfileShareCreate: Maybe<IUserProfileShareCreateReturn>;
+  userProfileShareRevoke: Maybe<IUserProfileShareRevokeReturn>;
+  userPushRegister: Maybe<IUserPushRegisterReturn>;
+  userPushUnregister: Maybe<IUserPushUnregisterReturn>;
   userRelationAccept: Maybe<IUserRelationAcceptReturn>;
   userRelationBlock: Maybe<IUserRelationBlockReturn>;
   userRelationCancel: Maybe<IUserRelationCancelReturn>;
@@ -3056,38 +2707,7 @@ export interface IMutation {
   userRelationUnblock: Maybe<IUserRelationUnblockReturn>;
   userResetTeaser: Maybe<IUserResetTeaserReturn>;
   userSetTeaserPosition: Maybe<IUserSetTeaserPositionReturn>;
-  userTablesAnalysis: Maybe<IUserTablesAnalysisReturn>;
-  userTablesCellStyle: Maybe<IUserTablesCellStyleReturn>;
-  userTablesColumnAdd: Maybe<IUserTablesColumnAddReturn>;
-  userTablesColumnRemove: Maybe<IUserTablesColumnRemoveReturn>;
-  userTablesColumnUpdate: Maybe<IUserTablesColumnUpdateReturn>;
-  userTablesCommentAdd: Maybe<IUserTablesCommentAddReturn>;
-  userTablesCommentRemove: Maybe<IUserTablesCommentRemoveReturn>;
-  userTablesCreate: Maybe<IUserTablesCreateReturn>;
-  userTablesDelete: Maybe<IUserTablesDeleteReturn>;
-  userTablesDuplicate: Maybe<IUserTablesDuplicateReturn>;
-  userTablesImageUpload: Maybe<IUserTablesImageUploadReturn>;
-  userTablesMemberRemove: Maybe<IUserTablesMemberRemoveReturn>;
-  userTablesMemberSet: Maybe<IUserTablesMemberSetReturn>;
-  userTablesNotifySet: Maybe<IUserTablesNotifySetReturn>;
-  userTablesPresence: Maybe<IUserTablesPresenceReturn>;
-  userTablesRowCreate: Maybe<IUserTablesRowCreateReturn>;
-  userTablesRowDelete: Maybe<IUserTablesRowDeleteReturn>;
-  userTablesRowDeleteMany: Maybe<IUserTablesRowDeleteManyReturn>;
-  userTablesRowEnabled: Maybe<IUserTablesRowEnabledReturn>;
-  userTablesRowUpdate: Maybe<IUserTablesRowUpdateReturn>;
-  userTablesRuleAdd: Maybe<IUserTablesRuleAddReturn>;
-  userTablesRuleRemove: Maybe<IUserTablesRuleRemoveReturn>;
-  userTablesSettingsSet: Maybe<IUserTablesSettingsSetReturn>;
-  userTablesShareCreate: Maybe<IUserTablesShareCreateReturn>;
-  userTablesSharePublicCreate: Maybe<IUserTablesSharePublicCreateReturn>;
-  userTablesSharePublicDelete: Maybe<IUserTablesSharePublicDeleteReturn>;
-  userTablesSharePublicUpdate: Maybe<IUserTablesSharePublicUpdateReturn>;
-  userTablesShareRevoke: Maybe<IUserTablesShareRevokeReturn>;
-  userTablesTrashDiscard: Maybe<IUserTablesTrashDiscardReturn>;
-  userTablesTrashEmpty: Maybe<IUserTablesTrashEmptyReturn>;
-  userTablesTrashRestore: Maybe<IUserTablesTrashRestoreReturn>;
-  userTablesUpdate: Maybe<IUserTablesUpdateReturn>;
+  userSkillEndorse: Maybe<IUserSkillEndorseReturn>;
   userUpdateSettings: Maybe<IUserUpdateSettingsReturn>;
   userUploadAvatar: Maybe<IUserUploadAvatarReturn>;
   userUploadTeaser: Maybe<IUserUploadTeaserReturn>;
@@ -3271,6 +2891,14 @@ export interface IMyEventsEventRsvpReturn {
   success: Maybe<boolean>;
 }
 
+/** GraphQL: `myEventsEventTrashEmptyReturn` */
+export interface IMyEventsEventTrashEmptyReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  removed: Maybe<number>;
+  success: Maybe<boolean>;
+}
+
 /** GraphQL: `myEventsEventTrashReturn` */
 export interface IMyEventsEventTrashReturn {
   error: Maybe<string>;
@@ -3380,6 +3008,22 @@ export interface IMyEventsShareRevokeReturn {
   success: Maybe<boolean>;
 }
 
+/** GraphQL: `myEventsVacationLoadReturn` */
+export interface IMyEventsVacationLoadReturn {
+  days: Maybe<number>;
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `myEventsVacationSetReturn` */
+export interface IMyEventsVacationSetReturn {
+  days: Maybe<number>;
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
 /** GraphQL: `Query` */
 export interface IQuery {
   DbResourceRead: Maybe<IDbResourceReadResult>;
@@ -3436,31 +3080,6 @@ export interface IQuery {
   adminPluginUnknown: Maybe<IAdminPluginUnknownReturn>;
   adminRoleList: Maybe<IAdminRoleListReturn>;
   adminSeoOverview: Maybe<IAdminSeoOverviewReturn>;
-  adminShopCategoryList: Maybe<IAdminShopCategoryListReturn>;
-  adminShopChannelList: Maybe<IAdminShopChannelListReturn>;
-  adminShopCheckoutList: Maybe<IAdminShopCheckoutListReturn>;
-  adminShopCustomerGet: Maybe<IAdminShopCustomerGetReturn>;
-  adminShopCustomerList: Maybe<IAdminShopCustomerListReturn>;
-  adminShopDashboardGet: Maybe<IAdminShopDashboardGetReturn>;
-  adminShopFieldList: Maybe<IAdminShopFieldListReturn>;
-  adminShopItemGet: Maybe<IAdminShopItemGetReturn>;
-  adminShopItemList: Maybe<IAdminShopItemListReturn>;
-  adminShopItemVariantList: Maybe<IAdminShopItemVariantListReturn>;
-  adminShopLayoutGet: Maybe<IAdminShopLayoutGetReturn>;
-  adminShopLibraryList: Maybe<IAdminShopLibraryListReturn>;
-  adminShopOfferGet: Maybe<IAdminShopOfferGetReturn>;
-  adminShopOfferOrders: Maybe<IAdminShopOfferOrdersReturn>;
-  adminShopOverview: Maybe<IAdminShopOverviewReturn>;
-  adminShopPageList: Maybe<IAdminShopPageListReturn>;
-  adminShopReferenceList: Maybe<IAdminShopReferenceListReturn>;
-  adminShopRequestFileLink: Maybe<IAdminShopRequestFileLinkReturn>;
-  adminShopRequestGet: Maybe<IAdminShopRequestGetReturn>;
-  adminShopRequestList: Maybe<IAdminShopRequestListReturn>;
-  adminShopRequestNotifyGet: Maybe<IAdminShopRequestNotifyGetReturn>;
-  adminShopSaleInvoice: Maybe<IAdminShopSaleInvoiceReturn>;
-  adminShopSaleList: Maybe<IAdminShopSaleListReturn>;
-  adminShopSearchFind: Maybe<IAdminShopSearchFindReturn>;
-  adminShopVariantGroupList: Maybe<IAdminShopVariantGroupListReturn>;
   adminStatsLive: Maybe<IAdminStatsLiveReturn>;
   adminStatsNewUsers: Maybe<IAdminStatsNewUsersReturn>;
   adminStatsOverview: Maybe<IAdminStatsOverviewReturn>;
@@ -3468,6 +3087,7 @@ export interface IQuery {
   adminSystemBuildLog: Maybe<IAdminSystemBuildLogReturn>;
   adminSystemDeploys: Maybe<IAdminSystemDeploysReturn>;
   adminSystemDocsList: Maybe<IAdminSystemDocsListReturn>;
+  adminSystemRuntimeStatus: Maybe<IAdminSystemRuntimeStatusReturn>;
   adminSystemStorage: Maybe<IAdminSystemStorageReturn>;
   adminTextBlockCacheGet: Maybe<IAdminTextBlockCacheGetReturn>;
   adminTextBlockList: Maybe<IAdminTextBlockListReturn>;
@@ -3492,17 +3112,25 @@ export interface IQuery {
   currencyGet: Maybe<ICurrencyGetReturn>;
   debugReportList: Maybe<IDebugReportListReturn>;
   developerTestSource: Maybe<IDeveloperTestSourceReturn>;
+  financeLoad: Maybe<IFinanceLoadReturn>;
   getLocationByCoords: Maybe<IGetLocationByCoords>;
   getLocationByIp: Maybe<IGetLocationByIp>;
   holidays: Maybe<IHolidays>;
   legalPageGet: Maybe<ILegalPageGetReturn>;
   legalPageList: Maybe<ILegalPageListReturn>;
+  listsLoad: Maybe<IListsLoadReturn>;
+  listsOpen: Maybe<IListsOpenReturn>;
+  listsShareInfo: Maybe<IListsShareInfoReturn>;
+  listsSharePublicGet: Maybe<IListsSharePublicGetReturn>;
+  llmModels: Maybe<ILlmModelsReturn>;
+  llmStatus: Maybe<ILlmStatusReturn>;
   loadNews: Maybe<ILoadNews>;
   localePackResolverPack: Maybe<ILocalePackResolverPackReturn>;
   localeResolverLocales: Maybe<ILocaleResolverLocalesReturn>;
   locationReverse: Maybe<ILocationReverseReturn>;
   mailerSend: Maybe<IMailerSendReturn>;
   menuOpen: Maybe<IMenuOpenReturn>;
+  musicAnalysisLoad: Maybe<IMusicAnalysisLoadReturn>;
   musicArtist: Maybe<IMusicArtistReturn>;
   musicArtistList: Maybe<IMusicArtistListReturn>;
   musicPlaylistList: Maybe<IMusicPlaylistListReturn>;
@@ -3510,9 +3138,9 @@ export interface IQuery {
   musicTrackClip: Maybe<IMusicTrackClipReturn>;
   musicTrackList: Maybe<IMusicTrackListReturn>;
   musicTrackLoad: Maybe<IMusicTrackLoadReturn>;
-  musicTrackReactions: Maybe<IMusicTrackReactionsReturn>;
   musicTrackSearch: Maybe<IMusicTrackSearchReturn>;
   musicTrackStats: Maybe<IMusicTrackStatsReturn>;
+  musicVersionList: Maybe<IMusicVersionListReturn>;
   myEventsCalendarList: Maybe<IMyEventsCalendarListReturn>;
   myEventsCalendarLoad: Maybe<IMyEventsCalendarLoadReturn>;
   myEventsChecklistLoad: Maybe<IMyEventsChecklistLoadReturn>;
@@ -3523,32 +3151,10 @@ export interface IQuery {
   myEventsEventTrash: Maybe<IMyEventsEventTrashReturn>;
   myEventsShareList: Maybe<IMyEventsShareListReturn>;
   myEventsSharePublicGet: Maybe<IMyEventsSharePublicGetReturn>;
-  resumeList: Maybe<IResumeListReturn>;
-  resumeLoad: Maybe<IResumeLoadReturn>;
+  myEventsVacationLoad: Maybe<IMyEventsVacationLoadReturn>;
   search: Maybe<ISearch>;
   searchConfig: Maybe<ISearchConfig>;
   seoConfig: Maybe<ISeoConfigReturn>;
-  shopAccountAddresses: Maybe<IShopAccountAddressesReturn>;
-  shopAccountCartGet: Maybe<IShopAccountCartGetReturn>;
-  shopAccountOrder: Maybe<IShopAccountOrderReturn>;
-  shopAccountOrderDocument: Maybe<IShopAccountOrderDocumentReturn>;
-  shopAccountOrders: Maybe<IShopAccountOrdersReturn>;
-  shopAccountRequest: Maybe<IShopAccountRequestReturn>;
-  shopAccountRequests: Maybe<IShopAccountRequestsReturn>;
-  shopAccountWishlistGet: Maybe<IShopAccountWishlistGetReturn>;
-  shopCaptchaChallenge: Maybe<IShopCaptchaChallengeReturn>;
-  shopCartCheck: Maybe<IShopCartCheckReturn>;
-  shopCatalog: Maybe<IShopCatalogReturn>;
-  shopCategoryPage: Maybe<IShopCategoryPageReturn>;
-  shopHome: Maybe<IShopHomeReturn>;
-  shopInvoice: Maybe<IShopInvoiceReturn>;
-  shopItem: Maybe<IShopItemReturn>;
-  shopItems: Maybe<IShopItemsReturn>;
-  shopPage: Maybe<IShopPageReturn>;
-  shopReference: Maybe<IShopReferenceReturn>;
-  shopReferences: Maybe<IShopReferencesReturn>;
-  shopRequestStatus: Maybe<IShopRequestStatusReturn>;
-  shopSaleStatus: Maybe<IShopSaleStatusReturn>;
   singleSearch: Maybe<ISingleSearch>;
   sitePageDisplayMode: Maybe<ISitePageDisplayModeReturn>;
   sitePageGet: Maybe<ISitePageGetReturn>;
@@ -3570,11 +3176,15 @@ export interface IQuery {
   timelinePageList: Maybe<ITimelinePageListReturn>;
   timelinePageLoad: Maybe<ITimelinePageLoadReturn>;
   timelinePageMembers: Maybe<ITimelinePageMembersReturn>;
+  timelineSearchEntries: Maybe<ITimelineSearchEntries>;
   timelineTrendsTags: Maybe<ITimelineTrendsTagsReturn>;
   tokenValidate: Maybe<ITokenValidateReturn>;
   userAliasExists: Maybe<IUserAliasExists>;
   userCheckAuth: Maybe<IUserCheckAuth>;
   userComparePassword: Maybe<IUserComparePasswordReturn>;
+  userContactList: Maybe<IUserContactListReturn>;
+  userContactSetting: Maybe<IUserContactSettingReturn>;
+  userContactStatus: Maybe<IUserContactStatusReturn>;
   userEmailExists: Maybe<IUserEmailExists>;
   userGetById: Maybe<IUserGetById>;
   userGetInfo: Maybe<IUserGetInfo>;
@@ -3587,70 +3197,15 @@ export interface IQuery {
   userLogout: Maybe<IUserLogout>;
   userMediaListing: Maybe<IUserMediaListing>;
   userNotifyListing: Maybe<IUserNotifyListing>;
+  userNotifyPrefs: Maybe<IUserNotifyPrefs>;
   userNotifyState: Maybe<IUserNotifyState>;
   userProfileLoad: Maybe<IUserProfileLoad>;
+  userProfileShareList: Maybe<IUserProfileShareListReturn>;
+  userProfileSharePublicGet: Maybe<IUserProfileSharePublicGetReturn>;
   userRelationCounts: Maybe<IUserRelationCountsReturn>;
   userRelationList: Maybe<IUserRelationListReturn>;
   userRelationState: Maybe<IUserRelationStateReturn>;
   userRelationSuggestions: Maybe<IUserRelationSuggestionsReturn>;
-  userTablesCommentCounts: Maybe<IUserTablesCommentCountsReturn>;
-  userTablesCommentList: Maybe<IUserTablesCommentListReturn>;
-  userTablesGet: Maybe<IUserTablesGetReturn>;
-  userTablesList: Maybe<IUserTablesListReturn>;
-  userTablesMemberList: Maybe<IUserTablesMemberListReturn>;
-  userTablesNotifyGet: Maybe<IUserTablesNotifyGetReturn>;
-  userTablesRowGet: Maybe<IUserTablesRowGetReturn>;
-  userTablesRowHistory: Maybe<IUserTablesRowHistoryReturn>;
-  userTablesRowList: Maybe<IUserTablesRowListReturn>;
-  userTablesRuleList: Maybe<IUserTablesRuleListReturn>;
-  userTablesSettingsGet: Maybe<IUserTablesSettingsGetReturn>;
-  userTablesShareList: Maybe<IUserTablesShareListReturn>;
-  userTablesSharePublicGet: Maybe<IUserTablesSharePublicGetReturn>;
-  userTablesSharePublicRows: Maybe<IUserTablesSharePublicRowsReturn>;
-  userTablesStats: Maybe<IUserTablesStatsReturn>;
-  userTablesTrashList: Maybe<IUserTablesTrashListReturn>;
-}
-
-/** GraphQL: `resumeCreateReturn` */
-export interface IResumeCreateReturn {
-  data: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `resumeDeleteReturn` */
-export interface IResumeDeleteReturn {
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `resumeImportJsonReturn` */
-export interface IResumeImportJsonReturn {
-  data: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `resumeListReturn` */
-export interface IResumeListReturn {
-  list: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `resumeLoadReturn` */
-export interface IResumeLoadReturn {
-  data: Maybe<ScalarJSON>;
-  params: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `resumeUpdateContentReturn` */
-export interface IResumeUpdateContentReturn {
-  data: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `resumeUpdateReturn` */
-export interface IResumeUpdateReturn {
-  data: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
 }
 
 /** GraphQL: `search` */
@@ -3711,257 +3266,6 @@ export interface ISeoConfigReturn {
   error: Maybe<string>;
   routes: Maybe<ScalarJSON>;
   settings: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopAccountAddressesReturn` */
-export interface IShopAccountAddressesReturn {
-  addresses: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopAccountAddressRemoveReturn` */
-export interface IShopAccountAddressRemoveReturn {
-  addresses: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopAccountAddressSaveReturn` */
-export interface IShopAccountAddressSaveReturn {
-  addresses: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopAccountCartGetReturn` */
-export interface IShopAccountCartGetReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  lines: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopAccountCartMergeReturn` */
-export interface IShopAccountCartMergeReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  lines: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopAccountCartSaveReturn` */
-export interface IShopAccountCartSaveReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  lines: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopAccountOrderCancelReturn` */
-export interface IShopAccountOrderCancelReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopAccountOrderDocumentReturn` */
-export interface IShopAccountOrderDocumentReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  file: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopAccountOrderReturn` */
-export interface IShopAccountOrderReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  sale: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopAccountOrdersReturn` */
-export interface IShopAccountOrdersReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  orders: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopAccountRequestCancelReturn` */
-export interface IShopAccountRequestCancelReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopAccountRequestReturn` */
-export interface IShopAccountRequestReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  request: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopAccountRequestsReturn` */
-export interface IShopAccountRequestsReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  requests: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopAccountWishlistGetReturn` */
-export interface IShopAccountWishlistGetReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  items: Maybe<ScalarJSON>;
-  slugs: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopAccountWishlistSetReturn` */
-export interface IShopAccountWishlistSetReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  slugs: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopCaptchaChallengeReturn` */
-export interface IShopCaptchaChallengeReturn {
-  challenge: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopCartCheckReturn` */
-export interface IShopCartCheckReturn {
-  cart: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopCatalogReturn` */
-export interface IShopCatalogReturn {
-  catalog: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopCategoryPageReturn` */
-export interface IShopCategoryPageReturn {
-  blocks: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopCheckoutSendReturn` */
-export interface IShopCheckoutSendReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  sale: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopHomeReturn` */
-export interface IShopHomeReturn {
-  blocks: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopInvoiceReturn` */
-export interface IShopInvoiceReturn {
-  error: Maybe<string>;
-  invoice: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopItemReturn` */
-export interface IShopItemReturn {
-  error: Maybe<string>;
-  item: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopItemsReturn` */
-export interface IShopItemsReturn {
-  category: Maybe<string>;
-  error: Maybe<string>;
-  facets: Maybe<ScalarJSON>;
-  items: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-  total: Maybe<number>;
-}
-
-/** GraphQL: `shopOfferAcceptReturn` */
-export interface IShopOfferAcceptReturn {
-  error: Maybe<string>;
-  orderNumber: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopOfferDeclineReturn` */
-export interface IShopOfferDeclineReturn {
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopPageReturn` */
-export interface IShopPageReturn {
-  content: Maybe<string>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopReferenceReturn` */
-export interface IShopReferenceReturn {
-  error: Maybe<string>;
-  reference: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopReferencesReturn` */
-export interface IShopReferencesReturn {
-  error: Maybe<string>;
-  references: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopRequestFileUploadReturn` */
-export interface IShopRequestFileUploadReturn {
-  error: Maybe<string>;
-  files: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopRequestSendReturn` */
-export interface IShopRequestSendReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  number: Maybe<string>;
-  success: Maybe<boolean>;
-  token: Maybe<string>;
-}
-
-/** GraphQL: `shopRequestStatusReturn` */
-export interface IShopRequestStatusReturn {
-  error: Maybe<string>;
-  field: Maybe<string>;
-  request: Maybe<ScalarJSON>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `shopSaleStatusReturn` */
-export interface IShopSaleStatusReturn {
-  error: Maybe<string>;
-  sale: Maybe<ScalarJSON>;
   success: Maybe<boolean>;
 }
 
@@ -4135,6 +3439,7 @@ export interface ITimelineDeleteEntryReturn {
 export interface ITimelineEntryEdit {
   allowComments: Maybe<boolean>;
   anonymize: Maybe<boolean>;
+  audience: Maybe<string>;
   background: Maybe<string>;
   category: Maybe<ScalarJSON>;
   chart: Maybe<ScalarJSON>;
@@ -4149,12 +3454,14 @@ export interface ITimelineEntryEdit {
   public: Maybe<boolean>;
   searchDescription: Maybe<string>;
   searchTitle: Maybe<string>;
+  searchable: Maybe<boolean>;
   story: Maybe<string>;
   storyBlocks: Maybe<ScalarJSON>;
   success: Maybe<boolean>;
   tags: Maybe<ScalarJSON>;
   video: Maybe<ScalarJSON>;
   videoAllowed: Maybe<boolean>;
+  viewerIds: Maybe<ScalarJSON>;
 }
 
 /** GraphQL: `timelineEntryInfo` */
@@ -4428,6 +3735,20 @@ export interface ITimelineReactReturn {
   success: Maybe<boolean>;
 }
 
+/** GraphQL: `timelineSearchEntries` */
+export interface ITimelineSearchEntries {
+  entries: Maybe<Array<Maybe<ITimelineSearchEntriesEntries>>>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `timelineSearchEntriesEntries` */
+export interface ITimelineSearchEntriesEntries {
+  createdAt: ScalarDateTime;
+  generated: Maybe<boolean>;
+  id: string;
+  userId: ScalarID;
+}
+
 /** GraphQL: `timelineTrendsTagsReturn` */
 export interface ITimelineTrendsTagsReturn {
   success: Maybe<boolean>;
@@ -4500,13 +3821,16 @@ export interface IUploadResultUploadedMeta {
 
 /** GraphQL: `userAccount` */
 export interface IUserAccount {
+  addresses: Maybe<ScalarJSON>;
   age: Maybe<number>;
   alias: string;
   avatarUrl: Maybe<string>;
   birthday: Maybe<string>;
+  career: Maybe<ScalarJSON>;
   description: Maybe<IUserDescription>;
   details: Maybe<IUserDetails>;
   email: string;
+  extra: Maybe<IUserExtra>;
   gender: Maybe<string>;
   id: string;
   lastLogin: Maybe<ScalarDateTime>;
@@ -4537,16 +3861,67 @@ export interface IUserConfirmReturn {
   userId: Maybe<string>;
 }
 
+/** GraphQL: `userContactConfirmReturn` */
+export interface IUserContactConfirmReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  status: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userContactDecideReturn` */
+export interface IUserContactDecideReturn {
+  deleted: Maybe<boolean>;
+  error: Maybe<string>;
+  field: Maybe<string>;
+  request: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userContactListReturn` */
+export interface IUserContactListReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  open: Maybe<number>;
+  requests: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userContactSendReturn` */
+export interface IUserContactSendReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userContactSetSettingReturn` */
+export interface IUserContactSetSettingReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+  value: Maybe<string>;
+}
+
+/** GraphQL: `userContactSettingReturn` */
+export interface IUserContactSettingReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+  value: Maybe<string>;
+}
+
+/** GraphQL: `userContactStatusReturn` */
+export interface IUserContactStatusReturn {
+  allowed: Maybe<boolean>;
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
 /** GraphQL: `userCreateReturn` */
 export interface IUserCreateReturn {
   success: Maybe<boolean>;
   userId: Maybe<string>;
-}
-
-/** GraphQL: `userCreateTokenReturn` */
-export interface IUserCreateTokenReturn {
-  success: Maybe<boolean>;
-  token: Maybe<string>;
 }
 
 /** GraphQL: `userDeleteReturn` */
@@ -4568,6 +3943,27 @@ export interface IUserDetails {
 /** GraphQL: `userEmailExists` */
 export interface IUserEmailExists {
   exists: Maybe<boolean>;
+}
+
+/** GraphQL: `userExtra` */
+export interface IUserExtra {
+  contactRequests: Maybe<string>;
+  headline: Maybe<string>;
+  location: Maybe<string>;
+  phone: Maybe<string>;
+  status: Maybe<string>;
+  statusUntil: Maybe<string>;
+  visibility: Maybe<IUserExtraVisibility>;
+  website: Maybe<string>;
+}
+
+/** GraphQL: `userExtraVisibility` */
+export interface IUserExtraVisibility {
+  headline: Maybe<string>;
+  location: Maybe<string>;
+  phone: Maybe<string>;
+  status: Maybe<string>;
+  website: Maybe<string>;
 }
 
 /** GraphQL: `userGetById` */
@@ -4776,6 +4172,18 @@ export interface IUserNotifyListingState {
   unread: Maybe<number>;
 }
 
+/** GraphQL: `userNotifyPrefs` */
+export interface IUserNotifyPrefs {
+  prefs: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userNotifyPrefsSetReturn` */
+export interface IUserNotifyPrefsSetReturn {
+  prefs: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
 /** GraphQL: `userNotifyReturn` */
 export interface IUserNotifyReturn {
   success: Maybe<boolean>;
@@ -4834,18 +4242,25 @@ export interface IUserProfileData {
   alias: Maybe<string>;
   avatarUrl: Maybe<string>;
   birthday: Maybe<string>;
+  career: Maybe<ScalarJSON>;
   createdAt: Maybe<string>;
   description: Maybe<string>;
   email: Maybe<string>;
   fullName: Maybe<string>;
   gender: Maybe<string>;
+  headline: Maybe<string>;
   isAdmin: Maybe<boolean>;
   lastLogin: Maybe<string>;
+  location: Maybe<string>;
   online: Maybe<boolean>;
+  phone: Maybe<string>;
+  status: Maybe<string>;
+  statusUntil: Maybe<string>;
   teaserPosition: Maybe<ScalarJSON>;
   teaserUrl: Maybe<string>;
   userId: Maybe<string>;
   userType: Maybe<string>;
+  website: Maybe<string>;
 }
 
 /** GraphQL: `userProfileLoad` */
@@ -4863,6 +4278,47 @@ export interface IUserProfileParams {
   isOwen: Maybe<boolean>;
   isPublic: Maybe<boolean>;
   notExists: Maybe<boolean>;
+}
+
+/** GraphQL: `userProfileShareCreateReturn` */
+export interface IUserProfileShareCreateReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  share: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userProfileShareListReturn` */
+export interface IUserProfileShareListReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  shares: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userProfileSharePublicGetReturn` */
+export interface IUserProfileSharePublicGetReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  profile: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userProfileShareRevokeReturn` */
+export interface IUserProfileShareRevokeReturn {
+  error: Maybe<string>;
+  field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userPushRegisterReturn` */
+export interface IUserPushRegisterReturn {
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userPushUnregisterReturn` */
+export interface IUserPushUnregisterReturn {
+  success: Maybe<boolean>;
 }
 
 /** GraphQL: `userRelation` */
@@ -4960,339 +4416,10 @@ export interface IUserSettings {
   showReadReceipts: Maybe<boolean>;
 }
 
-/** GraphQL: `userTablesAnalysisReturn` */
-export interface IUserTablesAnalysisReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesCellStyleReturn` */
-export interface IUserTablesCellStyleReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesColumnAddReturn` */
-export interface IUserTablesColumnAddReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesColumnRemoveReturn` */
-export interface IUserTablesColumnRemoveReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesColumnUpdateReturn` */
-export interface IUserTablesColumnUpdateReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesCommentAddReturn` */
-export interface IUserTablesCommentAddReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesCommentCountsReturn` */
-export interface IUserTablesCommentCountsReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesCommentListReturn` */
-export interface IUserTablesCommentListReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesCommentRemoveReturn` */
-export interface IUserTablesCommentRemoveReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesCreateReturn` */
-export interface IUserTablesCreateReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesDeleteReturn` */
-export interface IUserTablesDeleteReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesDuplicateReturn` */
-export interface IUserTablesDuplicateReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesGetReturn` */
-export interface IUserTablesGetReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesImageUploadReturn` */
-export interface IUserTablesImageUploadReturn {
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-  url: Maybe<string>;
-}
-
-/** GraphQL: `userTablesListReturn` */
-export interface IUserTablesListReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesMemberListReturn` */
-export interface IUserTablesMemberListReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesMemberRemoveReturn` */
-export interface IUserTablesMemberRemoveReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesMemberSetReturn` */
-export interface IUserTablesMemberSetReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesNotifyGetReturn` */
-export interface IUserTablesNotifyGetReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesNotifySetReturn` */
-export interface IUserTablesNotifySetReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesPresenceReturn` */
-export interface IUserTablesPresenceReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesRowCreateReturn` */
-export interface IUserTablesRowCreateReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesRowDeleteManyReturn` */
-export interface IUserTablesRowDeleteManyReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesRowDeleteReturn` */
-export interface IUserTablesRowDeleteReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesRowEnabledReturn` */
-export interface IUserTablesRowEnabledReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesRowGetReturn` */
-export interface IUserTablesRowGetReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesRowHistoryReturn` */
-export interface IUserTablesRowHistoryReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesRowListReturn` */
-export interface IUserTablesRowListReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesRowUpdateReturn` */
-export interface IUserTablesRowUpdateReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesRuleAddReturn` */
-export interface IUserTablesRuleAddReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesRuleListReturn` */
-export interface IUserTablesRuleListReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesRuleRemoveReturn` */
-export interface IUserTablesRuleRemoveReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesSettingsGetReturn` */
-export interface IUserTablesSettingsGetReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesSettingsSetReturn` */
-export interface IUserTablesSettingsSetReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesShareCreateReturn` */
-export interface IUserTablesShareCreateReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesShareListReturn` */
-export interface IUserTablesShareListReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesSharePublicCreateReturn` */
-export interface IUserTablesSharePublicCreateReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesSharePublicDeleteReturn` */
-export interface IUserTablesSharePublicDeleteReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesSharePublicGetReturn` */
-export interface IUserTablesSharePublicGetReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesSharePublicRowsReturn` */
-export interface IUserTablesSharePublicRowsReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesSharePublicUpdateReturn` */
-export interface IUserTablesSharePublicUpdateReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesShareRevokeReturn` */
-export interface IUserTablesShareRevokeReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesStatsReturn` */
-export interface IUserTablesStatsReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesTrashDiscardReturn` */
-export interface IUserTablesTrashDiscardReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesTrashEmptyReturn` */
-export interface IUserTablesTrashEmptyReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesTrashListReturn` */
-export interface IUserTablesTrashListReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesTrashRestoreReturn` */
-export interface IUserTablesTrashRestoreReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
-  success: Maybe<boolean>;
-}
-
-/** GraphQL: `userTablesUpdateReturn` */
-export interface IUserTablesUpdateReturn {
-  data: Maybe<ScalarJSON>;
-  error: Maybe<string>;
+/** GraphQL: `userSkillEndorseReturn` */
+export interface IUserSkillEndorseReturn {
+  count: Maybe<number>;
+  endorsed: Maybe<boolean>;
   success: Maybe<boolean>;
 }
 

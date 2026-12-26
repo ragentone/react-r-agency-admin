@@ -1,0 +1,83 @@
+{
+  "title": "TURN server",
+  "subtitle": "Connections for calls when there is no direct way",
+  "menu": {
+    "label": "TURN server",
+    "description": "STUN and TURN for calls"
+  },
+  "error": "The status could not be loaded.",
+  "state": {
+    "online": "Online",
+    "offline": "Offline",
+    "missing": "Not set up",
+    "failed": "Error"
+  },
+  "errors": {
+    "auth": "Login refused",
+    "unreachable": "Unreachable",
+    "invalid": "Invalid answer",
+    "refused": "Request refused"
+  },
+  "tiles": {
+    "stun": "STUN",
+    "turn": "TURN",
+    "today": "Calls today",
+    "week": "Calls, 7 days",
+    "answer": "Answer in {{ms}} ms",
+    "calls": "{{answered}} answered · {{minutes}} min",
+    "noCalls": "Not available"
+  },
+  "servers": {
+    "title": "Servers",
+    "checked": "Checked at {{time}}, from the backend",
+    "reload": "Reload",
+    "empty": "No servers set up",
+    "ms": "{{ms}} ms"
+  },
+  "test": {
+    "title": "Connection test",
+    "text": "Opens a real connection in this browser, only over the TURN server.",
+    "start": "Start test",
+    "ok": "Connected",
+    "okText": "Connected in {{ms}} ms, message there and back in {{roundTrip}} ms.",
+    "bad": "No connection",
+    "errors": {
+      "no_turn": "No TURN server is set up.",
+      "auth": "The TURN server refuses the login. User or password are wrong.",
+      "unreachable": "This browser cannot reach the TURN server.",
+      "no_connection": "The TURN server answers but passes no data on. Check the relay ports in the firewall.",
+      "failed": "The test could not be started."
+    }
+  },
+  "hints": {
+    "title": "Improvements",
+    "no_stun": {
+      "title": "No STUN server",
+      "text": "Direct connections succeed less often."
+    },
+    "no_turn": {
+      "title": "No TURN server",
+      "text": "Calls fail when there is no direct way."
+    },
+    "static_password": {
+      "title": "Fixed password",
+      "text": "Whoever knows it can use the server forever. Credentials that expire are better."
+    },
+    "udp_only": {
+      "title": "UDP only",
+      "text": "In networks that block UDP (e.g. companies or hotels) calls often fail."
+    },
+    "no_tls": {
+      "title": "No TLS",
+      "text": "Strict firewalls often let only encrypted connections through."
+    }
+  },
+  "config": {
+    "title": "Configuration",
+    "text": "Comes from the environment of the backend, read only",
+    "stun": "STUN addresses",
+    "turn": "TURN addresses",
+    "password": "Password",
+    "set": "Set"
+  }
+}

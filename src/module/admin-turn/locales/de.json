@@ -1,0 +1,83 @@
+{
+  "title": "TURN-Server",
+  "subtitle": "Verbindungen für Anrufe, wenn kein direkter Weg möglich ist",
+  "menu": {
+    "label": "TURN-Server",
+    "description": "STUN und TURN für Anrufe"
+  },
+  "error": "Der Status konnte nicht geladen werden.",
+  "state": {
+    "online": "Online",
+    "offline": "Offline",
+    "missing": "Nicht eingerichtet",
+    "failed": "Fehler"
+  },
+  "errors": {
+    "auth": "Anmeldung abgelehnt",
+    "unreachable": "Nicht erreichbar",
+    "invalid": "Ungültige Antwort",
+    "refused": "Anfrage abgelehnt"
+  },
+  "tiles": {
+    "stun": "STUN",
+    "turn": "TURN",
+    "today": "Anrufe heute",
+    "week": "Anrufe, 7 Tage",
+    "answer": "Antwort in {{ms}} ms",
+    "calls": "{{answered}} angenommen · {{minutes}} Min.",
+    "noCalls": "Nicht verfügbar"
+  },
+  "servers": {
+    "title": "Server",
+    "checked": "Geprüft um {{time}}, vom Backend aus",
+    "reload": "Neu laden",
+    "empty": "Keine Server eingerichtet",
+    "ms": "{{ms}} ms"
+  },
+  "test": {
+    "title": "Verbindungstest",
+    "text": "Baut in diesem Browser eine echte Verbindung nur über den TURN-Server auf.",
+    "start": "Test starten",
+    "ok": "Verbindung steht",
+    "okText": "Aufgebaut in {{ms}} ms, Nachricht hin und zurück in {{roundTrip}} ms.",
+    "bad": "Keine Verbindung",
+    "errors": {
+      "no_turn": "Es ist kein TURN-Server eingerichtet.",
+      "auth": "Der TURN-Server lehnt die Anmeldung ab. Benutzer oder Passwort stimmen nicht.",
+      "unreachable": "Der TURN-Server ist von diesem Browser aus nicht erreichbar.",
+      "no_connection": "Der TURN-Server antwortet, leitet aber keine Daten weiter. Prüfe die Relay-Ports in der Firewall.",
+      "failed": "Der Test konnte nicht gestartet werden."
+    }
+  },
+  "hints": {
+    "title": "Verbesserungen",
+    "no_stun": {
+      "title": "Kein STUN-Server",
+      "text": "Direkte Verbindungen gelingen seltener."
+    },
+    "no_turn": {
+      "title": "Kein TURN-Server",
+      "text": "Anrufe scheitern, wenn kein direkter Weg möglich ist."
+    },
+    "static_password": {
+      "title": "Festes Passwort",
+      "text": "Wer es einmal kennt, kann den Server dauerhaft nutzen. Besser sind Zugangsdaten, die ablaufen."
+    },
+    "udp_only": {
+      "title": "Nur UDP",
+      "text": "In Netzen, die UDP sperren (z. B. Firmen oder Hotels), kommen Anrufe oft nicht zustande."
+    },
+    "no_tls": {
+      "title": "Kein TLS",
+      "text": "Strenge Firewalls lassen oft nur verschlüsselte Verbindungen durch."
+    }
+  },
+  "config": {
+    "title": "Konfiguration",
+    "text": "Kommt aus der Umgebung des Backends, nur lesbar",
+    "stun": "STUN-Adressen",
+    "turn": "TURN-Adressen",
+    "password": "Passwort",
+    "set": "Gesetzt"
+  }
+}
