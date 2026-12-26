@@ -1,0 +1,100 @@
+{
+  "title": "Meldungen",
+  "subtitle": "Gemeldete Personen prüfen und sperren",
+  "menu": {
+    "label": "Meldungen",
+    "description": "Gemeldete Personen prüfen"
+  },
+  "error": "Die Meldungen konnten nicht geladen werden.",
+  "failed": "Das hat nicht geklappt. Bitte versuche es noch einmal.",
+  "deleted": "Gelöschtes Konto",
+  "filter": {
+    "label": "Meldungen filtern",
+    "open": "Offen",
+    "done": "Berechtigt",
+    "dismissed": "Abgelehnt",
+    "all": "Alle"
+  },
+  "empty": {
+    "open": "Keine offenen Meldungen",
+    "done": "Keine berechtigten Meldungen",
+    "dismissed": "Keine abgelehnten Meldungen",
+    "all": "Noch keine Meldungen"
+  },
+  "emptyText": "Neue Meldungen aus Gesprächen erscheinen hier.",
+  "col": {
+    "target": "Gemeldete Person",
+    "status": "Status",
+    "reporter": "Gemeldet von",
+    "time": "Zeit"
+  },
+  "status": {
+    "urgent": "Dringend",
+    "open": "Offen",
+    "done": "Berechtigt",
+    "dismissed": "Abgelehnt"
+  },
+  "reason": {
+    "nudity": "Nacktheit oder Sexuelles",
+    "harassment": "Belästigung oder Beleidigung",
+    "minor": "Wirkt minderjährig",
+    "spam": "Werbung oder Betrug",
+    "other": "Etwas anderes"
+  },
+  "source": {
+    "meet": "Meet",
+    "random": "Zufall"
+  },
+  "drawer": {
+    "title": "Meldung",
+    "description": "Prüfen und entscheiden",
+    "reports_one": "{{count}} Meldung",
+    "reports_other": "{{count}} Meldungen",
+    "reason": "Grund",
+    "text": "Nachricht",
+    "noText": "Keine Nachricht",
+    "reporter": "Gemeldet von",
+    "sent_one": "{{count}} Meldung gesendet",
+    "sent_other": "{{count}} Meldungen gesendet",
+    "dismissed_one": "{{count}} abgelehnt",
+    "dismissed_other": "{{count}} abgelehnt",
+    "source": "Ort",
+    "time": "Zeit",
+    "noProof": "Gespräche werden nicht aufgezeichnet. Es gibt nur diese Angaben."
+  },
+  "decide": {
+    "done": "Berechtigt",
+    "dismissed": "Ablehnen",
+    "open": "Wieder öffnen",
+    "toast": {
+      "done": "Als berechtigt markiert",
+      "dismissed": "Meldung abgelehnt",
+      "open": "Meldung ist wieder offen"
+    }
+  },
+  "history": {
+    "title": "Weitere Meldungen"
+  },
+  "pause": {
+    "title": "Zufall sperren",
+    "text": "Die Person trifft keine Fremden mehr. Das Konto bleibt nutzbar.",
+    "duration": "Dauer",
+    "d1": "1 Tag",
+    "d7": "7 Tage",
+    "d30": "30 Tage",
+    "dopen": "Dauerhaft",
+    "action": "Für Zufall sperren",
+    "release": "Sperre aufheben",
+    "until": "Gesperrt bis {{date}}",
+    "openEnd": "Gesperrt, bis ein Admin freigibt",
+    "cause": {
+      "auto_count": "Automatisch nach mehreren Meldungen",
+      "auto_minor": "Automatisch: wirkt minderjährig",
+      "admin": "Von einem Admin gesperrt"
+    },
+    "toast": {
+      "on": "Für Zufall gesperrt",
+      "off": "Sperre aufgehoben"
+    }
+  }
+}

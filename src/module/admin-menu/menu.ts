@@ -13,6 +13,7 @@ import {
   Bug,
   Clock,
   FileText,
+  Flag,
   Gamepad2,
   Languages,
   Mail,
@@ -33,6 +34,7 @@ import { ADMIN_KIT_ROLES, ADMIN_KIT_ROUTE } from '../admin-kit/const';
 import { ADMIN_LOCALES_ROUTE, LOCALES_ADMIN_ROLES } from '../admin-locales/const';
 import { ADMIN_MAILER_ROLES, ADMIN_MAILER_ROUTE } from '../admin-mailer/const';
 import { ADMIN_MONITOR_ROLES, ADMIN_MONITOR_ROUTE } from '../admin-monitor/const';
+import { ADMIN_REPORTS_ROLES, ADMIN_REPORTS_ROUTE } from '../admin-reports/const';
 import { ADMIN_PAGES_ROUTE } from '../admin-site/const';
 import { ADMIN_TURN_ROLES, ADMIN_TURN_ROUTE } from '../admin-turn/const';
 import { ADMIN_DOCUMENTS_ROUTE, DOCUMENTS_ADMIN_ROLES } from '../documents/const';
@@ -60,6 +62,15 @@ Core.menu.register({
       to: ADMIN_ROUTE,
       exact: true,
       roles: ADMIN_ROLES,
+      sortOrder: 10,
+    },
+    {
+      id: 'admin-reports',
+      label: 'admin-reports:menu.label',
+      description: 'admin-reports:menu.description',
+      icon: Flag,
+      to: ADMIN_REPORTS_ROUTE,
+      roles: ADMIN_REPORTS_ROLES,
       sortOrder: 10,
     },
     {
