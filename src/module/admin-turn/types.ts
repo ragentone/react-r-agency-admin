@@ -1,6 +1,6 @@
 /** Same shapes as the runtime (`shared/peer/turn/types.ts`). */
 export type TurnCheckError = 'auth' | 'unreachable' | 'invalid' | 'refused';
-export type TurnHint = 'no_stun' | 'no_turn' | 'static_password' | 'udp_only' | 'no_tls';
+export type TurnHint = 'no_stun' | 'no_turn' | 'no_secret' | 'udp_only' | 'no_tls';
 
 export interface ITurnServerState {
   url: string;

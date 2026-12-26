@@ -59,9 +59,9 @@
       "title": "No TURN server",
       "text": "Calls fail when there is no direct way."
     },
-    "static_password": {
-      "title": "Fixed password",
-      "text": "Whoever knows it can use the server forever. Credentials that expire are better."
+    "no_secret": {
+      "title": "No secret",
+      "text": "This runtime has no PEER_TURN_AUTH_SECRET in .env.local. Calls only work directly, without TURN."
     },
     "udp_only": {
       "title": "UDP only",

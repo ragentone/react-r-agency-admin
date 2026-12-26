@@ -59,9 +59,9 @@
       "title": "Kein TURN-Server",
       "text": "Anrufe scheitern, wenn kein direkter Weg möglich ist."
     },
-    "static_password": {
-      "title": "Festes Passwort",
-      "text": "Wer es einmal kennt, kann den Server dauerhaft nutzen. Besser sind Zugangsdaten, die ablaufen."
+    "no_secret": {
+      "title": "Kein Geheimnis",
+      "text": "Dieser Runtime fehlt PEER_TURN_AUTH_SECRET in der .env.local. Anrufe laufen nur direkt, ohne TURN."
     },
     "udp_only": {
       "title": "Nur UDP",
