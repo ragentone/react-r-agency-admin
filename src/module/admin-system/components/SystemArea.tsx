@@ -6,15 +6,17 @@ import { useTranslation } from 'react-i18next';
 import type { SystemTab } from '../types';
 import { SystemDatabaseTab } from './SystemDatabaseTab';
 import { SystemDeploysTab } from './SystemDeploysTab';
+import { SystemRuntimeTab } from './SystemRuntimeTab';
 import { SystemStorageTab } from './SystemStorageTab';
 
 const TABS: { value: SystemTab; content: React.ReactNode }[] = [
   { value: 'deployments', content: <SystemDeploysTab /> },
   { value: 'storage', content: <SystemStorageTab /> },
   { value: 'database', content: <SystemDatabaseTab /> },
+  { value: 'runtime', content: <SystemRuntimeTab /> },
 ];
 
-/** `/admin/system`: deployments, server storage, database. */
+/** `/admin/system`: deployments, server storage, database, runtime. */
 export const SystemArea: React.FC = () => {
   const { t } = useTranslation('admin-system');
   return (

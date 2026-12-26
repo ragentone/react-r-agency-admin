@@ -883,7 +883,8 @@
     "tabs": {
       "deployments": "Deployments",
       "storage": "Storage",
-      "database": "Database"
+      "database": "Database",
+      "runtime": "Runtime"
     },
     "storage": {
       "title": "Server storage",
@@ -980,22 +981,36 @@
         "title": "Expected by code, missing in DB",
         "text": "These tables belong to the code but do not exist. Often the schema sync has not run."
       },
-      "sql": {
-        "header1": "Before running: create a backup and check that every table is really unused.",
-        "header2": "Storage tables without registration may have been created at runtime.",
-        "title": "Drop SQL",
-        "text": "Generated from the candidates automatically. Nothing is run here.",
-        "copy": "Copy",
-        "copied": "SQL copied",
-        "copyFailed": "Copy not possible",
-        "empty": "No candidates, no SQL needed.",
-        "open": "Show SQL"
-      },
       "views": {
         "usage": "Usage",
         "entities": "Entities"
       },
-      "viewsLabel": "Database view"
+      "viewsLabel": "Database view",
+      "drop": {
+        "table": "Table",
+        "rows": "Rows",
+        "state": "Status",
+        "selectAll": "Select all candidates",
+        "select": "Select {{name}}",
+        "one": "Delete {{name}}",
+        "selected_one": "{{count}} table selected",
+        "selected_other": "{{count}} tables selected",
+        "batch": "Delete",
+        "title_one": "Delete table?",
+        "title_other": "Delete {{count}} tables?",
+        "text": "The server saves structure and rows to backups/db-dropped first. Without a backup nothing is deleted.",
+        "type": "Type “{{name}}” to confirm",
+        "confirm": "Delete permanently",
+        "done_one": "{{count}} table deleted",
+        "done_other": "{{count}} tables deleted",
+        "error": {
+          "referenced": "{{name}}: another table refers to it",
+          "failed": "{{name}}: deleting failed",
+          "confirm_mismatch": "The database name does not match.",
+          "tables_not_candidates": "The list is outdated. Please refresh.",
+          "unknown": "Deleting failed"
+        }
+      }
     },
     "entities": {
       "title": "Entities",
@@ -1056,6 +1071,34 @@
         "empty": "No output yet."
       },
       "actionsAria": "Actions for {{scope}}"
+    },
+    "runtime": {
+      "title": "Runtime",
+      "mode": "Mode",
+      "startedAt": "Started",
+      "node": "Node.js",
+      "memory": "Memory",
+      "restart": "Restart",
+      "cancel": "Cancel",
+      "confirmTitle": "Restart the runtime?",
+      "confirmText": "The server is unreachable for a moment. Running tasks and Minecraft servers are stopped.",
+      "done": "The runtime is back",
+      "unsupervised": "Neither forever nor nodemon starts this process, so it would not come back. Locally: restart “npm run dev” once.",
+      "state": {
+        "online": "Online",
+        "restarting": "Restarting …",
+        "offline": "Unreachable"
+      },
+      "error": {
+        "running": "A deploy is running.",
+        "not_supervised": "Restart is not possible here.",
+        "unknown": "Restart failed",
+        "timeout": "The runtime does not answer. Please check the log."
+      },
+      "modes": {
+        "dev": "Development",
+        "prod": "Live"
+      }
     }
   },
   "rolePicker": {

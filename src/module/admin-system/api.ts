@@ -1,12 +1,15 @@
+import type { IAuthResult } from '@core/security/types';
 import type { IStatsResult } from '@module/admin/stats/api';
 import { parse } from 'graphql';
 import { getMeshClient } from 'r-agency-mesh-client-v1/release';
 
 import type {
+  IDbDropResult,
   IDbEntity,
   IDbUsageReport,
   ISystemDeployHistory,
   ISystemRelease,
+  ISystemRuntimeStatus,
   ISystemStorage,
   SystemDeployApp,
   SystemReleaseBump,
@@ -31,6 +34,21 @@ const DbUsageQuery = parse(`
 const DbEntitiesQuery = parse(`
   query AdminDbUsageEntities {
     adminDbUsageEntities { success error entities }
+  }
+`);
+const DbDropMutation = parse(`
+  mutation AdminDbUsageDrop($tables: JSON!, $confirm: String!) {
+    adminDbUsageDrop(tables: $tables, confirm: $confirm) { success error results }
+  }
+`);
+const RuntimeStatusQuery = parse(`
+  query AdminSystemRuntimeStatus {
+    adminSystemRuntimeStatus { success error status }
+  }
+`);
+const RuntimeRestartMutation = parse(`
+  mutation AdminSystemRuntimeRestart {
+    adminSystemRuntimeRestart { success error }
   }
 `);
 const RuntimeDeployMutation = parse(`
@@ -98,6 +116,41 @@ export const SystemApi = {
     query<IStatsResult & { entities?: IDbEntity[] }>(DbEntitiesQuery, 'adminDbUsageEntities'),
   dbUsage: () =>
     query<IStatsResult & { report?: IDbUsageReport }>(DbUsageQuery, 'adminDbUsageReport'),
+  /** Backs up and drops unused tables. Needs sudo: wrap in `withSudo`. */
+  dbDrop: async (
+    tables: string[],
+    confirm: string
+  ): Promise<IAuthResult & { results?: IDbDropResult[] }> => {
+    type Result = IAuthResult & { results?: IDbDropResult[] };
+    const failed = { success: false, error: 'unknown' } as unknown as Result;
+    try {
+      const response = (await client().mutate({
+        mutation: DbDropMutation as never,
+        variables: { tables, confirm },
+      })) as { data?: { adminDbUsageDrop?: Result } };
+      return response.data?.adminDbUsageDrop ?? failed;
+    } catch (error) {
+      console.warn('[admin-system]', (error as Error)?.message);
+      return failed;
+    }
+  },
+  runtimeStatus: () =>
+    query<IStatsResult & { status?: ISystemRuntimeStatus }>(
+      RuntimeStatusQuery,
+      'adminSystemRuntimeStatus'
+    ),
+  /** Needs sudo: wrap in `withSudo`. */
+  runtimeRestart: async (): Promise<IAuthResult> => {
+    const failed = { success: false, error: 'unknown' } as unknown as IAuthResult;
+    try {
+      const response = (await client().mutate({
+        mutation: RuntimeRestartMutation as never,
+      })) as { data?: { adminSystemRuntimeRestart?: IAuthResult } };
+      return response.data?.adminSystemRuntimeRestart ?? failed;
+    } catch {
+      return failed;
+    }
+  },
   storage: (refresh = false) =>
     query<IStatsResult & { storage?: ISystemStorage }>(StorageQuery, 'adminSystemStorage', {
       refresh,

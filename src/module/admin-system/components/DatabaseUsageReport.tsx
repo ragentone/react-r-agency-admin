@@ -5,9 +5,8 @@ import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { DbUsageStatus, IDbUsageReport } from '../types';
-import { DatabaseDropSql } from './DatabaseDropSql';
 import { DatabaseMissingList } from './DatabaseMissingList';
-import { DatabaseTableList } from './DatabaseTableList';
+import { DatabaseTables } from './DatabaseTables';
 
 type Filter = 'candidates' | 'storage' | 'in-use' | 'all';
 
@@ -36,10 +35,6 @@ export const DatabaseUsageReport: React.FC<Props> = ({ report, refreshing, onRef
     [report.tables, filter]
   );
   const { summary } = report;
-  const candidates = useMemo(
-    () => report.tables.filter(table => MATCH.candidates.includes(table.status)),
-    [report.tables]
-  );
 
   return (
     <div className="flex flex-col gap-4 px-4 py-4">
@@ -98,13 +93,8 @@ export const DatabaseUsageReport: React.FC<Props> = ({ report, refreshing, onRef
           </Button>
         ))}
       </div>
-      <DatabaseDropSql
-        candidates={candidates}
-        database={report.database}
-        generatedAt={report.generatedAt}
-      />
 
-      <DatabaseTableList tables={tables} />
+      <DatabaseTables tables={tables} database={report.database} onDropped={onRefresh} />
       <DatabaseMissingList missing={report.missing} />
     </div>
   );

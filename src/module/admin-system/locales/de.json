@@ -883,7 +883,8 @@
     "tabs": {
       "deployments": "Deployments",
       "storage": "Speicher",
-      "database": "Datenbank"
+      "database": "Datenbank",
+      "runtime": "Runtime"
     },
     "storage": {
       "title": "Server-Speicher",
@@ -980,22 +981,36 @@
         "title": "Im Code erwartet, fehlt in der DB",
         "text": "Diese Tabellen gehören zum Code, existieren aber nicht. Oft fehlt die Schema-Synchronisierung."
       },
-      "sql": {
-        "header1": "Vor dem Ausführen: Backup erstellen und prüfen, ob jede Tabelle wirklich ungenutzt ist.",
-        "header2": "Storage-Tabellen ohne Registrierung können zur Laufzeit angelegt worden sein.",
-        "title": "Lösch-SQL",
-        "text": "Automatisch aus den Kandidaten erzeugt. Hier wird nichts ausgeführt.",
-        "copy": "Kopieren",
-        "copied": "SQL kopiert",
-        "copyFailed": "Kopieren nicht möglich",
-        "empty": "Keine Kandidaten, kein SQL nötig.",
-        "open": "SQL anzeigen"
-      },
       "views": {
         "usage": "Nutzung",
         "entities": "Entities"
       },
-      "viewsLabel": "Datenbank-Ansicht"
+      "viewsLabel": "Datenbank-Ansicht",
+      "drop": {
+        "table": "Tabelle",
+        "rows": "Zeilen",
+        "state": "Status",
+        "selectAll": "Alle Kandidaten auswählen",
+        "select": "{{name}} auswählen",
+        "one": "{{name}} löschen",
+        "selected_one": "{{count}} Tabelle ausgewählt",
+        "selected_other": "{{count}} Tabellen ausgewählt",
+        "batch": "Löschen",
+        "title_one": "Tabelle löschen?",
+        "title_other": "{{count}} Tabellen löschen?",
+        "text": "Vor dem Löschen speichert der Server Struktur und Zeilen in backups/db-dropped. Ohne Sicherung wird nicht gelöscht.",
+        "type": "Zur Bestätigung „{{name}}“ eingeben",
+        "confirm": "Endgültig löschen",
+        "done_one": "{{count}} Tabelle gelöscht",
+        "done_other": "{{count}} Tabellen gelöscht",
+        "error": {
+          "referenced": "{{name}}: Eine andere Tabelle verweist darauf",
+          "failed": "{{name}}: Löschen fehlgeschlagen",
+          "confirm_mismatch": "Der Datenbankname stimmt nicht.",
+          "tables_not_candidates": "Die Liste ist veraltet. Bitte aktualisieren.",
+          "unknown": "Löschen fehlgeschlagen"
+        }
+      }
     },
     "entities": {
       "title": "Entities",
@@ -1056,6 +1071,34 @@
         "empty": "Noch keine Ausgabe."
       },
       "actionsAria": "Aktionen für {{scope}}"
+    },
+    "runtime": {
+      "title": "Runtime",
+      "mode": "Modus",
+      "startedAt": "Gestartet",
+      "node": "Node.js",
+      "memory": "Arbeitsspeicher",
+      "restart": "Neu starten",
+      "cancel": "Abbrechen",
+      "confirmTitle": "Runtime neu starten?",
+      "confirmText": "Der Server ist kurz nicht erreichbar. Laufende Aufgaben und Minecraft-Server werden dabei beendet.",
+      "done": "Runtime läuft wieder",
+      "unsupervised": "Dieser Prozess wird weder von forever noch von nodemon gestartet. Nach einem Neustart käme er nicht zurück. Lokal hilft: „npm run dev“ einmal neu starten.",
+      "state": {
+        "online": "Online",
+        "restarting": "Startet neu …",
+        "offline": "Nicht erreichbar"
+      },
+      "error": {
+        "running": "Ein Deploy läuft gerade.",
+        "not_supervised": "Neustart ist hier nicht möglich.",
+        "unknown": "Neustart fehlgeschlagen",
+        "timeout": "Die Runtime antwortet nicht. Bitte das Log prüfen."
+      },
+      "modes": {
+        "dev": "Entwicklung",
+        "prod": "Live"
+      }
     }
   },
   "rolePicker": {

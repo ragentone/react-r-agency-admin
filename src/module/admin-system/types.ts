@@ -1,4 +1,15 @@
-export type SystemTab = 'deployments' | 'storage' | 'database';
+export type SystemTab = 'deployments' | 'storage' | 'database' | 'runtime';
+
+/** The running server (runtime `shared/system/system.runtime.restart.ts`). */
+export interface ISystemRuntimeStatus {
+  bootId: string;
+  startedAt: string;
+  mode: 'dev' | 'prod';
+  /** Who starts it again; `null` = it cannot be restarted from here. */
+  supervisor: 'forever' | 'nodemon' | null;
+  node: string;
+  memory: number;
+}
 
 export type SystemReleaseBump = 'patch' | 'minor' | 'major';
 
@@ -66,7 +77,7 @@ export interface ISystemStorage {
   warnPercent: number;
 }
 
-/** Table usage check (runtime `shared/db-usage`, admin only, read-only). */
+/** Table usage check (runtime `shared/db-usage`, admin only). */
 export type DbUsageStatus = 'in-use' | 'storage' | 'unknown' | 'plugin-orphan';
 
 export interface IDbUsageTable {
@@ -98,4 +109,13 @@ export interface IDbEntity {
   relations: number;
   /** `null` = table does not exist in the database. */
   rows: number | null;
+}
+
+/** Outcome for one table of a drop request. */
+export interface IDbDropResult {
+  name: string;
+  ok: boolean;
+  error?: 'referenced' | 'failed';
+  rows?: number;
+  backup?: string;
 }
