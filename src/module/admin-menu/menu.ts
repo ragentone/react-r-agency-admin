@@ -22,7 +22,6 @@ import {
   Server,
   ShieldCheck,
   UsersRound,
-  Workflow,
   PanelTop,
 } from 'lucide-react';
 
@@ -34,14 +33,13 @@ import { ADMIN_MAILER_ROLES, ADMIN_MAILER_ROUTE } from '../admin-mailer/const';
 import { ADMIN_MONITOR_ROLES, ADMIN_MONITOR_ROUTE } from '../admin-monitor/const';
 import { ADMIN_PAGES_ROUTE } from '../admin-site/const';
 import { ADMIN_DOCUMENTS_ROUTE, DOCUMENTS_ADMIN_ROLES } from '../documents/const';
-import { FLOW_ROLES, FLOW_ROUTE } from '../flow/const';
 import { ADMIN_LEGAL_ROUTE, LEGAL_ADMIN_ROLES } from '../legal/const';
 import { ADMIN_MINECRAFT_ROLES, ADMIN_MINECRAFT_ROUTE } from '../minecraft/const';
 import { ADMIN_SEO_ROUTE, SEO_ADMIN_ROLES } from '../seo/const';
 import { ADMIN_TEXT_BLOCKS_ROUTE, TEXT_BLOCKS_ADMIN_ROLES } from '../text-blocks/const';
 import { ADMIN_FRONTEND_ROLES, ADMIN_FRONTEND_ROUTE } from '../admin-frontend/const';
 
-/* Administration menu: one group, the admin pages are its sub entries (like the shop). */
+/* Administration menu: one group, the admin pages are its sub entries. */
 Core.menu.register({
   id: 'admin-menu',
   label: 'menu:items.administration',
@@ -58,15 +56,6 @@ Core.menu.register({
       to: ADMIN_ROUTE,
       exact: true,
       roles: ADMIN_ROLES,
-      sortOrder: 10,
-    },
-    {
-      id: 'admin-flow',
-      label: 'flow:menu.label',
-      description: 'flow:menu.description',
-      icon: Workflow,
-      to: FLOW_ROUTE,
-      roles: FLOW_ROLES,
       sortOrder: 10,
     },
     {

@@ -16,8 +16,8 @@ import { useTranslation } from 'react-i18next';
 
 const TREE: IAdminTreeNode[] = [
   {
-    id: 'shop',
-    label: 'Shop',
+    id: 'catalog',
+    label: 'Katalog',
     icon: <Folder className="size-4" aria-hidden />,
     meta: '12',
     children: [

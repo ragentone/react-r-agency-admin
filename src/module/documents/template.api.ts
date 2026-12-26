@@ -1,7 +1,7 @@
 import { parse } from 'graphql';
 import { getMeshClient } from 'r-agency-mesh-client-v1/release';
 
-import { run } from '../shop/api.run';
+import { run } from './api.run';
 
 export interface IDocumentTemplateItem {
   key: string;
