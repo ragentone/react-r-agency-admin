@@ -1582,5 +1582,16 @@
     "hint": "Zwischen 1 und {{max}}.",
     "error": "Die Einstellungen konnten nicht geladen werden.",
     "saveError": "Speichern hat nicht geklappt."
+  },
+  "age": {
+    "title": "Alter unklar",
+    "text": "Das Geburtsdatum ist jetzt {{birthday}}. Vorher stand dort eines, mit dem die Person erst ab {{until}} volljährig ist. Bis dahin gilt sie als unter 18.",
+    "confirm": "Volljährigkeit bestätigen",
+    "askTitle": "Volljährigkeit bestätigen?",
+    "askText": "Bestätige das nur, wenn du sicher bist, dass die Person mindestens 18 Jahre alt ist. Danach kann sie fremde Personen per Video treffen.",
+    "done": "Volljährigkeit bestätigt",
+    "failed": "Das hat nicht geklappt. Bitte versuche es noch einmal.",
+    "minorTitle": "Unter 18",
+    "minorText": "Im Konto steht das Geburtsdatum {{birthday}}. Ist es falsch, muss die Person es im Profil ändern. Danach kannst du die Volljährigkeit hier bestätigen."
   }
 }

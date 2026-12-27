@@ -1582,5 +1582,16 @@
     "hint": "Between 1 and {{max}}.",
     "error": "The settings could not be loaded.",
     "saveError": "Saving did not work."
+  },
+  "age": {
+    "title": "Age unclear",
+    "text": "The birthday is {{birthday}} now. Before, it was one that makes the person an adult only from {{until}}. Until then they count as under 18.",
+    "confirm": "Confirm legal age",
+    "askTitle": "Confirm legal age?",
+    "askText": "Only confirm this if you are sure that the person is at least 18 years old. They can then meet strangers by video.",
+    "done": "Legal age confirmed",
+    "failed": "That did not work. Please try again.",
+    "minorTitle": "Under 18",
+    "minorText": "The account has the birthday {{birthday}}. If it is wrong, the person has to change it in the profile. Then you can confirm the legal age here."
   }
 }
