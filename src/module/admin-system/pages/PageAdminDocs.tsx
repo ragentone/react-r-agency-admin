@@ -14,7 +14,12 @@ export const PageAdminDocs: React.FC = () => {
   return (
     <RoutePage width="100%" scrollable={false} classes={{ scroll: ADMIN_SCROLL }}>
       <RoleGate roles={ADMIN_ROLES} fallback={<AdminNoAccess />}>
-        <AdminPage title={t('docs.title')} description={t('docs.subtitle')} width="base">
+        <AdminPage
+          title={t('docs.title')}
+          description={t('docs.subtitle')}
+          width="base"
+          className="h-full pb-3 md:gap-4 md:pb-6"
+        >
           <AdminDocsArea />
         </AdminPage>
       </RoleGate>

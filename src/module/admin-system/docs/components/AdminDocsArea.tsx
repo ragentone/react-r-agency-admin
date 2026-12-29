@@ -1,11 +1,14 @@
 import { AdminPanel } from '@ui/admin-kit';
+import { AdminSearchInput } from '@ui/admin-kit/list/AdminSearchInput';
 import { AppDrawer } from '@ui/patterns';
 import React, { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { scrollToMatch } from '../highlight';
 import { useActiveSection } from '../hooks/use.active.section';
 import { useAdminDocs } from '../hooks/use.admin.docs';
 import { useDocSearch } from '../hooks/use.doc.search';
+import { useDocsTable } from '../hooks/use.docs.table';
 import { renderDocHtml } from '../markdown';
 import { indexSections } from '../sections';
 import { AdminDocSearchPopover } from './AdminDocSearchPopover';
@@ -19,6 +22,8 @@ export const AdminDocsArea: React.FC = () => {
   const [selected, setSelected] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const { docs, loading, error, reload } = useAdminDocs();
+  const table = useDocsTable(docs);
+  const { t } = useTranslation('admin-system');
   const active = docs.find(doc => doc.slug === selected);
 
   const content = active?.content ?? '';
@@ -48,9 +53,23 @@ export const AdminDocsArea: React.FC = () => {
 
   return (
     <>
-      <AdminPanel flush={true}>
+      <div className="flex shrink-0">
+        <AdminSearchInput
+          value={table.filter}
+          onChange={table.setFilter}
+          placeholder={t('docs.filter')}
+        />
+      </div>
+      {/* Only the table scrolls: the panel takes the rest of the height. */}
+      <AdminPanel
+        flush={true}
+        className="flex min-h-0 flex-col [&>div]:min-h-0 [&>div]:overflow-y-auto [&_[data-slot=table-container]]:overflow-visible"
+      >
         <AdminDocsList
-          docs={docs}
+          docs={table.rows}
+          filtered={table.filter.trim().length > 0}
+          sort={table.sort}
+          onSort={table.toggleSort}
           loading={loading}
           error={error}
           onOpen={openDoc}

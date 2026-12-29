@@ -1,22 +1,39 @@
+import { rowOpenProps } from '@ui/admin-kit/list/row-open';
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Skeleton } from '@ui/shad-cn/components/skeleton.tsx';
-import { ChevronRight } from 'lucide-react';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHeader,
+  TableRow,
+} from '@ui/shad-cn/components/table.tsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
+import type { DocSortKey, IDocSort } from '../hooks/use.docs.table';
 import type { IAdminDoc } from '../types';
+import { AdminDocsSortHead } from './AdminDocsSortHead';
 
 export interface IAdminDocsListProps {
+  /** Already filtered and sorted. */
   docs: IAdminDoc[];
+  /** A search is active: an empty list means "no hits". */
+  filtered: boolean;
+  sort: IDocSort;
+  onSort: (column: DocSortKey) => void;
   loading: boolean;
   error: boolean;
   onOpen: (slug: string) => void;
   onRetry: () => void;
 }
 
-/** One row per doc (title + file name); loading, error and empty states. */
+/** Table with one row per doc (title + file name); loading, error and empty states. */
 export const AdminDocsList: React.FC<IAdminDocsListProps> = ({
   docs,
+  filtered,
+  sort,
+  onSort,
   loading,
   error,
   onOpen,
@@ -44,30 +61,53 @@ export const AdminDocsList: React.FC<IAdminDocsListProps> = ({
     );
   }
   if (docs.length === 0) {
-    return <p className="px-4 py-6 text-body text-muted-foreground">{t('docs.empty')}</p>;
+    return (
+      <p className="px-4 py-6 text-body text-muted-foreground">
+        {t(filtered ? 'docs.search.none' : 'docs.empty')}
+      </p>
+    );
   }
 
   return (
-    <ul className="divide-y divide-border/50">
-      {docs.map(doc => (
-        <li key={doc.slug}>
-          <Button
-            variant="ghost"
-            className="h-auto w-full justify-start gap-3 rounded-none px-4 py-3 text-left hover:bg-muted/50"
-            onClick={() => onOpen(doc.slug)}
+    <Table>
+      <TableHeader>
+        <TableRow className="border-border/50 hover:bg-transparent">
+          <AdminDocsSortHead
+            column="title"
+            label={t('docs.column.title')}
+            sort={sort}
+            onSort={onSort}
+          />
+          <AdminDocsSortHead
+            column="file"
+            label={t('docs.column.file')}
+            sort={sort}
+            onSort={onSort}
+            className="hidden sm:table-cell"
+          />
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {docs.map(doc => (
+          <TableRow
+            key={doc.slug}
+            className="cursor-pointer border-border/50 focus-visible:bg-muted focus-visible:outline-none"
+            {...rowOpenProps(doc.title, () => onOpen(doc.slug))}
           >
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-body font-bold text-foreground">
+            <TableCell className="w-full px-4 py-3 whitespace-normal">
+              <span className="block text-body font-bold break-words text-foreground">
                 {doc.title}
               </span>
-              <span className="block truncate text-caption text-muted-foreground">
+              <span className="block text-caption break-all text-muted-foreground sm:hidden">
                 {doc.slug}.md
               </span>
-            </span>
-            <ChevronRight className="size-5 shrink-0 text-muted-foreground" />
-          </Button>
-        </li>
-      ))}
-    </ul>
+            </TableCell>
+            <TableCell className="hidden px-4 py-3 text-caption text-muted-foreground sm:table-cell">
+              {doc.slug}.md
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
   );
 };

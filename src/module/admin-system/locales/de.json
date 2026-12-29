@@ -1558,6 +1558,11 @@
     }
   },
   "docs": {
+    "filter": "Dokumente durchsuchen",
+    "column": {
+      "title": "Titel",
+      "file": "Datei"
+    },
     "title": "Dokumentation",
     "subtitle": "Markdown-Dateien aus dem Backend",
     "empty": "Noch keine Dokumente.",
