@@ -9,4 +9,3 @@ export * from './use.admin.users';
 export * from './use.app.auth.flags';
 export * from './use.backend.roles';
 export * from './use.registration.roles';
-export * from './use.user.tables.settings';

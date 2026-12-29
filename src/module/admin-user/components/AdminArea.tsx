@@ -8,7 +8,6 @@ import { AdminAdminsView } from './AdminAdminsView';
 import { AdminRegistrationView } from './AdminRegistrationView';
 import { AdminSelfView } from './AdminSelfView';
 import { AdminUsersView } from './AdminUsersView';
-import { AdminUserTablesView } from './AdminUserTablesView';
 
 /** `/admin` (user management): tabs above one view. Pages: `AdminPagesArea` in the admin module. */
 export const AdminArea: React.FC = () => {
@@ -27,7 +26,6 @@ export const AdminArea: React.FC = () => {
     },
     { value: 'self', label: t('tabs.self'), content: <AdminSelfView {...shared} /> },
     { value: 'registration', label: t('tabs.registration'), content: <AdminRegistrationView /> },
-    { value: 'tables', label: t('tabs.tables'), content: <AdminUserTablesView /> },
     ...(showAdmins
       ? [
           {

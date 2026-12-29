@@ -25,8 +25,7 @@
     "users": "Benutzer",
     "self": "Meine Rollen",
     "admins": "Admins",
-    "registration": "Registrierung",
-    "tables": "Tabellen"
+    "registration": "Registrierung"
   },
   "noAccess": {
     "title": "Kein Zugriff",
@@ -1574,14 +1573,6 @@
     "signIn": "Anmeldung",
     "allowRegister": "Registrierung erlauben",
     "allowGoogle": "Neue Konten über Google erlauben"
-  },
-  "userTables": {
-    "enabled": "Eigene Tabellen erlauben",
-    "maxPerUser": "Maximale Anzahl pro Nutzer",
-    "save": "Speichern",
-    "hint": "Zwischen 1 und {{max}}.",
-    "error": "Die Einstellungen konnten nicht geladen werden.",
-    "saveError": "Speichern hat nicht geklappt."
   },
   "age": {
     "title": "Alter unklar",

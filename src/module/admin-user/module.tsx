@@ -15,4 +15,4 @@ Core.router.register({
   meta: { title: 'Admin' },
 });
 
-// Admin area – user search, own roles, admins, registration, user tables.
+// Admin area – user search, own roles, admins, registration.
