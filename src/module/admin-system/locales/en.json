@@ -1561,7 +1561,9 @@
     "filter": "Search documents",
     "column": {
       "title": "Title",
-      "file": "File"
+      "file": "File",
+      "created": "Created",
+      "updated": "Updated"
     },
     "title": "Documentation",
     "subtitle": "Markdown files from the backend",

@@ -39,7 +39,15 @@ export const AdminDocsList: React.FC<IAdminDocsListProps> = ({
   onOpen,
   onRetry,
 }) => {
-  const { t } = useTranslation('admin-system');
+  const { t, i18n } = useTranslation('admin-system');
+  const day = (iso?: string) =>
+    iso
+      ? new Date(iso).toLocaleDateString(i18n.language, {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+        })
+      : '–';
 
   if (loading && docs.length === 0) {
     return (
@@ -85,6 +93,16 @@ export const AdminDocsList: React.FC<IAdminDocsListProps> = ({
             onSort={onSort}
             className="hidden sm:table-cell"
           />
+          {(['created', 'updated'] as const).map(column => (
+            <AdminDocsSortHead
+              key={column}
+              column={column}
+              label={t(`docs.column.${column}`)}
+              sort={sort}
+              onSort={onSort}
+              className="hidden lg:table-cell"
+            />
+          ))}
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -101,10 +119,21 @@ export const AdminDocsList: React.FC<IAdminDocsListProps> = ({
               <span className="block text-caption break-all text-muted-foreground sm:hidden">
                 {doc.slug}.md
               </span>
+              <span className="block text-caption text-muted-foreground lg:hidden">
+                {t('docs.column.updated')}: {day(doc.updatedAt)}
+              </span>
             </TableCell>
             <TableCell className="hidden px-4 py-3 text-caption text-muted-foreground sm:table-cell">
               {doc.slug}.md
             </TableCell>
+            {[doc.createdAt, doc.updatedAt].map((date, index) => (
+              <TableCell
+                key={index}
+                className="hidden px-4 py-3 text-caption tabular-nums text-muted-foreground lg:table-cell"
+              >
+                {day(date)}
+              </TableCell>
+            ))}
           </TableRow>
         ))}
       </TableBody>

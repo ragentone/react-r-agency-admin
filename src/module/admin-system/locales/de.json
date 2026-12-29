@@ -1561,7 +1561,9 @@
     "filter": "Dokumente durchsuchen",
     "column": {
       "title": "Titel",
-      "file": "Datei"
+      "file": "Datei",
+      "created": "Erstellt",
+      "updated": "Geändert"
     },
     "title": "Dokumentation",
     "subtitle": "Markdown-Dateien aus dem Backend",

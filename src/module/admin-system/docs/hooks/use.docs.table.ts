@@ -2,14 +2,20 @@ import { useMemo, useState } from 'react';
 
 import type { IAdminDoc } from '../types';
 
-export type DocSortKey = 'title' | 'file';
+export type DocSortKey = 'title' | 'file' | 'created' | 'updated';
 
 export interface IDocSort {
   key: DocSortKey;
   desc: boolean;
 }
 
-const valueOf = (doc: IAdminDoc, key: DocSortKey) => (key === 'title' ? doc.title : doc.slug);
+const valueOf = (doc: IAdminDoc, key: DocSortKey): string =>
+  ({
+    title: doc.title,
+    file: doc.slug,
+    created: doc.createdAt ?? '',
+    updated: doc.updatedAt ?? '',
+  })[key];
 
 /** Search (title, file name, content) and sorting of the docs table. */
 export const useDocsTable = (docs: IAdminDoc[]) => {
