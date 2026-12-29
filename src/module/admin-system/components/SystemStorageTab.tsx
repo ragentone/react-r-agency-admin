@@ -10,8 +10,10 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { SystemApi } from '../api';
+import { storageItems } from '../storage.items';
 import type { ISystemStorage } from '../types';
 import { formatBytes, GB, MB } from '../utils';
+import { SystemStorageFolders } from './SystemStorageFolders';
 
 /** Tab "Speicher": disk usage, what takes up space, hints (runtime `system-storage-cron-job`). */
 export const SystemStorageTab: React.FC = () => {
@@ -41,30 +43,7 @@ const Storage: React.FC<{
   const share = (bytes: number) =>
     disk.total ? `${size(bytes)} · ${Math.round((bytes / disk.total) * 100)} %` : size(bytes);
 
-  const known = parts.uploads + parts.backups + parts.logs + (parts.binlogs ?? 0);
-  const other = Math.max(0, disk.used - known);
-  const items = [
-    {
-      key: 'uploads',
-      label: t('system.storage.uploads'),
-      value: parts.uploads,
-      display: share(parts.uploads),
-    },
-    {
-      key: 'backups',
-      label: t('system.storage.backups'),
-      value: parts.backups,
-      display: share(parts.backups),
-    },
-    { key: 'logs', label: t('system.storage.logs'), value: parts.logs, display: share(parts.logs) },
-    {
-      key: 'binlogs',
-      label: t('system.storage.binlogs'),
-      value: parts.binlogs ?? 0,
-      display: parts.binlogs === null ? t('system.storage.binlogsOff') : share(parts.binlogs),
-    },
-    { key: 'other', label: t('system.storage.other'), value: other, display: share(other) },
-  ].sort((a, b) => b.value - a.value);
+  const items = storageItems(storage, t, share);
 
   const hints = [
     parts.binlogs !== null && parts.binlogs > GB
@@ -72,6 +51,7 @@ const Storage: React.FC<{
       : null,
     parts.backups > 5 * GB ? t('system.storage.hints.backups') : null,
     parts.logs > 500 * MB ? t('system.storage.hints.logs') : null,
+    storage.folders?.partial ? t('system.storage.hints.partial') : null,
   ].filter((hint): hint is string => Boolean(hint));
 
   return (
@@ -133,6 +113,10 @@ const Storage: React.FC<{
       <ChartSection title={t('system.storage.parts')} text={t('system.storage.partsText')}>
         <BarList items={items} max={disk.total} className="mt-3" />
       </ChartSection>
+
+      {storage.folders && (
+        <SystemStorageFolders folders={storage.folders} total={disk.total} share={share} />
+      )}
 
       <ChartSection title={t('system.storage.hints.title')} plain>
         <ul className="mt-2 flex flex-col gap-2">

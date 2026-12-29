@@ -908,8 +908,23 @@
         "binlogs": "Binlogs über 1 GB: binlog_expire_logs_seconds setzen ({{expire}}).",
         "backups": "Backups über 5 GB: KEEP in shell/db-backup.sh verkleinern.",
         "logs": "Logs über 500 MB: werden täglich ab 20 MB rotiert, ältere Kopien prüfen.",
-        "ok": "Alles im grünen Bereich."
-      }
+        "ok": "Alles im grünen Bereich.",
+        "partial": "Einige Ordner waren nicht lesbar oder die Messung dauerte zu lange – Zahlen sind eher zu klein."
+      },
+      "llm": "LLM-Modelle",
+      "web": "Webseiten und Apps (Code)",
+      "docker": "Docker",
+      "database": "Datenbank-Dateien",
+      "serverLogs": "Server-Logs",
+      "serverBackups": "Plesk-Backups",
+      "mail": "E-Mail-Postfächer",
+      "os": "Betriebssystem",
+      "swap": "Auslagerungsdatei (Swap)",
+      "largest": "Größte Ordner",
+      "largestText": "Ab 1 GB, als Pfad auf dem Server.",
+      "public": "Runtime public/",
+      "tmp": "Runtime tmp/",
+      "static": "Runtime static/ (davon Uploads: {{uploads}})"
     },
     "deploys": {
       "last": "Live-Version",

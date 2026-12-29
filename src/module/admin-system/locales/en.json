@@ -908,8 +908,23 @@
         "binlogs": "Binlogs over 1 GB: set binlog_expire_logs_seconds ({{expire}}).",
         "backups": "Backups over 5 GB: reduce KEEP in shell/db-backup.sh.",
         "logs": "Logs over 500 MB: rotated daily from 20 MB, check older copies.",
-        "ok": "All good."
-      }
+        "ok": "All good.",
+        "partial": "Some folders were not readable or measuring took too long – numbers are likely too small."
+      },
+      "llm": "LLM models",
+      "web": "Websites and apps (code)",
+      "docker": "Docker",
+      "database": "Database files",
+      "serverLogs": "Server logs",
+      "serverBackups": "Plesk backups",
+      "mail": "Mailboxes",
+      "os": "Operating system",
+      "swap": "Swap file",
+      "largest": "Biggest folders",
+      "largestText": "From 1 GB, as path on the server.",
+      "public": "Runtime public/",
+      "tmp": "Runtime tmp/",
+      "static": "Runtime static/ (uploads: {{uploads}})"
     },
     "deploys": {
       "last": "Live version",

@@ -28,7 +28,8 @@ export const BarList: React.FC<{
   return (
     <ul className={cn('flex flex-col gap-1', className)}>
       {items.map(item => {
-        const width = `${Math.max(2, (item.value / top) * 100)}%`;
+        // Tiny values stay a thin line: a wider stub would cut through the label.
+        const width = item.value > 0 ? `max(4px, ${(item.value / top) * 100}%)` : 0;
         const Row = item.onClick ? 'button' : 'div';
         return (
           <li key={item.key}>

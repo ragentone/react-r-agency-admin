@@ -67,12 +67,24 @@ export interface ISystemStorage {
   disk: { total: number; free: number; used: number; percent: number };
   parts: {
     uploads: number;
+    /** Runtime `static/` including uploads, `public/` and `tmp/` (missing with an older runtime). */
+    static?: number;
+    public?: number;
+    tmp?: number;
     backups: number;
     logs: number;
     /** `null` = binary log off or not readable. */
     binlogs: number | null;
   };
   binlogExpire: string;
+  /** Missing with an older runtime. */
+  folders?: {
+    categories: Record<string, number>;
+    /** Biggest folders (≥ 1 GB). */
+    largest: Array<{ path: string; bytes: number }>;
+    /** Not everything was readable or in time. */
+    partial: boolean;
+  };
   /** From this usage on the admins get an inbox message. */
   warnPercent: number;
 }
