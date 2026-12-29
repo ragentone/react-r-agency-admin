@@ -1,0 +1,152 @@
+{
+  "title": "Planung",
+  "subtitle": "Tickets und nächste Schritte",
+  "menu": {
+    "label": "Planung",
+    "description": "Tickets und Planung"
+  },
+  "tabs": {
+    "tickets": "Tickets",
+    "plan": "Planung"
+  },
+  "error": "Laden fehlgeschlagen.",
+  "failed": "Das hat nicht geklappt.",
+  "imageFailed": "Das Bild konnte nicht verwendet werden.",
+  "delete": "Löschen",
+  "deleteText": "Das kann nicht rückgängig gemacht werden.",
+  "unassigned": "Niemand",
+  "view": {
+    "label": "Ansicht",
+    "board": "Board",
+    "list": "Liste"
+  },
+  "ticket": {
+    "one": "Ticket",
+    "new": "Ticket",
+    "create": "Anlegen",
+    "search": "Tickets suchen",
+    "empty": "Keine Tickets",
+    "quick": "Neu",
+    "quickHint": "Titel, dann Enter",
+    "move": "Verschieben",
+    "moveTo": "Nach „{{status}}“",
+    "deleteTitle": "Ticket löschen?",
+    "toPlan": "In Planung übernehmen",
+    "inPlan": "Ist in der Planung",
+    "newLong": "Erstellen",
+    "attach": "Anhängen",
+    "detach": "Anhang entfernen",
+    "editDescription": "Beschreibung bearbeiten",
+    "addDescription": "Beschreibung hinzufügen …"
+  },
+  "filter": {
+    "kind": "Alle Arten",
+    "priority": "Alle Prioritäten",
+    "assignee": "Alle Personen",
+    "mine": "Nur meine",
+    "more": "{{count}} weitere Personen",
+    "searchPerson": "Person suchen",
+    "noPerson": "Niemand gefunden"
+  },
+  "status": {
+    "new": "Neu",
+    "doing": "In Arbeit",
+    "waiting": "Wartet",
+    "done": "Gelöst"
+  },
+  "kind": {
+    "bug": "Bug",
+    "wish": "Wunsch",
+    "question": "Frage",
+    "task": "Aufgabe",
+    "feature": "Feature",
+    "cleanup": "Aufräumen"
+  },
+  "priority": {
+    "low": "Niedrig",
+    "normal": "Normal",
+    "high": "Hoch",
+    "urgent": "Dringend"
+  },
+  "area": {
+    "none": "Kein Bereich",
+    "admin": "Admin",
+    "web": "Web",
+    "app": "App",
+    "runtime": "Runtime",
+    "mesh": "Mesh"
+  },
+  "field": {
+    "key": "Nr.",
+    "title": "Titel",
+    "description": "Beschreibung",
+    "screenshot": "Screenshot",
+    "status": "Status",
+    "priority": "Priorität",
+    "kind": "Art",
+    "area": "Bereich",
+    "assignee": "Zugewiesen",
+    "changed": "Geändert",
+    "reporter": "Melder",
+    "page": "Seite",
+    "version": "Version",
+    "device": "Gerät",
+    "locale": "Sprache",
+    "opened": "Erstellt",
+    "stage": "Stufe",
+    "note": "Notiz",
+    "deployNote": "Vor dem Deploy",
+    "details": "Details"
+  },
+  "origin": {
+    "admin": "Admin"
+  },
+  "activity": {
+    "title": "Aktivität",
+    "reply": "Antwort",
+    "note": "Interne Notiz",
+    "replyHint": "Antwort an den Melder …",
+    "noteHint": "Nur für Admins sichtbar …",
+    "send": "Senden",
+    "saveNote": "Notiz speichern",
+    "status": "Status: {{status}}",
+    "all": "Alle",
+    "comments": "Kommentare",
+    "history": "Verlauf",
+    "add": "Kommentar hinzufügen …"
+  },
+  "stage": {
+    "now": "Jetzt",
+    "planned": "Geplant",
+    "idea": "Ideen",
+    "done": "Fertig",
+    "deploy": "Vor dem Deploy"
+  },
+  "step": {
+    "built": "Gebaut",
+    "tested": "Getestet",
+    "committed": "Committet",
+    "deployed": "Deployt"
+  },
+  "check": {
+    "mobile": "375 px",
+    "dark": "Dark Mode",
+    "runtime": "Echte Runtime",
+    "account": "Zweites Konto"
+  },
+  "plan": {
+    "one": "Eintrag",
+    "quick": "Neue Idee, dann Enter",
+    "empty": "Noch nichts hier",
+    "nowHint": "Höchstens {{max}} Einträge gleichzeitig.",
+    "nowFull": "„Jetzt“ ist voll.",
+    "maturity": "Reifegrad",
+    "test": "Test",
+    "deployHint": "z. B. Backup, .env, Neustart",
+    "copy": "Als Auftrag kopieren",
+    "copied": "Kopiert",
+    "deleteTitle": "Eintrag löschen?"
+  },
+  "save": "Speichern",
+  "cancel": "Abbrechen"
+}

@@ -1,0 +1,152 @@
+{
+  "title": "Planning",
+  "subtitle": "Tickets and next steps",
+  "menu": {
+    "label": "Planning",
+    "description": "Tickets and planning"
+  },
+  "tabs": {
+    "tickets": "Tickets",
+    "plan": "Planning"
+  },
+  "error": "Loading failed.",
+  "failed": "That did not work.",
+  "imageFailed": "The image could not be used.",
+  "delete": "Delete",
+  "deleteText": "This cannot be undone.",
+  "unassigned": "Unassigned",
+  "view": {
+    "label": "View",
+    "board": "Board",
+    "list": "List"
+  },
+  "ticket": {
+    "one": "Ticket",
+    "new": "Ticket",
+    "create": "Create",
+    "search": "Search tickets",
+    "empty": "No tickets",
+    "quick": "New",
+    "quickHint": "Title, then Enter",
+    "move": "Move",
+    "moveTo": "To “{{status}}”",
+    "deleteTitle": "Delete ticket?",
+    "toPlan": "Add to planning",
+    "inPlan": "In planning",
+    "newLong": "Create",
+    "attach": "Attach",
+    "detach": "Remove attachment",
+    "editDescription": "Edit description",
+    "addDescription": "Add a description …"
+  },
+  "filter": {
+    "kind": "All types",
+    "priority": "All priorities",
+    "assignee": "Everyone",
+    "mine": "Only mine",
+    "more": "{{count}} more people",
+    "searchPerson": "Search people",
+    "noPerson": "Nobody found"
+  },
+  "status": {
+    "new": "New",
+    "doing": "In progress",
+    "waiting": "Waiting",
+    "done": "Solved"
+  },
+  "kind": {
+    "bug": "Bug",
+    "wish": "Wish",
+    "question": "Question",
+    "task": "Task",
+    "feature": "Feature",
+    "cleanup": "Cleanup"
+  },
+  "priority": {
+    "low": "Low",
+    "normal": "Normal",
+    "high": "High",
+    "urgent": "Urgent"
+  },
+  "area": {
+    "none": "No area",
+    "admin": "Admin",
+    "web": "Web",
+    "app": "App",
+    "runtime": "Runtime",
+    "mesh": "Mesh"
+  },
+  "field": {
+    "key": "Key",
+    "title": "Title",
+    "description": "Description",
+    "screenshot": "Screenshot",
+    "status": "Status",
+    "priority": "Priority",
+    "kind": "Type",
+    "area": "Area",
+    "assignee": "Assignee",
+    "changed": "Changed",
+    "reporter": "Reporter",
+    "page": "Page",
+    "version": "Version",
+    "device": "Device",
+    "locale": "Language",
+    "opened": "Created",
+    "stage": "Stage",
+    "note": "Note",
+    "deployNote": "Before deploy",
+    "details": "Details"
+  },
+  "origin": {
+    "admin": "Admin"
+  },
+  "activity": {
+    "title": "Activity",
+    "reply": "Reply",
+    "note": "Internal note",
+    "replyHint": "Reply to the reporter …",
+    "noteHint": "Visible to admins only …",
+    "send": "Send",
+    "saveNote": "Save note",
+    "status": "Status: {{status}}",
+    "all": "All",
+    "comments": "Comments",
+    "history": "History",
+    "add": "Add a comment …"
+  },
+  "stage": {
+    "now": "Now",
+    "planned": "Planned",
+    "idea": "Ideas",
+    "done": "Done",
+    "deploy": "Before deploy"
+  },
+  "step": {
+    "built": "Built",
+    "tested": "Tested",
+    "committed": "Committed",
+    "deployed": "Deployed"
+  },
+  "check": {
+    "mobile": "375 px",
+    "dark": "Dark mode",
+    "runtime": "Real runtime",
+    "account": "Second account"
+  },
+  "plan": {
+    "one": "Item",
+    "quick": "New idea, then Enter",
+    "empty": "Nothing here yet",
+    "nowHint": "At most {{max}} items at once.",
+    "nowFull": "“Now” is full.",
+    "maturity": "Progress",
+    "test": "Test",
+    "deployHint": "e.g. backup, .env, restart",
+    "copy": "Copy as task",
+    "copied": "Copied",
+    "deleteTitle": "Delete item?"
+  },
+  "save": "Save",
+  "cancel": "Cancel"
+}

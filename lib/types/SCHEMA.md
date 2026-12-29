@@ -7,9 +7,9 @@
 
 | Bereich               | Anzahl |
 | --------------------- | -----: |
-| [Query](#query)       |    180 |
-| [Mutation](#mutation) |    275 |
-| Object-Types          |    513 |
+| [Query](#query)       |    189 |
+| [Mutation](#mutation) |    290 |
+| Object-Types          |    537 |
 | Interfaces            |      0 |
 | Unions                |      0 |
 | [Inputs](#inputs)     |     23 |
@@ -94,6 +94,22 @@ Query  ‹IQuery›
 │   ├── error: String
 │   ├── report: JSON
 │   └── success: Boolean
+├── adminDevPlanList: adminDevPlanListReturn  ‹IAdminDevPlanListReturn›
+│   ├── error: String
+│   ├── items: JSON
+│   └── success: Boolean
+├── adminDevTicketGet: adminDevTicketGetReturn  ‹IAdminDevTicketGetReturn›
+│   ├── $id: ID!
+│   ├── entries: JSON
+│   ├── error: String
+│   ├── image: String
+│   ├── success: Boolean
+│   └── ticket: JSON
+├── adminDevTicketList: adminDevTicketListReturn  ‹IAdminDevTicketListReturn›
+│   ├── admins: JSON
+│   ├── error: String
+│   ├── success: Boolean
+│   └── tickets: JSON
 ├── adminDocumentTemplateCheckJsx: adminDocumentTemplateCheckJsxReturn  ‹IAdminDocumentTemplateCheckJsxReturn›
 │   ├── $jsx: String!
 │   ├── $key: String!
@@ -334,6 +350,16 @@ Query  ‹IQuery›
 │   ├── errors: JSON
 │   ├── plugins: JSON
 │   └── success: Boolean
+├── adminReportList: adminReportListReturn  ‹IAdminReportListReturn›
+│   ├── $limit: Int
+│   ├── $offset: Int
+│   ├── $status: String
+│   ├── $targetId: ID
+│   ├── error: String
+│   ├── open: Int
+│   ├── reports: JSON
+│   ├── success: Boolean
+│   └── total: Int
 ├── adminRoleList: adminRoleListReturn  ‹IAdminRoleListReturn›
 │   ├── definitions: JSON
 │   ├── groups: JSON
@@ -410,6 +436,21 @@ Query  ‹IQuery›
 │   ├── blocks: JSON
 │   ├── error: String
 │   ├── field: String
+│   └── success: Boolean
+├── adminTurnIce: adminTurnIceReturn  ‹IAdminTurnIceReturn›
+│   ├── error: String
+│   ├── iceServers: JSON
+│   └── success: Boolean
+├── adminTurnStatus: adminTurnStatusReturn  ‹IAdminTurnStatusReturn›
+│   ├── error: String
+│   ├── status: JSON
+│   └── success: Boolean
+├── adminUserAgeInfo: adminUserAgeInfoReturn  ‹IAdminUserAgeInfoReturn›
+│   ├── $userId: ID!
+│   ├── birthday: String
+│   ├── error: String
+│   ├── minorUntil: String
+│   ├── state: String
 │   └── success: Boolean
 ├── adminUserGet: adminUserGetReturn  ‹IAdminUserGetReturn›
 │   ├── $userId: ID!
@@ -1140,6 +1181,17 @@ Query  ‹IQuery›
 │   ├── error: String
 │   ├── field: String
 │   └── success: Boolean
+├── userDevTicketGet: userDevTicketGetReturn  ‹IUserDevTicketGetReturn›
+│   ├── $id: ID!
+│   ├── entries: JSON
+│   ├── error: String
+│   ├── image: String
+│   ├── success: Boolean
+│   └── ticket: JSON
+├── userDevTicketList: userDevTicketListReturn  ‹IUserDevTicketListReturn›
+│   ├── error: String
+│   ├── success: Boolean
+│   └── tickets: JSON
 ├── userEmailExists: userEmailExists  ‹IUserEmailExists›
 │   ├── $email: String!
 │   └── exists: Boolean
@@ -1500,6 +1552,51 @@ Mutation  ‹IMutation›
 │   ├── report: JSON
 │   ├── results: JSON
 │   └── success: Boolean
+├── adminDevPlanDelete: adminDevPlanDeleteReturn  ‹IAdminDevPlanDeleteReturn›
+│   ├── $id: ID!
+│   ├── error: String
+│   └── success: Boolean
+├── adminDevPlanSave: adminDevPlanSaveReturn  ‹IAdminDevPlanSaveReturn›
+│   ├── $id: ID
+│   ├── $values: JSON!
+│   ├── error: String
+│   ├── item: JSON
+│   └── success: Boolean
+├── adminDevTicketComment: adminDevTicketCommentReturn  ‹IAdminDevTicketCommentReturn›
+│   ├── $id: ID!
+│   ├── $internal: Boolean!
+│   ├── $text: String!
+│   ├── entries: JSON
+│   ├── error: String
+│   ├── image: String
+│   ├── success: Boolean
+│   └── ticket: JSON
+├── adminDevTicketCreate: adminDevTicketCreateReturn  ‹IAdminDevTicketCreateReturn›
+│   ├── $values: JSON!
+│   ├── entries: JSON
+│   ├── error: String
+│   ├── image: String
+│   ├── success: Boolean
+│   └── ticket: JSON
+├── adminDevTicketDelete: adminDevTicketDeleteReturn  ‹IAdminDevTicketDeleteReturn›
+│   ├── $id: ID!
+│   ├── error: String
+│   └── success: Boolean
+├── adminDevTicketToPlan: adminDevTicketToPlanReturn  ‹IAdminDevTicketToPlanReturn›
+│   ├── $id: ID!
+│   ├── entries: JSON
+│   ├── error: String
+│   ├── image: String
+│   ├── success: Boolean
+│   └── ticket: JSON
+├── adminDevTicketUpdate: adminDevTicketUpdateReturn  ‹IAdminDevTicketUpdateReturn›
+│   ├── $id: ID!
+│   ├── $values: JSON!
+│   ├── entries: JSON
+│   ├── error: String
+│   ├── image: String
+│   ├── success: Boolean
+│   └── ticket: JSON
 ├── adminDocumentTemplateReset: adminDocumentTemplateResetReturn  ‹IAdminDocumentTemplateResetReturn›
 │   ├── $key: String!
 │   ├── error: String
@@ -1902,6 +1999,23 @@ Mutation  ‹IMutation›
 │   ├── errors: JSON
 │   ├── plugin: JSON
 │   └── success: Boolean
+├── adminReportDecide: adminReportDecideReturn  ‹IAdminReportDecideReturn›
+│   ├── $id: ID!
+│   ├── $status: String!
+│   ├── error: String
+│   ├── report: JSON
+│   └── success: Boolean
+├── adminReportPause: adminReportPauseReturn  ‹IAdminReportPauseReturn›
+│   ├── $until: String
+│   ├── $userId: ID!
+│   ├── error: String
+│   ├── pause: JSON
+│   └── success: Boolean
+├── adminReportRelease: adminReportReleaseReturn  ‹IAdminReportReleaseReturn›
+│   ├── $userId: ID!
+│   ├── error: String
+│   ├── pause: JSON
+│   └── success: Boolean
 ├── adminRoleAdd: adminRoleAddReturn  ‹IAdminRoleAddReturn›
 │   ├── $roles: JSON!
 │   ├── $userId: ID!
@@ -1996,6 +2110,10 @@ Mutation  ‹IMutation›
 │   ├── block: JSON
 │   ├── error: String
 │   ├── field: String
+│   └── success: Boolean
+├── adminUserAgeConfirm: adminUserAgeConfirmReturn  ‹IAdminUserAgeConfirmReturn›
+│   ├── $userId: ID!
+│   ├── error: String
 │   └── success: Boolean
 ├── adminUserCreate: adminUserCreateReturn  ‹IAdminUserCreateReturn›
 │   ├── $alias: String!
@@ -2515,6 +2633,10 @@ Mutation  ‹IMutation›
 │   ├── error: String
 │   ├── model: String
 │   ├── requestId: String
+│   └── success: Boolean
+├── meetRandomFriend: meetRandomFriendReturn  ‹IMeetRandomFriendReturn›
+│   ├── $peerId: String!
+│   ├── error: String
 │   └── success: Boolean
 ├── musicArtistBanner: musicArtistBannerReturn  ‹IMusicArtistBannerReturn›
 │   ├── $bannerFile: [Upload]
@@ -3084,6 +3206,21 @@ Mutation  ‹IMutation›
 ├── userDelete: userDeleteReturn  ‹IUserDeleteReturn›
 │   ├── $pwd: String!
 │   └── success: Boolean
+├── userDevTicketCreate: userDevTicketCreateReturn  ‹IUserDevTicketCreateReturn›
+│   ├── $values: JSON!
+│   ├── entries: JSON
+│   ├── error: String
+│   ├── image: String
+│   ├── success: Boolean
+│   └── ticket: JSON
+├── userDevTicketReply: userDevTicketReplyReturn  ‹IUserDevTicketReplyReturn›
+│   ├── $id: ID!
+│   ├── $text: String!
+│   ├── entries: JSON
+│   ├── error: String
+│   ├── image: String
+│   ├── success: Boolean
+│   └── ticket: JSON
 ├── userLogin: userLoginReturn  ‹IUserLoginReturn›
 │   ├── $params: userLoginParams!  ‹IUserLoginParams›
 │   │   ├── email: String!
@@ -3239,6 +3376,13 @@ Mutation  ‹IMutation›
 │   │   ├── sourceId: String
 │   │   ├── status: String
 │   │   └── targetId: String
+│   └── success: Boolean
+├── userReportSend: userReportSendReturn  ‹IUserReportSendReturn›
+│   ├── $peerId: String!
+│   ├── $reason: String!
+│   ├── $text: String
+│   ├── blocked: Boolean
+│   ├── error: String
 │   └── success: Boolean
 ├── userResetTeaser: userResetTeaserReturn  ‹IUserResetTeaserReturn›
 │   └── success: Boolean
@@ -3443,6 +3587,16 @@ Inputs
 | `adminDbUsageDropReturn`                  | Object | `IAdminDbUsageDropReturn`                  | `objects.ts` |                                                                                  |
 | `adminDbUsageEntitiesReturn`              | Object | `IAdminDbUsageEntitiesReturn`              | `objects.ts` |                                                                                  |
 | `adminDbUsageReportReturn`                | Object | `IAdminDbUsageReportReturn`                | `objects.ts` |                                                                                  |
+| `adminDevPlanDeleteReturn`                | Object | `IAdminDevPlanDeleteReturn`                | `objects.ts` |                                                                                  |
+| `adminDevPlanListReturn`                  | Object | `IAdminDevPlanListReturn`                  | `objects.ts` |                                                                                  |
+| `adminDevPlanSaveReturn`                  | Object | `IAdminDevPlanSaveReturn`                  | `objects.ts` |                                                                                  |
+| `adminDevTicketCommentReturn`             | Object | `IAdminDevTicketCommentReturn`             | `objects.ts` |                                                                                  |
+| `adminDevTicketCreateReturn`              | Object | `IAdminDevTicketCreateReturn`              | `objects.ts` |                                                                                  |
+| `adminDevTicketDeleteReturn`              | Object | `IAdminDevTicketDeleteReturn`              | `objects.ts` |                                                                                  |
+| `adminDevTicketGetReturn`                 | Object | `IAdminDevTicketGetReturn`                 | `objects.ts` |                                                                                  |
+| `adminDevTicketListReturn`                | Object | `IAdminDevTicketListReturn`                | `objects.ts` |                                                                                  |
+| `adminDevTicketToPlanReturn`              | Object | `IAdminDevTicketToPlanReturn`              | `objects.ts` |                                                                                  |
+| `adminDevTicketUpdateReturn`              | Object | `IAdminDevTicketUpdateReturn`              | `objects.ts` |                                                                                  |
 | `adminDocumentTemplateCheckJsxReturn`     | Object | `IAdminDocumentTemplateCheckJsxReturn`     | `objects.ts` |                                                                                  |
 | `adminDocumentTemplateGetReturn`          | Object | `IAdminDocumentTemplateGetReturn`          | `objects.ts` |                                                                                  |
 | `adminDocumentTemplateListReturn`         | Object | `IAdminDocumentTemplateListReturn`         | `objects.ts` |                                                                                  |
@@ -3555,6 +3709,10 @@ Inputs
 | `adminPluginTablesReturn`                 | Object | `IAdminPluginTablesReturn`                 | `objects.ts` |                                                                                  |
 | `adminPluginUnknownReturn`                | Object | `IAdminPluginUnknownReturn`                | `objects.ts` |                                                                                  |
 | `adminPluginUploadReturn`                 | Object | `IAdminPluginUploadReturn`                 | `objects.ts` |                                                                                  |
+| `adminReportDecideReturn`                 | Object | `IAdminReportDecideReturn`                 | `objects.ts` |                                                                                  |
+| `adminReportListReturn`                   | Object | `IAdminReportListReturn`                   | `objects.ts` |                                                                                  |
+| `adminReportPauseReturn`                  | Object | `IAdminReportPauseReturn`                  | `objects.ts` |                                                                                  |
+| `adminReportReleaseReturn`                | Object | `IAdminReportReleaseReturn`                | `objects.ts` |                                                                                  |
 | `adminRoleAddReturn`                      | Object | `IAdminRoleAddReturn`                      | `objects.ts` |                                                                                  |
 | `adminRoleListReturn`                     | Object | `IAdminRoleListReturn`                     | `objects.ts` |                                                                                  |
 | `adminRoleUpdateReturn`                   | Object | `IAdminRoleUpdateReturn`                   | `objects.ts` |                                                                                  |
@@ -3583,6 +3741,10 @@ Inputs
 | `adminTextBlockListReturn`                | Object | `IAdminTextBlockListReturn`                | `objects.ts` |                                                                                  |
 | `adminTextBlockRemoveReturn`              | Object | `IAdminTextBlockRemoveReturn`              | `objects.ts` |                                                                                  |
 | `adminTextBlockSaveReturn`                | Object | `IAdminTextBlockSaveReturn`                | `objects.ts` |                                                                                  |
+| `adminTurnIceReturn`                      | Object | `IAdminTurnIceReturn`                      | `objects.ts` |                                                                                  |
+| `adminTurnStatusReturn`                   | Object | `IAdminTurnStatusReturn`                   | `objects.ts` |                                                                                  |
+| `adminUserAgeConfirmReturn`               | Object | `IAdminUserAgeConfirmReturn`               | `objects.ts` |                                                                                  |
+| `adminUserAgeInfoReturn`                  | Object | `IAdminUserAgeInfoReturn`                  | `objects.ts` |                                                                                  |
 | `adminUserCreateReturn`                   | Object | `IAdminUserCreateReturn`                   | `objects.ts` |                                                                                  |
 | `adminUserForceDeleteReturn`              | Object | `IAdminUserForceDeleteReturn`              | `objects.ts` |                                                                                  |
 | `adminUserGetReturn`                      | Object | `IAdminUserGetReturn`                      | `objects.ts` |                                                                                  |
@@ -3716,6 +3878,7 @@ Inputs
 | `localeResolverLocalesReturn`             | Object | `ILocaleResolverLocalesReturn`             | `objects.ts` |                                                                                  |
 | `locationReverseReturn`                   | Object | `ILocationReverseReturn`                   | `objects.ts` |                                                                                  |
 | `mailerSendReturn`                        | Object | `IMailerSendReturn`                        | `objects.ts` |                                                                                  |
+| `meetRandomFriendReturn`                  | Object | `IMeetRandomFriendReturn`                  | `objects.ts` |                                                                                  |
 | `menuOpenReturn`                          | Object | `IMenuOpenReturn`                          | `objects.ts` |                                                                                  |
 | `musicAnalysisLoadReturn`                 | Object | `IMusicAnalysisLoadReturn`                 | `objects.ts` |                                                                                  |
 | `musicArtistBannerReturn`                 | Object | `IMusicArtistBannerReturn`                 | `objects.ts` |                                                                                  |
@@ -3902,6 +4065,10 @@ Inputs
 | `userDescriptionInput`                    | Input  | `IUserDescriptionInput`                    | `inputs.ts`  |                                                                                  |
 | `userDetails`                             | Object | `IUserDetails`                             | `objects.ts` |                                                                                  |
 | `userDetailsInput`                        | Input  | `IUserDetailsInput`                        | `inputs.ts`  |                                                                                  |
+| `userDevTicketCreateReturn`               | Object | `IUserDevTicketCreateReturn`               | `objects.ts` |                                                                                  |
+| `userDevTicketGetReturn`                  | Object | `IUserDevTicketGetReturn`                  | `objects.ts` |                                                                                  |
+| `userDevTicketListReturn`                 | Object | `IUserDevTicketListReturn`                 | `objects.ts` |                                                                                  |
+| `userDevTicketReplyReturn`                | Object | `IUserDevTicketReplyReturn`                | `objects.ts` |                                                                                  |
 | `userEmailExists`                         | Object | `IUserEmailExists`                         | `objects.ts` |                                                                                  |
 | `userExtra`                               | Object | `IUserExtra`                               | `objects.ts` |                                                                                  |
 | `userExtraInput`                          | Input  | `IUserExtraInput`                          | `inputs.ts`  |                                                                                  |
@@ -3964,6 +4131,7 @@ Inputs
 | `userRelationStateReturn`                 | Object | `IUserRelationStateReturn`                 | `objects.ts` |                                                                                  |
 | `userRelationSuggestionsReturn`           | Object | `IUserRelationSuggestionsReturn`           | `objects.ts` |                                                                                  |
 | `userRelationUnblockReturn`               | Object | `IUserRelationUnblockReturn`               | `objects.ts` |                                                                                  |
+| `userReportSendReturn`                    | Object | `IUserReportSendReturn`                    | `objects.ts` |                                                                                  |
 | `userResetTeaserReturn`                   | Object | `IUserResetTeaserReturn`                   | `objects.ts` |                                                                                  |
 | `userSetTeaserPositionReturn`             | Object | `IUserSetTeaserPositionReturn`             | `objects.ts` |                                                                                  |
 | `userSettings`                            | Object | `IUserSettings`                            | `objects.ts` |                                                                                  |

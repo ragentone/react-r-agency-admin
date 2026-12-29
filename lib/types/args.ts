@@ -125,6 +125,45 @@ export interface IMutationAdminDbUsageDropArgs {
   tables: ScalarJSON;
 }
 
+/** Arguments of `Mutation.adminDevPlanDelete` */
+export interface IMutationAdminDevPlanDeleteArgs {
+  id: ScalarID;
+}
+
+/** Arguments of `Mutation.adminDevPlanSave` */
+export interface IMutationAdminDevPlanSaveArgs {
+  id?: InputMaybe<ScalarID>;
+  values: ScalarJSON;
+}
+
+/** Arguments of `Mutation.adminDevTicketComment` */
+export interface IMutationAdminDevTicketCommentArgs {
+  id: ScalarID;
+  internal: boolean;
+  text: string;
+}
+
+/** Arguments of `Mutation.adminDevTicketCreate` */
+export interface IMutationAdminDevTicketCreateArgs {
+  values: ScalarJSON;
+}
+
+/** Arguments of `Mutation.adminDevTicketDelete` */
+export interface IMutationAdminDevTicketDeleteArgs {
+  id: ScalarID;
+}
+
+/** Arguments of `Mutation.adminDevTicketToPlan` */
+export interface IMutationAdminDevTicketToPlanArgs {
+  id: ScalarID;
+}
+
+/** Arguments of `Mutation.adminDevTicketUpdate` */
+export interface IMutationAdminDevTicketUpdateArgs {
+  id: ScalarID;
+  values: ScalarJSON;
+}
+
 /** Arguments of `Mutation.adminDocumentTemplateReset` */
 export interface IMutationAdminDocumentTemplateResetArgs {
   key: string;
@@ -528,6 +567,23 @@ export interface IMutationAdminPluginUploadArgs {
   file: Array<InputMaybe<ScalarUpload>>;
 }
 
+/** Arguments of `Mutation.adminReportDecide` */
+export interface IMutationAdminReportDecideArgs {
+  id: ScalarID;
+  status: string;
+}
+
+/** Arguments of `Mutation.adminReportPause` */
+export interface IMutationAdminReportPauseArgs {
+  until?: InputMaybe<string>;
+  userId: ScalarID;
+}
+
+/** Arguments of `Mutation.adminReportRelease` */
+export interface IMutationAdminReportReleaseArgs {
+  userId: ScalarID;
+}
+
 /** Arguments of `Mutation.adminRoleAdd` */
 export interface IMutationAdminRoleAddArgs {
   roles: ScalarJSON;
@@ -596,6 +652,11 @@ export interface IMutationAdminTextBlockSaveArgs {
   type: string;
   value?: InputMaybe<string>;
   visibility: string;
+}
+
+/** Arguments of `Mutation.adminUserAgeConfirm` */
+export interface IMutationAdminUserAgeConfirmArgs {
+  userId: ScalarID;
 }
 
 /** Arguments of `Mutation.adminUserCreate` */
@@ -951,6 +1012,11 @@ export interface IMutationLlmStreamArgs {
   system?: InputMaybe<string>;
   timezone?: InputMaybe<string>;
   tools?: InputMaybe<boolean>;
+}
+
+/** Arguments of `Mutation.meetRandomFriend` */
+export interface IMutationMeetRandomFriendArgs {
+  peerId: string;
 }
 
 /** Arguments of `Mutation.musicArtistBanner` */
@@ -1465,6 +1531,17 @@ export interface IMutationUserDeleteArgs {
   pwd: string;
 }
 
+/** Arguments of `Mutation.userDevTicketCreate` */
+export interface IMutationUserDevTicketCreateArgs {
+  values: ScalarJSON;
+}
+
+/** Arguments of `Mutation.userDevTicketReply` */
+export interface IMutationUserDevTicketReplyArgs {
+  id: ScalarID;
+  text: string;
+}
+
 /** Arguments of `Mutation.userLogin` */
 export interface IMutationUserLoginArgs {
   params: IUserLoginParams;
@@ -1578,6 +1655,13 @@ export interface IMutationUserRelationUnblockArgs {
   targetId: ScalarID;
 }
 
+/** Arguments of `Mutation.userReportSend` */
+export interface IMutationUserReportSendArgs {
+  peerId: string;
+  reason: string;
+  text?: InputMaybe<string>;
+}
+
 /** Arguments of `Mutation.userSetTeaserPosition` */
 export interface IMutationUserSetTeaserPositionArgs {
   x: number;
@@ -1629,6 +1713,11 @@ export interface IQueryAdminBrandGetArgs {
 /** Arguments of `Query.adminCronRuns` */
 export interface IQueryAdminCronRunsArgs {
   name?: InputMaybe<string>;
+}
+
+/** Arguments of `Query.adminDevTicketGet` */
+export interface IQueryAdminDevTicketGetArgs {
+  id: ScalarID;
 }
 
 /** Arguments of `Query.adminDocumentTemplateCheckJsx` */
@@ -1779,6 +1868,14 @@ export interface IQueryAdminPluginTablesArgs {
   pluginId: string;
 }
 
+/** Arguments of `Query.adminReportList` */
+export interface IQueryAdminReportListArgs {
+  limit?: InputMaybe<number>;
+  offset?: InputMaybe<number>;
+  status?: InputMaybe<string>;
+  targetId?: InputMaybe<ScalarID>;
+}
+
 /** Arguments of `Query.adminStatsNewUsers` */
 export interface IQueryAdminStatsNewUsersArgs {
   range?: InputMaybe<number>;
@@ -1809,6 +1906,11 @@ export interface IQueryAdminSystemDeploysArgs {
 /** Arguments of `Query.adminSystemStorage` */
 export interface IQueryAdminSystemStorageArgs {
   refresh?: InputMaybe<boolean>;
+}
+
+/** Arguments of `Query.adminUserAgeInfo` */
+export interface IQueryAdminUserAgeInfoArgs {
+  userId: ScalarID;
 }
 
 /** Arguments of `Query.adminUserGet` */
@@ -2178,6 +2280,11 @@ export interface IQueryUserComparePasswordArgs {
 /** Arguments of `Query.userContactStatus` */
 export interface IQueryUserContactStatusArgs {
   userId: ScalarID;
+}
+
+/** Arguments of `Query.userDevTicketGet` */
+export interface IQueryUserDevTicketGetArgs {
+  id: ScalarID;
 }
 
 /** Arguments of `Query.userEmailExists` */

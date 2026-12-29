@@ -157,6 +157,85 @@ export interface IAdminDbUsageReportReturn {
   success: Maybe<boolean>;
 }
 
+/** GraphQL: `adminDevPlanDeleteReturn` */
+export interface IAdminDevPlanDeleteReturn {
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminDevPlanListReturn` */
+export interface IAdminDevPlanListReturn {
+  error: Maybe<string>;
+  items: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminDevPlanSaveReturn` */
+export interface IAdminDevPlanSaveReturn {
+  error: Maybe<string>;
+  item: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminDevTicketCommentReturn` */
+export interface IAdminDevTicketCommentReturn {
+  entries: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  image: Maybe<string>;
+  success: Maybe<boolean>;
+  ticket: Maybe<ScalarJSON>;
+}
+
+/** GraphQL: `adminDevTicketCreateReturn` */
+export interface IAdminDevTicketCreateReturn {
+  entries: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  image: Maybe<string>;
+  success: Maybe<boolean>;
+  ticket: Maybe<ScalarJSON>;
+}
+
+/** GraphQL: `adminDevTicketDeleteReturn` */
+export interface IAdminDevTicketDeleteReturn {
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminDevTicketGetReturn` */
+export interface IAdminDevTicketGetReturn {
+  entries: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  image: Maybe<string>;
+  success: Maybe<boolean>;
+  ticket: Maybe<ScalarJSON>;
+}
+
+/** GraphQL: `adminDevTicketListReturn` */
+export interface IAdminDevTicketListReturn {
+  admins: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+  tickets: Maybe<ScalarJSON>;
+}
+
+/** GraphQL: `adminDevTicketToPlanReturn` */
+export interface IAdminDevTicketToPlanReturn {
+  entries: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  image: Maybe<string>;
+  success: Maybe<boolean>;
+  ticket: Maybe<ScalarJSON>;
+}
+
+/** GraphQL: `adminDevTicketUpdateReturn` */
+export interface IAdminDevTicketUpdateReturn {
+  entries: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  image: Maybe<string>;
+  success: Maybe<boolean>;
+  ticket: Maybe<ScalarJSON>;
+}
+
 /** GraphQL: `adminDocumentTemplateCheckJsxReturn` */
 export interface IAdminDocumentTemplateCheckJsxReturn {
   error: Maybe<string>;
@@ -964,6 +1043,36 @@ export interface IAdminPluginUploadReturn {
   success: Maybe<boolean>;
 }
 
+/** GraphQL: `adminReportDecideReturn` */
+export interface IAdminReportDecideReturn {
+  error: Maybe<string>;
+  report: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminReportListReturn` */
+export interface IAdminReportListReturn {
+  error: Maybe<string>;
+  open: Maybe<number>;
+  reports: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+  total: Maybe<number>;
+}
+
+/** GraphQL: `adminReportPauseReturn` */
+export interface IAdminReportPauseReturn {
+  error: Maybe<string>;
+  pause: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminReportReleaseReturn` */
+export interface IAdminReportReleaseReturn {
+  error: Maybe<string>;
+  pause: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
 /** GraphQL: `adminRoleAddReturn` */
 export interface IAdminRoleAddReturn {
   success: Maybe<boolean>;
@@ -1183,6 +1292,35 @@ export interface IAdminTextBlockSaveReturn {
   block: Maybe<ScalarJSON>;
   error: Maybe<string>;
   field: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminTurnIceReturn` */
+export interface IAdminTurnIceReturn {
+  error: Maybe<string>;
+  iceServers: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminTurnStatusReturn` */
+export interface IAdminTurnStatusReturn {
+  error: Maybe<string>;
+  status: Maybe<ScalarJSON>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminUserAgeConfirmReturn` */
+export interface IAdminUserAgeConfirmReturn {
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `adminUserAgeInfoReturn` */
+export interface IAdminUserAgeInfoReturn {
+  birthday: Maybe<string>;
+  error: Maybe<string>;
+  minorUntil: Maybe<string>;
+  state: Maybe<string>;
   success: Maybe<boolean>;
 }
 
@@ -2144,6 +2282,12 @@ export interface IMailerSendReturn {
   success: Maybe<boolean>;
 }
 
+/** GraphQL: `meetRandomFriendReturn` */
+export interface IMeetRandomFriendReturn {
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+}
+
 /** GraphQL: `menuOpenReturn` */
 export interface IMenuOpenReturn {
   entries: Maybe<ScalarJSON>;
@@ -2453,6 +2597,13 @@ export interface IMutation {
   adminBrandSave: Maybe<IAdminBrandSaveReturn>;
   adminCronRun: Maybe<IAdminCronRunReturn>;
   adminDbUsageDrop: Maybe<IAdminDbUsageDropReturn>;
+  adminDevPlanDelete: Maybe<IAdminDevPlanDeleteReturn>;
+  adminDevPlanSave: Maybe<IAdminDevPlanSaveReturn>;
+  adminDevTicketComment: Maybe<IAdminDevTicketCommentReturn>;
+  adminDevTicketCreate: Maybe<IAdminDevTicketCreateReturn>;
+  adminDevTicketDelete: Maybe<IAdminDevTicketDeleteReturn>;
+  adminDevTicketToPlan: Maybe<IAdminDevTicketToPlanReturn>;
+  adminDevTicketUpdate: Maybe<IAdminDevTicketUpdateReturn>;
   adminDocumentTemplateReset: Maybe<IAdminDocumentTemplateResetReturn>;
   adminDocumentTemplateSaveJsx: Maybe<IAdminDocumentTemplateSaveJsxReturn>;
   adminDocumentTemplateSaveSettings: Maybe<IAdminDocumentTemplateSaveSettingsReturn>;
@@ -2522,6 +2673,9 @@ export interface IMutation {
   adminPluginSetScope: Maybe<IAdminPluginSetScopeReturn>;
   adminPluginSetStatus: Maybe<IAdminPluginSetStatusReturn>;
   adminPluginUpload: Maybe<IAdminPluginUploadReturn>;
+  adminReportDecide: Maybe<IAdminReportDecideReturn>;
+  adminReportPause: Maybe<IAdminReportPauseReturn>;
+  adminReportRelease: Maybe<IAdminReportReleaseReturn>;
   adminRoleAdd: Maybe<IAdminRoleAddReturn>;
   adminRoleUpdate: Maybe<IAdminRoleUpdateReturn>;
   adminSeoRouteDelete: Maybe<IAdminSeoRouteDeleteReturn>;
@@ -2537,6 +2691,7 @@ export interface IMutation {
   adminTextBlockImportJson: Maybe<IAdminTextBlockImportJsonReturn>;
   adminTextBlockRemove: Maybe<IAdminTextBlockRemoveReturn>;
   adminTextBlockSave: Maybe<IAdminTextBlockSaveReturn>;
+  adminUserAgeConfirm: Maybe<IAdminUserAgeConfirmReturn>;
   adminUserCreate: Maybe<IAdminUserCreateReturn>;
   adminUserForceDelete: Maybe<IAdminUserForceDeleteReturn>;
   adminUserTestPush: Maybe<IAdminUserTestPushReturn>;
@@ -2606,6 +2761,7 @@ export interface IMutation {
   llmCancel: Maybe<ILlmCancelReturn>;
   llmComplete: Maybe<ILlmCompleteReturn>;
   llmStream: Maybe<ILlmStreamReturn>;
+  meetRandomFriend: Maybe<IMeetRandomFriendReturn>;
   musicArtistBanner: Maybe<IMusicArtistBannerReturn>;
   musicArtistUpdate: Maybe<IMusicArtistUpdateReturn>;
   musicDebugLogCreate: Maybe<IMusicDebugLogCreateReturn>;
@@ -2685,6 +2841,8 @@ export interface IMutation {
   userContactSetSetting: Maybe<IUserContactSetSettingReturn>;
   userCreate: Maybe<IUserCreateReturn>;
   userDelete: Maybe<IUserDeleteReturn>;
+  userDevTicketCreate: Maybe<IUserDevTicketCreateReturn>;
+  userDevTicketReply: Maybe<IUserDevTicketReplyReturn>;
   userLogin: Maybe<IUserLoginReturn>;
   userNotify: Maybe<IUserNotifyReturn>;
   userNotifyClear: Maybe<IUserNotifyClearReturn>;
@@ -2705,6 +2863,7 @@ export interface IMutation {
   userRelationReject: Maybe<IUserRelationRejectReturn>;
   userRelationRequest: Maybe<IUserRelationRequestReturn>;
   userRelationUnblock: Maybe<IUserRelationUnblockReturn>;
+  userReportSend: Maybe<IUserReportSendReturn>;
   userResetTeaser: Maybe<IUserResetTeaserReturn>;
   userSetTeaserPosition: Maybe<IUserSetTeaserPositionReturn>;
   userSkillEndorse: Maybe<IUserSkillEndorseReturn>;
@@ -3035,6 +3194,9 @@ export interface IQuery {
   adminCronRuns: Maybe<IAdminCronRunsReturn>;
   adminDbUsageEntities: Maybe<IAdminDbUsageEntitiesReturn>;
   adminDbUsageReport: Maybe<IAdminDbUsageReportReturn>;
+  adminDevPlanList: Maybe<IAdminDevPlanListReturn>;
+  adminDevTicketGet: Maybe<IAdminDevTicketGetReturn>;
+  adminDevTicketList: Maybe<IAdminDevTicketListReturn>;
   adminDocumentTemplateCheckJsx: Maybe<IAdminDocumentTemplateCheckJsxReturn>;
   adminDocumentTemplateGet: Maybe<IAdminDocumentTemplateGetReturn>;
   adminDocumentTemplateList: Maybe<IAdminDocumentTemplateListReturn>;
@@ -3078,6 +3240,7 @@ export interface IQuery {
   adminPluginReleases: Maybe<IAdminPluginReleasesReturn>;
   adminPluginTables: Maybe<IAdminPluginTablesReturn>;
   adminPluginUnknown: Maybe<IAdminPluginUnknownReturn>;
+  adminReportList: Maybe<IAdminReportListReturn>;
   adminRoleList: Maybe<IAdminRoleListReturn>;
   adminSeoOverview: Maybe<IAdminSeoOverviewReturn>;
   adminStatsLive: Maybe<IAdminStatsLiveReturn>;
@@ -3091,6 +3254,9 @@ export interface IQuery {
   adminSystemStorage: Maybe<IAdminSystemStorageReturn>;
   adminTextBlockCacheGet: Maybe<IAdminTextBlockCacheGetReturn>;
   adminTextBlockList: Maybe<IAdminTextBlockListReturn>;
+  adminTurnIce: Maybe<IAdminTurnIceReturn>;
+  adminTurnStatus: Maybe<IAdminTurnStatusReturn>;
+  adminUserAgeInfo: Maybe<IAdminUserAgeInfoReturn>;
   adminUserGet: Maybe<IAdminUserGetReturn>;
   adminUserSearch: Maybe<IAdminUserSearchReturn>;
   authAdminBanInfo: Maybe<IAuthAdminBanInfoReturn>;
@@ -3185,6 +3351,8 @@ export interface IQuery {
   userContactList: Maybe<IUserContactListReturn>;
   userContactSetting: Maybe<IUserContactSettingReturn>;
   userContactStatus: Maybe<IUserContactStatusReturn>;
+  userDevTicketGet: Maybe<IUserDevTicketGetReturn>;
+  userDevTicketList: Maybe<IUserDevTicketListReturn>;
   userEmailExists: Maybe<IUserEmailExists>;
   userGetById: Maybe<IUserGetById>;
   userGetInfo: Maybe<IUserGetInfo>;
@@ -3940,6 +4108,40 @@ export interface IUserDetails {
   lastname: Maybe<string>;
 }
 
+/** GraphQL: `userDevTicketCreateReturn` */
+export interface IUserDevTicketCreateReturn {
+  entries: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  image: Maybe<string>;
+  success: Maybe<boolean>;
+  ticket: Maybe<ScalarJSON>;
+}
+
+/** GraphQL: `userDevTicketGetReturn` */
+export interface IUserDevTicketGetReturn {
+  entries: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  image: Maybe<string>;
+  success: Maybe<boolean>;
+  ticket: Maybe<ScalarJSON>;
+}
+
+/** GraphQL: `userDevTicketListReturn` */
+export interface IUserDevTicketListReturn {
+  error: Maybe<string>;
+  success: Maybe<boolean>;
+  tickets: Maybe<ScalarJSON>;
+}
+
+/** GraphQL: `userDevTicketReplyReturn` */
+export interface IUserDevTicketReplyReturn {
+  entries: Maybe<ScalarJSON>;
+  error: Maybe<string>;
+  image: Maybe<string>;
+  success: Maybe<boolean>;
+  ticket: Maybe<ScalarJSON>;
+}
+
 /** GraphQL: `userEmailExists` */
 export interface IUserEmailExists {
   exists: Maybe<boolean>;
@@ -4393,6 +4595,13 @@ export interface IUserRelationSuggestionsReturn {
 /** GraphQL: `userRelationUnblockReturn` */
 export interface IUserRelationUnblockReturn {
   relation: Maybe<IUserRelation>;
+  success: Maybe<boolean>;
+}
+
+/** GraphQL: `userReportSendReturn` */
+export interface IUserReportSendReturn {
+  blocked: Maybe<boolean>;
+  error: Maybe<string>;
   success: Maybe<boolean>;
 }
 

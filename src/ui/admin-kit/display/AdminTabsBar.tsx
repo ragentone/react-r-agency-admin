@@ -5,6 +5,8 @@ import React from 'react';
 export interface IAdminTab {
   value: string;
   label: string;
+  /** Before the label. */
+  icon?: React.ComponentType<{ className?: string }>;
   /** Small count after the label, hidden at 0. */
   count?: number;
 }
@@ -29,6 +31,7 @@ export const AdminTabsBar: React.FC<{
         value={tab.value}
         className={cn('h-8 flex-1 px-4 font-semibold', fill ? 'shrink-0' : 'sm:flex-none')}
       >
+        {tab.icon && <tab.icon aria-hidden className="mr-1.5 size-4 shrink-0" />}
         {tab.label}
         {!!tab.count && (
           <span className="ml-1.5 text-caption font-normal tabular-nums opacity-70">

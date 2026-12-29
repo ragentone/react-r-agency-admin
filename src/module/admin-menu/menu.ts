@@ -17,23 +17,26 @@ import {
   Gamepad2,
   Languages,
   Mail,
+  PanelTop,
   Puzzle,
   Scale,
   SearchCheck,
   Server,
   ShieldCheck,
+  SquareKanban,
   UsersRound,
   Waypoints,
   Workflow,
-  PanelTop,
 } from 'lucide-react';
 
 import { ADMIN_CRON_ROLES, ADMIN_CRON_ROUTE } from '../admin-cron/const';
 import { ADMIN_DEBUG_ROLES, ADMIN_DEBUG_ROUTE } from '../admin-debug/const';
+import { ADMIN_FRONTEND_ROLES, ADMIN_FRONTEND_ROUTE } from '../admin-frontend/const';
 import { ADMIN_KIT_ROLES, ADMIN_KIT_ROUTE } from '../admin-kit/const';
 import { ADMIN_LOCALES_ROUTE, LOCALES_ADMIN_ROLES } from '../admin-locales/const';
 import { ADMIN_MAILER_ROLES, ADMIN_MAILER_ROUTE } from '../admin-mailer/const';
 import { ADMIN_MONITOR_ROLES, ADMIN_MONITOR_ROUTE } from '../admin-monitor/const';
+import { ADMIN_PLANNING_ROLES, ADMIN_PLANNING_ROUTE } from '../admin-planning/const';
 import { ADMIN_REPORTS_ROLES, ADMIN_REPORTS_ROUTE } from '../admin-reports/const';
 import { ADMIN_PAGES_ROUTE } from '../admin-site/const';
 import { ADMIN_TURN_ROLES, ADMIN_TURN_ROUTE } from '../admin-turn/const';
@@ -43,7 +46,18 @@ import { ADMIN_LEGAL_ROUTE, LEGAL_ADMIN_ROLES } from '../legal/const';
 import { ADMIN_MINECRAFT_ROLES, ADMIN_MINECRAFT_ROUTE } from '../minecraft/const';
 import { ADMIN_SEO_ROUTE, SEO_ADMIN_ROLES } from '../seo/const';
 import { ADMIN_TEXT_BLOCKS_ROUTE, TEXT_BLOCKS_ADMIN_ROLES } from '../text-blocks/const';
-import { ADMIN_FRONTEND_ROLES, ADMIN_FRONTEND_ROUTE } from '../admin-frontend/const';
+
+/* Planning and tickets: own entry at the top level, above the group. */
+Core.menu.register({
+  id: 'admin-planning',
+  label: 'admin-planning:menu.label',
+  description: 'admin-planning:menu.description',
+  icon: SquareKanban,
+  section: 'admin',
+  to: ADMIN_PLANNING_ROUTE,
+  roles: ADMIN_PLANNING_ROLES,
+  sortOrder: 5,
+});
 
 /* Administration menu: one group, the admin pages are its sub entries. */
 Core.menu.register({
