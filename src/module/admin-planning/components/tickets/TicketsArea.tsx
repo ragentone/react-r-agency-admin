@@ -4,9 +4,10 @@ import { useTranslation } from 'react-i18next';
 
 import { useDrawer } from '../../hooks/use-drawer';
 import { useTickets } from '../../hooks/use-tickets';
+import type { TicketStatus } from '../../types';
 import { matches, NO_FILTER } from './ticket.filter';
 import { TicketBoard } from './TicketBoard';
-import { TicketCreateDrawer } from './TicketCreateDrawer';
+import { TicketCreateDialog } from './TicketCreateDialog';
 import { TicketDialog } from './TicketDialog';
 import { TicketTable } from './TicketTable';
 import { TicketToolbar } from './TicketToolbar';
@@ -19,8 +20,9 @@ export const TicketsArea: React.FC = () => {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState(NO_FILTER);
   const detail = useDrawer<string>();
-  const creating = useDrawer<true>();
-  const shown = tickets?.filter(ticket => matches(ticket, query, filter)) ?? null;
+  const creating = useDrawer<TicketStatus>();
+  const shown =
+    tickets?.filter(ticket => !ticket.duplicateOf && matches(ticket, query, filter)) ?? null;
 
   return (
     <div className="flex flex-col gap-3 md:min-h-0 md:flex-1">
@@ -33,7 +35,7 @@ export const TicketsArea: React.FC = () => {
         onView={setView}
         admins={admins}
         tickets={tickets ?? []}
-        onCreate={() => creating.show(true)}
+        onCreate={() => creating.show('new')}
       />
       {!shown || failed ? (
         <AdminLoadState error={failed ? t('error') : null} onRetry={() => void reload()} />
@@ -42,7 +44,7 @@ export const TicketsArea: React.FC = () => {
           tickets={shown}
           onOpen={detail.show}
           onMove={(ticket, status) => void move(ticket, status)}
-          onQuickCreate={(title, status) => create({ title, status })}
+          onCreate={creating.show}
         />
       ) : (
         <TicketTable tickets={shown} onOpen={detail.show} />
@@ -53,14 +55,17 @@ export const TicketsArea: React.FC = () => {
           open={detail.open}
           id={detail.value}
           admins={admins}
+          tickets={tickets ?? []}
+          onOpen={detail.show}
           onClose={detail.hide}
           onChanged={() => void reload()}
         />
       )}
       {creating.value && (
-        <TicketCreateDrawer
+        <TicketCreateDialog
           key={creating.run}
           open={creating.open}
+          status={creating.value}
           admins={admins}
           onCreate={create}
           onClose={creating.hide}

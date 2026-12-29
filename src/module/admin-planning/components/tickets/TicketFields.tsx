@@ -6,7 +6,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from '@ui/shad-cn/components/dropdown-menu.tsx';
-import { ChevronDown, Flag, LayoutGrid, Tag } from 'lucide-react';
+import { CalendarDays, ChevronDown, Flag, LayoutGrid, Tag } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -21,6 +21,7 @@ import {
 } from '../../types';
 import { AssigneeRow } from './AssigneeRow';
 import { CompactSelect } from './CompactSelect';
+import { DueField } from './DueField';
 import { optionLabel } from './option.label';
 import { StatusIcon } from './TicketIcons';
 import { TicketMeta } from './TicketMeta';
@@ -96,6 +97,19 @@ export const TicketFields: React.FC<ITicketFieldsProps> = ({ ticket, admins, bus
         {row('area', ticket.area || 'none', options(['none', ...DEV_AREAS], 'area'), next => ({
           area: none(next),
         }))}
+        <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-2 text-sm">
+          <span className="flex items-center gap-2 text-muted-foreground">
+            <CalendarDays aria-hidden className="size-4" />
+            {t('field.due')}
+          </span>
+          <DueField
+            label={t('field.due')}
+            value={ticket.dueDate}
+            disabled={busy}
+            className="h-9 border-transparent text-sm"
+            onChange={dueDate => void onSave({ dueDate })}
+          />
+        </div>
         <TicketMeta ticket={ticket} />
       </div>
     </aside>

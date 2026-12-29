@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { ITicketEntry } from '../../types';
+import { EmptyState } from '../EmptyState';
 import { Initials } from './Initials';
 import { RichText } from './RichText';
 import { TicketComment } from './TicketComment';
@@ -40,6 +41,9 @@ export const TicketActivity: React.FC<{
         ))}
       </ToggleGroup>
       {tab !== 'history' && <TicketComment canReply={canReply} busy={busy} onSend={onSend} />}
+      {!shown.length && (
+        <EmptyState compact icon={TABS[tab as keyof typeof TABS]} title={t('activity.empty')} />
+      )}
       {[...shown].reverse().map(entry => (
         <div key={entry.id} className="flex gap-2 text-sm">
           <Initials name={entry.author} />

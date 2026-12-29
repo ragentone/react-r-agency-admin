@@ -27,7 +27,6 @@
     "search": "Tickets suchen",
     "empty": "Keine Tickets",
     "quick": "Neu",
-    "quickHint": "Titel, dann Enter",
     "move": "Verschieben",
     "moveTo": "Nach „{{status}}“",
     "deleteTitle": "Ticket löschen?",
@@ -96,7 +95,9 @@
     "stage": "Stufe",
     "note": "Notiz",
     "deployNote": "Vor dem Deploy",
-    "details": "Details"
+    "details": "Details",
+    "due": "Fällig",
+    "overdue": "Überfällig"
   },
   "origin": {
     "admin": "Admin"
@@ -113,7 +114,8 @@
     "all": "Alle",
     "comments": "Kommentare",
     "history": "Verlauf",
-    "add": "Kommentar hinzufügen …"
+    "add": "Kommentar hinzufügen …",
+    "empty": "Noch keine Aktivität"
   },
   "stage": {
     "now": "Jetzt",
@@ -148,5 +150,18 @@
     "deleteTitle": "Eintrag löschen?"
   },
   "save": "Speichern",
-  "cancel": "Abbrechen"
+  "cancel": "Abbrechen",
+  "due": {
+    "none": "Kein Datum",
+    "clear": "Datum entfernen"
+  },
+  "merge": {
+    "title": "Doppelte",
+    "duplicateOf": "Duplikat von",
+    "pick": "Als Duplikat von …",
+    "unlink": "Trennen",
+    "confirmTitle": "Zusammenführen?",
+    "confirmText": "Dieses Ticket verschwindet vom Board und folgt dem Status von {{target}}.",
+    "confirm": "Zusammenführen"
+  }
 }

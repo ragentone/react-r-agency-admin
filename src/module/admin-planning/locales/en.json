@@ -27,7 +27,6 @@
     "search": "Search tickets",
     "empty": "No tickets",
     "quick": "New",
-    "quickHint": "Title, then Enter",
     "move": "Move",
     "moveTo": "To “{{status}}”",
     "deleteTitle": "Delete ticket?",
@@ -96,7 +95,9 @@
     "stage": "Stage",
     "note": "Note",
     "deployNote": "Before deploy",
-    "details": "Details"
+    "details": "Details",
+    "due": "Due",
+    "overdue": "Overdue"
   },
   "origin": {
     "admin": "Admin"
@@ -113,7 +114,8 @@
     "all": "All",
     "comments": "Comments",
     "history": "History",
-    "add": "Add a comment …"
+    "add": "Add a comment …",
+    "empty": "No activity yet"
   },
   "stage": {
     "now": "Now",
@@ -148,5 +150,18 @@
     "deleteTitle": "Delete item?"
   },
   "save": "Save",
-  "cancel": "Cancel"
+  "cancel": "Cancel",
+  "due": {
+    "none": "No date",
+    "clear": "Remove date"
+  },
+  "merge": {
+    "title": "Duplicates",
+    "duplicateOf": "Duplicate of",
+    "pick": "Mark as duplicate of …",
+    "unlink": "Unlink",
+    "confirmTitle": "Merge?",
+    "confirmText": "This ticket leaves the board and follows the status of {{target}}.",
+    "confirm": "Merge"
+  }
 }

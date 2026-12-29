@@ -1,11 +1,11 @@
 import { AdminRowMenu } from '@ui/admin-kit';
 import { cn } from '@ui/lib/utils';
 import { Badge } from '@ui/shad-cn/components/badge.tsx';
-import { Paperclip } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { type ITicket, TICKET_STATUS, type TicketStatus } from '../../types';
+import { CardMeta } from './CardMeta';
 import { Initials } from './Initials';
 import { KindIcon, PriorityIcon } from './TicketIcons';
 
@@ -45,9 +45,7 @@ export const TicketCard: React.FC<ITicketCardProps> = ({ ticket, onOpen, onMove 
         <KindIcon kind={ticket.kind} />
         <span className={cn(done && 'line-through')}>T-{ticket.number}</span>
         <PriorityIcon priority={ticket.priority} />
-        {ticket.hasImage && (
-          <Paperclip role="img" aria-label={t('field.screenshot')} className="size-3.5" />
-        )}
+        <CardMeta ticket={ticket} />
         <Initials name={ticket.assignee?.alias} className="ml-auto" />
         <AdminRowMenu
           label={t('ticket.move')}

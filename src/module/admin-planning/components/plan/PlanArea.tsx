@@ -9,6 +9,7 @@ import { useDrawer } from '../../hooks/use-drawer';
 import { usePlan } from '../../hooks/use-plan';
 import { STAGE_ICONS } from '../../icons';
 import { PLAN_STAGES } from '../../types';
+import { EmptyState } from '../EmptyState';
 import { PlanDrawer } from './PlanDrawer';
 import { PlanRow } from './PlanRow';
 
@@ -78,7 +79,7 @@ export const PlanArea: React.FC = () => {
           ))}
         </ul>
       ) : (
-        <p className="py-10 text-center text-sm text-muted-foreground">{t('plan.empty')}</p>
+        <EmptyState icon={STAGE_ICONS[view as keyof typeof STAGE_ICONS]} title={t('plan.empty')} />
       )}
       {open && (
         <PlanDrawer

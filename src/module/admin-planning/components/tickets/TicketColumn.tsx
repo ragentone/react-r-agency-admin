@@ -1,11 +1,11 @@
 import { cn } from '@ui/lib/utils';
 import { Button } from '@ui/shad-cn/components/button.tsx';
-import { Input } from '@ui/shad-cn/components/input.tsx';
-import { Plus } from 'lucide-react';
+import { Inbox, Plus } from 'lucide-react';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { ITicket, TicketStatus } from '../../types';
+import { EmptyState } from '../EmptyState';
 import { TicketCard } from './TicketCard';
 import { StatusIcon } from './TicketIcons';
 
@@ -15,30 +15,21 @@ interface ITicketColumnProps {
   onOpen: (id: string) => void;
   onMove: (ticket: ITicket, status: TicketStatus) => void;
   onDropId: (id: string, status: TicketStatus) => void;
-  onQuickCreate: (title: string, status: TicketStatus) => Promise<boolean>;
+  /** Opens the create form with this column as status. */
+  onCreate: (status: TicketStatus) => void;
 }
 
-/** One board column: drop target, cards and quick create (title + Enter). */
+/** One board column: drop target, cards and „+ New“. */
 export const TicketColumn: React.FC<ITicketColumnProps> = ({
   status,
   tickets,
   onOpen,
   onMove,
   onDropId,
-  onQuickCreate,
+  onCreate,
 }) => {
   const { t } = useTranslation('admin-planning');
   const [over, setOver] = useState(false);
-  const [title, setTitle] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-
-  const submit = async () => {
-    if (!title?.trim() || busy) return;
-    setBusy(true);
-    if (await onQuickCreate(title, status)) setTitle('');
-    setBusy(false);
-  };
-
   return (
     <section
       aria-label={t(`status.${status}`)}
@@ -65,35 +56,19 @@ export const TicketColumn: React.FC<ITicketColumnProps> = ({
       </h3>
       {/* Only this part scrolls, the column head stays. */}
       <div className="flex flex-col gap-1.5 md:min-h-0 md:flex-1 md:overflow-y-auto md:overscroll-contain">
+        {!tickets.length && <EmptyState compact icon={Inbox} title={t('ticket.empty')} />}
         {tickets.map(ticket => (
           <TicketCard key={ticket.id} ticket={ticket} onOpen={onOpen} onMove={onMove} />
         ))}
-        {title === null ? (
-          <Button
-            type="button"
-            variant="ghost"
-            className="justify-start"
-            onClick={() => setTitle('')}
-          >
-            <Plus aria-hidden />
-            {t('ticket.quick')}
-          </Button>
-        ) : (
-          <Input
-            autoFocus
-            value={title}
-            maxLength={200}
-            aria-label={t('field.title')}
-            placeholder={t('ticket.quickHint')}
-            className="border-border/50 bg-background"
-            onChange={event => setTitle(event.target.value)}
-            onBlur={() => !title.trim() && setTitle(null)}
-            onKeyDown={event => {
-              if (event.key === 'Enter') void submit();
-              if (event.key === 'Escape') setTitle(null);
-            }}
-          />
-        )}
+        <Button
+          type="button"
+          variant="ghost"
+          className="shrink-0 justify-start"
+          onClick={() => onCreate(status)}
+        >
+          <Plus aria-hidden />
+          {t('ticket.quick')}
+        </Button>
       </div>
     </section>
   );

@@ -13,8 +13,9 @@ import { toast } from 'sonner';
 
 import { PlanningApi } from '../../api';
 import { useTicket } from '../../hooks/use-ticket';
-import type { IPerson } from '../../types';
+import type { IPerson, ITicket } from '../../types';
 import { TicketActivity } from './TicketActivity';
+import { TicketDuplicates } from './TicketDuplicates';
 import { TicketFields } from './TicketFields';
 import { KindIcon } from './TicketIcons';
 import { TicketText } from './TicketText';
@@ -23,6 +24,9 @@ interface ITicketDialogProps {
   open: boolean;
   id: string;
   admins: IPerson[];
+  /** All tickets, for the duplicates. */
+  tickets: ITicket[];
+  onOpen: (id: string) => void;
   onClose: () => void;
   onChanged: () => void;
 }
@@ -32,6 +36,8 @@ export const TicketDialog: React.FC<ITicketDialogProps> = ({
   open,
   id,
   admins,
+  tickets,
+  onOpen,
   onClose,
   onChanged,
 }) => {
@@ -89,6 +95,13 @@ export const TicketDialog: React.FC<ITicketDialogProps> = ({
                     busy={busy}
                     onSave={update}
                     onToPlan={() => void toPlan()}
+                  />
+                  <TicketDuplicates
+                    ticket={ticket}
+                    tickets={tickets}
+                    onOpen={onOpen}
+                    onChanged={onChanged}
+                    onMerged={onClose}
                   />
                   <TicketActivity
                     entries={detail?.entries ?? []}

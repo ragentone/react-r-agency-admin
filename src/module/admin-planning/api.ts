@@ -30,6 +30,12 @@ const doc = {
   remove: parse(`mutation AdminDevTicketDelete($id: ID!) {
     adminDevTicketDelete(id: $id) { success error }
   }`),
+  merge: parse(`mutation AdminDevTicketMerge($id: ID!, $targetId: ID!) {
+    adminDevTicketMerge(id: $id, targetId: $targetId) { success error }
+  }`),
+  unmerge: parse(`mutation AdminDevTicketUnmerge($id: ID!) {
+    adminDevTicketUnmerge(id: $id) { success error }
+  }`),
   toPlan: parse(`mutation AdminDevTicketToPlan($id: ID!) {
     adminDevTicketToPlan(id: $id) { ${DETAIL} }
   }`),
@@ -75,6 +81,9 @@ export const PlanningApi = {
     run<ITicketResult>('mutation', doc.comment, 'adminDevTicketComment', { id, text, internal }),
   removeTicket: (id: string) =>
     run<IResult>('mutation', doc.remove, 'adminDevTicketDelete', { id }),
+  merge: (id: string, targetId: string) =>
+    run<IResult>('mutation', doc.merge, 'adminDevTicketMerge', { id, targetId }),
+  unmerge: (id: string) => run<IResult>('mutation', doc.unmerge, 'adminDevTicketUnmerge', { id }),
   toPlan: (id: string) =>
     run<ITicketResult>('mutation', doc.toPlan, 'adminDevTicketToPlan', { id }),
   plan: () => run<IPlanListResult>('query', doc.plan, 'adminDevPlanList'),

@@ -34,7 +34,12 @@ export interface ITicket {
   device: string;
   locale: string;
   planItemId: string | null;
+  /** Main ticket if this one is a duplicate. */
+  duplicateOf: string | null;
   hasImage: boolean;
+  /** `YYYY-MM-DD` or `''`. */
+  dueDate: string;
+  commentCount: number;
   openedAt: string;
   changedAt: string;
 }

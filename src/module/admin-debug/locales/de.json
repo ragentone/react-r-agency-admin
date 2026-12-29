@@ -41,5 +41,10 @@
     "source": "Quelle"
   },
   "sortBy": "Sortieren nach",
-  "source": "Quelle"
+  "source": "Quelle",
+  "ticket": {
+    "create": "Ticket anlegen",
+    "created": "{{key}} angelegt",
+    "failed": "Ticket konnte nicht angelegt werden."
+  }
 }

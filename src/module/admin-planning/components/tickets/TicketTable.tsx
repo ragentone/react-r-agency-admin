@@ -7,11 +7,12 @@ import {
   TableHeader,
   TableRow,
 } from '@ui/shad-cn/components/table.tsx';
-import { ArrowDown, ArrowUp } from 'lucide-react';
+import { ArrowDown, ArrowUp, Inbox } from 'lucide-react';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { ITicket } from '../../types';
+import { EmptyState } from '../EmptyState';
 import { Initials } from './Initials';
 import { sortTickets, type TicketSort } from './ticket.sort';
 import { KindIcon, PriorityIcon, StatusIcon } from './TicketIcons';
@@ -29,7 +30,7 @@ export const TicketTable: React.FC<{ tickets: ITicket[]; onOpen: (id: string) =>
     setSort(current => ({ by, down: current.by === by ? !current.down : by === 'changed' }));
 
   if (!tickets.length) {
-    return <p className="py-10 text-center text-sm text-muted-foreground">{t('ticket.empty')}</p>;
+    return <EmptyState icon={Inbox} title={t('ticket.empty')} />;
   }
 
   return (

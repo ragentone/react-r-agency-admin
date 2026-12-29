@@ -12,7 +12,7 @@ interface ITicketBoardProps {
   tickets: ITicket[];
   onOpen: (id: string) => void;
   onMove: (ticket: ITicket, status: TicketStatus) => void;
-  onQuickCreate: (title: string, status: TicketStatus) => Promise<boolean>;
+  onCreate: (status: TicketStatus) => void;
 }
 
 /** Four columns with drag and drop from `md`, on phones one column per tab. */

@@ -41,5 +41,10 @@
     "source": "Source"
   },
   "sortBy": "Sort by",
-  "source": "Source"
+  "source": "Source",
+  "ticket": {
+    "create": "Create ticket",
+    "created": "{{key}} created",
+    "failed": "The ticket could not be created."
+  }
 }

@@ -9,7 +9,6 @@ import { useTranslation } from 'react-i18next';
 import { type IPerson, type ITicket, TICKET_KINDS, TICKET_PRIORITIES } from '../../types';
 import { AssigneeFilter } from './AssigneeFilter';
 import { CompactSelect } from './CompactSelect';
-import { Initials } from './Initials';
 import { optionLabel } from './option.label';
 import type { ITicketFilter } from './ticket.filter';
 

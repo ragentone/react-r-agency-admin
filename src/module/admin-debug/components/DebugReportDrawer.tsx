@@ -5,6 +5,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { IDebugReport } from '../types';
+import { DebugTicketButton } from './DebugTicketButton';
 
 interface IProps {
   open: boolean;
@@ -32,6 +33,7 @@ export const DebugReportDrawer: React.FC<IProps> = ({ open, onOpenChange, report
       title={t('detail.title')}
       size="full"
       bodyKey={report?.id}
+      footer={report ? <DebugTicketButton key={report.id} report={report} /> : undefined}
       contentProps={{ className: 'max-w-[56rem]' }}
     >
       {report && (
