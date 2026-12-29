@@ -1,12 +1,12 @@
 import { Button } from '@ui/shad-cn/components/button.tsx';
 import { Textarea } from '@ui/shad-cn/components/textarea.tsx';
-import { ListPlus, Paperclip, X } from 'lucide-react';
+import { ListPlus, Paperclip } from 'lucide-react';
 import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { toast } from 'sonner';
 
+import { useScreenshotCrop } from '../../hooks/use-screenshot-crop';
 import type { ITicket, Values } from '../../types';
-import { toScreenshot } from '../../utils/image';
+import { ScreenshotPreview } from './ScreenshotPreview';
 import { TicketDescription } from './TicketDescription';
 
 interface ITicketTextProps {
@@ -33,11 +33,12 @@ export const TicketText: React.FC<ITicketTextProps> = ({
     if (!title.trim()) setTitle(ticket.title);
     else if (title !== ticket.title) void onSave({ title });
   };
-  const attach = async (picked: File | undefined) => {
-    if (!picked) return;
-    const data = await toScreenshot(picked);
-    if (data) await onSave({ image: data });
-    else toast.error(t('imageFailed'));
+  // `null` = unchanged, `''` = remove. Sent to the server only with „Speichern“.
+  const [draft, setDraft] = useState<string | null>(null);
+  const crop = useScreenshotCrop(setDraft);
+  const shown = draft ?? image;
+  const saveImage = async () => {
+    if (draft !== null && (await onSave({ image: draft }))) setDraft(null);
   };
 
   return (
@@ -63,7 +64,7 @@ export const TicketText: React.FC<ITicketTextProps> = ({
           accept="image/*"
           className="hidden"
           onChange={event => {
-            void attach(event.target.files?.[0]);
+            void crop.pick(event.target.files?.[0]);
             event.target.value = '';
           }}
         />
@@ -87,26 +88,27 @@ export const TicketText: React.FC<ITicketTextProps> = ({
         </Button>
       </div>
       <TicketDescription value={ticket.description} busy={busy} onSave={onSave} />
-      {image && (
-        <div className="relative w-fit max-w-full">
-          <img
-            src={image}
-            alt={t('field.screenshot')}
-            className="max-h-72 max-w-full rounded-lg border border-border/50"
-          />
-          <Button
-            type="button"
-            size="icon-sm"
-            variant="secondary"
-            className="absolute top-2 right-2"
-            disabled={busy}
-            aria-label={t('ticket.detach')}
-            onClick={() => void onSave({ image: '' })}
-          >
-            <X aria-hidden />
+      {shown && (
+        <ScreenshotPreview
+          image={shown}
+          disabled={busy}
+          onRemove={() => setDraft(image ? '' : null)}
+        />
+      )}
+      {draft !== null && (
+        <div className="flex flex-wrap items-center gap-2">
+          <Button type="button" disabled={busy} onClick={() => void saveImage()}>
+            {t('save')}
           </Button>
+          <Button type="button" variant="ghost" disabled={busy} onClick={() => setDraft(null)}>
+            {t('ticket.discard')}
+          </Button>
+          <span className="text-sm text-muted-foreground">
+            {t(draft ? 'ticket.imageUnsaved' : 'ticket.imageRemoved')}
+          </span>
         </div>
       )}
+      {crop.dialog}
     </div>
   );
 };

@@ -5,14 +5,14 @@ import { Button } from '@ui/shad-cn/components/button.tsx';
 import { AlignLeft, CalendarDays, Image as ImageIcon, Plus, Type } from 'lucide-react';
 import React, { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { toast } from 'sonner';
 
 import { RICH_FEATURES, RICH_HEADINGS, RICH_MAX } from '../../const';
+import { useScreenshotCrop } from '../../hooks/use-screenshot-crop';
 import type { IPerson, TicketStatus, Values } from '../../types';
-import { toScreenshot } from '../../utils/image';
 import { CreateFields } from './CreateFields';
 import { DueField } from './DueField';
 import { FieldLabel } from './FieldLabel';
+import { ScreenshotPreview } from './ScreenshotPreview';
 
 const IMAGE_TYPES = { 'image/png': [], 'image/jpeg': [], 'image/webp': [] };
 
@@ -41,11 +41,13 @@ export const TicketCreateDialog: React.FC<{
   const formId = useId();
   const valid = Boolean(values.title.trim());
   const set = (patch: Partial<typeof EMPTY>) => setValues(current => ({ ...current, ...patch }));
-  const pick = async (file: File | undefined) => {
-    if (!file) return set({ image: '' });
-    const image = await toScreenshot(file);
-    if (!image) toast.error(t('imageFailed'));
-    set({ image: image ?? '' });
+  const crop = useScreenshotCrop(image => set({ image }));
+  // A new upload field per pick, so its file list starts empty again.
+  const [round, setRound] = useState(0);
+  const pick = (file: File | undefined) => {
+    if (!file) return;
+    setRound(current => current + 1);
+    void crop.pick(file);
   };
 
   const save = async (event: React.FormEvent) => {
@@ -108,8 +110,17 @@ export const TicketCreateDialog: React.FC<{
           onChange={dueDate => set({ dueDate })}
         />
         <FieldLabel icon={ImageIcon} text={t('field.screenshot')} />
-        <AdminFileUpload accept={IMAGE_TYPES} onFilesChange={files => void pick(files[0])} />
+        {values.image ? (
+          <ScreenshotPreview image={values.image} onRemove={() => set({ image: '' })} />
+        ) : (
+          <AdminFileUpload
+            key={round}
+            accept={IMAGE_TYPES}
+            onFilesChange={files => pick(files[0])}
+          />
+        )}
       </form>
+      {crop.dialog}
     </AppDialog>
   );
 };

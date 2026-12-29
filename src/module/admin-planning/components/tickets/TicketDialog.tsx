@@ -90,6 +90,7 @@ export const TicketDialog: React.FC<ITicketDialogProps> = ({
               <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_17rem]">
                 <div className="flex min-w-0 flex-col gap-6">
                   <TicketText
+                    key={ticket.id}
                     ticket={ticket}
                     image={detail?.image ?? null}
                     busy={busy}

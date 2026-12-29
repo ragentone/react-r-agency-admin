@@ -36,7 +36,10 @@
     "attach": "Attach",
     "detach": "Remove attachment",
     "editDescription": "Edit description",
-    "addDescription": "Add a description …"
+    "addDescription": "Add a description …",
+    "discard": "Discard",
+    "imageUnsaved": "Not saved yet",
+    "imageRemoved": "Image is removed when you save"
   },
   "filter": {
     "kind": "All types",
@@ -163,5 +166,6 @@
     "confirmTitle": "Merge?",
     "confirmText": "This ticket leaves the board and follows the status of {{target}}.",
     "confirm": "Merge"
-  }
+  },
+  "cropOriginal": "Original"
 }

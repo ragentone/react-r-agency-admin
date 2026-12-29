@@ -36,7 +36,10 @@
     "attach": "Anhängen",
     "detach": "Anhang entfernen",
     "editDescription": "Beschreibung bearbeiten",
-    "addDescription": "Beschreibung hinzufügen …"
+    "addDescription": "Beschreibung hinzufügen …",
+    "discard": "Verwerfen",
+    "imageUnsaved": "Noch nicht gespeichert",
+    "imageRemoved": "Bild wird beim Speichern entfernt"
   },
   "filter": {
     "kind": "Alle Arten",
@@ -163,5 +166,6 @@
     "confirmTitle": "Zusammenführen?",
     "confirmText": "Dieses Ticket verschwindet vom Board und folgt dem Status von {{target}}.",
     "confirm": "Zusammenführen"
-  }
+  },
+  "cropOriginal": "Original"
 }
