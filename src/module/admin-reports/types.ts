@@ -21,7 +21,7 @@ export interface IReport {
   /** 2 = minor, 1 = nudity, 0 = the rest. */
   priority: number;
   text: string;
-  source: 'meet' | 'random';
+  source: 'meet' | 'random' | 'chat';
   status: ReportStatus;
   reportedAt: string;
   decidedAt: string | null;

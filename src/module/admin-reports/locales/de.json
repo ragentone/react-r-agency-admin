@@ -43,7 +43,8 @@
   },
   "source": {
     "meet": "Meet",
-    "random": "Zufall"
+    "random": "Zufall",
+    "chat": "Chat"
   },
   "drawer": {
     "title": "Meldung",
